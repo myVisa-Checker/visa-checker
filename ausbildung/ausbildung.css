@@ -21,7 +21,7 @@
 #aus .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
 #aus .option{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#d6e2f7);border-radius:12px;padding:13px;min-height:54px;cursor:pointer;font-size:.92rem;line-height:1.35;background:var(--surface,#fff)}
 #aus .option:hover{border-color:var(--royal-500,#2563eb)}
-#aus .option:has(input:checked){border-color:var(--accent,#1d4ed8);background:var(--accent-soft,#e6efff);color:var(--accent-ink,#1e40af)}
+#aus .option.on,#aus .option:has(input:checked){border-color:var(--accent,#1d4ed8);background:var(--accent-soft,#e6efff);color:var(--accent-ink,#1e40af)}
 #aus .option:has(input:focus-visible){outline:3px solid var(--royal-400,#3b82f6);outline-offset:2px}
 #aus .option input{accent-color:var(--accent,#1d4ed8);width:18px;height:18px;flex:0 0 auto;margin:0}
 #aus .actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}

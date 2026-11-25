@@ -142,7 +142,7 @@
     const o = r.occupation, regulated = o.training_type !== "dual";
     const reasons = r.reasons.slice(0, 3).map((x) => `<li>${escapeHtml(x.label_fr)}</li>`).join("");
     return `<article class="result-card"><div class="result-top"><span class="rank">#${i + 1}</span><strong>${escapeHtml(o.title_de)}</strong><span class="score">${r.score}/100</span></div>`
-      + `<small>Fiabilité du classement : ${CONFIDENCE_FR[r.confidence] || "faible"}</small>`
+      + `<small>Score indicatif : ce n'est pas une probabilité d'admission. Fiabilité du classement : ${CONFIDENCE_FR[r.confidence] || "faible"}</small>`
       + `<p>${escapeHtml(o.title_fr)} · ${durationFr(o.duration_months)} · ${regulated ? "Formation réglementée" : "Formation duale"}</p>`
       + (regulated ? `<p class="reg-note">Cette formation relève d'un cadre réglementaire distinct de l'Ausbildung duale classique : vérifiez ses conditions auprès des organismes officiels compétents.</p>` : "")
       + `<ul>${reasons || "<li>Ajoutez des compétences ou des intérêts pour affiner ce résultat.</li>"}</ul></article>`;
@@ -190,10 +190,22 @@
   const lang = (window.SI && window.SI.lang) || "fr";
   if (LANG_NOTE[lang]) { const n = $("langNote"); n.textContent = LANG_NOTE[lang]; n.hidden = false; }
 
+  function loadCatalogue() {
+  $("loading").hidden = false; $("loading").textContent = "Chargement du catalogue…";
   fetch("./data/occupations.json").then((r) => { if (!r.ok) throw new Error("catalogue"); return r.json(); }).then((data) => {
     if (!data || !Array.isArray(data.occupations) || !data.occupations.length) throw new Error("catalogue");
     catalogue = data; $("pickCount").textContent = String(data.occupations.length); $("loading").hidden = true; showPick();
   }).catch(() => {
-    $("loading").textContent = "Le catalogue est momentanément indisponible. Vérifiez votre connexion puis réessayez.";
+    $("loading").innerHTML = "Le catalogue est momentanément indisponible. Vérifiez votre connexion puis réessayez. <button type=\"button\" class=\"btn\" id=\"retry\">Réessayer</button>";
+    $("retry").addEventListener("click", loadCatalogue);
   });
+  }
+  loadCatalogue();
+
+  /* Repli pour les navigateurs sans :has() : classe « on » sur l'option cochée */
+  function syncOptions() { document.querySelectorAll("#aus .option").forEach((l) => { const i = l.querySelector("input"); l.classList.toggle("on", !!(i && i.checked)); }); }
+  document.addEventListener("change", syncOptions);
+  new MutationObserver(syncOptions).observe(document.getElementById("aus") || document.body, { childList: true, subtree: true });
+  syncOptions();
+
 })();

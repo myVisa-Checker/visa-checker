@@ -285,6 +285,22 @@ try {
   ok("ausbildung : page dans le sitemap", /checkmyvisa\.org\/ausbildung\//.test(read("sitemap.xml")));
 }
 
+// ---- Garde-fous de livraison (audit 25 nov. 2026) ----
+{
+  const sw = read("sw.js");
+  const used = new Set();
+  for (const f of ["hostgo.js", "hostgo-hote.js", "hostgo-voyageur.js"]) {
+    const src = read(f);
+    for (const m of src.matchAll(/\["([a-z]{2})","[^"]*"/g)) used.add(m[1]);
+    for (const m of src.matchAll(/\.c:\{([^}]*)\}/g)) for (const k of m[1].matchAll(/([a-z]{2}):"/g)) used.add(k[1]);
+  }
+  const missing = [...used].filter((c) => existsSync("flags/" + c + ".png") && !sw.includes('"flags/' + c + '.png"'));
+  ok("drapeaux Host & Go présents dans le précache", missing.length === 0, missing.join(", "));
+  const hg = read("hostgo.js");
+  ok("Host & Go : étiquette Exemple en FR/EN/AR", /badge:"Exemple"/.test(hg) && /badge:"Example"/.test(hg) && /badge:"مثال"/.test(hg));
+  ok("Host & Go : plus de promesse « Sign In » / réseau mondial", !/Sign In|Global Network|Safe & Secure/.test(hg + read("hostgo.html").replace(/data-i="[a-z]+">[^<]*/g, "")));
+}
+
 console.log("\n" + pass + " réussis, " + fail + " échoués");
 
 process.exit(fail ? 1 : 0);
