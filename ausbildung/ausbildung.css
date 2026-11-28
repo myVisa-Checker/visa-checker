@@ -147,3 +147,10 @@
 #aus .linkbtn:disabled{color:var(--muted,#4a5f86);text-decoration:none;opacity:.6;cursor:default}
 #aus .linkbtn:focus-visible{outline:3px solid var(--royal-400,#3b82f6);outline-offset:2px}
 @media print{#aus .subnav{display:none!important}}
+
+#aus .vcases{padding-inline-start:20px;margin:6px 0 10px}
+#aus .vcases li{margin:6px 0;line-height:1.5}
+#aus .prep{margin:12px 0 4px;padding:14px 16px;border:1px solid #bfd3f5;border-radius:14px;background:#eef4ff}
+#aus .prep h4{margin:0 0 8px}
+#aus .prep ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#aus .prep a{display:block;padding:10px 12px;min-height:44px;box-sizing:border-box;border-radius:10px;background:#fff;border:1px solid #d6e2f7;font-weight:600;text-decoration:none}

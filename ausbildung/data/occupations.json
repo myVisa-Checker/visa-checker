@@ -1160,6 +1160,21 @@
    "title": "BIBB – Berufskraftfahrer/-in",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/67589062",
    "checked": "2026-11-27"
+  },
+  "mig_need_visa": {
+   "title": "Make it in Germany – Ai-je besoin d'un visa ?",
+   "url": "https://www.make-it-in-germany.com/fr/visa-sejour/procedure-formulaires/besoin-de-visa",
+   "checked": "2026-11-28"
+  },
+  "aufenthv_41": {
+   "title": "Loi allemande – § 41 AufenthV (ressortissants de certains États)",
+   "url": "https://www.gesetze-im-internet.de/aufenthv/__41.html",
+   "checked": "2026-11-28"
+  },
+  "aa_missions": {
+   "title": "Auswärtiges Amt – Sites des représentations allemandes à l'étranger",
+   "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/deutsche-auslandsvertretungen/03-webseitenav",
+   "checked": "2026-11-28"
   }
  },
  "general": {
@@ -1197,9 +1212,9 @@
   },
   "visa_search": {
    "text": {
-    "fr": "Visa de recherche d'une place de formation : diplôme secondaire donnant accès à l'enseignement supérieur, niveau B1, moins de 35 ans, compte bloqué d'au moins 1 091 € par mois (2026), séjour de 9 mois maximum. Équivalence du diplôme tunisien : non confirmé.",
-    "en": "Training-place search visa: secondary diploma giving access to higher education, B1, under 35, blocked account of at least €1,091 per month (2026), stay of up to 9 months. Equivalence of the Tunisian diploma: not confirmed.",
-    "ar": "تأشيرة البحث عن مقعد تكوين: شهادة ثانوية تتيح دخول الجامعة، والمستوى B1، والسن أقل من 35، وحساب مجمَّد لا يقل عن 1091 يورو شهرياً (2026)، والإقامة 9 أشهر كحد أقصى. معادلة الشهادة التونسية: غير مؤكد."
+    "fr": "Visa de recherche d'une place de formation : diplôme secondaire donnant accès à l'enseignement supérieur, niveau B1, moins de 35 ans, compte bloqué d'au moins 1 091 € par mois (2026), séjour de 9 mois maximum. Équivalence de votre diplôme : à vérifier dans la base anabin.",
+    "en": "Training-place search visa: secondary diploma giving access to higher education, B1, under 35, blocked account of at least €1,091 per month (2026), stay of up to 9 months. Equivalence of your diploma: check the anabin database.",
+    "ar": "تأشيرة البحث عن مقعد تكوين: شهادة ثانوية تتيح دخول الجامعة، والمستوى B1، والسن أقل من 35، وحساب مجمَّد لا يقل عن 1091 يورو شهرياً (2026)، والإقامة 9 أشهر كحد أقصى. معادلة شهادتك: يُتحقَّق منها في قاعدة anabin."
    },
    "source": "mig_visa"
   },

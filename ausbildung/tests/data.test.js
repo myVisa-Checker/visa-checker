@@ -45,4 +45,9 @@ assert.equal(I18N.dict.ar["nc"], "غير مؤكد");
 }
 for (const o of cat.occupations) assert.doesNotMatch(F.render({o, data: cat, I: I18N.make("fr"), chosen: new Set()}), /Entreprises à consulter|class="co"/, o.id + " : section entreprises supprimée");
 for (const o of cat.occupations) assert.match(F.render({o, data: cat, I: I18N.make("fr"), chosen: new Set()}), /Le fonctionnement de la formation en Allemagne/, o.id + " : section fonctionnement présente");
+for (const l of LANGS) {
+  const h = F.render({o: cat.occupations[0], data: cat, I: I18N.make(l), chosen: new Set()});
+  assert.doesNotMatch(h, /Tunisie|Tunisia|تونس/, l + " : fiche sans mention d'un pays de départ précis");
+  for (const u of ["../view-dossier.html", "../view-entretien.html", "../view-joury.html", "../?accueil=1", cat.sources.aufenthv_41.url, cat.sources.aa_missions.url]) assert.ok(h.includes(u), l + " : lien attendu " + u);
+}
 console.log("Ausbildung données et fiches : toutes les vérifications sont passées.");

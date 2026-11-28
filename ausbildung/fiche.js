@@ -1,4 +1,4 @@
-/* Ausbildung : fiche détaillée d'un métier et annuaire d'entreprises (rendu HTML pur, aucune requête réseau).
+/* Ausbildung : fiche détaillée d'un métier (rendu HTML pur, aucune requête réseau).
    Règle produit : toute donnée sans source officielle s'affiche « Non confirmé » ; aucune valeur n'est inventée. */
 (function (root, factory) {
   const api = factory();
@@ -61,10 +61,17 @@
     // D. Perspectives
     const secD = `<h3>${esc(t("f.secD"))}</h3><dl class="fl">${row(t("f.career"), pflege && f.outlook ? txt(f.outlook) : nc())}${row(t("f.sectors"), nc())}${row(t("f.pros"), nc())}${row(t("f.cons"), nc())}</dl>`;
 
-    // E. Candidature depuis la Tunisie
-    const g = data.general || {}, order = ["visa_contract", "visa_language", "visa_funds", "visa_after", "visa_search", "diploma", "recognition", "age", "apply", "where"];
-    const rowsE = order.filter((k) => g[k]).map((k) => { used.add(g[k].source); return row(t("f.g." + k), txt(g[k].text)); }).join("");
-    const secE = `<h3>${esc(t("f.secE"))}</h3><dl class="fl">${rowsE}${row(t("f.docs"), esc(t("f.docs.t")))}</dl><p class="warn">${esc(t("f.warn"))}</p>`;
+    // E. Candidater : identique pour toutes les nationalités
+    const g = data.general || {};
+    const rows = (keys) => keys.filter((k) => g[k]).map((k) => { used.add(g[k].source); return row(t("f.g." + k), txt(g[k].text)); }).join("");
+    const secE = `<h3>${esc(t("f.secE"))}</h3><dl class="fl">${rows(["apply", "where", "diploma", "recognition", "age"])}${row(t("f.docs"), esc(t("f.docs.t")))}</dl><p class="warn">${esc(t("f.warn"))}</p>`;
+
+    // F. Visa et séjour : seul le droit de venir dépend de la nationalité (§ 41 AufenthV)
+    ["mig_need_visa", "aufenthv_41"].forEach((id) => data.sources && data.sources[id] && used.add(id));
+    const ms = data.sources && data.sources.aa_missions;
+    const cases = `<p>${esc(t("f.v.intro"))}</p><ul class="vcases"><li>${esc(t("f.v.eu"))}</li><li>${esc(t("f.v.free"))}</li><li>${esc(t("f.v.other"))}${ms ? " " + link(ms, t("f.v.missions")) : ""}</li></ul><p class="warn">${esc(t("f.v.trap"))}</p>`;
+    const tools = [["../?accueil=1", "f.prep.docs"], ["../view-dossier.html", "f.prep.aicha"], ["../view-entretien.html", "f.prep.saden"], ["../view-joury.html", "f.prep.joury"]].map((x) => `<li><a href="${x[0]}">${esc(t(x[1]))}</a></li>`).join("");
+    const secV = `<h3>${esc(t("f.secV"))}</h3>${cases}<dl class="fl">${rows(["visa_contract", "visa_language", "visa_funds", "visa_after", "visa_search"])}</dl><div class="prep"><h4>${esc(t("f.prep.h"))}</h4><ul>${tools}</ul></div>`;
 
     // F. Fonctionnement de la formation dans le pays (Allemagne pour l'instant)
     const secF = `<h3>${esc(t("f.secF"))}</h3><p>${esc(t("f.how"))}</p>`;
@@ -74,7 +81,7 @@
     const secS = `<h3>${esc(t("f.src"))}</h3><ul class="srcs">${srcs}</ul><p class="muted">${esc(t("f.checked", {d: fmtDate(data.verified_on, lang)}))}</p><p class="muted">${esc(t("f.disc"))}</p>`;
 
     const on = chosen && chosen.has(o.id);
-    return `<div class="fiche-top"><button type="button" class="btn secondary small" id="ficheBack">${esc(t("f.back"))}</button><button type="button" class="btn primary small" id="ficheChoose" aria-pressed="${on ? "true" : "false"}">${esc(t(on ? "f.chosen" : "f.choose"))}</button></div><h2 id="ficheH" tabindex="-1">${esc(titleOf(o, lang))}</h2><p class="de">${esc(o.title_de)}</p>${secA}${secB}${secC}${secD}${secE}${secF}${secS}`;
+    return `<div class="fiche-top"><button type="button" class="btn secondary small" id="ficheBack">${esc(t("f.back"))}</button><button type="button" class="btn primary small" id="ficheChoose" aria-pressed="${on ? "true" : "false"}">${esc(t(on ? "f.chosen" : "f.choose"))}</button></div><h2 id="ficheH" tabindex="-1">${esc(titleOf(o, lang))}</h2><p class="de">${esc(o.title_de)}</p>${secA}${secB}${secC}${secD}${secE}${secV}${secF}${secS}`;
   }
   return Object.freeze({render, titleOf, fmtDate});
 });
