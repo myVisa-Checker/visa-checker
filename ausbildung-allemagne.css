@@ -52,3 +52,28 @@ html[dir="rtl"] .hub .flow li+li::before{content:"←"}
 .hub .cc em{font-style:normal;font-size:11px;font-weight:700;color:#c2410c;background:#fff4ec;border-radius:999px;padding:2px 8px;margin-top:2px}
 .hub .apays .actions{justify-content:center;margin-top:14px}
 .hub #allemagne{scroll-margin-top:16px}
+
+/* Fidélité maquette : photo plein cadre sous le texte, cartes pays 3 colonnes avec photo, bandeau de confiance */
+.hub .ahero{position:relative;display:block;min-height:300px;background:#bcd9f6}
+.hub .ahero .ah-img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:78% 20%}
+.hub .ahero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(226,240,255,.96) 0%,rgba(226,240,255,.88) 42%,rgba(226,240,255,0) 78%)}
+.hub .ahero .ah-txt{position:relative;z-index:1;max-width:560px;padding:26px 22px 34px}
+@media (max-width:719px){.hub .ahero{min-height:0;display:flex;flex-direction:column}.hub .ahero::after{display:none}.hub .ahero .ah-img{position:static;order:2;height:260px;object-position:70% 20%}.hub .ahero .ah-txt{order:1;background:linear-gradient(135deg,#dbeafe,#eff6ff)}}
+.hub .cgrid{grid-template-columns:repeat(3,1fr);max-width:560px;margin-inline:auto;gap:10px}
+@media (min-width:720px){.hub .cgrid{grid-template-columns:repeat(3,1fr)}}
+.hub .cc{padding:0 0 10px;overflow:hidden;gap:3px;min-height:0}
+.hub .cc .cp{display:block;width:100%;height:78px;object-fit:cover;margin-bottom:6px}
+.hub .cc .fl svg{width:30px;height:20px}
+.hub .cc b{font-size:14px;line-height:1.2}
+.hub .cc small{font-size:11px;padding-inline:4px;line-height:1.2}
+.hub .cc:last-child{grid-column:2}
+.hub .cc.off{opacity:.88}
+.hub .atrust{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;padding:12px 14px;margin:0 0 18px;border-radius:14px;background:#eaf2fd}
+@media (min-width:720px){.hub .atrust{grid-template-columns:repeat(4,1fr)}}
+.hub .atrust li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#1e3a8a}
+.hub .atrust li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:12px}
+@media (min-width:720px){
+.hub .ahero{background:linear-gradient(135deg,#d6e9fb,#eaf3fe);min-height:330px}
+.hub .ahero::after{display:none}
+.hub .ahero .ah-img{inset:auto 0 0 auto;width:54%;height:100%;object-fit:cover;object-position:60% 15%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}
+}
