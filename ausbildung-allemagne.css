@@ -28,3 +28,27 @@ html[dir="rtl"] .hub .flow li+li::before{content:"←"}
 .hub .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;background:#1d4ed8;color:#fff;font-weight:700;text-decoration:none}
 .hub .btn.secondary{background:#fff;color:#1e3a8a;border:1px solid #1d4ed8}
 .hub .btn:focus-visible{outline:3px solid #f97316;outline-offset:2px}
+
+/* Maquette : en-tête, 7 pays, choix du pays */
+.hub .ahero{display:grid;grid-template-columns:1fr;gap:0;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#dbeafe,#eff6ff);margin:6px 0 14px}
+@media (min-width:720px){.hub .ahero{grid-template-columns:1.1fr .9fr;align-items:stretch}}
+.hub .ah-txt{padding:22px 20px}
+.hub .ah-txt h2{margin:0 0 8px;font-size:clamp(24px,5vw,38px);line-height:1.15;color:#0f2a5c}
+.hub .ah-txt p{margin:0 0 12px;color:#2b3138;font-size:17px}
+.hub .btn.go{background:#f97316;color:#fff;border-radius:999px}
+.hub .ah-img{display:block;width:100%;height:100%;min-height:200px;max-height:340px;object-fit:cover;object-position:center top}
+.hub .aflags{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0;margin:0 0 18px}
+@media (min-width:720px){.hub .aflags{grid-template-columns:repeat(7,1fr)}}
+.hub .aflags li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600;text-align:center}
+.hub .fl svg{display:block;width:38px;height:26px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.hub .apays{margin:0 0 20px}
+.hub .apays h2{text-align:center;margin:0 0 12px}
+.hub .cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:720px){.hub .cgrid{grid-template-columns:repeat(4,1fr)}}
+.hub .cc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:center;color:inherit;text-decoration:none;min-height:116px}
+.hub .cc small{font-size:12px;color:var(--muted)}
+.hub .cc.on{border:2px solid #1d4ed8;box-shadow:0 4px 14px rgba(29,78,216,.15)}
+.hub .cc.off{opacity:.75}
+.hub .cc em{font-style:normal;font-size:11px;font-weight:700;color:#c2410c;background:#fff4ec;border-radius:999px;padding:2px 8px;margin-top:2px}
+.hub .apays .actions{justify-content:center;margin-top:14px}
+.hub #allemagne{scroll-margin-top:16px}

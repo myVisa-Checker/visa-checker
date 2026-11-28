@@ -5,6 +5,7 @@
   "use strict";
   var T = {
     fr: {
+      "ah.h": "Construisez votre avenir professionnel à l'international", "ah.p": "Découvrez les formations, trouvez les opportunités et réalisez votre projet dans les 7 pays partenaires.", "ah.b": "Découvrir les formations →", "ap.h": "Dans quel pays souhaitez-vous construire votre avenir ?", "ap.b": "Continuer →", "soon": "Bientôt", "c.de": "Allemagne", "c.ch": "Suisse", "c.at": "Autriche", "c.dk": "Danemark", "c.nl": "Pays-Bas", "c.fi": "Finlande", "c.sg": "Singapour",
       "title": "Ausbildung en Allemagne : la formation en alternance | CheckMyVisa",
       "desc": "L'Ausbildung expliquée simplement : la formation professionnelle en alternance allemande, ses chiffres clés, et deux parcours : candidat ou entreprise.",
       "h1": "Ausbildung en Allemagne",
@@ -38,6 +39,7 @@
       "disc": "Informations indicatives, relues le 27/11/2026 sur les sources ci-dessus. Vérifiez toujours auprès des autorités compétentes avant toute démarche."
     },
     en: {
+      "ah.h": "Build your professional future internationally", "ah.p": "Discover training programmes, find opportunities and carry out your project in the 7 partner countries.", "ah.b": "Discover the programmes →", "ap.h": "Which country do you want to build your future in?", "ap.b": "Continue →", "soon": "Coming soon", "c.de": "Germany", "c.ch": "Switzerland", "c.at": "Austria", "c.dk": "Denmark", "c.nl": "Netherlands", "c.fi": "Finland", "c.sg": "Singapore",
       "title": "Ausbildung in Germany: dual vocational training | CheckMyVisa",
       "desc": "Ausbildung explained simply: Germany's dual vocational training, key figures, and two paths: candidate or company.",
       "h1": "Ausbildung in Germany",
@@ -71,6 +73,7 @@
       "disc": "Indicative information, re-read on 27/11/2026 against the sources above. Always check with the competent authorities before taking any step."
     },
     de: {
+      "ah.h": "Gestalten Sie Ihre berufliche Zukunft international", "ah.p": "Entdecken Sie Ausbildungen, finden Sie Chancen und verwirklichen Sie Ihr Projekt in den 7 Partnerländern.", "ah.b": "Ausbildungen entdecken →", "ap.h": "In welchem Land möchten Sie Ihre Zukunft aufbauen?", "ap.b": "Weiter →", "soon": "Demnächst", "c.de": "Deutschland", "c.ch": "Schweiz", "c.at": "Österreich", "c.dk": "Dänemark", "c.nl": "Niederlande", "c.fi": "Finnland", "c.sg": "Singapur",
       "title": "Ausbildung in Deutschland: die duale Berufsausbildung | CheckMyVisa",
       "desc": "Die Ausbildung einfach erklärt: die duale Berufsausbildung in Deutschland, wichtige Zahlen und zwei Wege: Bewerber oder Unternehmen.",
       "h1": "Ausbildung in Deutschland",
@@ -104,6 +107,7 @@
       "disc": "Unverbindliche Informationen, am 27.11.2026 anhand der obigen Quellen geprüft. Bitte klären Sie vor jedem Schritt die Angaben bei den zuständigen Behörden."
     },
     ar: {
+      "ah.h": "ابنِ مستقبلك المهني على المستوى الدولي", "ah.p": "اكتشف التكوينات، وابحث عن الفرص، وحقّق مشروعك في 7 دول شريكة.", "ah.b": "اكتشف التكوينات ←", "ap.h": "في أي بلد تريد بناء مستقبلك؟", "ap.b": "متابعة ←", "soon": "قريباً", "c.de": "ألمانيا", "c.ch": "سويسرا", "c.at": "النمسا", "c.dk": "الدنمارك", "c.nl": "هولندا", "c.fi": "فنلندا", "c.sg": "سنغافورة",
       "title": "الأوسبيلدونغ في ألمانيا: التكوين المهني بالتناوب | CheckMyVisa",
       "desc": "شرح مبسّط للأوسبيلدونغ: التكوين المهني بالتناوب في ألمانيا وأهم الأرقام ومسارَان: مترشح أو شركة.",
       "h1": "الأوسبيلدونغ في ألمانيا",
