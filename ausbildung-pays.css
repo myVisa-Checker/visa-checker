@@ -29,3 +29,9 @@
 .hub .mlist li{padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 .hub .mlist b{display:block}
 .hub .mlist small{color:var(--muted)}
+.hub .engage{max-width:620px;margin:18px auto 14px;padding:16px 18px;background:#ecfdf3;border:1px solid #a7e3bf;border-radius:16px}
+.hub .engage h2{margin:0 0 8px;font-size:17px;color:#0f5132}
+.hub .engage ul{margin:0;padding-inline-start:0;list-style:none}
+.hub .engage li{position:relative;padding-inline-start:26px;margin:6px 0;font-size:14px;color:#1f2a24;line-height:1.45}
+.hub .engage li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;font-weight:700;color:#15803d}
+.hub .engage a{color:#0f5132;font-weight:600}
