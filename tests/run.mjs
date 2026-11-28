@@ -303,9 +303,9 @@ try {
     ok("hub Ausbildung : toutes les clés data-t du HTML existent dans les 4 langues", [...hh.matchAll(/data-t="([^"]+)"/g)].every((m) => ["fr", "de", "en", "ar"].every((l) => T[l][m[1]])));
     ok("hub Ausbildung : texte français du HTML identique au dictionnaire (repli sans JavaScript)", [...hh.matchAll(/data-t="([^"]+)"[^>]*>([^<]*)</g)].every((m) => m[2].replace(/&amp;/g, "&").trim() === T.fr[m[1]]));
     ok("hub Ausbildung : précache hors ligne, plan du site, images, lien depuis l'accueil", ["ausbildung-allemagne.html", "ausbildung-allemagne.css", "ausbildung-allemagne.js"].every((f) => existsSync(f) && swa.includes('"' + f + '"')) && /ausbildung-allemagne\.html/.test(read("sitemap.xml")));
-    const cj = read("ausbildung-candidat.html"), pj = read("ausbildung-pays.js"), pd = read("ausbildung-pays-data.js");
-    ok("Ausbildung : choix du pays (7 pays, liste déroulante avec recherche) et fiche pays ; Allemagne vérifiée, autres pays « en cours de vérification »", /Choisissez votre destination de formation/.test(cj) && /role="combobox"/.test(cj) && (pd.match(/\{id: "/g) || []).length === 7 && /ready: true/.test(pd) && /en cours de vérification/.test(pj) && existsSync("ausbildung-pays.html") && /ausbildung-pays\.html\?pays=de/.test(hh));
-    ok("Ausbildung : pages pays sans script en ligne ni innerHTML de données externes, précachées hors ligne", ["ausbildung-candidat.html", "ausbildung-pays.html"].every((f) => !/<script(?![^>]*\bsrc=)/.test(read(f)) && /script-src 'self'/.test(read(f)) && swa.includes('"' + f + '"')) && !/\.innerHTML\s*=\s*(?!\s*p\.flag)/.test(pj));
+    const cj = read("ausbildung-candidat.html"), pj = read("ausbildung-candidat.js"), pd = read("ausbildung-pays-data.js");
+    ok("Ausbildung : choix du pays (7 pays, liste déroulante avec recherche) ; l'Allemagne mène directement au questionnaire, sans page pays intermédiaire", /Choisissez votre destination de formation/.test(cj) && /role="combobox"/.test(cj) && (pd.match(/\{id: "/g) || []).length === 7 && /ready: true/.test(pd) && /"\.\/ausbildung\/"/.test(pj) && !existsSync("ausbildung-pays.html") && !existsSync("ausbildung-pays.js") && /href="\.\/ausbildung\/"/.test(hh) && !/ausbildung-pays\.html/.test(hh + pj + swa));
+    ok("Ausbildung : page de choix du pays sans script en ligne ni innerHTML de données externes, précachée hors ligne", ["ausbildung-candidat.html"].every((f) => !/<script(?![^>]*\bsrc=)/.test(read(f)) && /script-src 'self'/.test(read(f)) && swa.includes('"' + f + '"')) && !/\.innerHTML\s*=\s*(?!\s*p\.flag)/.test(pj));
   }
 }
 

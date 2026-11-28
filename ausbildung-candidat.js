@@ -1,12 +1,12 @@
-/* Ausbildung : choix du pays (cartes + liste déroulante avec recherche). Aucune donnée personnelle, aucun stockage. */
+/* Ausbildung : choix du pays (cartes + liste déroulante avec recherche). Un pays vérifié mène directement au questionnaire (« Votre profession ») ; les autres ne sont pas cliquables. Aucune donnée personnelle, aucun stockage. */
 (function () {
   "use strict";
   var d = document, P = window.AusPays, cards = d.getElementById("cards"), q = d.getElementById("cq"), list = d.getElementById("clist"), btn = d.getElementById("cbtn");
-  function url(p) { return "./ausbildung-pays.html?pays=" + p.id; }
+  var URL = "./ausbildung/";
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function mk(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   P.forEach(function (p) {
-    var a = mk("a", "cc" + (p.ready ? " on" : "")); a.href = url(p);
+    var a = mk(p.ready ? "a" : "div", "cc" + (p.ready ? " on" : " off")); if (p.ready) a.href = URL;
     var f = mk("span", "fl"); f.innerHTML = p.flag; a.appendChild(f);
     a.appendChild(mk("b", "", p.name)); a.appendChild(mk("small", "", p.system));
     if (!p.ready) a.appendChild(mk("em", "", "Infos à venir"));
@@ -17,9 +17,9 @@
     P.forEach(function (p) {
       if (n && norm(p.name + " " + p.system).indexOf(n) < 0) return;
       var li = mk("li"); li.setAttribute("role", "option");
-      var a = mk("a"); a.href = url(p);
+      var a = mk(p.ready ? "a" : "span", p.ready ? "" : "off"); if (p.ready) a.href = URL; else li.setAttribute("aria-disabled", "true");
       var f = mk("span", "fl"); f.innerHTML = p.flag; a.appendChild(f);
-      a.appendChild(mk("span", "ln", p.name)); a.appendChild(mk("small", "", p.system));
+      a.appendChild(mk("span", "ln", p.name)); a.appendChild(mk("small", "", p.ready ? p.system : "Infos à venir"));
       li.appendChild(a); list.appendChild(li); k++;
     });
     if (!k) { var e = mk("li", "none", "Aucun pays trouvé"); list.appendChild(e); }
