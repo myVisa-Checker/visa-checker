@@ -1,7 +1,7 @@
 /* Données et fiches : toute information porte une source officielle datée, sinon « Non confirmé ». */
 "use strict";
 const assert = require("assert"), path = require("path");
-const cat = require("../data/occupations.json"), co = require("../data/companies.json");
+const cat = require("../data/occupations.json");
 const I18N = require("../i18n.js"), F = require("../fiche.js");
 const DATE = /^\d{4}-\d{2}-\d{2}$/, LANGS = ["fr", "en", "ar"];
 
@@ -23,7 +23,7 @@ for (const o of cat.occupations) {
   }
   assert.equal(o.language_guidance.level, null, o.id + " : niveau d'allemand non sourcé");
   for (const l of LANGS) {
-    const html = F.render({o, data: cat, companies: co, I: I18N.make(l), chosen: new Set()});
+    const html = F.render({o, data: cat, I: I18N.make(l), chosen: new Set()});
     assert.ok(!/undefined|\[object|NaN/.test(html), o.id + "/" + l + " : valeur non rendue");
     assert.ok(html.includes('class="nc"'), o.id + "/" + l + " : « Non confirmé » attendu");
     assert.ok(html.includes(cat.sources[f.source].url.replace(/&/g, "&amp;")), o.id + "/" + l + " : lien source absent");
@@ -32,18 +32,7 @@ for (const o of cat.occupations) {
 }
 assert.equal(I18N.dict.ar["nc"], "غير مؤكد");
 
-assert.ok(DATE.test(co.verified_on));
-const ids = new Set(cat.occupations.map((o) => o.id));
-for (const c of co.companies) {
-  assert.ok(c.name && /^https:\/\//.test(c.recruitment_url), c.id + " : lien de recrutement https requis");
-  if (c.direct_url) assert.ok(/^https:\/\//.test(c.direct_url));
-  assert.ok(c.occupations.length && c.occupations.every((x) => ids.has(x)), c.id + " : métier inconnu");
-  assert.ok(["open", "closed", "unverified"].includes(c.offer_status));
-  if (c.offer_status === "unverified") assert.equal(c.intake_year, null, c.id + " : rentrée sans vérification");
-  assert.equal(c.international, "unconfirmed", c.id + " : candidature internationale non confirmée");
-  trilingual(c.note, c.id + ".note");
-}
-// P2 données : traçabilité des rémunérations, alignement des mentions, distinction entreprise référencée / offre confirmée.
+// P2 données : traçabilité des rémunérations, alignement des mentions, sans section entreprises.
 {
   const fs = require("node:fs"), path = require("node:path");
   for (const o of cat.occupations) if (o.fiche.pay) for (const p of o.fiche.pay) assert.ok(p.row && p.source === "bibb_pay_2025", o.id + " : ligne source BIBB obligatoire pour la rémunération");
@@ -53,10 +42,7 @@ for (const c of co.companies) {
   const I18Nf = require("../i18n.js");
   for (const l of ["fr", "en", "ar"]) assert.doesNotMatch(I18Nf.make(l).t("legal"), /données de travail|working data|بيانات عمل/, "mention « données de travail » obsolète (" + l + ")");
   assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "../index.html"), "utf8"), /données de travail/, "index.html aligné");
-  for (const c of co.companies.filter((x) => x.offer_status !== "open")) {
-    const html = F.render({o: cat.occupations.find((o) => o.id === c.occupations[0]), data: cat, companies: co, I: I18N.make("fr"), chosen: new Set()});
-    assert.match(html, /Entreprise référencée/, c.id + " : affichée comme entreprise référencée");
-    assert.doesNotMatch(html, /Offre : confirmée/, c.id + " : jamais « offre confirmée » sans vérification");
-  }
 }
+for (const o of cat.occupations) assert.doesNotMatch(F.render({o, data: cat, I: I18N.make("fr"), chosen: new Set()}), /Entreprises à consulter|class="co"/, o.id + " : section entreprises supprimée");
+for (const o of cat.occupations) assert.match(F.render({o, data: cat, I: I18N.make("fr"), chosen: new Set()}), /Le fonctionnement de la formation en Allemagne/, o.id + " : section fonctionnement présente");
 console.log("Ausbildung données et fiches : toutes les vérifications sont passées.");

@@ -127,7 +127,6 @@ const PRECACHE = [
   "ausbildung/career-matcher.js",
   "ausbildung/app.js",
   "ausbildung/data/occupations.json",
-  "ausbildung/data/companies.json",
   "ausbildung/i18n.js",
   "ausbildung/fiche.js",
   "ausbildung/sw-register.js",

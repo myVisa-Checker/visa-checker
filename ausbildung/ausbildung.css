@@ -139,9 +139,6 @@
 #aus .paytab th,#aus .paytab td{border:1px solid var(--line,#d6e2f7);padding:6px 10px;text-align:center}
 #aus .warn{padding:10px 12px;border-radius:12px;background:#fff4d6;color:#5c3b00}
 #aus .reform{color:#7a4b00}
-#aus .co{padding:12px;border:1px solid var(--line,#d6e2f7);border-radius:12px;margin-bottom:10px;background:var(--surface,#fff)}
-#aus .co h4{margin:0 0 4px}
-#aus .costat{margin:6px 0;padding-inline-start:18px;font-size:.88rem}
 #aus .colinks{display:flex;gap:8px;flex-wrap:wrap}
 #aus .srcs{padding-inline-start:18px;overflow-wrap:anywhere}
 @media print{#fiche{display:block!important}}

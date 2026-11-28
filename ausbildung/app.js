@@ -19,7 +19,7 @@
   const domainValues = window.AusbildungMatcher.VOCABULARY.domains.slice();
   const labelled = (prefix, values) => values.map((v) => [v, t(prefix + v)]);
   const emptyAnswers = () => ({education:"",experience:[],experienceDomains:[],german:"",interests:[],environment:"",project:"",mobility:"",skills:[]});
-  let step = 0, answers = emptyAnswers(), catalogue = null, companies = null, sector = "all";
+  let step = 0, answers = emptyAnswers(), catalogue = null, sector = "all";
   const SECTORS = ["all","health","it","tech","logistics","hospitality","retail"];
   const titleOf = (o) => window.AusFiche.titleOf(o, I.lang);
   const chosen = new Set();
@@ -54,7 +54,7 @@
   function showFiche(id, back) {
     const o = catalogue.occupations.find((x) => x.id === id); if (!o) return;
     $("pick").hidden = true; $("pickmore").hidden = true; $("introwrap").hidden = true; $("fiche").hidden = false;
-    $("fiche").innerHTML = window.AusFiche.render({o, data: catalogue, companies, I, chosen});
+    $("fiche").innerHTML = window.AusFiche.render({o, data: catalogue, I, chosen});
     window.scrollTo({top: 0, behavior: "auto"}); $("ficheH").focus();
     $("ficheBack").addEventListener("click", () => { hideFiche(); const again = $("pickGrid").querySelector(`[data-fiche="${id}"]`); if (again) again.focus(); });
     $("ficheChoose").addEventListener("click", () => { if (chosen.has(id)) chosen.delete(id); else chosen.add(id); showFiche(id); $("ficheChoose").focus(); });
@@ -229,7 +229,6 @@
     catalogue = data; $("pickTitle").textContent = t("pick.title", {n: data.occupations.length}); $("loading").hidden = true;
     const h = takeHandoff(); if (h) restoreHandoff(h); else showPick();
     // Annuaire : facultatif, la fiche reste utilisable sans lui.
-    fetch("./data/companies.json").then((r) => (r.ok ? r.json() : null)).then((c) => { companies = c; }).catch(() => {});
   }).catch(() => {
     $("loading").textContent = t("load.error");
   });

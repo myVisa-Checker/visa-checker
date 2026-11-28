@@ -21,7 +21,7 @@
     return `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(label || src.title)}</a>`;
   }
   function render(ctx) {
-    const {o, data, companies, I, chosen} = ctx, t = I.t, lang = I.lang, f = o.fiche || {};
+    const {o, data, I, chosen} = ctx, t = I.t, lang = I.lang, f = o.fiche || {};
     const nc = () => `<span class="nc">${esc(t("nc"))}</span>`;
     const row = (label, valueHtml) => `<div class="frow"><dt>${esc(label)}</dt><dd>${valueHtml}</dd></div>`;
     const txt = (obj) => { const s = pick(obj, lang); return s ? esc(s) : nc(); };
@@ -66,13 +66,8 @@
     const rowsE = order.filter((k) => g[k]).map((k) => { used.add(g[k].source); return row(t("f.g." + k), txt(g[k].text)); }).join("");
     const secE = `<h3>${esc(t("f.secE"))}</h3><dl class="fl">${rowsE}${row(t("f.docs"), esc(t("f.docs.t")))}</dl><p class="warn">${esc(t("f.warn"))}</p>`;
 
-    // F. Entreprises
-    const list = (companies && companies.companies || []).filter((c) => (c.occupations || []).includes(o.id));
-    const co = list.length ? list.map((c) => {
-      const site = safeUrl(c.recruitment_url), direct = safeUrl(c.direct_url);
-      return `<article class="co"><h4>${esc(c.name)}</h4><p class="muted">${esc(c.location || "")}</p><p>${txt(c.note)}</p><ul class="costat"><li><strong>${esc(t("f.co.listed"))}</strong></li><li>${esc(t("f.co.status", {x: c.offer_status === "open" ? t("f.co.confirmed") : t("f.co.unverified")}))}</li><li>${esc(t("f.co.intake", {x: c.intake_year || t("nc")}))}</li><li>${esc(t("f.intl", {x: t("nc")}))}</li></ul><p class="colinks">${site ? `<a class="btn secondary small" href="${esc(site)}" target="_blank" rel="noopener noreferrer">${esc(t("f.co.site"))}</a>` : ""}${direct ? ` <a class="btn secondary small" href="${esc(direct)}" target="_blank" rel="noopener noreferrer">${esc(t("f.co.apply"))}</a>` : ""}</p><p class="muted">${esc(t("f.co.verified", {d: fmtDate(companies.verified_on, lang)}))}</p></article>`;
-    }).join("") : `<p>${esc(t("f.co.none"))}</p>`;
-    const secF = `<h3>${esc(t("f.secF"))}</h3>${co}`;
+    // F. Fonctionnement de la formation dans le pays (Allemagne pour l'instant)
+    const secF = `<h3>${esc(t("f.secF"))}</h3><p>${esc(t("f.how"))}</p>`;
 
     // Sources
     const srcs = [...used].map((id) => data.sources && data.sources[id]).filter(Boolean).map((s) => `<li>${link(s)}</li>`).join("");
