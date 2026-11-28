@@ -77,3 +77,17 @@ html[dir="rtl"] .hub .flow li+li::before{content:"←"}
 .hub .ahero::after{display:none}
 .hub .ahero .ah-img{inset:auto 0 0 auto;width:54%;height:100%;object-fit:cover;object-position:60% 15%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}
 }
+
+/* Deux vignettes (candidat / entreprise) avec boutons, comme la maquette ; étapes et tableau comparatif */
+.hub .atiles{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 14px}
+@media (min-width:720px){.hub .atiles{grid-template-columns:1fr 1fr}}
+.hub .atile{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 6px 18px -12px rgba(15,42,92,.4)}
+.hub .atile h3{margin:0 0 4px;font-size:20px;color:#0f2a5c}
+.hub .atile p{margin:0 0 12px;color:#2b3138;font-size:15px}
+.hub .atile .ai{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#1d4ed8}
+.hub .atile .btn{border-radius:999px}
+.hub .twrap{overflow-x:auto;margin:10px 0}
+.hub .cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.hub .cmp th,.hub .cmp td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.hub .cmp thead th{background:#eaf2fd;color:#1e3a8a}
+.hub .cmp .mut{color:var(--muted)}
