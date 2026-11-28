@@ -1,0 +1,37 @@
+/* Ausbildung : choix du pays (cartes + liste déroulante avec recherche). Aucune donnée personnelle, aucun stockage. */
+(function () {
+  "use strict";
+  var d = document, P = window.AusPays, cards = d.getElementById("cards"), q = d.getElementById("cq"), list = d.getElementById("clist"), btn = d.getElementById("cbtn");
+  function url(p) { return "./ausbildung-pays.html?pays=" + p.id; }
+  function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function mk(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+  P.forEach(function (p) {
+    var a = mk("a", "cc" + (p.ready ? " on" : "")); a.href = url(p);
+    var f = mk("span", "fl"); f.innerHTML = p.flag; a.appendChild(f);
+    a.appendChild(mk("b", "", p.name)); a.appendChild(mk("small", "", p.system));
+    if (!p.ready) a.appendChild(mk("em", "", "Infos à venir"));
+    cards.appendChild(a);
+  });
+  function fill(filter) {
+    list.textContent = ""; var n = norm(filter || ""), k = 0;
+    P.forEach(function (p) {
+      if (n && norm(p.name + " " + p.system).indexOf(n) < 0) return;
+      var li = mk("li"); li.setAttribute("role", "option");
+      var a = mk("a"); a.href = url(p);
+      var f = mk("span", "fl"); f.innerHTML = p.flag; a.appendChild(f);
+      a.appendChild(mk("span", "ln", p.name)); a.appendChild(mk("small", "", p.system));
+      li.appendChild(a); list.appendChild(li); k++;
+    });
+    if (!k) { var e = mk("li", "none", "Aucun pays trouvé"); list.appendChild(e); }
+  }
+  function open(v) { fill(v); list.hidden = false; q.setAttribute("aria-expanded", "true"); }
+  function close() { list.hidden = true; q.setAttribute("aria-expanded", "false"); }
+  q.addEventListener("focus", function () { open(q.value); });
+  q.addEventListener("input", function () { open(q.value); });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") close();
+    if (e.key === "Enter") { var a = list.querySelector("a"); if (a) { e.preventDefault(); location.href = a.href; } }
+  });
+  btn.addEventListener("click", function () { if (list.hidden) { open(""); q.focus(); } else close(); });
+  d.addEventListener("click", function (e) { if (!d.getElementById("combo").contains(e.target)) close(); });
+})();

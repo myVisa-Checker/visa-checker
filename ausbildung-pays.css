@@ -1,0 +1,30 @@
+/* Pages « choix du pays » et « fiche pays » de l'Ausbildung (avec ausbildung-allemagne.css). */
+.hub .back{margin:4px 0 8px;font-size:14px}
+.hub .ctitle{text-align:center;margin:6px 0 4px;color:#0f2a5c}
+.hub .csub{text-align:center;color:#2b3138;margin:0 0 14px}
+.hub .combo{position:relative;max-width:560px;margin:0 auto 18px}
+.hub .cq{width:100%;box-sizing:border-box;min-height:54px;padding:12px 56px 12px 20px;border:2px solid #cfd9ea;border-radius:999px;font-size:17px;background:#fff;color:#0f2a5c}
+.hub .cq:focus-visible{outline:3px solid #f97316;outline-offset:2px}
+.hub .cbtn{position:absolute;inset-inline-end:6px;top:6px;width:42px;height:42px;border:0;border-radius:50%;background:#1d4ed8;color:#fff;font-size:18px;cursor:pointer}
+.hub .clist{position:absolute;z-index:5;inset-inline:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 30px -12px rgba(15,42,92,.45);max-height:320px;overflow:auto}
+.hub .clist li a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#0f2a5c;text-decoration:none;min-height:44px}
+.hub .clist li a:hover,.hub .clist li a:focus-visible{background:#eaf2fd}
+.hub .clist .ln{font-weight:700}
+.hub .clist small{color:var(--muted);margin-inline-start:auto;font-size:12px;text-align:end}
+.hub .clist .none{padding:12px;color:var(--muted)}
+.hub .cgrid2{max-width:620px;margin-inline:auto}
+.hub .cgrid2 .cc{padding:14px 8px 12px}
+.hub .cgrid2 .cc .fl svg{width:44px;height:30px}
+.hub .phead{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.hub .phead h1{margin:0;color:#0f2a5c}
+.hub .psys{margin:2px 0 0;color:var(--muted)}
+.hub .fl.big svg{width:64px;height:44px}
+.hub .psec{margin:0 0 14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.hub .psec h2{margin:0 0 8px;font-size:20px;color:#0f2a5c}
+.hub .psec p{margin:0 0 8px}
+.hub .pend{color:var(--muted)}
+.hub .mlist{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:720px){.hub .mlist{grid-template-columns:1fr 1fr}}
+.hub .mlist li{padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.hub .mlist b{display:block}
+.hub .mlist small{color:var(--muted)}

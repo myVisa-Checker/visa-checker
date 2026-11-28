@@ -295,7 +295,7 @@ try {
   // Page d'accueil Ausbildung (deux vignettes + présentation, 4 langues)
   {
     const hh = read("ausbildung-allemagne.html"), hj = read("ausbildung-allemagne.js"), hc = read("ausbildung-allemagne.css");
-    ok("hub Ausbildung : vignettes « candidat / entreprise » avec boutons (nouvelle maquette), sans lettres de langue ; accès au questionnaire", /class="atile"/.test(hh) && !/class="tile"/.test(hh) && !/lang4|sn-lang/.test(hh) && /data-no-switcher/.test(hh) && /data-no-switcher/.test(read("site-i18n.js")) && !/\.tile|\.lang4/.test(hc) && /id="candidats"/.test(hh) && /id="entreprises"/.test(hh) && /<a class="btn" href="\.\/ausbildung\/"/.test(hh));
+    ok("hub Ausbildung : vignettes « candidat / entreprise » avec boutons (nouvelle maquette), sans lettres de langue ; accès au questionnaire", /class="atile"/.test(hh) && !/class="tile"/.test(hh) && !/lang4|sn-lang/.test(hh) && /data-no-switcher/.test(hh) && /data-no-switcher/.test(read("site-i18n.js")) && !/\.tile|\.lang4/.test(hc) && /id="candidats"/.test(hh) && /id="entreprises"/.test(hh) && /href="\.\/ausbildung-candidat\.html"/.test(hh));
     ok("hub Ausbildung : CSP stricte, aucun script inline, scripts et styles locaux", /script-src 'self'/.test(hh) && !/<script(?![^>]*\bsrc=)[^>]*>/.test(hh) && !/(src|href)="https?:\/\/[^"]*\.(js|css)"/.test(hh));
     const T = new Function("window", hj.replace(/^[\s\S]*?var T = /, "var T = ").replace(/\n  var LANGS[\s\S]*$/, "\nreturn T;"))({});
     const keys = Object.keys(T.fr);
@@ -303,6 +303,9 @@ try {
     ok("hub Ausbildung : toutes les clés data-t du HTML existent dans les 4 langues", [...hh.matchAll(/data-t="([^"]+)"/g)].every((m) => ["fr", "de", "en", "ar"].every((l) => T[l][m[1]])));
     ok("hub Ausbildung : texte français du HTML identique au dictionnaire (repli sans JavaScript)", [...hh.matchAll(/data-t="([^"]+)"[^>]*>([^<]*)</g)].every((m) => m[2].replace(/&amp;/g, "&").trim() === T.fr[m[1]]));
     ok("hub Ausbildung : précache hors ligne, plan du site, images, lien depuis l'accueil", ["ausbildung-allemagne.html", "ausbildung-allemagne.css", "ausbildung-allemagne.js"].every((f) => existsSync(f) && swa.includes('"' + f + '"')) && /ausbildung-allemagne\.html/.test(read("sitemap.xml")));
+    const cj = read("ausbildung-candidat.html"), pj = read("ausbildung-pays.js"), pd = read("ausbildung-pays-data.js");
+    ok("Ausbildung : choix du pays (7 pays, liste déroulante avec recherche) et fiche pays ; Allemagne vérifiée, autres pays « en cours de vérification »", /Choisissez votre destination de formation/.test(cj) && /role="combobox"/.test(cj) && (pd.match(/\{id: "/g) || []).length === 7 && /ready: true/.test(pd) && /en cours de vérification/.test(pj) && existsSync("ausbildung-pays.html") && /ausbildung-pays\.html\?pays=de/.test(hh));
+    ok("Ausbildung : pages pays sans script en ligne ni innerHTML de données externes, précachées hors ligne", ["ausbildung-candidat.html", "ausbildung-pays.html"].every((f) => !/<script(?![^>]*\bsrc=)/.test(read(f)) && /script-src 'self'/.test(read(f)) && swa.includes('"' + f + '"')) && !/\.innerHTML\s*=\s*(?!\s*p\.flag)/.test(pj));
   }
 }
 
