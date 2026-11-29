@@ -91,3 +91,12 @@ html[dir="rtl"] .hub .flow li+li::before{content:"←"}
 .hub .cmp th,.hub .cmp td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
 .hub .cmp thead th{background:#eaf2fd;color:#1e3a8a}
 .hub .cmp .mut{color:var(--muted)}
+
+/* 8 pays : cartes centrées, sans photo de ville */
+.hub .cgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hub .cgrid .cc{flex:0 0 calc((100% - 20px)/3)}
+@media (min-width:720px){.hub .cgrid{max-width:720px}.hub .cgrid .cc{flex:0 0 calc((100% - 30px)/4)}}
+.hub .cc:last-child{grid-column:auto}
+.hub .cc{padding:14px 6px 12px}
+.hub .aflags{grid-template-columns:repeat(4,1fr)}
+@media (min-width:720px){.hub .aflags{grid-template-columns:repeat(8,1fr)}}
