@@ -46,5 +46,32 @@
       });
     });
   }
-  $("fAdm").addEventListener("submit", function (e) { e.preventDefault(); adminKey = e.target.elements.k.value; status = e.target.elements.s.value; load(); });
+  function loadOffers(st) {
+    err(""); $("aCounts").textContent = ""; $("aList").textContent = "Chargement…";
+    api("GET", "/admin/offers?status=" + st).then(function (d) {
+      $("aList").textContent = "";
+      if (!d.ok) { err({admin: "Clé refusée.", locked: "Trop d'essais : bloqué 15 minutes.", network: "Connexion impossible."}[d.error] || "Erreur."); return; }
+      if (!d.items.length) { $("aList").appendChild(el("p", "muted", "Aucune offre dans cette liste.")); return; }
+      d.items.forEach(function (x) {
+        var card = el("article", "acard");
+        card.appendChild(el("h2", "", x.occupation + " · " + x.companyName));
+        card.appendChild(el("p", "muted", "Entreprise : " + x.companyStatus + " · début " + x.start + " · " + x.places + " place(s) · allemand " + x.german + " · " + x.city + " · " + x.pay.join(" / ") + " €" + (x.tariff ? " (convention collective)" : "")));
+        card.appendChild(el("p", "", x.description));
+        if (x.applyUrl) card.appendChild(el("p", "muted", "Candidature : " + x.applyUrl));
+        if (x.applyEmail) card.appendChild(el("p", "muted", "Candidature : " + x.applyEmail));
+        var bar = el("div", "ebtns"), act = x.status === "hidden" ? ["restore", "Remettre en ligne", "btn"] : ["hide", "Masquer", "btn danger"];
+        var bt = el("button", act[2], act[1]); bt.type = "button";
+        bt.addEventListener("click", function () {
+          var note = act[0] === "hide" ? prompt("Motif (visible par l'entreprise) :") : "";
+          if (act[0] === "hide" && !note) return;
+          api("POST", "/admin/offers/" + x.id + "/" + act[0], {note: note}).then(function (r) { if (r.ok) loadOffers(st); else err("Action impossible : " + (r.error || "erreur")); });
+        });
+        bar.appendChild(bt); card.appendChild(bar); $("aList").appendChild(card);
+      });
+    });
+  }
+  $("fAdm").addEventListener("submit", function (e) {
+    e.preventDefault(); adminKey = e.target.elements.k.value; status = e.target.elements.s.value;
+    if (status.indexOf("offers:") === 0) loadOffers(status.slice(7)); else load();
+  });
 })();

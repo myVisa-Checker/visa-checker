@@ -122,3 +122,91 @@ await t("conservation : les comptes refusés depuis plus de 30 jours sont effac�
 });
 
 console.log(`${n} tests du Worker espace entreprise réussis`);
+
+/* ---------- Étape 2 : offres de formation ---------- */
+const { DURATION, MIN_PAY, minPay } = await import("data:text/javascript;base64," + Buffer.from(source, "utf8").toString("base64"));
+const nextYear = new Date().getUTCFullYear() + 1;
+const offer = (x = {}) => ({ occupation: "baecker", start: nextYear + "-08", places: 2, german: "B1", pay: [900, 1000, 1150], description: "Formation de boulanger dans une boulangerie artisanale familiale à Munich.", applyUrl: "https://www.baeckerei-mueller.de/karriere", ...x });
+async function approvedCompany(env, nn) { const a = await register(env, nn); await call(env, `/emp/admin/companies/${a.id}/approve`, { method: "POST", headers: ADMIN, body: {} }); return a; }
+let m2 = 0; const t2 = async (name, fn) => { await fn(); m2++; console.log("  ok   " + name); };
+console.log("Offres de formation");
+
+await t2("durées et barème minimal cohérents avec le catalogue et la loi", () => {
+  assert.deepEqual(DURATION, Object.fromEntries(catalogue.occupations.map((o) => [o.id, o.duration_months])));
+  assert.deepEqual(MIN_PAY[2027], [764, 902, 1031, 1070]); assert.equal(MIN_PAY[2026][0], 724);
+  assert.deepEqual(minPay("2031-01"), MIN_PAY[2027], "année future : dernier barème connu");
+});
+
+await t2("publication réservée aux entreprises vérifiées", async () => {
+  const env = mkEnv(); const a = await register(env, 100);
+  const r = await call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer() });
+  assert.equal(r.status, 403); assert.equal(r.data.error, "not_verified");
+});
+
+await t2("offre publiée visible publiquement avec la fiche de l'entreprise, sans e-mail du contact", async () => {
+  const env = mkEnv(); const a = await approvedCompany(env, 101);
+  const r = await call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer() });
+  assert.equal(r.status, 201, JSON.stringify(r.data)); assert.equal(r.data.offer.city, "München", "ville de l'entreprise par défaut");
+  const l = await call(env, "/emp/offers"); assert.equal(l.data.total, 1);
+  const it = l.data.items[0]; assert.equal(it.company.name, "Bäckerei Müller GmbH"); assert.ok(it.company.verifiedAt);
+  assert.ok(!JSON.stringify(it).includes("anna101@"), "e-mail du contact exposé"); assert.ok(!("companyId" in it));
+  assert.equal((await call(env, "/emp/offers?occupation=koch")).data.total, 0);
+  assert.equal((await call(env, "/emp/offers?occupation=baecker")).data.total, 1);
+  assert.equal((await call(env, "/emp/offers/" + it.id)).status, 200);
+});
+
+await t2("contrôles : métier de l'entreprise, date, années d'indemnité, ordre, minimum légal, moyen de candidater", async () => {
+  const env = mkEnv(); const a = await approvedCompany(env, 102); const post = (x) => call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer(x) });
+  const cases = [[{ occupation: "koch" }, "occupation"], [{ start: "2020-01" }, "start"], [{ pay: [900, 1000] }, "pay"], [{ pay: [1000, 900, 1100] }, "pay_order"], [{ pay: [500, 900, 1100] }, "pay_min"], [{ applyUrl: "" }, "apply"], [{ applyUrl: "http://x.de" }, "applyUrl"], [{ german: "Z9" }, "german"], [{ places: 0 }, "places"], [{ description: "court" }, "description"]];
+  for (const [x, fld] of cases) { const r = await post(x); assert.equal(r.status, 400, fld); assert.equal(r.data.field, fld, fld + " : " + JSON.stringify(r.data)); }
+  const low = await post({ pay: [500, 900, 1100] }); assert.ok(Array.isArray(low.data.min) && low.data.min.length === 3, "minimum renvoyé");
+  assert.equal((await post({ pay: [500, 900, 1100], tariff: true })).status, 201, "convention collective déclarée");
+  assert.equal((await post({ applyUrl: "", applyEmail: "ausbildung@baeckerei-mueller.de" })).status, 201, "candidature par e-mail");
+});
+
+await t2("soins infirmiers : pas de barème BBiG, mais 3 années d'indemnité", async () => {
+  const env = mkEnv(); const a = await register(env, 103, { occupations: ["pflegefachkraft"] }); await call(env, `/emp/admin/companies/${a.id}/approve`, { method: "POST", headers: ADMIN, body: {} });
+  const r = await call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer({ occupation: "pflegefachkraft", pay: [600, 700, 800] }) });
+  assert.equal(r.status, 201, JSON.stringify(r.data));
+});
+
+await t2("gestion : liste, modification, fermeture, suppression ; une autre entreprise ne peut pas y toucher", async () => {
+  const env = mkEnv(); const a = await approvedCompany(env, 104); const b = await approvedCompany(env, 105);
+  const id = (await call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer() })).data.offer.id;
+  assert.equal((await call(env, "/emp/me/offers", { headers: auth(a.accessKey) })).data.items.length, 1);
+  assert.equal((await call(env, "/emp/me/offers/" + id, { method: "PATCH", headers: auth(b.accessKey), body: { places: 5 } })).status, 404);
+  const p = await call(env, "/emp/me/offers/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { places: 5 } }); assert.equal(p.data.offer.places, 5);
+  assert.equal((await call(env, "/emp/me/offers/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { pay: [100, 200, 300] } })).data.field, "pay_min");
+  await call(env, "/emp/me/offers/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "closed" } });
+  assert.equal((await call(env, "/emp/offers")).data.total, 0, "fermée = invisible");
+  await call(env, "/emp/me/offers/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "published" } });
+  assert.equal((await call(env, "/emp/offers")).data.total, 1);
+  assert.equal((await call(env, "/emp/me/offers/" + id, { method: "DELETE", headers: auth(a.accessKey) })).status, 200);
+  assert.equal((await call(env, "/emp/offers")).data.total, 0);
+});
+
+await t2("entreprise suspendue ou repassée en vérification : ses offres disparaissent ; suppression du compte = offres effacées", async () => {
+  const env = mkEnv(); const a = await approvedCompany(env, 106);
+  await call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer() });
+  await call(env, "/emp/me", { method: "PATCH", headers: auth(a.accessKey), body: { website: "https://nouveau.de" } });
+  assert.equal((await call(env, "/emp/offers")).data.total, 0, "en vérification");
+  await call(env, `/emp/admin/companies/${a.id}/approve`, { method: "POST", headers: ADMIN, body: {} });
+  assert.equal((await call(env, "/emp/offers")).data.total, 1);
+  await call(env, `/emp/admin/companies/${a.id}/suspend`, { method: "POST", headers: ADMIN, body: { note: "Signalements." } });
+  assert.equal((await call(env, "/emp/offers")).data.total, 0, "suspendue");
+  await call(env, "/emp/me", { method: "DELETE", headers: auth(a.accessKey) });
+  assert.equal([...env.KV.m.keys()].filter((k) => k.startsWith("f:")).length, 0);
+});
+
+await t2("équipe : liste et masquage motivé d'une offre, motif visible par l'entreprise, réouverture impossible", async () => {
+  const env = mkEnv(); const a = await approvedCompany(env, 107);
+  const id = (await call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer() })).data.offer.id;
+  const l = await call(env, "/emp/admin/offers", { headers: ADMIN }); assert.equal(l.data.items[0].companyName, "Bäckerei Müller GmbH");
+  assert.equal((await call(env, `/emp/admin/offers/${id}/hide`, { method: "POST", headers: ADMIN, body: {} })).status, 400);
+  await call(env, `/emp/admin/offers/${id}/hide`, { method: "POST", headers: ADMIN, body: { note: "Indemnité trompeuse." } });
+  assert.equal((await call(env, "/emp/offers")).data.total, 0);
+  assert.equal((await call(env, "/emp/me/offers", { headers: auth(a.accessKey) })).data.items[0].decision, "Indemnité trompeuse.");
+  assert.equal((await call(env, "/emp/me/offers/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "published" } })).status, 409);
+});
+
+console.log(`${m2} tests des offres de formation réussis`);

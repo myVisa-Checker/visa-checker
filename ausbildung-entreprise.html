@@ -42,7 +42,7 @@
   <ol class="esteps" aria-label="Comment ça marche">
     <li><b>1. Inscrivez l'entreprise</b><span>Quelques informations, 5 minutes.</span></li>
     <li><b>2. Nous vérifions</b><span>Que l'entreprise existe vraiment, pour protéger les candidats.</span></li>
-    <li><b>3. Publiez vos offres</b><span>Bientôt : offres de formation et suivi des candidatures.</span></li>
+    <li><b>3. Publiez vos offres</b><span>Les candidats vous contactent directement, gratuitement.</span></li>
   </ol>
 
   <p class="eoff" id="eoff" hidden>Les inscriptions ouvrent bientôt. En attendant, écrivez-nous depuis la page <a href="./contact.html">Contact</a>.</p>
@@ -129,7 +129,39 @@
       <button type="button" class="btn secondary" id="bOut">Se déconnecter</button>
       <button type="button" class="btn danger" id="bDel">Supprimer le compte</button>
     </div>
-    <p class="muted">Prochaine étape : publier vos offres de formation et suivre les candidatures depuis cet espace.</p>
+  </section>
+
+  <section id="pOffers" class="edash" hidden>
+    <h2>Mes offres de formation</h2>
+    <p class="muted" id="oLocked" hidden>Vous pourrez publier vos offres dès que votre entreprise sera vérifiée.</p>
+    <div id="oTools">
+      <p class="muted">Vos offres sont visibles par les candidats du monde entier sur la page <a href="./ausbildung-offres.html">Offres de formation</a>. Les candidats ne paient jamais.</p>
+      <button type="button" class="btn" id="bNewOffer">+ Publier une offre</button>
+      <form id="fOffer" class="eform" novalidate hidden>
+        <fieldset><legend id="oLegend">Nouvelle offre</legend>
+          <label>Métier *<select name="occupation" id="oOcc" required></select></label>
+          <div class="row2">
+            <label>Début de la formation *<input name="start" type="month" required></label>
+            <label>Nombre de places *<input name="places" type="number" min="1" max="50" value="1" required inputmode="numeric"></label>
+          </div>
+          <div class="row2">
+            <label>Niveau d'allemand demandé *<select name="german" required><option value="A2">A2</option><option value="B1" selected>B1</option><option value="B2">B2</option><option value="C1">C1</option></select></label>
+            <label>Lieu de la formation *<input name="city" required maxlength="80"></label>
+          </div>
+          <div id="oPay" class="opay"></div>
+          <p class="muted" id="oMin"></p>
+          <label class="ck"><input type="checkbox" name="tariff"> Notre entreprise applique une convention collective (Tarifvertrag) qui fixe l'indemnité.</label>
+          <label>Description de la formation et de l'entreprise *<textarea name="description" maxlength="1500" rows="5" required></textarea><small>30 caractères minimum.</small></label>
+          <label>Ce que vous attendez du candidat<textarea name="requirements" maxlength="800" rows="3"></textarea></label>
+          <label>Lien pour candidater<input name="applyUrl" type="url" maxlength="200" placeholder="https://www.exemple.de/karriere"></label>
+          <label>Ou e-mail pour candidater<input name="applyEmail" type="email" maxlength="254"></label>
+          <small class="muted">Au moins un des deux. Les candidats vous contactent directement, sans intermédiaire.</small>
+        </fieldset>
+        <p class="eerr" id="errOffer" role="alert" hidden></p>
+        <div class="ebtns"><button class="btn" type="submit" id="bOffer">Publier l'offre</button><button class="btn secondary" type="button" id="bOfferCancel">Annuler</button></div>
+      </form>
+    </div>
+    <div id="oList"></div>
   </section>
 
   <section class="engage einfo" aria-labelledby="engP">

@@ -64,7 +64,7 @@
     // E. Candidater : identique pour toutes les nationalités
     const g = data.general || {};
     const rows = (keys) => keys.filter((k) => g[k]).map((k) => { used.add(g[k].source); return row(t("f.g." + k), txt(g[k].text)); }).join("");
-    const secE = `<h3>${esc(t("f.secE"))}</h3><dl class="fl">${rows(["apply", "where", "diploma", "recognition", "age"])}${row(t("f.docs"), esc(t("f.docs.t")))}</dl><p class="warn">${esc(t("f.warn"))}</p>`;
+    const secE = `<h3>${esc(t("f.secE"))}</h3><dl class="fl">${rows(["apply", "where", "diploma", "recognition", "age"])}${row(t("f.docs"), esc(t("f.docs.t")))}</dl><p class="warn">${esc(t("f.warn"))}</p><p class="offers"><a class="btn" href="../ausbildung-offres.html?metier=${encodeURIComponent(o.id)}">${esc(t("f.offers"))}</a></p>`;
 
     // F. Visa et séjour : seul le droit de venir dépend de la nationalité (§ 41 AufenthV)
     ["mig_need_visa", "aufenthv_41"].forEach((id) => data.sources && data.sources[id] && used.add(id));

@@ -21,11 +21,28 @@
      DELETE /emp/me                   (Bearer clé) supprimer le compte et ses données
      GET    /emp/admin/queue?status=  (X-Admin-Key) pending|approved|rejected|suspended, avec indices de vérification ; 10 clés fausses => blocage 15 min
      POST   /emp/admin/companies/:id/(approve|reject|suspend)  (X-Admin-Key) {note}
+     GET    /emp/me/offers            (Bearer clé) offres de l'entreprise
+     POST   /emp/me/offers            (Bearer clé) publier une offre — entreprise vérifiée uniquement (403 not_verified)
+     PATCH|DELETE /emp/me/offers/:id  (Bearer clé) modifier, fermer ({status:"closed"}) / rouvrir, supprimer
+     GET    /emp/offers?occupation=&page=   offres publiques : publiées, entreprise vérifiée, début pas encore passé
+     GET    /emp/offers/:id           détail public d'une offre (avec la fiche publique de l'entreprise, sans e-mail du contact)
+     GET    /emp/admin/offers?status= (X-Admin-Key) published|closed|hidden
+     POST   /emp/admin/offers/:id/(hide|restore)  (X-Admin-Key) {note}
+   Indemnité : contrôlée contre la rémunération minimale légale (§ 17 BBiG, MIN_PAY) pour les métiers en alternance ;
+   une entreprise liée par une convention collective (Tarifvertrag) peut être en dessous si elle le déclare (tariff: true).
    Tâche planifiée : scheduled() efface chaque nuit les comptes refusés depuis plus de RETAIN.rejected jours. */
 
 const DEFAULT_ORIGINS = "https://checkmyvisa.org,https://www.checkmyvisa.org";
 /* Les 14 métiers du catalogue (ausbildung/data/occupations.json) : un test vérifie que la liste reste identique. */
 const OCCUPATIONS = ["pflegefachkraft", "medizinische_fachangestellte", "fachinformatiker", "kfz_mechatroniker", "elektroniker_betrieb", "elektroniker_energie_gebaeude", "industriemechaniker", "anlagenmechaniker_shk", "lagerlogistik", "berufskraftfahrer", "hotelfach", "koch", "baecker", "verkaeufer"];
+/* Durée de formation en mois (catalogue) : le nombre d'années d'indemnité demandé en découle. */
+const DURATION = { pflegefachkraft: 36, medizinische_fachangestellte: 36, fachinformatiker: 36, kfz_mechatroniker: 42, elektroniker_betrieb: 42, elektroniker_energie_gebaeude: 42, industriemechaniker: 42, anlagenmechaniker_shk: 42, lagerlogistik: 36, berufskraftfahrer: 36, hotelfach: 36, koch: 36, baecker: 36, verkaeufer: 24 };
+/* Rémunération minimale mensuelle brute (§ 17 BBiG) par année de début et année de formation. Sources : BIBB et BBiMindVergFBek 2027.
+   Pour une année de début non encore publiée, le dernier barème connu s'applique comme plancher. La formation en soins infirmiers relève d'une autre loi (PflBG). */
+const MIN_PAY = { 2026: [724, 854, 977, 1014], 2027: [764, 902, 1031, 1070] };
+const NO_MIN_PAY = ["pflegefachkraft"];
+const GERMAN = ["A2", "B1", "B2", "C1"];
+const MAX_OFFERS = 30;
 const LEGAL = ["gmbh", "ug", "ag", "ek", "gbr", "kg", "ohg", "gmbh_co_kg", "eg", "public", "other"];
 const CHAMBERS = ["ihk", "hwk", "medical", "none", "other"];
 const SUPPORT = ["housing", "language", "visa", "travel", "mentor"];
@@ -33,6 +50,7 @@ const STATUSES = ["pending", "approved", "rejected", "suspended"];
 const FREEMAIL = ["gmail.com", "googlemail.com", "yahoo.com", "yahoo.de", "yahoo.fr", "hotmail.com", "hotmail.de", "hotmail.fr", "outlook.com", "outlook.de", "live.com", "live.de", "gmx.de", "gmx.net", "gmx.com", "web.de", "t-online.de", "icloud.com", "me.com", "aol.com", "protonmail.com", "proton.me", "mail.de", "freenet.de"];
 const RETAIN = { rejected: 30 };
 const MAX_BODY = 12000;
+const LIMO = { desc: 1500, req: 800, city: 80 };
 const LIM = { sid: /^emp-[0-9a-f]{16}$/, name: 120, reg: 40, court: 80, street: 120, zip: /^\d{5}$/, city: 80, url: 200, sector: 80, first: 60, last: 60, role: 80, email: 254, note: 300, about: 600 };
 
 const enc = new TextEncoder();
@@ -124,6 +142,45 @@ async function purge(env) {
   return { deleted };
 }
 
+
+/* ---------- Offres de formation ---------- */
+function minPay(start) { const y = +String(start).slice(0, 4), ys = Object.keys(MIN_PAY).map(Number).sort(); return MIN_PAY[Math.min(Math.max(y, ys[0]), ys[ys.length - 1])]; }
+const monthNow = () => new Date().toISOString().slice(0, 7);
+function readOffer(b, c, partial, prev) {
+  const o = {}, has = (k) => !partial || b[k] !== undefined;
+  if (has("occupation")) { if (!OCCUPATIONS.includes(b.occupation) || !(c.occupations || []).includes(b.occupation)) return { error: "occupation" }; o.occupation = b.occupation; }
+  if (has("start")) { const st = str(b.start, 7); if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(st) || st < monthNow() || st > String(new Date().getUTCFullYear() + 3) + "-12") return { error: "start" }; o.start = st; }
+  if (has("places")) { if (!Number.isInteger(b.places) || b.places < 1 || b.places > 50) return { error: "places" }; o.places = b.places; }
+  if (has("german")) { if (!GERMAN.includes(b.german)) return { error: "german" }; o.german = b.german; }
+  if (has("city")) { o.city = str(b.city, LIMO.city); if (o.city.length < 2) return { error: "city" }; }
+  if (has("tariff")) o.tariff = b.tariff === true;
+  if (has("pay")) { if (!Array.isArray(b.pay) || !b.pay.every((x) => Number.isInteger(x) && x >= 0 && x <= 5000)) return { error: "pay" }; o.pay = b.pay; }
+  if (has("description")) { o.description = str(b.description, LIMO.desc); if (o.description.length < 30) return { error: "description" }; }
+  if (has("requirements")) o.requirements = str(b.requirements, LIMO.req);
+  if (has("applyUrl")) { o.applyUrl = str(b.applyUrl, LIM.url); if (o.applyUrl && !(urlOk(o.applyUrl) && /^https:/.test(o.applyUrl))) return { error: "applyUrl" }; }
+  if (has("applyEmail")) { o.applyEmail = str(b.applyEmail, LIM.email).toLowerCase(); if (o.applyEmail && !emailOk(o.applyEmail)) return { error: "applyEmail" }; }
+  /* Contrôles d'ensemble sur l'offre telle qu'elle sera enregistrée */
+  const m = { ...(prev || {}), ...o };
+  const years = Math.ceil((DURATION[m.occupation] || 36) / 12);
+  if (!Array.isArray(m.pay) || m.pay.length !== years) return { error: "pay" };
+  for (let i = 1; i < m.pay.length; i++) if (m.pay[i] < m.pay[i - 1]) return { error: "pay_order" };
+  if (!NO_MIN_PAY.includes(m.occupation) && !m.tariff) { const mp = minPay(m.start); if (m.pay.some((x, i) => x < mp[Math.min(i, 3)])) return { error: "pay_min", min: mp.slice(0, years) }; }
+  if (!m.applyUrl && !m.applyEmail) return { error: "apply" };
+  return { data: o };
+}
+const offerMeta = (f) => ({ s: f.status, c: f.companyId, o: f.occupation, st: f.start });
+const saveOffer = (env, f) => env.KV.put("f:" + f.id, JSON.stringify(f), { metadata: offerMeta(f) });
+async function loadOffer(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null; const raw = await env.KV.get("f:" + id); try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+async function scanOffers(env, filter) {
+  const out = []; let cursor; let n = 0;
+  do { const r = await env.KV.list({ prefix: "f:", cursor, limit: 1000 }); for (const k of r.keys) if (!filter || (k.metadata && filter(k.metadata))) out.push(k); cursor = r.list_complete ? null : r.cursor; n++; } while (cursor && n < 20);
+  return out;
+}
+/* Fiche publique de l'entreprise : jamais l'e-mail ni le nom du contact. */
+const publicCompany = (c) => ({ name: c.name, city: c.city, website: c.website, chamber: c.chamber, sector: c.sector || "", about: c.about || "", support: c.support || [], verifiedAt: c.verifiedAt || null });
+const publicOffer = (f, c) => { const { notes, companyId, ...rest } = f; return { ...rest, company: publicCompany(c) }; };
+async function removeOffersOf(env, companyId) { for (const k of await scanOffers(env, (m) => m.c === companyId)) await env.KV.delete(k.name); }
+
 async function handle(req, env) {
   const url = new URL(req.url), path = url.pathname.replace(/\/+$/, ""), m = req.method;
   if (m === "OPTIONS") return new Response(null, { status: 204, headers: cors(req, env) });
@@ -156,6 +213,20 @@ async function handle(req, env) {
       (c.notes = c.notes || []).push({ ts: now(), action: a[2], note }); c.notes = c.notes.slice(-20);
       await save(env, c); return json(req, env, { ok: true, id: c.id, status: c.status });
     }
+    if (path === "/emp/admin/offers" && m === "GET") {
+      const st = url.searchParams.get("status") || "published"; if (!["published", "closed", "hidden"].includes(st)) return fail(req, env, 400, "bad_status");
+      const items = []; for (const k of (await scanOffers(env, (x) => x.s === st)).slice(0, 200)) { const f = await loadOffer(env, k.name.slice(2)); if (f) { const c = await load(env, f.companyId); items.push({ ...f, companyName: c ? c.name : "?", companyStatus: c ? c.status : "deleted" }); } }
+      items.sort((a, b) => b.createdAt - a.createdAt); return json(req, env, { ok: true, items });
+    }
+    const ao = /^\/emp\/admin\/offers\/([0-9a-f]{20})\/(hide|restore)$/.exec(path);
+    if (ao && m === "POST") {
+      const f = await loadOffer(env, ao[1]); if (!f) return fail(req, env, 404, "not_found");
+      r = await readJson(req); const note = str(r.body && r.body.note, LIM.note);
+      if (ao[2] === "hide" && !note) return fail(req, env, 400, "note_required");
+      f.status = ao[2] === "hide" ? "hidden" : "published"; f.updatedAt = now();
+      (f.notes = f.notes || []).push({ ts: now(), action: ao[2], note }); f.notes = f.notes.slice(-20);
+      await saveOffer(env, f); return json(req, env, { ok: true, id: f.id, status: f.status });
+    }
     return fail(req, env, 404, "not_found");
   }
 
@@ -186,7 +257,7 @@ async function handle(req, env) {
     const c = await me(req, env);
     if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
     if (m === "GET") return json(req, env, { ok: true, company: ownView(c) });
-    if (m === "DELETE") { await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
+    if (m === "DELETE") { await removeOffersOf(env, c.id); await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
     if (m === "PATCH") {
       r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
       const v = readCompany(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
@@ -202,6 +273,55 @@ async function handle(req, env) {
     }
     return fail(req, env, 405, "method");
   }
+
+  /* ----- Offres de l'entreprise (clé d'accès) ----- */
+  const mo = /^\/emp\/me\/offers(?:\/([0-9a-f]{20}))?$/.exec(path);
+  if (mo) {
+    if (!(await limit(env, "me:" + ip, 120, 900))) return fail(req, env, 429, "rate");
+    const c = await me(req, env); if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (!mo[1] && m === "GET") {
+      const items = []; for (const k of await scanOffers(env, (x) => x.c === c.id)) { const f = await loadOffer(env, k.name.slice(2)); if (f) { const { notes, ...rest } = f; items.push({ ...rest, decision: f.status === "hidden" ? (notes || []).slice(-1)[0]?.note || "" : "" }); } }
+      items.sort((a, b) => b.createdAt - a.createdAt); return json(req, env, { ok: true, items, companyStatus: c.status });
+    }
+    if (!mo[1] && m === "POST") {
+      if (c.status !== "approved") return fail(req, env, 403, "not_verified");
+      if (!(await limit(env, "offer:" + c.id, 20, 86400))) return fail(req, env, 429, "rate");
+      if ((await scanOffers(env, (x) => x.c === c.id)).length >= MAX_OFFERS) return fail(req, env, 409, "too_many");
+      r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+      const b = { city: c.city, requirements: "", applyUrl: "", applyEmail: "", tariff: false, ...r.body };
+      const v = readOffer(b, c, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error, min: v.min });
+      const id = (await sha256("f|" + c.id + "|" + now() + "|" + Math.random())).slice(0, 20);
+      const f = { id, companyId: c.id, status: "published", createdAt: now(), updatedAt: now(), ...v.data };
+      await saveOffer(env, f); return json(req, env, { ok: true, offer: f }, 201);
+    }
+    if (mo[1]) {
+      const f = await loadOffer(env, mo[1]); if (!f || f.companyId !== c.id) return fail(req, env, 404, "not_found");
+      if (m === "DELETE") { await env.KV.delete("f:" + f.id); return json(req, env, { ok: true, deleted: true }); }
+      if (m === "PATCH") {
+        r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+        const { status, ...rest } = r.body;
+        if (status !== undefined) { if (f.status === "hidden") return fail(req, env, 409, "hidden"); if (!["published", "closed"].includes(status)) return fail(req, env, 400, "bad_status"); }
+        if (Object.keys(rest).length) { const v = readOffer(rest, c, true, f); if (v.error) return fail(req, env, 400, "invalid", { field: v.error, min: v.min }); Object.assign(f, v.data); }
+        if (status !== undefined) f.status = status;
+        f.updatedAt = now(); await saveOffer(env, f); const { notes, ...out } = f; return json(req, env, { ok: true, offer: out });
+      }
+    }
+    return fail(req, env, 405, "method");
+  }
+
+  /* ----- Offres publiques ----- */
+  const po = /^\/emp\/offers(?:\/([0-9a-f]{20}))?$/.exec(path);
+  if (po && m === "GET") {
+    if (!(await limit(env, "pub:" + ip, 300, 900))) return fail(req, env, 429, "rate");
+    const cache = {}, company = async (id) => (id in cache ? cache[id] : (cache[id] = await load(env, id)));
+    const visible = async (f) => { if (!f || f.status !== "published" || f.start < monthNow()) return null; const c = await company(f.companyId); return c && c.status === "approved" ? c : null; };
+    if (po[1]) { const f = await loadOffer(env, po[1]), c = await visible(f); return c ? json(req, env, { ok: true, offer: publicOffer(f, c) }) : fail(req, env, 404, "not_found"); }
+    const occ = url.searchParams.get("occupation") || ""; if (occ && !OCCUPATIONS.includes(occ)) return fail(req, env, 400, "bad_occupation");
+    const page = Math.max(1, Math.min(50, parseInt(url.searchParams.get("page") || "1", 10) || 1)), size = 20;
+    const keys = (await scanOffers(env, (x) => x.s === "published" && x.st >= monthNow() && (!occ || x.o === occ))).sort((a, b) => (a.metadata.st < b.metadata.st ? -1 : a.metadata.st > b.metadata.st ? 1 : 0));
+    const items = []; for (const k of keys) { const f = await loadOffer(env, k.name.slice(2)), c = await visible(f); if (c) items.push(publicOffer(f, c)); }
+    return json(req, env, { ok: true, items: items.slice((page - 1) * size, page * size), total: items.length, page });
+  }
   return fail(req, env, 404, "not_found");
 }
 
@@ -211,4 +331,4 @@ export default {
   },
   async scheduled(event, env, ctx) { ctx.waitUntil(purge(env).then((r) => console.log("employers purge", JSON.stringify(r)))); }
 };
-export { OCCUPATIONS, LEGAL, CHAMBERS, SUPPORT, checks, readCompany };
+export { OCCUPATIONS, DURATION, MIN_PAY, LEGAL, CHAMBERS, SUPPORT, checks, readCompany, minPay };

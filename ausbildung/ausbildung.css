@@ -154,3 +154,5 @@
 #aus .prep h4{margin:0 0 8px}
 #aus .prep ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 #aus .prep a{display:block;padding:10px 12px;min-height:44px;box-sizing:border-box;border-radius:10px;background:#fff;border:1px solid #d6e2f7;font-weight:600;text-decoration:none}
+#aus .offers{margin:10px 0 4px}
+#aus .offers .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}

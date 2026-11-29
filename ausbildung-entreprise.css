@@ -54,3 +54,20 @@
 .emp label.ck input{position:absolute;inset-inline-start:0;top:10px;margin:0}
 .emp .consent{padding:10px 12px 10px 44px}
 .emp .consent input{inset-inline-start:12px}
+.emp .opay{display:grid;gap:10px}
+@media (min-width:600px){.emp .opay{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.emp .ocard{border:1px solid #dbe4f3;border-radius:14px;padding:12px 14px;margin:12px 0;background:#fbfdff}
+.emp .ocard h3{margin:0 0 6px;font-size:17px;color:#0b1f4b}
+.emp .ost{margin:0 0 6px;font-weight:600}
+.emp .ost.hidden{color:#991b1b}
+/* Page publique des offres */
+.emp .ofilters{display:grid;gap:10px;margin:14px 0}
+.emp .pcard{background:#fff;border:1px solid #dbe4f3;border-radius:16px;padding:14px 16px;margin:12px 0}
+.emp .pcard h2{margin:0 0 4px;font-size:18px;color:#0b1f4b}
+.emp .pcard .co{margin:0 0 8px;font-weight:600;color:#1f2a44}
+.emp .badge{display:inline-block;font-size:12px;font-weight:700;color:#0f5132;background:#ecfdf3;border:1px solid #a7e3bf;border-radius:999px;padding:2px 8px;margin-inline-start:6px;vertical-align:middle}
+.emp .facts{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0}
+.emp .facts li{background:#eef4ff;border-radius:999px;padding:4px 10px;font-size:13px;color:#1e3a8a}
+.emp .pcard details{margin:8px 0}
+.emp .pcard summary{cursor:pointer;font-weight:600;color:#1d4ed8;min-height:44px;display:flex;align-items:center}
+.emp .pcard p.txt{white-space:pre-line;margin:6px 0}
