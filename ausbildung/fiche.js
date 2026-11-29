@@ -36,15 +36,16 @@
 
     // B. Formation
     const pflege = o.id === "pflegefachkraft";
+    const gen = (k) => { const e = data.general && data.general[k]; if (!e) return nc(); used.add(e.source); return txt(e.text); };
     const rowsB = [
       row(t("f.dur"), esc(I.duration(o.duration_months))),
       row(t("f.type"), esc(t(regulated ? "f.type.reg" : "f.type.dual"))),
       row(t("f.body"), f.body ? esc(f.body) : nc()),
       row(t("f.ord"), f.ordinance ? esc(f.ordinance) : nc()),
-      row(t("f.admission"), pflege ? txt(f.admission) : nc()),
-      row(t("f.german"), nc()),
+      row(t("f.admission"), pflege ? txt(f.admission) : gen("dual_admission")),
+      row(t("f.german"), gen(pflege ? "nursing_german" : "dual_german")),
       row(t("f.skills"), nc()),
-      row(t("f.diploma"), nc())
+      row(t("f.diploma"), pflege ? nc() : gen("dual_diploma"))
     ];
     const structure = pflege && f.structure ? `<p>${txt(f.structure)}</p>` : "";
     const reform = o.id === "baecker" ? `<p class="reform">${esc(t("f.reform"))}</p>` : "";
@@ -56,7 +57,7 @@
       used.add("bibb_pay_2025");
       payHtml = f.pay.map((p) => `<table class="paytab"><caption>${esc(t("f.pay.scope", {s: p.scope}))}${p.row ? ` · <bdi lang="de">${esc(p.row)}</bdi>` : ""}</caption><thead><tr>${p.years.map((_, i) => `<th scope="col">${esc(t("f.pay.year", {n: i + 1}))}</th>`).join("")}</tr></thead><tbody><tr>${p.years.map((v) => `<td>${num(v)}&nbsp;€</td>`).join("")}</tr></tbody></table>`).join("") + `<p class="muted">${esc(t("f.pay.note"))}</p>`;
     } else payHtml = f.pay_text ? `<p>${txt(f.pay_text)}</p>` : nc();
-    const secC = `<h3>${esc(t("f.secC"))}</h3><dl class="fl">${row(t("f.pay"), payHtml)}${row(t("f.after"), nc())}${row(t("f.costs"), pflege ? esc(pick({fr: "Formation gratuite, matériel fourni (source ministère de la Santé).", en: "Tuition free, materials provided (Ministry of Health).", ar: "التكوين مجاني والمواد مقدَّمة (وزارة الصحة)."}, lang)) : nc())}${row(t("f.gross"), Array.isArray(f.pay) && f.pay.length ? esc(t("f.gross.t")) : nc())}</dl>`;
+    const secC = `<h3>${esc(t("f.secC"))}</h3><dl class="fl">${row(t("f.pay"), payHtml)}${row(t("f.after"), pflege ? nc() : gen("dual_after"))}${row(t("f.costs"), pflege ? esc(pick({fr: "Formation gratuite, matériel fourni (source ministère de la Santé).", en: "Tuition free, materials provided (Ministry of Health).", ar: "التكوين مجاني والمواد مقدَّمة (وزارة الصحة)."}, lang)) : gen("dual_costs"))}${row(t("f.gross"), Array.isArray(f.pay) && f.pay.length ? esc(t("f.gross.t")) : nc())}</dl>`;
 
     // D. Perspectives
     const secD = `<h3>${esc(t("f.secD"))}</h3><dl class="fl">${row(t("f.career"), pflege && f.outlook ? txt(f.outlook) : nc())}${row(t("f.sectors"), nc())}${row(t("f.pros"), nc())}${row(t("f.cons"), nc())}</dl>`;
