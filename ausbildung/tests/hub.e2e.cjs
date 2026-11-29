@@ -1,30 +1,37 @@
-/* Page d'accueil Ausbildung : vignettes, 4 langues, liens, mise en page 390/1280 px. Usage : node ausbildung/tests/hub.e2e.cjs [url] */
+/* Page d'accueil Ausbildung (maquette « Construisez votre avenir ») : en-tête, vignettes candidat / entreprise, 7 pays, 4 langues, liens, mise en page 390/1280 px.
+   Usage : python3 -m http.server 8770 (racine du dépôt) puis node ausbildung/tests/hub.e2e.cjs [url] */
 "use strict";
 const assert = require("assert"), {chromium} = require("playwright");
 const BASE = process.argv[2] || "http://localhost:8770";
-const EXPECT = {de: ["Ich bin Bewerber/in", "Ich bin ein Unternehmen", "Was ist eine Ausbildung?"], en: ["I am a candidate", "I am a company", "What is Ausbildung?"], fr: ["Je suis candidat", "Je suis entreprise", "Qu'est-ce que l'Ausbildung ?"], ar: ["أنا مترشّح", "أنا شركة", "ما هو الأوسبيلدونغ؟"]};
+const EXPECT = {
+  de: ["Ich bin Bewerber", "Ich vertrete ein Unternehmen", "Gestalten Sie Ihre berufliche Zukunft international"],
+  en: ["I am a candidate", "I represent a company", "Build your professional future internationally"],
+  fr: ["Je suis candidat", "Je représente une entreprise", "Construisez votre avenir professionnel à l'international"],
+  ar: ["أنا مترشح", "أمثّل شركة", "ابنِ مستقبلك المهني على المستوى الدولي"]
+};
 (async () => {
   const browser = await chromium.launch();
   for (const [w, h] of [[390, 844], [1280, 900]]) {
     for (const lang of ["de", "en", "fr", "ar"]) {
-      const ctx = await browser.newContext({viewport: {width: w, height: h}}), p = await ctx.newPage();
+      const ctx = await browser.newContext({viewport: {width: w, height: h}, serviceWorkers: "block"}), p = await ctx.newPage();
       const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
-      await p.goto(`${BASE}/ausbildung-allemagne.html?lang=${lang}`); await p.waitForSelector(".tile");
+      await p.goto(`${BASE}/ausbildung-allemagne.html?lang=${lang}`); await p.waitForSelector(".atile");
+      await p.waitForLoadState("load");
       const tag = `${lang}@${w}`;
-      const labels = await p.$$eval(".tile .lbl", (e) => e.map((x) => x.textContent.trim()));
-      assert.deepEqual(labels, [EXPECT[lang][0], EXPECT[lang][1]], tag + " : libellés des vignettes");
-      assert.equal(await p.textContent("#hub h2"), EXPECT[lang][2], tag + " : titre de présentation");
+      const labels = await p.$$eval(".atile h3", (e) => e.map((x) => x.textContent.trim()));
+      assert.deepEqual(labels, [EXPECT[lang][0], EXPECT[lang][1]], tag + " : titres des vignettes");
+      assert.equal((await p.textContent("#ah1")).trim(), EXPECT[lang][2], tag + " : titre de l'en-tête");
       assert.equal(await p.getAttribute("#hub", "dir"), lang === "ar" ? "rtl" : "ltr", tag + " : sens de lecture");
       assert.equal(await p.getAttribute("#hub", "lang"), lang);
-      const colors = await p.$$eval(".tile .lbl", (e) => e.map((x) => getComputedStyle(x).color));
-      assert.deepEqual(colors, ["rgb(249, 115, 22)", "rgb(249, 115, 22)"], tag + " : texte des vignettes en orange");
-      const box = await p.$$eval(".tile", (e) => e.map((x) => { const r = x.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
-      assert.deepEqual(box[0], box[1], tag + " : vignettes de même dimension " + JSON.stringify(box));
-      const imgsOk = await p.$$eval(".tile img", (e) => e.every((i) => i.complete && i.naturalWidth > 0));
-      assert.ok(imgsOk, tag + " : images chargées");
-      const small = await p.$$eval(".lang4 button", (e) => e.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length);
-      assert.equal(small, 0, tag + " : boutons de langue ≥ 44 px");
-      assert.equal(await p.getAttribute(`.lang4 button[data-l="${lang}"]`, "aria-pressed"), "true");
+      const hrefs = await p.$$eval(".atile a.btn", (e) => e.map((a) => a.getAttribute("href")));
+      assert.deepEqual(hrefs, ["./ausbildung-candidat.html", "./ausbildung-entreprise.html"], tag + " : boutons des vignettes");
+      const box = await p.$$eval(".atile", (e) => e.map((x) => { const r = x.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+      assert.equal(box[0][0], box[1][0], tag + " : vignettes de même largeur " + JSON.stringify(box));
+      if (w >= 1280) assert.equal(box[0][1], box[1][1], tag + " : vignettes de même hauteur sur PC " + JSON.stringify(box));
+      assert.ok(await p.$eval(".ah-img", (i) => i.complete && i.naturalWidth > 0), tag + " : image d'en-tête chargée");
+      assert.equal(await p.$$eval(".aflags li", (e) => e.length), 7, tag + " : 7 pays dans le bandeau");
+      assert.equal(await p.$$eval(".cgrid .cc", (e) => e.length), 7, tag + " : 7 cartes pays");
+      assert.equal(await p.$$eval(".cgrid .cc.on", (e) => e.length), 1, tag + " : un seul pays ouvert (Allemagne)");
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, tag + " : pas de défilement horizontal");
       assert.equal((await p.title()).length > 10, true);
       assert.deepEqual(errs, [], tag + " : aucune erreur " + errs.join("|"));
@@ -32,29 +39,27 @@ const EXPECT = {de: ["Ich bin Bewerber/in", "Ich bin ein Unternehmen", "Was ist 
       await ctx.close();
     }
   }
-  // liens et changement de langue
+  // liens : vignettes et carte Allemagne
   {
-    const ctx = await browser.newContext({viewport: {width: 390, height: 844}}), p = await ctx.newPage();
-    await p.goto(`${BASE}/ausbildung-allemagne.html?lang=fr`); await p.waitForSelector(".tile");
-    await p.click('.lang4 button[data-l="de"]'); await p.waitForURL(/lang=de/); await p.waitForSelector(".tile .lbl");
-    assert.equal(await p.textContent(".tile .lbl"), "Ich bin Bewerber/in", "bouton DE");
-    await p.click('.lang4 button[data-l="ar"]'); await p.waitForURL(/lang=ar/);
-    assert.equal(await p.evaluate(() => document.documentElement.dir), "rtl", "AR : page entière en RTL");
-    await p.click('.lang4 button[data-l="fr"]'); await p.waitForURL(/lang=fr/);
-    await p.click(".tile >> nth=1"); await p.waitForFunction(() => location.hash === "#entreprises");
-    assert.equal(await p.locator("#entreprises").isVisible(), true, "vignette entreprise → section entreprises");
-    await p.goto(`${BASE}/ausbildung-allemagne.html?lang=fr`); await p.click(".tile >> nth=0"); await p.waitForURL(/\/ausbildung\/$/);
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, serviceWorkers: "block"}), p = await ctx.newPage();
+    await p.goto(`${BASE}/ausbildung-allemagne.html?lang=fr`);
+    await p.click("#candidats a.btn"); await p.waitForURL(/ausbildung-candidat\.html/);
+    await p.goto(`${BASE}/ausbildung-allemagne.html?lang=fr`);
+    await p.click("#entreprises a.btn"); await p.waitForURL(/ausbildung-entreprise\.html/);
+    await p.goto(`${BASE}/ausbildung-allemagne.html?lang=fr`);
+    await p.click(".btn.go"); await p.waitForFunction(() => location.hash === "#pays");
+    await p.click(".cgrid .cc.on"); await p.waitForURL(/\/ausbildung\/$/);
     await p.waitForSelector(".pick-card"); await ctx.close();
   }
   // accueil → vignette Ausbildung → page d'accueil Ausbildung
   {
-    const ctx = await browser.newContext({viewport: {width: 390, height: 844}}), p = await ctx.newPage();
+    const ctx = await browser.newContext({viewport: {width: 390, height: 844}, serviceWorkers: "block"}), p = await ctx.newPage();
     await p.goto(`${BASE}/?accueil=1`); await p.waitForSelector("a.aus-link", {state: "attached"});
     const hrefs = await p.$$eval("a.aus-link", (e) => e.map((a) => a.getAttribute("href")));
     assert.ok(hrefs.length >= 1 && hrefs.every((h) => h === "./ausbildung-allemagne.html"), "carte d'accueil → hub : " + hrefs);
-    await p.locator("a.aus-link:visible").first().click(); await p.waitForURL(/ausbildung-allemagne\.html/); await p.waitForSelector(".tile");
+    await p.locator("a.aus-link:visible").first().click(); await p.waitForURL(/ausbildung-allemagne\.html/); await p.waitForSelector(".atile");
     await ctx.close();
   }
   await browser.close();
-  console.log("Ausbildung page d'accueil (vignettes, DE/EN/FR/AR, liens, 390 et 1280 px) : toutes les vérifications sont passées.");
+  console.log("Ausbildung page d'accueil (en-tête, vignettes, 7 pays, DE/EN/FR/AR, liens, 390 et 1280 px) : toutes les vérifications sont passées.");
 })().catch((e) => { console.error(e); process.exit(1); });
