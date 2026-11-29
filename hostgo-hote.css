@@ -136,3 +136,23 @@ a.hgh-btn.ghost{color:var(--ink)}
 .hgh-draft h2{margin:0 0 8px}.hgh-draft p{margin:0 0 10px;line-height:1.45}
 .hgh-save{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;min-height:1.4em;margin:0 0 10px;color:var(--muted);font-size:13px}
 .hgh-save button{padding:0;border:0;background:none;color:#0b3f9e;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+/* Carte de localisation de l'adresse (hostgo-map.js, OpenStreetMap). */
+.hgm{margin-top:14px}
+.hgm-bar{display:flex;flex-wrap:wrap;gap:10px}
+.hgm-bar .hgh-btn{flex:1 1 200px;margin:0}
+.hgm-msg{min-height:1.2em;margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.45}
+.hgm-msg:empty{display:none}
+.hgm-wrap{margin-top:10px}
+.hgm-map{position:relative;height:280px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#e8eef5;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.hgm-map.is-drag{cursor:grabbing}
+.hgm-map:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.hgm-layer img{position:absolute;top:0;left:0;width:256px;height:256px;max-width:none;pointer-events:none}
+.hgm-pin{position:absolute;left:50%;top:50%;width:32px;height:44px;margin:-44px 0 0 -16px;pointer-events:none;filter:drop-shadow(0 3px 4px #0005)}
+.hgm-zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}
+.hgm-zoom button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:700 22px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px #0002}
+.hgm-attr{position:absolute;right:0;bottom:0;padding:2px 6px;border-top-left-radius:6px;background:#ffffffd9;color:#333;font-size:11px}
+.hgm-attr a{color:#0b4fb3}
+.hgm-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.hgm-priv{color:var(--muted);font-size:13px;line-height:1.4;flex:1 1 220px}
+.hgm-rm{padding:8px 12px;border:0;background:none;color:#b42318;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+@media(max-width:480px){.hgm-map{height:240px}}

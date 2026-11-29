@@ -279,6 +279,11 @@
   ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
   drop.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files) phAddFiles(e.dataTransfer.files); });
   phCount();
+  /* Carte de localisation (hostgo-map.js) : facultative, la position part avec la demande pour l'équipe uniquement. */
+  var geo = null, hgmap = null;
+  function geoQuery() { var i = COUNTRIES_FR.indexOf(country.value), ci = i >= 0 ? ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie", "other"][i] : "", ok = ci && ci !== "other"; return { addr: $("addr").value, zip: $("zip").value, country: ok ? country.options[country.selectedIndex].textContent : "", cc: ok ? ci : "" }; }
+  if (window.HGMap && $("ad-map")) { try { hgmap = window.HGMap.create({ root: $("ad-map"), lang: lang, query: geoQuery, onChange: function (g) { geo = g; sched(); } }); } catch (e) { hgmap = null; } }
+  function geoText() { return geo ? geo.lat + ", " + geo.lon + " — https://www.openstreetmap.org/?mlat=" + geo.lat + "&mlon=" + geo.lon + "#map=18/" + geo.lat + "/" + geo.lon : ""; }
   function sum() { var o = country.options[country.selectedIndex]; $("countrySummary").textContent = country.value ? o.textContent : T.none; }
   country.addEventListener("change", sum); sum();
 
@@ -344,7 +349,7 @@
       hours: +$("pl-hours").value, days: +$("pl-days").value, stay: +$("pl-stay").value, cal: JSON.parse(JSON.stringify(cal)),
       langs: [].slice.call(langsBox.children).map(function (r) { var sl = r.querySelectorAll("select"); return [+sl[0].value, +sl[1].value]; }),
       lxOn: $("lx-on").checked, lxNote: $("lx-note").value, amen: idx($("amen")), trav: idx($("trav")),
-      addr: $("addr").value, zip: $("zip").value, firstName: $("firstName").value, email: $("email").value, city: $("city").value, pv: $("pv").value, photos: phFiles.length
+      addr: $("addr").value, zip: $("zip").value, firstName: $("firstName").value, email: $("email").value, city: $("city").value, pv: $("pv").value, photos: phFiles.length, geo: geo ? geo.lat + "," + geo.lon : ""
     };
     TXT.forEach(function (id) { d["ta_" + id] = $("ta-" + id).value; });
     return d;
@@ -365,6 +370,7 @@
     if (d.amen) setChecks($("amen"), d.amen);
     if (d.trav) setChecks($("trav"), d.trav);
     ["addr", "zip", "firstName", "email", "city", "pv"].forEach(function (k) { if (typeof d[k] === "string") $(k).value = d[k]; });
+    if (typeof d.geo === "string" && d.geo && hgmap) hgmap.set(d.geo);
     restoredPh = d.photos || 0; phCount();
   }
   function setStatus(ok) {
@@ -458,7 +464,7 @@
   }
   function apiSubmit(name, mail, city, btn) {
     var tx = function (id) { return $("ta-" + id).value.trim(); }, ci = CODES[COUNTRIES_FR.indexOf(country.value)];
-    var body = { sid: sid, consent: true, hp: $("hp").value || "", lang: lang, email: mail, firstName: name, city: city, country: ci, addr: $("addr").value.trim(), zip: $("zip").value.trim(), pv: $("pv").value.trim(),
+    var body = { sid: sid, consent: true, hp: $("hp").value || "", lang: lang, email: mail, firstName: name, city: city, country: ci, addr: $("addr").value.trim(), zip: $("zip").value.trim(), pv: $("pv").value.trim(), geo: geo || undefined,
       types: idx(typesBox), hours: +$("pl-hours").value, days: +$("pl-days").value, stay: +$("pl-stay").value, cal: cal,
       langs: [].slice.call(langsBox.children).map(function (r) { var sl = r.querySelectorAll("select"); return [+sl[0].value, +sl[1].value]; }), lxOn: $("lx-on").checked, amen: idx($("amen")), trav: idx($("trav")),
       texts: { place: tx("st2"), stay: tx("ac"), help: tx("st3"), culture: tx("cx"), intro: tx("st4"), info: tx("oi") } };
@@ -490,7 +496,7 @@
     var lines = ["[Host & Go — inscription hôte]", "Pays d'accueil : " + country.value, "Ville : " + city, "Déclarations : 6/6 confirmées", "E-mails d'information : " + ($("marketing").checked ? "oui" : "non"), "Langue de la page : " + lang, "Réf. demande : " + (sid || "n/a"), "",
       "TYPES D'AIDE : " + types, "HEURES : " + HOURS_FR[+$("pl-hours").value], "JOURS : " + DAYS_FR[+$("pl-days").value], "SÉJOUR MINIMUM : " + STAYS_FR[+$("pl-stay").value],
       "DISPONIBILITÉS : " + (calText() || "non précisées"), "LANGUES : " + (langText() || "non précisées") + " | Échange linguistique : " + ($("lx-on").checked ? "oui" : "non") + ($("lx-note").value.trim() ? " | " + $("lx-note").value.trim() : ""),
-      "ÉQUIPEMENTS : " + (picked("amen", AMEN_FR) || "aucun"), "VOYAGEURS ACCEPTÉS : " + (picked("trav", TRAV_FR) || "non précisé"), "ADRESSE : " + $("addr").value.trim() + ($("zip").value.trim() ? ", " + $("zip").value.trim() : ""), "",
+      "ÉQUIPEMENTS : " + (picked("amen", AMEN_FR) || "aucun"), "VOYAGEURS ACCEPTÉS : " + (picked("trav", TRAV_FR) || "non précisé"), "ADRESSE : " + $("addr").value.trim() + ($("zip").value.trim() ? ", " + $("zip").value.trim() : ""), "POSITION SUR LA CARTE : " + (geoText() || "non indiquée"), "",
       "LIEU D'ACCUEIL :", $("ta-st2").value.trim(), "", "HÉBERGEMENT :", $("ta-ac").value.trim(), "", "AIDE SOUHAITÉE :", $("ta-st3").value.trim(), "", "ÉCHANGE CULTUREL :", $("ta-cx").value.trim(), "", "PRÉSENTATION :", $("ta-st4").value.trim()];
     if ($("ta-oi").value.trim()) lines.push("", "INFOS UTILES :", $("ta-oi").value.trim());
     if (phFiles.length) lines.push("", "PHOTOS : " + phFiles.length + " préparée(s) sur l'appareil (non transmises) — catégories : " + phFiles.map(function (e) { return e.sel.value === "0" ? "non précisée" : LABELS_PH[+e.sel.value]; }).join(", "));

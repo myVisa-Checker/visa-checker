@@ -16,6 +16,10 @@ SI.add({
   "Host & Go (submitting your sign-up): your sign-up is passed by our automation tool Make to our Host & Go moderation mailbox (Zoho Mail). When the online listings area opens, listings will be stored on Cloudflare for limited periods and deleted automatically: a request never approved has its personal data erased after 180 days; a rejected listing after 30 days; a withdrawn listing has its personal data erased immediately and its moderation record deleted after 12 months; a traveller sign-up (only a non-reversible fingerprint of the e-mail) after 24 months.",
   "Host & Go (إرسال التسجيل): يُرسَل تسجيلكم عبر أداة الأتمتة Make إلى صندوق بريد الإشراف الخاص بـ Host & Go (Zoho Mail). عند افتتاح فضاء العروض على الإنترنت، ستُحفظ العروض لدى Cloudflare لمدد محدودة وتُحذف تلقائياً: الطلب الذي لم يُقبل أبداً تُمحى بياناته الشخصية بعد 180 يوماً؛ والعرض المرفوض بعد 30 يوماً؛ والعرض المسحوب تُمحى بياناته الشخصية فوراً ويُحذف سجل الإشراف بعد 12 شهراً؛ وتسجيل المسافر (بصمة غير قابلة للعكس للبريد الإلكتروني فقط) بعد 24 شهراً."
  ],
+ "Host & Go (carte de l'adresse) : si vous utilisez le bouton « Localiser sur la carte », l'adresse saisie (rue, code postal, pays) est envoyée au service de recherche d'OpenStreetMap (Nominatim, OpenStreetMap Foundation) pour la placer sur la carte, et le fond de carte est chargé depuis les serveurs d'OpenStreetMap, qui reçoivent votre adresse IP. Le bouton « Utiliser ma position » demande d'abord l'autorisation de votre navigateur ; votre position sert uniquement à placer l'épingle. La position de l'épingle n'est transmise qu'avec votre demande : seule notre équipe de modération la voit, elle n'est jamais affichée en ligne et elle est effacée avec vos autres données personnelles.": [
+  "Host & Go (address map): if you use the “Find on the map” button, the address you entered (street, postal code, country) is sent to OpenStreetMap’s search service (Nominatim, OpenStreetMap Foundation) to place it on the map, and the map background is loaded from OpenStreetMap’s servers, which receive your IP address. The “Use my location” button first asks your browser for permission; your location is only used to place the pin. The pin’s position is only sent with your request: only our moderation team sees it, it is never shown online and it is erased together with your other personal data.",
+  "Host & Go (خريطة العنوان): إذا استخدمتم زر «حدّد الموقع على الخريطة»، يُرسَل العنوان الذي أدخلتموه (الشارع والرمز البريدي والبلد) إلى خدمة البحث التابعة لـ OpenStreetMap (Nominatim، مؤسسة OpenStreetMap) لوضعه على الخريطة، وتُحمَّل خلفية الخريطة من خوادم OpenStreetMap التي تتلقى عنوان IP الخاص بكم. يطلب زر «استخدم موقعي» أولاً إذن متصفحكم، ولا يُستخدم موقعكم إلا لوضع الدبوس. لا يُرسَل موقع الدبوس إلا مع طلبكم: لا يراه إلا فريق الإشراف لدينا، ولا يُعرض على الإنترنت أبداً، ويُمحى مع بقية بياناتكم الشخصية."
+ ],
  "Accueil › Politique de confidentialité": [
   "Home › Privacy Policy",
   "الرئيسية ‹ سياسة الخصوصية"
@@ -24,9 +28,9 @@ SI.add({
   "Privacy Policy — CheckMyVisa",
   "سياسة الخصوصية — CheckMyVisa"
  ],
- "Dernière mise à jour : 28 novembre 2026": [
-  "Last updated: 28 November 2026",
-  "آخر تحديث: 28 نوفمبر 2026"
+ "Dernière mise à jour : 29 novembre 2026": [
+  "Last updated: 29 November 2026",
+  "آخر تحديث: 29 نوفمبر 2026"
  ],
  "La présente Politique de Confidentialité décrit la manière dont CheckMyVisa (https://checkmyvisa.org) collecte, utilise, protège et traite les informations des utilisateurs du monde entier lors de l'utilisation de son site web, de son application progressive (PWA) et de ses outils d'assistance par intelligence artificielle.": [
   "This Privacy Policy describes how CheckMyVisa (https://checkmyvisa.org) collects, uses, protects and processes the information of users worldwide when using its website, its progressive web app (PWA) and its artificial intelligence assistance tools.",

@@ -45,13 +45,13 @@
       var b = el("button", "Examiner", "hgh-btn"); b.type = "button"; b.addEventListener("click", function () { open(o); }); li.appendChild(b); ul.appendChild(li);
     });
   }
-  function row(dl, k, v) { if (v === undefined || v === "" || v === null) return; dl.appendChild(el("dt", k)); dl.appendChild(el("dd", String(v))); }
+  function row(dl, k, v) { if (v === undefined || v === "" || v === null) return; dl.appendChild(el("dt", k)); if (v && v.nodeType) { var dd = el("dd"); dd.appendChild(v); dl.appendChild(dd); return; } dl.appendChild(el("dd", String(v))); }
   function open(o) {
     current = o; clearUrls(); var d = $("detail"); d.textContent = ""; d.hidden = false;
     d.appendChild(el("h2", (COUNTRY[o.country] || o.country) + " — " + (o.city || "(retirée)")));
     d.appendChild(el("p", "Statut : " + o.status + " · identifiant " + o.id, "hgo-meta"));
     var dl = el("dl", undefined, "hga-grid");
-    row(dl, "Prénom", o.firstName); row(dl, "E-mail", o.email); row(dl, "Adresse", [o.addr, o.zip].filter(Boolean).join(", ")); row(dl, "Catégories", (o.cats || []).map(function (c) { return CAT[c] || c; }).join(", "));
+    row(dl, "Prénom", o.firstName); row(dl, "E-mail", o.email); row(dl, "Adresse", [o.addr, o.zip].filter(Boolean).join(", ")); if (o.geo && isFinite(o.geo.lat) && isFinite(o.geo.lon)) { var ga = document.createElement("a"); ga.href = "https://www.openstreetmap.org/?mlat=" + o.geo.lat + "&mlon=" + o.geo.lon + "#map=18/" + o.geo.lat + "/" + o.geo.lon; ga.target = "_blank"; ga.rel = "noopener noreferrer"; ga.textContent = o.geo.lat + ", " + o.geo.lon + " (voir sur OpenStreetMap)"; row(dl, "Position", ga); } row(dl, "Catégories", (o.cats || []).map(function (c) { return CAT[c] || c; }).join(", "));
     row(dl, "Langue de la demande", o.lang); row(dl, "Note privée de l’hôte", o.pv);
     Object.keys(TXT).forEach(function (k) { row(dl, TXT[k], o.texts && o.texts[k]); }); d.appendChild(dl);
     var ph = el("div", undefined, "hga-photos"); d.appendChild(ph);

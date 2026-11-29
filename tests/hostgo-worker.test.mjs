@@ -429,4 +429,18 @@ await t("modération : doublon possible du même e-mail signalé (dupEmail) et l
   assert.equal(q.data.counts.duplicates, 1); assert.ok(q.data.items.every((x) => x.dupEmail === true)); assert.equal(q.data.truncated, false);
 });
 
+await t("carte : position de l'épingle arrondie, jamais publique, refusée si invalide, effacée au retrait", async () => {
+  const env = mkEnv();
+  const a = await publish(env, 41, { geo: { lat: 36.80654321, lon: 10.18151234 } });
+  assert.deepEqual(JSON.parse(env.KV.m.get("o:" + a.id).v).geo, { lat: 36.806543, lon: 10.181512 });
+  await approve(env, a.id);
+  const pub = await call(env, "/hg/offers/" + a.id); assert.equal(pub.status, 200); assert.ok(!JSON.stringify(pub.data).includes("36.80"));
+  const list = await call(env, "/hg/offers"); assert.ok(!JSON.stringify(list.data).includes("36.80"));
+  for (const geo of [{ lat: 95, lon: 1 }, { lat: "x", lon: 2 }, "36,10", { lat: 1 }]) {
+    const r = await call(env, "/hg/offers", { method: "POST", body: offer(42, { geo }) }); assert.equal(r.status, 400); assert.equal(r.data.error, "bad_geo");
+  }
+  await call(env, "/hg/offers/" + a.id, { method: "DELETE", headers: { "X-Edit-Token": a.editToken } });
+  assert.equal(JSON.parse(env.KV.m.get("o:" + a.id).v).geo, undefined);
+});
+
 console.log("\n" + n + " tests du Worker Host & Go réussis");

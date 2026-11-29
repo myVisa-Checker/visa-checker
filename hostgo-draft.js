@@ -13,8 +13,8 @@
   "use strict";
   var KEY = "hg_host_draft_v1", SENT_KEY = "hg_host_sent_v1", VERSION = 1;
   var TTL = 14 * 24 * 3600 * 1000, SENT_TTL = 30 * 24 * 3600 * 1000, SKEW = 5 * 60 * 1000;
-  var SENSITIVE = ["firstName", "email", "city", "addr", "zip", "pv"];
-  var MAXLEN = { country: 40, ta_st2: 700, ta_ac: 500, ta_st3: 700, ta_cx: 500, ta_st4: 700, ta_oi: 500, lxNote: 300, addr: 160, zip: 12, firstName: 60, email: 254, city: 80, pv: 300 };
+  var SENSITIVE = ["firstName", "email", "city", "addr", "zip", "pv", "geo"];
+  var MAXLEN = { country: 40, ta_st2: 700, ta_ac: 500, ta_st3: 700, ta_cx: 500, ta_st4: 700, ta_oi: 500, lxNote: 300, addr: 160, zip: 12, firstName: 60, email: 254, city: 80, pv: 300, geo: 40 };
   var STR_KEYS = Object.keys(MAXLEN);
   var SID_RE = /^hg-[0-9a-f]{16}$/;
 

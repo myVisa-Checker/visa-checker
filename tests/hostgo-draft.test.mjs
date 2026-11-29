@@ -133,4 +133,9 @@ t("rôle : anciennes entrées en clair migrées puis supprimées", () => {
   assert.equal(H.getRole(mem({ failGet: true }), "a@b.fr"), null); assert.equal(H.setRole(mem({ failSet: true }), "a@b.fr", "host"), false);
 });
 
+t("carte : la position de l'épingle reste dans la session (jamais en stockage local)", () => {
+  const { s, local, session } = mk(); s.save({ step: 11, sid: "", data: { ...full(), geo: "36.806285,10.182036" } });
+  assert.ok(!local.m.get(H.KEY).includes("36.80")); assert.ok([...session.m.values()].some((v) => v.includes("36.806285,10.182036")));
+});
+
 console.log("\n" + n + " tests de brouillon réussis");

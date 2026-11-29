@@ -79,6 +79,13 @@ function readOffer(b, partial) {
   if (!partial || has("addr")) { o.addr = str(b.addr, LIM.addr); if (o.addr.length < 5) return { error: "bad_address" }; }
   if (has("zip")) o.zip = str(b.zip, LIM.zip);
   if (has("pv")) o.pv = str(b.pv, LIM.pv);
+  /* Position de l'épingle (carte OpenStreetMap de l'inscription) : facultative, vue par la modération seulement, effacée par la purge. */
+  if (has("geo")) {
+    const g = b.geo, lat = g && Number(g.lat), lon = g && Number(g.lon);
+    if (g === null || g === "") o.geo = null;
+    else if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 85 && Math.abs(lon) <= 180) o.geo = { lat: Math.round(lat * 1e6) / 1e6, lon: Math.round(lon * 1e6) / 1e6 };
+    else return { error: "bad_geo" };
+  }
   if (!partial || has("cats") || has("types")) {
     let cats = Array.isArray(b.cats) ? [...new Set(b.cats.filter((c) => CATS.includes(c)))] : [];
     if (!cats.length && Array.isArray(b.types)) cats = [...new Set(intList(b.types, 11, 12).map((i) => TYPE_TO_CAT[i]))];
@@ -439,7 +446,7 @@ async function purge(env) {
   return res;
 }
 /* Retrait : les données personnelles sont effacées, seule la trace de modération reste. */
-function scrub(o) { for (const k of ["email", "addr", "zip", "pv"]) delete o[k]; o.firstName = ""; o.texts = {}; o.photos = []; }
+function scrub(o) { for (const k of ["email", "addr", "zip", "pv", "geo"]) delete o[k]; o.firstName = ""; o.texts = {}; o.photos = []; }
 async function purgePhotos(env, o) { for (const p of o.photos || []) await phDel(env, "p:" + o.id + ":" + p.n); }
 
 export default {
