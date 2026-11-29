@@ -1,6 +1,6 @@
 /* CheckMyVisa – cache limité au shell et aux assets statiques.
    Aucune API, donnée utilisateur ou requête POST n'est mise en cache. */
-const VERSION = "2026.11.29.2158"; /*@version*/
+const VERSION = "2026.11.29.2208"; /*@version*/
 const SHELL = "vc-shell-" + VERSION;
 const PRECACHE = [
   "./",
@@ -257,6 +257,26 @@ async function networkFirst(request) {
   }
 }
 
+/* Styles et scripts : version réseau (requête conditionnelle, 304 le plus souvent) si elle arrive en moins de 3 s,
+   sinon la copie en cache (connexion lente ou hors ligne). La réponse réseau tardive met quand même le cache à jour. */
+async function networkFirstAsset(request) {
+  const cache = await caches.open(SHELL);
+  const net = fetch(request, { cache: "no-cache" }).then(async (response) => {
+    if (response && response.ok && response.type !== "opaque") await cache.put(request, response.clone());
+    return response;
+  });
+  const cached = cache.match(request);
+  try {
+    const timeout = new Promise((resolve) => setTimeout(resolve, 3000, null));
+    const r = await Promise.race([net.catch(() => null), timeout]);
+    if (r && r.ok) return r;
+    const c = await cached; if (c) return c;
+    return (await net.catch(() => null)) || offlineResponse(false);
+  } catch {
+    return (await cached) || offlineResponse(false);
+  }
+}
+
 /* Fichiers statiques : réponse immédiate depuis le cache, mise à jour en arrière-plan.
    Un oubli d'incrément de VERSION ne bloque donc plus les visiteurs sur d'anciens fichiers. */
 async function staleWhileRevalidate(request, event) {
@@ -297,5 +317,8 @@ self.addEventListener("fetch", (event) => {
   const isAusbildungData = /\/ausbildung\/data\/[a-z0-9_-]+\.json$/i.test(path);
   const isShellPage = isNavigation || isAusbildungData || /\.(?:html|css|js|mjs|png|jpe?g|webp|svg|ico|woff2?|ttf|otf|manifest)$/i.test(path);
   if (!isShellPage) return;
-  event.respondWith(isNavigation ? networkFirst(request) : staleWhileRevalidate(request, event));
+  // Styles et scripts : réseau d'abord (délai court), sinon cache. Sans cela, une page de contenu ouverte juste après une mise à jour
+  // s'affichait avec les anciens styles/scripts (cache) et n'avait pas de bannière « Nouvelle version » pour le signaler.
+  const isCode = /\.(?:css|js|mjs)$/i.test(path);
+  event.respondWith(isNavigation ? networkFirst(request) : isCode ? networkFirstAsset(request) : staleWhileRevalidate(request, event));
 });
