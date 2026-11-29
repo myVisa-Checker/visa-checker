@@ -1,6 +1,7 @@
 {
  "schema_version": 2,
  "catalogue_status": "verified_for_publication",
+  "legal_min_pay": {"2026": {"years": [724, 854, 977, 1014], "source": "bbimindverg_2026"}, "2027": {"years": [764, 902, 1031, 1070], "source": "bbimindverg_2027"}},
  "occupations": [
   {
    "id": "pflegefachkraft",
@@ -1071,6 +1072,8 @@
  ],
  "verified_on": "2026-11-27",
  "sources": {
+    "bbimindverg_2026": {"title": "BBiMindVergFBek 2026 – Mindestvergütung Berufsausbildung (BGBl. 2025 I Nr. 235, 7 oct. 2025)", "url": "https://www.gesetze-im-internet.de/bbimindvergfbek_2026/BJNR0EB0A0025.html", "checked": "2026-11-29", "review_by": "2027-10-31"},
+    "bbimindverg_2027": {"title": "BBiMindVergFBek 2027 – Mindestvergütung Berufsausbildung (BGBl. 2026 I Nr. 287, 30 sept. 2026)", "url": "https://www.gesetze-im-internet.de/bbimindvergfbek_2027/BJNR11F0A0026.html", "checked": "2026-11-29", "review_by": "2027-10-31"},
     "mig_employer_brochure": {"title": "Make it in Germany – Auszubildende aus dem Ausland gewinnen (brochure 2026)", "url": "https://www.make-it-in-germany.com/fileadmin/1_Rebrush_2022/b_Arbeitgeber/PDF-Dateien/Auszubildende_Ausland_gewinnen_2026_DE.pdf", "checked": "2026-11-29", "review_by": "2027-05-31"},
     "mig_what_is": {"title": "Make it in Germany – Ausbildung in Deutschland : Was ist das ?", "url": "https://www.make-it-in-germany.com/de/studium-ausbildung/ausbildung-in-deutschland/was-ist-das", "checked": "2026-11-29", "review_by": "2027-05-31"},
   "bibb_pay_2025": {
