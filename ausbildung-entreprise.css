@@ -49,3 +49,8 @@
 .emp .eform,.emp fieldset{grid-template-columns:minmax(0,1fr)}
 @media (min-width:600px){.emp .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .emp select{max-width:100%;text-overflow:ellipsis}
+.emp label.ck{display:block;position:relative;padding:10px 0 10px 32px;overflow-wrap:anywhere}
+[dir=rtl] .emp label.ck{padding:10px 32px 10px 0}
+.emp label.ck input{position:absolute;inset-inline-start:0;top:10px;margin:0}
+.emp .consent{padding:10px 12px 10px 44px}
+.emp .consent input{inset-inline-start:12px}

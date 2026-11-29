@@ -325,6 +325,7 @@ try {
 {
   const eh = read("ausbildung-entreprise.html"), ej = read("ausbildung-entreprise.js"), ec = read("ausbildung-entreprise-config.js"), ah = read("ausbildung-admin.html");
   ok("espace entreprise : désactivé par défaut, sans mot de passe ni téléphone, liens légaux, sans script en ligne, précaché", /apiEnabled: false/.test(ec) && !/type="password"|type="tel"/.test(eh) && /conditions\.html/.test(eh) && /confidentialite\.html/.test(eh) && !/<script(?![^>]*\bsrc=)/.test(eh) && /connect-src 'self' https:\/\/visa-employers\.rabehfly\.workers\.dev/.test(eh) && ["ausbildung-entreprise.html", "ausbildung-entreprise.js", "ausbildung-entreprise.css", "ausbildung-entreprise-config.js"].every((f) => read("sw.js").includes('"' + f + '"')) && !/innerHTML/.test(ej));
+  ok("espace entreprise : règles de vérification expliquées aux entreprises", ["repasse en vérification", "Un e-mail correspond à un seul compte", "effacée automatiquement après 30 jours", "supprimer votre compte"].every((x) => eh.includes(x)));
   ok("espace entreprise : la tuile « entreprise » y mène ; page d'administration non indexée et hors cache", /href="\.\/ausbildung-entreprise\.html"/.test(read("ausbildung-allemagne.html")) && /noindex/.test(ah) && !read("sw.js").includes("ausbildung-admin") && !read("sitemap.xml").includes("ausbildung-admin") && !/innerHTML/.test(read("ausbildung-admin.js")));
 }
 try {
