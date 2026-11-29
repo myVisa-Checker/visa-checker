@@ -28,6 +28,16 @@
      GET    /emp/offers/:id           détail public d'une offre (avec la fiche publique de l'entreprise, sans e-mail du contact)
      GET    /emp/admin/offers?status= (X-Admin-Key) published|closed|hidden
      POST   /emp/admin/offers/:id/(hide|restore)  (X-Admin-Key) {note}
+   Compte candidat et candidatures (étape 3) — gratuit pour le candidat :
+     POST   /emp/candidates           inscription {sid, consent, firstName, lastName, email, country, nationality, german, occupations, about, cvUrl} -> {id, accessKey}
+     GET|PATCH|DELETE /emp/cand/me    (Bearer clé candidat) profil ; DELETE efface aussi toutes ses candidatures
+     GET    /emp/cand/me/applications (Bearer clé candidat) ses candidatures avec l'historique des étapes
+     POST   /emp/cand/me/applications {offerId, message}   une seule candidature par offre ; offre publique uniquement
+     POST   /emp/cand/me/applications/:id/withdraw
+     GET    /emp/me/applications?offer=   (Bearer clé entreprise) candidatures reçues, avec le profil du candidat
+     PATCH  /emp/me/applications/:id      (Bearer clé entreprise) {status: received|interview|contract|visa|arrived|rejected}
+   Le profil d'un candidat n'est visible que par les entreprises auxquelles il a lui-même envoyé une candidature.
+   Les candidatures refusées ou retirées sont effacées RETAIN.closedApps jours après leur dernière mise à jour.
    Indemnité : contrôlée contre la rémunération minimale légale (§ 17 BBiG, MIN_PAY) pour les métiers en alternance ;
    une entreprise liée par une convention collective (Tarifvertrag) peut être en dessous si elle le déclare (tariff: true).
    Tâche planifiée : scheduled() efface chaque nuit les comptes refusés depuis plus de RETAIN.rejected jours. */
@@ -48,7 +58,10 @@ const CHAMBERS = ["ihk", "hwk", "medical", "none", "other"];
 const SUPPORT = ["housing", "language", "visa", "travel", "mentor"];
 const STATUSES = ["pending", "approved", "rejected", "suspended"];
 const FREEMAIL = ["gmail.com", "googlemail.com", "yahoo.com", "yahoo.de", "yahoo.fr", "hotmail.com", "hotmail.de", "hotmail.fr", "outlook.com", "outlook.de", "live.com", "live.de", "gmx.de", "gmx.net", "gmx.com", "web.de", "t-online.de", "icloud.com", "me.com", "aol.com", "protonmail.com", "proton.me", "mail.de", "freenet.de"];
-const RETAIN = { rejected: 30 };
+const RETAIN = { rejected: 30, closedApps: 180 };
+const APP_STATUSES = ["received", "interview", "contract", "visa", "arrived", "rejected", "withdrawn"];
+const CAND_GERMAN = ["none", "A1", "A2", "B1", "B2", "C1", "C2"];
+const MAX_ACTIVE_APPS = 20;
 const MAX_BODY = 12000;
 const LIMO = { desc: 1500, req: 800, city: 80 };
 const LIM = { sid: /^emp-[0-9a-f]{16}$/, name: 120, reg: 40, court: 80, street: 120, zip: /^\d{5}$/, city: 80, url: 200, sector: 80, first: 60, last: 60, role: 80, email: 254, note: 300, about: 600 };
@@ -165,7 +178,6 @@ function readOffer(b, c, partial, prev) {
   if (!Array.isArray(m.pay) || m.pay.length !== years) return { error: "pay" };
   for (let i = 1; i < m.pay.length; i++) if (m.pay[i] < m.pay[i - 1]) return { error: "pay_order" };
   if (!NO_MIN_PAY.includes(m.occupation) && !m.tariff) { const mp = minPay(m.start); if (m.pay.some((x, i) => x < mp[Math.min(i, 3)])) return { error: "pay_min", min: mp.slice(0, years) }; }
-  if (!m.applyUrl && !m.applyEmail) return { error: "apply" };
   return { data: o };
 }
 const offerMeta = (f) => ({ s: f.status, c: f.companyId, o: f.occupation, st: f.start });
@@ -180,6 +192,134 @@ async function scanOffers(env, filter) {
 const publicCompany = (c) => ({ name: c.name, city: c.city, website: c.website, chamber: c.chamber, sector: c.sector || "", about: c.about || "", support: c.support || [], verifiedAt: c.verifiedAt || null });
 const publicOffer = (f, c) => { const { notes, companyId, ...rest } = f; return { ...rest, company: publicCompany(c) }; };
 async function removeOffersOf(env, companyId) { for (const k of await scanOffers(env, (m) => m.c === companyId)) await env.KV.delete(k.name); }
+
+/* ---------- Compte candidat et candidatures ---------- */
+function readCandidate(b, partial) {
+  const o = {}, has = (k) => !partial || b[k] !== undefined;
+  if (has("firstName")) { o.firstName = str(b.firstName, LIM.first); if (!o.firstName) return { error: "firstName" }; }
+  if (has("lastName")) { o.lastName = str(b.lastName, LIM.last); if (!o.lastName) return { error: "lastName" }; }
+  if (has("email")) { o.email = str(b.email, LIM.email).toLowerCase(); if (!emailOk(o.email)) return { error: "email" }; }
+  if (has("country")) { o.country = String(b.country == null ? "" : b.country).trim().toUpperCase(); if (!/^[A-Z]{2}$/.test(o.country)) return { error: "country" }; }
+  if (has("nationality")) { o.nationality = String(b.nationality == null ? "" : b.nationality).trim().toUpperCase(); if (!/^[A-Z]{2}$/.test(o.nationality)) return { error: "nationality" }; }
+  if (has("german")) { if (!CAND_GERMAN.includes(b.german)) return { error: "german" }; o.german = b.german; }
+  if (has("occupations")) o.occupations = pick(b.occupations, OCCUPATIONS, OCCUPATIONS.length);
+  if (has("about")) o.about = str(b.about, 1000);
+  if (has("cvUrl")) { o.cvUrl = str(b.cvUrl, LIM.url); if (o.cvUrl && !(urlOk(o.cvUrl) && /^https:/.test(o.cvUrl))) return { error: "cvUrl" }; }
+  return { data: o };
+}
+const candKeyHash = (env, k) => sha256("ck|" + k + (env.SECRET || ""));
+async function loadCand(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null; const raw = await env.KV.get("u:" + id); try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+const saveCand = (env, u) => env.KV.put("u:" + u.id, JSON.stringify(u));
+async function candMe(req, env) { const k = bearer(req); if (!k) return null; const id = await env.KV.get("ck:" + (await candKeyHash(env, k))); return id ? loadCand(env, id) : null; }
+const candView = (u) => { const { kh, eh, ...rest } = u; return rest; };
+/* Profil transmis à une entreprise qui a reçu la candidature */
+const candForEmployer = (u) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "" } : null);
+const appMeta = (a) => ({ s: a.status, c: a.companyId, u: a.candidateId, f: a.offerId, t: a.updatedAt });
+const saveApp = (env, a) => env.KV.put("a:" + a.id, JSON.stringify(a), { metadata: appMeta(a) });
+async function loadApp(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null; const raw = await env.KV.get("a:" + id); try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+async function scanApps(env, filter) {
+  const out = []; let cursor; let n = 0;
+  do { const r = await env.KV.list({ prefix: "a:", cursor, limit: 1000 }); for (const k of r.keys) if (!filter || (k.metadata && filter(k.metadata))) out.push(k); cursor = r.list_complete ? null : r.cursor; n++; } while (cursor && n < 20);
+  return out;
+}
+function step(a, status, by) { a.status = status; a.updatedAt = now(); (a.history = a.history || []).push({ ts: now(), status, by }); a.history = a.history.slice(-30); }
+async function purgeApps(env) {
+  let deleted = 0; const lim = now() - RETAIN.closedApps * 86400000;
+  for (const k of await scanApps(env, (x) => (x.s === "rejected" || x.s === "withdrawn") && x.t < lim)) { await env.KV.delete(k.name); deleted++; }
+  return { deleted };
+}
+
+async function handleCandidates(req, env, path, m, ip, url) {
+  let r;
+  if (path === "/emp/candidates" && m === "POST") {
+    if (!(await limit(env, "creg:" + ip, 5, 3600))) return fail(req, env, 429, "rate");
+    r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+    const b = r.body; if (b.consent !== true) return fail(req, env, 400, "consent");
+    if (typeof b.sid !== "string" || !/^cand-[0-9a-f]{16}$/.test(b.sid)) return fail(req, env, 400, "sid");
+    const v = readCandidate({ occupations: [], about: "", cvUrl: "", ...b }, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+    const id = (await sha256("uid|" + b.sid + (env.SECRET || ""))).slice(0, 20), accessKey = (await sha256("ukey|" + b.sid + "|" + env.SECRET)).slice(0, 48);
+    if (await loadCand(env, id)) return json(req, env, { ok: true, id, accessKey });
+    const eh = await sha256("ue|" + v.data.email + (env.SECRET || "")), taken = await env.KV.get("ue:" + eh);
+    if (taken && taken !== id) return fail(req, env, 409, "email_taken");
+    const kh = await candKeyHash(env, accessKey);
+    await env.KV.put("ue:" + eh, id); await saveCand(env, { id, createdAt: now(), updatedAt: now(), kh, eh, ...v.data }); await env.KV.put("ck:" + kh, id);
+    return json(req, env, { ok: true, id, accessKey }, 201);
+  }
+  const ca = /^\/emp\/cand\/me(?:\/applications(?:\/([0-9a-f]{20})\/(withdraw))?)?$/.exec(path);
+  if (ca) {
+    if (!(await limit(env, "cme:" + ip, 120, 900))) return fail(req, env, 429, "rate");
+    const u = await candMe(req, env); if (!u) { await limit(env, "cmebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (path === "/emp/cand/me") {
+      if (m === "GET") return json(req, env, { ok: true, candidate: candView(u) });
+      if (m === "DELETE") {
+        for (const k of await scanApps(env, (x) => x.u === u.id)) await env.KV.delete(k.name);
+        await env.KV.delete("u:" + u.id); await env.KV.delete("ck:" + u.kh); await env.KV.delete("ue:" + u.eh);
+        return json(req, env, { ok: true, deleted: true });
+      }
+      if (m === "PATCH") {
+        r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+        const v = readCandidate(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+        if (v.data.email && v.data.email !== u.email) {
+          const eh = await sha256("ue|" + v.data.email + (env.SECRET || "")), taken = await env.KV.get("ue:" + eh);
+          if (taken && taken !== u.id) return fail(req, env, 409, "email_taken");
+          await env.KV.delete("ue:" + u.eh); await env.KV.put("ue:" + eh, u.id); u.eh = eh;
+        }
+        Object.assign(u, v.data); u.updatedAt = now(); await saveCand(env, u); return json(req, env, { ok: true, candidate: candView(u) });
+      }
+      return fail(req, env, 405, "method");
+    }
+    if (!ca[1] && m === "GET") {
+      const items = []; for (const k of await scanApps(env, (x) => x.u === u.id)) { const a = await loadApp(env, k.name.slice(2)); if (a) { const { candidateId, companyId, ...rest } = a; items.push(rest); } }
+      items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items });
+    }
+    if (!ca[1] && m === "POST") {
+      if (!(await limit(env, "apply:" + u.id, 30, 86400))) return fail(req, env, 429, "rate");
+      r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+      const f = await loadOffer(env, String(r.body.offerId || ""));
+      const c = f ? await load(env, f.companyId) : null;
+      if (!f || f.status !== "published" || f.start < monthNow() || !c || c.status !== "approved") return fail(req, env, 404, "offer_unavailable");
+      const message = str(r.body.message, 2000); if (message.length < 50) return fail(req, env, 400, "invalid", { field: "message" });
+      const mine = await scanApps(env, (x) => x.u === u.id);
+      if (mine.some((k) => k.metadata.f === f.id && k.metadata.s !== "withdrawn")) return fail(req, env, 409, "already_applied");
+      if (mine.filter((k) => !["rejected", "withdrawn", "arrived"].includes(k.metadata.s)).length >= MAX_ACTIVE_APPS) return fail(req, env, 409, "too_many");
+      const id = (await sha256("a|" + u.id + "|" + f.id + "|" + now())).slice(0, 20);
+      const a = { id, candidateId: u.id, companyId: c.id, offerId: f.id, createdAt: now(), message, history: [],
+        offer: { occupation: f.occupation, city: f.city, start: f.start, companyName: c.name, website: c.website } };
+      step(a, "received", "candidate"); await saveApp(env, a);
+      const { candidateId, companyId, ...out } = a; return json(req, env, { ok: true, application: out }, 201);
+    }
+    if (ca[2] === "withdraw" && m === "POST") {
+      const a = await loadApp(env, ca[1]); if (!a || a.candidateId !== u.id) return fail(req, env, 404, "not_found");
+      if (["withdrawn", "arrived", "rejected"].includes(a.status)) return fail(req, env, 409, "closed");
+      step(a, "withdrawn", "candidate"); await saveApp(env, a); return json(req, env, { ok: true, status: a.status });
+    }
+    return fail(req, env, 405, "method");
+  }
+  /* Candidatures reçues par l'entreprise */
+  const ea = /^\/emp\/me\/applications(?:\/([0-9a-f]{20}))?$/.exec(path);
+  if (ea) {
+    if (!(await limit(env, "me:" + ip, 120, 900))) return fail(req, env, 429, "rate");
+    const c = await me(req, env); if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (!ea[1] && m === "GET") {
+      const of = url.searchParams.get("offer") || "";
+      const items = [];
+      for (const k of await scanApps(env, (x) => x.c === c.id && x.s !== "withdrawn" && (!of || x.f === of))) {
+        const a = await loadApp(env, k.name.slice(2)); if (!a) continue;
+        const { candidateId, companyId, ...rest } = a; items.push({ ...rest, candidate: candForEmployer(await loadCand(env, a.candidateId)) });
+      }
+      items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items: items.filter((x) => x.candidate) });
+    }
+    if (ea[1] && m === "PATCH") {
+      const a = await loadApp(env, ea[1]); if (!a || a.companyId !== c.id || a.status === "withdrawn") return fail(req, env, 404, "not_found");
+      r = await readJson(req); const st = r.body && r.body.status;
+      if (!APP_STATUSES.includes(st) || st === "withdrawn") return fail(req, env, 400, "bad_status");
+      if (st !== a.status) { step(a, st, "company"); await saveApp(env, a); }
+      return json(req, env, { ok: true, status: a.status });
+    }
+    return fail(req, env, 405, "method");
+  }
+  return null;
+}
 
 async function handle(req, env) {
   const url = new URL(req.url), path = url.pathname.replace(/\/+$/, ""), m = req.method;
@@ -257,7 +397,7 @@ async function handle(req, env) {
     const c = await me(req, env);
     if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
     if (m === "GET") return json(req, env, { ok: true, company: ownView(c) });
-    if (m === "DELETE") { await removeOffersOf(env, c.id); await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
+    if (m === "DELETE") { await removeOffersOf(env, c.id); for (const k of await scanApps(env, (x) => x.c === c.id)) await env.KV.delete(k.name); await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
     if (m === "PATCH") {
       r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
       const v = readCompany(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
@@ -309,6 +449,9 @@ async function handle(req, env) {
     return fail(req, env, 405, "method");
   }
 
+  /* ----- Candidats et candidatures ----- */
+  const cr = await handleCandidates(req, env, path, m, ip, url); if (cr) return cr;
+
   /* ----- Offres publiques ----- */
   const po = /^\/emp\/offers(?:\/([0-9a-f]{20}))?$/.exec(path);
   if (po && m === "GET") {
@@ -329,6 +472,6 @@ export default {
   async fetch(req, env) {
     try { return await handle(req, env); } catch (e) { return new Response(JSON.stringify({ ok: false, error: "server" }), { status: 500, headers: { "Content-Type": "application/json", ...cors(req, env) } }); }
   },
-  async scheduled(event, env, ctx) { ctx.waitUntil(purge(env).then((r) => console.log("employers purge", JSON.stringify(r)))); }
+  async scheduled(event, env, ctx) { ctx.waitUntil(Promise.all([purge(env), purgeApps(env)]).then((r) => console.log("employers purge", JSON.stringify(r)))); }
 };
 export { OCCUPATIONS, DURATION, MIN_PAY, LEGAL, CHAMBERS, SUPPORT, checks, readCompany, minPay };

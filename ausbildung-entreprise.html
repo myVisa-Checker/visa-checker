@@ -42,7 +42,7 @@
   <ol class="esteps" aria-label="Comment ça marche">
     <li><b>1. Inscrivez l'entreprise</b><span>Quelques informations, 5 minutes.</span></li>
     <li><b>2. Nous vérifions</b><span>Que l'entreprise existe vraiment, pour protéger les candidats.</span></li>
-    <li><b>3. Publiez vos offres</b><span>Les candidats vous contactent directement, gratuitement.</span></li>
+    <li><b>3. Publiez vos offres</b><span>Recevez et suivez les candidatures, gratuitement.</span></li>
   </ol>
 
   <p class="eoff" id="eoff" hidden>Les inscriptions ouvrent bientôt. En attendant, écrivez-nous depuis la page <a href="./contact.html">Contact</a>.</p>
@@ -153,15 +153,21 @@
           <label class="ck"><input type="checkbox" name="tariff"> Notre entreprise applique une convention collective (Tarifvertrag) qui fixe l'indemnité.</label>
           <label>Description de la formation et de l'entreprise *<textarea name="description" maxlength="1500" rows="5" required></textarea><small>30 caractères minimum.</small></label>
           <label>Ce que vous attendez du candidat<textarea name="requirements" maxlength="800" rows="3"></textarea></label>
-          <label>Lien pour candidater<input name="applyUrl" type="url" maxlength="200" placeholder="https://www.exemple.de/karriere"></label>
-          <label>Ou e-mail pour candidater<input name="applyEmail" type="email" maxlength="254"></label>
-          <small class="muted">Au moins un des deux. Les candidats vous contactent directement, sans intermédiaire.</small>
+          <label>Lien pour candidater (facultatif)<input name="applyUrl" type="url" maxlength="200" placeholder="https://www.exemple.de/karriere"></label>
+          <label>E-mail pour candidater (facultatif)<input name="applyEmail" type="email" maxlength="254"></label>
+          <small class="muted">Les candidats peuvent toujours postuler avec leur compte CheckMyVisa : vous retrouvez leurs candidatures ci-dessous. Ajoutez un lien ou un e-mail si vous voulez aussi recevoir des candidatures directement.</small>
         </fieldset>
         <p class="eerr" id="errOffer" role="alert" hidden></p>
         <div class="ebtns"><button class="btn" type="submit" id="bOffer">Publier l'offre</button><button class="btn secondary" type="button" id="bOfferCancel">Annuler</button></div>
       </form>
     </div>
     <div id="oList"></div>
+  </section>
+
+  <section id="pApps" class="edash" hidden>
+    <h2>Candidatures reçues</h2>
+    <p class="muted">Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Pour lui répondre, écrivez-lui directement par e-mail.</p>
+    <div id="aList"></div>
   </section>
 
   <section class="engage einfo" aria-labelledby="engP">
@@ -174,6 +180,7 @@
       <li>En cas de refus ou de suspension, le motif vous est indiqué dans votre espace.</li>
       <li>Une inscription refusée est effacée automatiquement après 30 jours.</li>
       <li>Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace.</li>
+      <li>Les données des candidats ne servent qu'à examiner leur candidature. Ne les transmettez pas à des tiers (RGPD).</li>
     </ul>
   </section>
   <section class="engage" aria-labelledby="engE">

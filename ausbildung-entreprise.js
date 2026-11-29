@@ -21,7 +21,7 @@
   var ERR = {email_taken: "Un compte existe déjà avec cet e-mail.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez."};
 
   function store(get, val) { try { if (get) return localStorage.getItem(LS) || ""; if (val) localStorage.setItem(LS, val); else localStorage.removeItem(LS); } catch (e) { /* stockage indisponible */ } return ""; }
-  function show(id) { ["pNew", "pKey", "pKeyShow", "pDash", "pOffers"].forEach(function (x) { $(x).hidden = x !== id && !(x === "pOffers" && id === "pDash"); }); document.querySelector(".etabs").hidden = id === "pKeyShow" || id === "pDash"; }
+  function show(id) { ["pNew", "pKey", "pKeyShow", "pDash", "pOffers", "pApps"].forEach(function (x) { $(x).hidden = x !== id && !((x === "pOffers" || x === "pApps") && id === "pDash"); }); document.querySelector(".etabs").hidden = id === "pKeyShow" || id === "pDash"; }
   function tab(which) { $("tabNew").setAttribute("aria-selected", String(which === "new")); $("tabKey").setAttribute("aria-selected", String(which === "key")); show(which === "new" ? "pNew" : "pKey"); }
   function err(el, msg) { $(el).textContent = msg || ""; $(el).hidden = !msg; if (msg) $(el).scrollIntoView({block: "center", behavior: "smooth"}); }
   function api(method, path, body) {
@@ -135,7 +135,7 @@
     var ok = c.status === "approved"; $("oLocked").hidden = ok; $("oTools").hidden = !ok; $("fOffer").hidden = true; $("bNewOffer").hidden = false;
     var sel = $("oOcc"); sel.textContent = "";
     (c.occupations || []).forEach(function (id) { var o = occOf(id), op = document.createElement("option"); op.value = id; op.textContent = o.title_fr + (o.title_de ? " (" + o.title_de + ")" : ""); sel.appendChild(op); });
-    loadOffers();
+    loadOffers(); loadApps();
   }
   function loadOffers() {
     api("GET", "/me/offers").then(function (d) {
@@ -184,7 +184,6 @@
     if (!o.start) { err("errOffer", "Vérifiez " + OFIELD.start + "."); return; }
     if (o.pay.some(isNaN)) { err("errOffer", "Vérifiez " + OFIELD.pay + "."); return; }
     if (o.description.length < 30) { err("errOffer", "Vérifiez " + OFIELD.description + "."); return; }
-    if (!o.applyUrl && !o.applyEmail) { err("errOffer", "Vérifiez " + OFIELD.apply + "."); return; }
     $("bOffer").disabled = true;
     api(editOffer ? "PATCH" : "POST", editOffer ? "/me/offers/" + editOffer.id : "/me/offers", o).then(function (d) {
       $("bOffer").disabled = false;
@@ -192,6 +191,42 @@
       f.hidden = true; $("bNewOffer").hidden = false; loadOffers();
     });
   });
+  /* ---------- Candidatures reçues ---------- */
+  var ASTEPS = [["received", "📥 Reçue"], ["interview", "💬 Entretien"], ["contract", "📝 Contrat signé"], ["visa", "🛂 Démarches de visa"], ["arrived", "🎉 Arrivé en Allemagne"], ["rejected", "❌ Non retenue"]];
+  var GERMAN_L = {none: "aucune notion", A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2"};
+  function region(code) { try { return new Intl.DisplayNames(["fr"], {type: "region"}).of(code) || code; } catch (e) { return code; } }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function loadApps() {
+    var box = $("aList"); box.textContent = "";
+    api("GET", "/me/applications").then(function (d) {
+      box.textContent = ""; if (!d.ok) return;
+      if (!d.items.length) { box.appendChild(mk("p", "muted", "Aucune candidature pour le moment.")); return; }
+      d.items.forEach(function (x) {
+        var c = x.candidate, card = mk("article", "ocard acand");
+        card.appendChild(mk("h3", "", c.firstName + " " + c.lastName));
+        card.appendChild(mk("p", "muted", occOf(x.offer.occupation).title_fr + " · début " + x.offer.start + " · reçue le " + new Date(x.createdAt).toLocaleDateString("fr-FR")));
+        var dl = mk("dl", "fl");
+        row(dl, "Nationalité", region(c.nationality)); row(dl, "Pays de résidence", region(c.country)); row(dl, "Allemand", GERMAN_L[c.german] || c.german);
+        card.appendChild(dl);
+        var mail = mk("p"); var a = mk("a", "", "✉ " + c.email); a.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Ihre Bewerbung: " + (occOf(x.offer.occupation).title_de || "Ausbildung")); mail.appendChild(a);
+        if (c.cvUrl && /^https:\/\//.test(c.cvUrl)) { mail.appendChild(document.createTextNode(" · ")); var cv = mk("a", "", "Voir le CV"); cv.href = c.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer nofollow"; mail.appendChild(cv); }
+        card.appendChild(mail);
+        var det = mk("details"); det.appendChild(mk("summary", "", "Message du candidat")); det.appendChild(mk("p", "txt", x.message));
+        if (c.about) { det.appendChild(mk("h4", "", "Présentation")); det.appendChild(mk("p", "txt", c.about)); }
+        card.appendChild(det);
+        var lab = mk("label", "", "Étape de la candidature"), sel = mk("select");
+        ASTEPS.forEach(function (s) { var op = mk("option", "", s[1]); op.value = s[0]; sel.appendChild(op); });
+        sel.value = x.status; lab.appendChild(sel); card.appendChild(lab);
+        var ok = mk("p", "muted"); ok.setAttribute("aria-live", "polite"); card.appendChild(ok);
+        sel.addEventListener("change", function () {
+          sel.disabled = true; ok.textContent = "";
+          api("PATCH", "/me/applications/" + x.id, {status: sel.value}).then(function (r) { sel.disabled = false; if (r.ok) ok.textContent = "Étape enregistrée ✓ Le candidat la voit dans son espace."; else { sel.value = x.status; ok.textContent = msgOf(r); } if (r.ok) x.status = r.status; });
+        });
+        box.appendChild(card);
+      });
+    });
+  }
+
   $("bEdit").addEventListener("click", function () {
     if (!current) return; editing = true; var f = $("fNew");
     ["name", "legal", "register", "court", "chamber", "street", "zip", "city", "website", "sector", "about", "firstName", "lastName", "role", "email"].forEach(function (k) { f.elements[k].value = current[k] || ""; });

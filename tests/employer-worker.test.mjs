@@ -155,13 +155,14 @@ await t2("offre publiée visible publiquement avec la fiche de l'entreprise, san
   assert.equal((await call(env, "/emp/offers/" + it.id)).status, 200);
 });
 
-await t2("contrôles : métier de l'entreprise, date, années d'indemnité, ordre, minimum légal, moyen de candidater", async () => {
+await t2("contrôles : métier de l'entreprise, date, années d'indemnité, ordre, minimum légal, lien de candidature", async () => {
   const env = mkEnv(); const a = await approvedCompany(env, 102); const post = (x) => call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer(x) });
-  const cases = [[{ occupation: "koch" }, "occupation"], [{ start: "2020-01" }, "start"], [{ pay: [900, 1000] }, "pay"], [{ pay: [1000, 900, 1100] }, "pay_order"], [{ pay: [500, 900, 1100] }, "pay_min"], [{ applyUrl: "" }, "apply"], [{ applyUrl: "http://x.de" }, "applyUrl"], [{ german: "Z9" }, "german"], [{ places: 0 }, "places"], [{ description: "court" }, "description"]];
+  const cases = [[{ occupation: "koch" }, "occupation"], [{ start: "2020-01" }, "start"], [{ pay: [900, 1000] }, "pay"], [{ pay: [1000, 900, 1100] }, "pay_order"], [{ pay: [500, 900, 1100] }, "pay_min"], [{ applyUrl: "http://x.de" }, "applyUrl"], [{ german: "Z9" }, "german"], [{ places: 0 }, "places"], [{ description: "court" }, "description"]];
   for (const [x, fld] of cases) { const r = await post(x); assert.equal(r.status, 400, fld); assert.equal(r.data.field, fld, fld + " : " + JSON.stringify(r.data)); }
   const low = await post({ pay: [500, 900, 1100] }); assert.ok(Array.isArray(low.data.min) && low.data.min.length === 3, "minimum renvoyé");
   assert.equal((await post({ pay: [500, 900, 1100], tariff: true })).status, 201, "convention collective déclarée");
   assert.equal((await post({ applyUrl: "", applyEmail: "ausbildung@baeckerei-mueller.de" })).status, 201, "candidature par e-mail");
+  assert.equal((await post({ applyUrl: "" })).status, 201, "candidature uniquement via CheckMyVisa");
 });
 
 await t2("soins infirmiers : pas de barème BBiG, mais 3 années d'indemnité", async () => {
@@ -210,3 +211,84 @@ await t2("équipe : liste et masquage motivé d'une offre, motif visible par l'e
 });
 
 console.log(`${m2} tests des offres de formation réussis`);
+
+/* ---------- Étape 3 : compte candidat et candidatures ---------- */
+let m3 = 0; const t3 = async (name, fn) => { await fn(); m3++; console.log("  ok   " + name); };
+console.log("Candidats et candidatures");
+const cand = (n, x = {}) => ({ sid: "cand-" + String(n).padStart(16, "0"), consent: true, firstName: "Amina", lastName: "Ben Ali", email: `amina${n}@example.org`, country: "TN", nationality: "TN", german: "B1", occupations: ["baecker"], about: "Motivée.", ...x });
+async function regCand(env, n, x) { const r = await call(env, "/emp/candidates", { method: "POST", body: cand(n, x), ip: "9.9.9." + (n % 200) }); assert.equal(r.status === 201 || r.status === 200, true, JSON.stringify(r.data)); return r.data; }
+const MSG = "Bonjour, je souhaite faire ma formation de boulanger chez vous, j'ai déjà un an d'expérience.";
+async function setup(env, n) {
+  const a = await approvedCompany(env, n);
+  const off = (await call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer() })).data.offer;
+  const u = await regCand(env, n); return { a, off, u };
+}
+
+await t3("inscription candidat : consentement, champs, idempotente, e-mail unique, clé non stockée", async () => {
+  const env = mkEnv();
+  assert.equal((await call(env, "/emp/candidates", { method: "POST", body: cand(1, { consent: false }) })).data.error, "consent");
+  for (const [x, fld] of [[{ email: "x" }, "email"], [{ nationality: "Tunisie" }, "nationality"], [{ german: "D" }, "german"], [{ cvUrl: "http://cv.example.org" }, "cvUrl"], [{ firstName: "" }, "firstName"]])
+    assert.equal((await call(env, "/emp/candidates", { method: "POST", body: cand(1, x) })).data.field, fld);
+  const u = await regCand(env, 1); assert.match(u.accessKey, /^[0-9a-f]{48}$/);
+  assert.equal((await regCand(env, 1)).id, u.id, "idempotente");
+  assert.equal((await call(env, "/emp/candidates", { method: "POST", body: cand(2, { email: "amina1@example.org" }) })).status, 409);
+  assert.ok(![...env.KV.m.values()].some((v) => String(v.value ?? v).includes(u.accessKey)), "clé en clair stockée");
+  const me = await call(env, "/emp/cand/me", { headers: auth(u.accessKey) }); assert.equal(me.data.candidate.firstName, "Amina"); assert.ok(!("kh" in me.data.candidate));
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth("0".repeat(48)) })).status, 401);
+  const p = await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { german: "B2", about: "Nouveau" } }); assert.equal(p.data.candidate.german, "B2");
+});
+
+await t3("candidature : offre publique seulement, message requis, une seule par offre", async () => {
+  const env = mkEnv(); const { a, off, u } = await setup(env, 200);
+  const post = (b) => call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: b });
+  assert.equal((await post({ offerId: off.id, message: "court" })).data.field, "message");
+  assert.equal((await post({ offerId: "f".repeat(20), message: MSG })).status, 404);
+  const r = await post({ offerId: off.id, message: MSG }); assert.equal(r.status, 201, JSON.stringify(r.data));
+  assert.equal(r.data.application.status, "received"); assert.equal(r.data.application.offer.companyName, "Bäckerei Müller GmbH"); assert.ok(!("companyId" in r.data.application));
+  assert.equal((await post({ offerId: off.id, message: MSG })).data.error, "already_applied");
+  await call(env, "/emp/me/offers/" + off.id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "closed" } });
+  const u2 = await regCand(env, 201); assert.equal((await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u2.accessKey), body: { offerId: off.id, message: MSG } })).status, 404, "offre fermée");
+  assert.equal((await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items.length, 1, "l'ancienne candidature reste");
+});
+
+await t3("entreprise : voit le profil du candidat, change l'étape ; le candidat suit l'historique", async () => {
+  const env = mkEnv(); const { a, off, u } = await setup(env, 210); const b = await approvedCompany(env, 211);
+  const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+  const l = await call(env, "/emp/me/applications", { headers: auth(a.accessKey) }); const it = l.data.items[0];
+  assert.equal(it.candidate.email, "amina210@example.org"); assert.equal(it.message, MSG); assert.ok(!("candidateId" in it));
+  assert.equal((await call(env, "/emp/me/applications", { headers: auth(b.accessKey) })).data.items.length, 0, "autre entreprise");
+  assert.equal((await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(b.accessKey), body: { status: "interview" } })).status, 404);
+  assert.equal((await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "withdrawn" } })).status, 400);
+  for (const st of ["interview", "contract", "visa"]) assert.equal((await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: st } })).data.status, st);
+  const mine = (await call(env, "/emp/cand/me/applications", { headers: auth(u.accessKey) })).data.items[0];
+  assert.equal(mine.status, "visa"); assert.deepEqual(mine.history.map((h) => h.status), ["received", "interview", "contract", "visa"]);
+});
+
+await t3("retrait par le candidat : l'entreprise ne la voit plus et ne peut plus la modifier", async () => {
+  const env = mkEnv(); const { a, off, u } = await setup(env, 220);
+  const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+  assert.equal((await call(env, `/emp/cand/me/applications/${id}/withdraw`, { method: "POST", headers: auth(u.accessKey) })).data.status, "withdrawn");
+  assert.equal((await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items.length, 0);
+  assert.equal((await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "interview" } })).status, 404);
+  assert.equal((await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).status, 201, "peut recandidater après retrait");
+});
+
+await t3("suppression du compte candidat ou entreprise : candidatures effacées ; purge des candidatures closes", async () => {
+  const env = mkEnv(); const { a, off, u } = await setup(env, 230);
+  await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } });
+  await call(env, "/emp/cand/me", { method: "DELETE", headers: auth(u.accessKey) });
+  assert.equal([...env.KV.m.keys()].filter((k) => /^(a|u|ck|ue):/.test(k)).length, 0, "données candidat restantes");
+  const u2 = await regCand(env, 231);
+  const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u2.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+  await call(env, "/emp/me", { method: "DELETE", headers: auth(a.accessKey) });
+  assert.equal([...env.KV.m.keys()].filter((k) => k.startsWith("a:")).length, 0, "candidature d'une entreprise supprimée");
+  const { a: c3, off: o3, u: u3 } = await setup(env, 232);
+  const id3 = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u3.accessKey), body: { offerId: o3.id, message: MSG } })).data.application.id;
+  await call(env, "/emp/me/applications/" + id3, { method: "PATCH", headers: auth(c3.accessKey), body: { status: "rejected" } });
+  const real = Date.now; Date.now = () => real() + 181 * 86400000;
+  try { let p; await worker.scheduled({}, env, { waitUntil: (x) => { p = x; } }); await p; } finally { Date.now = real; }
+  assert.equal([...env.KV.m.keys()].filter((k) => k.startsWith("a:")).length, 0, "purge");
+  void id;
+});
+
+console.log(`${m3} tests des candidatures réussis`);

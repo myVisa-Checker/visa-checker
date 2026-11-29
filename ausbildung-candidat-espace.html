@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://visa-employers.rabehfly.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon espace candidat Ausbildung | CheckMyVisa</title>
+<meta name="description" content="Créez gratuitement votre compte candidat, postulez aux offres d'Ausbildung d'entreprises vérifiées et suivez vos candidatures jusqu'à votre arrivée en Allemagne.">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://checkmyvisa.org/ausbildung-candidat-espace.html">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./nav.css">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./brand.css">
+<link rel="stylesheet" href="./ausbildung-allemagne.css">
+<link rel="stylesheet" href="./ausbildung-pays.css">
+<link rel="stylesheet" href="./ausbildung-entreprise.css">
+<link rel="stylesheet" href="./harmonie.css">
+<script src="./site-i18n.js"></script>
+<script src="./i18n/common.js"></script>
+</head>
+<body>
+
+
+
+<nav class="sitenav" aria-label="Navigation principale">
+  <a class="sn-logo" href="./?accueil=1"><b>Check</b>MyVisa</a>
+  <ul>
+    <li><a href="./?accueil=1">Accueil</a></li>
+    <li><a href="./guide-visa.html">Guide</a></li>
+    <li><a href="./a-propos.html">À propos</a></li>
+    <li><a href="./faq.html">FAQ</a></li>
+    <li><a href="./contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="emp" class="hub emp cand" data-no-i18n data-no-switcher>
+  <p class="back"><a href="./ausbildung-offres.html">← Retour</a></p>
+  <h1 class="ctitle">Mon espace candidat</h1>
+  <p class="csub">Gratuit, sans mot de passe. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.</p>
+
+  <p class="eoff" id="eoff" hidden>Les comptes candidats ouvrent bientôt. En attendant, consultez les <a href="./ausbildung/">fiches métiers</a> et préparez votre dossier.</p>
+
+  <section class="edash" id="pTarget" hidden aria-live="polite">
+    <h2>Votre candidature</h2>
+    <p id="tOffer"></p>
+    <p class="muted" id="tHint">Créez votre compte ou connectez-vous avec votre clé pour envoyer votre candidature.</p>
+  </section>
+
+  <div class="etabs" role="tablist">
+    <button type="button" role="tab" id="tabNew" aria-selected="true" aria-controls="pNew">Créer mon compte</button>
+    <button type="button" role="tab" id="tabKey" aria-selected="false" aria-controls="pKey">J'ai déjà une clé d'accès</button>
+  </div>
+
+  <section id="pNew" role="tabpanel" aria-labelledby="tabNew">
+    <form id="fNew" class="eform" novalidate>
+      <fieldset><legend>Vous</legend>
+        <div class="row2">
+          <label>Prénom *<input name="firstName" required maxlength="60" autocomplete="given-name"></label>
+          <label>Nom *<input name="lastName" required maxlength="60" autocomplete="family-name"></label>
+        </div>
+        <label>E-mail *<input name="email" type="email" required maxlength="254" autocomplete="email"><small>Les entreprises auxquelles vous postulez vous répondent à cette adresse.</small></label>
+        <div class="row2">
+          <label>Nationalité *<select name="nationality" required><option value="">Choisir…</option></select></label>
+          <label>Pays où vous vivez *<select name="country" required><option value="">Choisir…</option></select></label>
+        </div>
+        <label>Niveau d'allemand *<select name="german" required><option value="">Choisir…</option><option value="none">Aucune notion</option><option value="A1">A1 (débutant)</option><option value="A2">A2</option><option value="B1">B1 (souvent demandé)</option><option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option></select></label>
+      </fieldset>
+      <fieldset><legend>Métiers qui vous intéressent</legend>
+        <div class="checks" id="occList"><p class="muted">Chargement des métiers…</p></div>
+      </fieldset>
+      <fieldset><legend>Votre présentation</legend>
+        <label>Parlez de vous en quelques lignes<textarea name="about" maxlength="1000" rows="4" placeholder="Études, expérience, motivation…"></textarea></label>
+        <label>Lien vers votre CV (facultatif)<input name="cvUrl" type="url" maxlength="200" placeholder="https://…"><small>Par exemple un lien de partage Google Drive ou Dropbox. Il doit commencer par https://.</small></label>
+      </fieldset>
+      <label class="ck consent"><input type="checkbox" name="consent" required> J'accepte les <a href="./conditions.html">conditions d'utilisation</a> et la <a href="./confidentialite.html">politique de confidentialité</a>. Je comprends que mon profil est transmis uniquement aux entreprises auxquelles je postule. *</label>
+      <p class="eerr" id="errNew" role="alert" hidden></p>
+      <button class="btn" type="submit" id="bNew">Créer mon compte</button>
+    </form>
+  </section>
+
+  <section id="pKey" role="tabpanel" aria-labelledby="tabKey" hidden>
+    <form id="fKey" class="eform" novalidate>
+      <label>Votre clé d'accès<input name="key" required autocomplete="off" spellcheck="false" maxlength="60" placeholder="48 caractères"></label>
+      <label class="ck"><input type="checkbox" name="remember" checked> Rester connecté sur cet appareil</label>
+      <p class="eerr" id="errKey" role="alert" hidden></p>
+      <button class="btn" type="submit">Ouvrir mon espace</button>
+    </form>
+  </section>
+
+  <section id="pKeyShow" class="ekey" hidden aria-live="polite">
+    <h2>Votre clé d'accès</h2>
+    <p>Elle remplace le mot de passe. <b>Elle n'est affichée qu'une seule fois</b> : copiez-la et gardez-la en lieu sûr.</p>
+    <code id="keyVal"></code>
+    <div class="ebtns"><button type="button" class="btn secondary" id="bCopy">Copier la clé</button><button type="button" class="btn" id="bGo">J'ai gardé ma clé, continuer</button></div>
+  </section>
+
+  <section id="pApply" class="edash" hidden>
+    <h2>Envoyer ma candidature</h2>
+    <p id="apOffer"></p>
+    <form id="fApply" class="eform" novalidate>
+      <label>Votre message à l'entreprise *<textarea name="message" maxlength="2000" rows="6" required placeholder="Présentez-vous et dites pourquoi ce métier et cette entreprise vous intéressent."></textarea><small>50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.</small></label>
+      <p class="muted">L'entreprise recevra ce message avec votre profil : nom, e-mail, nationalité, pays, niveau d'allemand, présentation et CV.</p>
+      <p class="eerr" id="errApply" role="alert" hidden></p>
+      <div class="ebtns"><button class="btn" type="submit" id="bApply">Envoyer ma candidature</button><button class="btn secondary" type="button" id="bApplyCancel">Annuler</button></div>
+    </form>
+  </section>
+
+  <section id="pDash" class="edash" hidden>
+    <h2 id="dName"></h2>
+    <dl class="fl" id="dInfo"></dl>
+    <div class="vcase" id="dVisa"></div>
+    <div class="ebtns">
+      <a class="btn" href="./ausbildung-offres.html" id="bBrowse">Voir les offres</a>
+      <button type="button" class="btn secondary" id="bEdit">Modifier mon profil</button>
+      <button type="button" class="btn secondary" id="bOut">Se déconnecter</button>
+      <button type="button" class="btn danger" id="bDel">Supprimer mon compte</button>
+    </div>
+  </section>
+
+  <section id="pApps" class="edash" hidden>
+    <h2>Mes candidatures</h2>
+    <div id="aList"></div>
+  </section>
+
+  <section class="engage einfo" aria-labelledby="engC">
+    <h2 id="engC">Bon à savoir</h2>
+    <ul>
+      <li>Tout est gratuit : créer un compte, postuler, suivre vos candidatures. Personne ne doit vous demander d'argent.</li>
+      <li>Votre profil n'est jamais public. Seules les entreprises auxquelles vous postulez le voient.</li>
+      <li>Votre clé d'accès remplace le mot de passe. Elle n'est affichée qu'une seule fois : gardez-la.</li>
+      <li>L'entreprise vous répond par e-mail et indique l'étape de votre candidature dans votre espace.</li>
+      <li>Une candidature retirée ou non retenue est effacée automatiquement après 180 jours.</li>
+      <li>Vous pouvez supprimer votre compte et toutes vos candidatures à tout moment.</li>
+      <li>CheckMyVisa ne promet ni contrat ni visa : la décision appartient à l'entreprise et à l'ambassade.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site">
+  <div class="inner">
+    <div class="fl">
+      <a href="./?accueil=1">Accueil</a>
+      <a href="./guide-visa.html">Guide</a>
+      <a href="./a-propos.html">À propos</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./confidentialite.html">Confidentialité</a>
+      <a href="./conditions.html">Conditions d'utilisation</a>
+      <a href="./mentions-legales.html">Mentions légales</a>
+      <a href="./cookies.html">Cookies</a>
+    </div>
+    <p>Avertissement : CheckMyVisa est une plateforme privée et indépendante d'aide à la préparation administrative. Nous ne sommes affiliés à aucun gouvernement, ambassade, consulat, ni à aucun prestataire externe officiel (TLScontact, VFS Global, BLS International, etc.).</p>
+    <p>© 2026 CheckMyVisa.</p>
+  </div>
+</footer>
+<script src="./ausbildung-entreprise-config.js"></script>
+<script src="./ausbildung-candidat-espace.js"></script>
+</body>
+</html>

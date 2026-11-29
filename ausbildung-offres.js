@@ -1,4 +1,4 @@
-/* Offres de formation publiques (entreprises vérifiées). Lit le Worker « visa-employers » seulement si EMP_CONFIG.apiEnabled. Aucune donnée personnelle. */
+/* Offres de formation publiques (entreprises vérifiées). Bouton « Candidater avec CheckMyVisa » vers l'espace candidat. Lit le Worker « visa-employers » seulement si EMP_CONFIG.apiEnabled. Aucune donnée personnelle. */
 (function () {
   "use strict";
   var CFG = window.EMP_CONFIG || {}, API = CFG.api || "", ON = !!CFG.apiEnabled;
@@ -27,8 +27,9 @@
     var w = safeUrl(x.company.website); if (w) { var a = el("a", "", "Site de l'entreprise"); a.href = w; a.target = "_blank"; a.rel = "noopener noreferrer nofollow"; var pw = el("p"); pw.appendChild(a); d.appendChild(pw); }
     c.appendChild(d);
     var bar = el("div", "ebtns"), u = safeUrl(x.applyUrl);
-    if (u) { var b1 = el("a", "btn", "Candidater sur le site de l'entreprise"); b1.href = u; b1.target = "_blank"; b1.rel = "noopener noreferrer nofollow"; b1.style.cssText = "display:inline-flex;align-items:center;text-decoration:none"; bar.appendChild(b1); }
-    if (x.applyEmail) { var b2 = el("a", u ? "btn secondary" : "btn", "Candidater par e-mail"); b2.href = "mailto:" + encodeURIComponent(x.applyEmail).replace(/%40/g, "@") + "?subject=" + encodeURIComponent("Candidature Ausbildung : " + (o.title_de || o.title_fr)); b2.style.cssText = "display:inline-flex;align-items:center;text-decoration:none"; bar.appendChild(b2); }
+    var b0 = el("a", "btn", "Candidater avec CheckMyVisa"); b0.href = "./ausbildung-candidat-espace.html?offre=" + encodeURIComponent(x.id); b0.style.cssText = "display:inline-flex;align-items:center;text-decoration:none"; bar.appendChild(b0);
+    if (u) { var b1 = el("a", "btn secondary", "Candidater sur le site de l'entreprise"); b1.href = u; b1.target = "_blank"; b1.rel = "noopener noreferrer nofollow"; b1.style.cssText = "display:inline-flex;align-items:center;text-decoration:none"; bar.appendChild(b1); }
+    if (x.applyEmail) { var b2 = el("a", "btn secondary", "Candidater par e-mail"); b2.href = "mailto:" + encodeURIComponent(x.applyEmail).replace(/%40/g, "@") + "?subject=" + encodeURIComponent("Candidature Ausbildung : " + (o.title_de || o.title_fr)); b2.style.cssText = "display:inline-flex;align-items:center;text-decoration:none"; bar.appendChild(b2); }
     c.appendChild(bar);
     return c;
   }

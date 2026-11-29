@@ -71,3 +71,22 @@
 .emp .pcard details{margin:8px 0}
 .emp .pcard summary{cursor:pointer;font-weight:600;color:#1d4ed8;min-height:44px;display:flex;align-items:center}
 .emp .pcard p.txt{white-space:pre-line;margin:6px 0}
+/* Candidatures (étape 3) */
+.emp .ocard details{margin:8px 0}
+.emp .ocard summary{cursor:pointer;font-weight:600;color:#1d4ed8;min-height:44px;display:flex;align-items:center}
+.emp .ocard p.txt{white-space:pre-line;margin:6px 0;overflow-wrap:anywhere}
+.emp .ocard h4{margin:10px 0 4px;font-size:15px}
+.emp .acand label{margin-top:8px}
+.emp .okmsg{background:#ecfdf3;border:1px solid #a7e3bf;color:#0f5132;border-radius:10px;padding:10px 12px}
+.emp .vcase{background:#eef4ff;border:1px solid #c7d4ea;border-radius:12px;padding:12px 14px;margin:12px 0}
+.emp .vcase h3{margin:0 0 6px;font-size:16px;color:#0b1f4b}
+.emp .vcase p{margin:6px 0}
+.emp a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.emp .tl{list-style:none;padding:0;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:s}
+.emp .tl li{counter-increment:s;font-size:13px;padding:5px 10px;border-radius:999px;background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0}
+.emp .tl li::before{content:counter(s) ". "}
+.emp .tl li.done{background:#ecfdf3;color:#0f5132;border-color:#a7e3bf}
+.emp .tl li.done::before{content:"✓ "}
+.emp .tl li.now{background:#1d4ed8;color:#fff;border-color:#1d4ed8;font-weight:700}
+.emp .ost.rejected,.emp .ost.withdrawn{color:#64748b}
+.emp .ctarget{font-weight:600}
