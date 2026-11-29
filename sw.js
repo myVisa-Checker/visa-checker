@@ -1,6 +1,6 @@
 /* CheckMyVisa – cache limité au shell et aux assets statiques.
    Aucune API, donnée utilisateur ou requête POST n'est mise en cache. */
-const VERSION = "2026.11.29.1701"; /*@version*/
+const VERSION = "2026.11.29.1714"; /*@version*/
 const SHELL = "vc-shell-" + VERSION;
 const PRECACHE = [
   "./",
@@ -30,7 +30,7 @@ const PRECACHE = [
   "images/aicha-avatar.webp",
   "images/joury-avatar.webp",
   "images/saden-avatar.webp",
-  "images/ausbildung-wide-600.webp",
+  "images/ausbildung-v2-600.webp",
   "images/aus-hero.webp",
   "images/aus-pays-de.webp",
   "images/aus-pays-ch.webp",
@@ -181,7 +181,7 @@ const LAZY = [
   "images/hostgo-card-1200.webp",
   "images/hero-vols.jpg",
   "images/hero-hotels.jpg",
-  "images/ausbildung-wide-1200.webp",
+  "images/ausbildung-v2-1200.webp",
   "images/first90-card-1200.webp",
   "images/safelanding-card-1200.webp",
   "images/hostgo/hero.webp",
