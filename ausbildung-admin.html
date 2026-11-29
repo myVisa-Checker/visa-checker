@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://visa-employers.rabehfly.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vérification des entreprises | CheckMyVisa</title>
+<meta name="description" content="Administration de l'espace entreprise.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://checkmyvisa.org/ausbildung-admin.html">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./nav.css">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./brand.css">
+<link rel="stylesheet" href="./ausbildung-allemagne.css">
+<link rel="stylesheet" href="./ausbildung-pays.css">
+<link rel="stylesheet" href="./ausbildung-entreprise.css">
+<link rel="stylesheet" href="./harmonie.css">
+<script src="./site-i18n.js"></script>
+<script src="./i18n/common.js"></script>
+</head>
+<body>
+<main id="emp" class="hub emp" data-no-i18n data-no-switcher >
+  <p class="back"><a href="./ausbildung-entreprise.html">← Retour</a></p>
+  <h1 class="ctitle">Vérification des entreprises</h1>
+  <form id="fAdm" class="eform"><label>Clé d'administration<input name="k" type="password" required autocomplete="off"></label>
+  <label>Statut<select name="s"><option value="pending">En attente</option><option value="approved">Vérifiées</option><option value="rejected">Refusées</option><option value="suspended">Suspendues</option></select></label>
+  <button class="btn" type="submit">Afficher</button></form>
+  <p class="eerr" id="aErr" role="alert" hidden></p>
+  <p class="muted" id="aCounts"></p>
+  <div id="aList"></div>
+</main>
+<script src="./ausbildung-entreprise-config.js"></script>
+<script src="./ausbildung-admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* Espace entreprise Ausbildung (complète ausbildung-pays.css) */
+.emp{max-width:760px;margin:0 auto;padding:0 16px 32px;box-sizing:border-box}
+.emp .esteps{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px}
+@media (min-width:640px){.emp .esteps{grid-template-columns:repeat(3,1fr)}}
+.emp .esteps li{background:#fff;border:1px solid #dbe4f3;border-radius:14px;padding:12px 14px}
+.emp .esteps b{display:block;color:#0b1f4b;margin-bottom:4px}
+.emp .esteps span{font-size:14px;color:#475569}
+.emp .eoff{background:#fff7e6;border:1px solid #f5d38a;border-radius:12px;padding:12px 14px;color:#5b3d00}
+.emp .etabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
+.emp .etabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #c7d4ea;background:#fff;font:inherit;font-weight:600;color:#1e3a8a;cursor:pointer}
+.emp .etabs button[aria-selected="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.emp .eform{display:grid;gap:12px}
+.emp fieldset{border:1px solid #dbe4f3;border-radius:16px;padding:14px 16px;margin:0;background:#fff;display:grid;gap:12px;min-width:0}
+.emp legend{font-weight:700;color:#0b1f4b;padding:0 6px}
+.emp label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#1f2a44}
+.emp input:not([type=checkbox]),.emp select,.emp textarea{font:inherit;font-weight:400;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid #c7d4ea;border-radius:10px;background:#fff;color:#0f172a;box-sizing:border-box;width:100%}
+.emp textarea{min-height:88px;resize:vertical}
+.emp input:focus,.emp select:focus,.emp textarea:focus{outline:3px solid #bfd3ff;border-color:#1d4ed8}
+.emp small{font-weight:400;color:#64748b;font-size:13px}
+.emp .row2{display:grid;gap:12px}
+@media (min-width:600px){.emp .row2{grid-template-columns:1fr 1fr}}
+.emp .checks{display:grid;gap:4px}
+@media (min-width:600px){.emp .checks{grid-template-columns:1fr 1fr}}
+.emp label.ck{display:flex;align-items:flex-start;gap:10px;font-weight:400;min-height:44px;padding:8px 0;line-height:1.4}
+.emp label.ck input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:#1d4ed8}
+.emp .consent{background:#f8fafc;border-radius:12px;padding:10px 12px}
+.emp .eerr{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;margin:0}
+.emp .btn{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:#1d4ed8;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.emp .btn.secondary{background:#fff;color:#1d4ed8;border:1px solid #1d4ed8}
+.emp .btn.danger{background:#fff;color:#b91c1c;border:1px solid #b91c1c}
+.emp .btn:disabled{opacity:.6;cursor:wait}
+.emp .ebtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.emp .ekey,.emp .edash{background:#fff;border:1px solid #dbe4f3;border-radius:16px;padding:16px 18px;margin:16px 0}
+.emp .ekey code{display:block;word-break:break-all;font-size:17px;padding:14px;background:#f1f5f9;border:1px dashed #94a3b8;border-radius:10px;user-select:all}
+.emp .estatus{font-weight:600;padding:10px 12px;border-radius:10px;background:#fff7e6;color:#5b3d00}
+.emp .estatus.approved{background:#ecfdf3;color:#0f5132}
+.emp .estatus.rejected,.emp .estatus.suspended{background:#fef2f2;color:#991b1b}
+.emp .edec{color:#991b1b}
+.emp dl.fl{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:6px 12px;margin:12px 0}
+.emp dl.fl dt{color:#64748b;font-size:14px}
+.emp dl.fl dd{margin:0;overflow-wrap:anywhere}
+.emp .muted{color:#64748b;font-size:14px}
+.emp .acard{background:#fff;border:1px solid #dbe4f3;border-radius:16px;padding:14px 16px;margin:12px 0}
+.emp .acard h2{margin:0 0 8px;font-size:18px}
+.emp .aflags2{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:4px;font-size:14px}
+.emp .okf{color:#15803d}.emp .warnf{color:#b45309}
+.emp .engage{max-width:none}
+.emp [hidden]{display:none!important}
+.emp .eform,.emp fieldset{grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.emp .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.emp select{max-width:100%;text-overflow:ellipsis}

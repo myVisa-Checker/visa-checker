@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://visa-employers.rabehfly.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espace entreprise Ausbildung | CheckMyVisa</title>
+<meta name="description" content="Entreprises allemandes : inscrivez-vous gratuitement pour former un apprenti venu de l'étranger. Entreprise vérifiée, candidats sans frais.">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="canonical" href="https://checkmyvisa.org/ausbildung-entreprise.html">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./nav.css">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./brand.css">
+<link rel="stylesheet" href="./ausbildung-allemagne.css">
+<link rel="stylesheet" href="./ausbildung-pays.css">
+<link rel="stylesheet" href="./ausbildung-entreprise.css">
+<link rel="stylesheet" href="./harmonie.css">
+<script src="./site-i18n.js"></script>
+<script src="./i18n/common.js"></script>
+</head>
+<body>
+
+
+<nav class="sitenav" aria-label="Navigation principale">
+  <a class="sn-logo" href="./?accueil=1"><b>Check</b>MyVisa</a>
+  <ul>
+    <li><a href="./?accueil=1">Accueil</a></li>
+    <li><a href="./guide-visa.html">Guide</a></li>
+    <li><a href="./a-propos.html">À propos</a></li>
+    <li><a href="./faq.html">FAQ</a></li>
+    <li><a href="./contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="emp" class="hub emp" data-no-i18n data-no-switcher>
+  <p class="back"><a href="./ausbildung-allemagne.html">← Retour</a></p>
+  <h1 class="ctitle">Espace entreprise</h1>
+  <p class="csub">Formez un apprenti venu de l'étranger. Inscription gratuite, sans mot de passe.</p>
+
+  <ol class="esteps" aria-label="Comment ça marche">
+    <li><b>1. Inscrivez l'entreprise</b><span>Quelques informations, 5 minutes.</span></li>
+    <li><b>2. Nous vérifions</b><span>Que l'entreprise existe vraiment, pour protéger les candidats.</span></li>
+    <li><b>3. Publiez vos offres</b><span>Bientôt : offres de formation et suivi des candidatures.</span></li>
+  </ol>
+
+  <p class="eoff" id="eoff" hidden>Les inscriptions ouvrent bientôt. En attendant, écrivez-nous depuis la page <a href="./contact.html">Contact</a>.</p>
+
+  <div class="etabs" role="tablist">
+    <button type="button" role="tab" id="tabNew" aria-selected="true" aria-controls="pNew">Inscrire mon entreprise</button>
+    <button type="button" role="tab" id="tabKey" aria-selected="false" aria-controls="pKey">J'ai déjà une clé d'accès</button>
+  </div>
+
+  <section id="pNew" role="tabpanel" aria-labelledby="tabNew">
+    <form id="fNew" class="eform" novalidate>
+      <fieldset><legend>L'entreprise</legend>
+        <label>Nom de l'entreprise *<input name="name" required maxlength="120" autocomplete="organization"></label>
+        <div class="row2">
+          <label>Forme juridique *<select name="legal" required>
+            <option value="">Choisir…</option><option value="gmbh">GmbH</option><option value="ug">UG (haftungsbeschränkt)</option><option value="ag">AG</option><option value="ek">e.K. (entrepreneur inscrit)</option><option value="gbr">GbR</option><option value="kg">KG</option><option value="ohg">OHG</option><option value="gmbh_co_kg">GmbH &amp; Co. KG</option><option value="eg">eG (coopérative)</option><option value="public">Organisme public</option><option value="other">Autre</option>
+          </select></label>
+          <label>Chambre compétente *<select name="chamber" required>
+            <option value="">Choisir…</option><option value="ihk">IHK (commerce et industrie)</option><option value="hwk">HWK (chambre des métiers)</option><option value="medical">Chambre des médecins ou des dentistes</option><option value="none">Aucune (ex. soins infirmiers)</option><option value="other">Autre</option>
+          </select></label>
+        </div>
+        <div class="row2">
+          <label>Numéro au registre du commerce<input name="register" maxlength="40" placeholder="HRB 12345"><small>Facultatif pour les artisans non inscrits.</small></label>
+          <label>Tribunal du registre<input name="court" maxlength="80" placeholder="Amtsgericht München"></label>
+        </div>
+        <label>Rue et numéro *<input name="street" required maxlength="120" autocomplete="street-address"></label>
+        <div class="row2">
+          <label>Code postal *<input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
+          <label>Ville *<input name="city" required maxlength="80" autocomplete="address-level2"></label>
+        </div>
+        <label>Site internet *<input name="website" type="url" required maxlength="200" placeholder="https://www.exemple.de" autocomplete="url"></label>
+        <label>Secteur d'activité<input name="sector" maxlength="80" placeholder="Ex. boulangerie, hôpital, garage"></label>
+        <label>Présentation courte<textarea name="about" maxlength="600" rows="3"></textarea></label>
+      </fieldset>
+      <fieldset><legend>Métiers que vous formez *</legend>
+        <div class="checks" id="occList"><p class="muted">Chargement des métiers…</p></div>
+      </fieldset>
+      <fieldset><legend>Aides proposées à l'apprenti</legend>
+        <div class="checks">
+          <label class="ck"><input type="checkbox" name="support" value="housing"> Aide au logement</label>
+          <label class="ck"><input type="checkbox" name="support" value="language"> Cours d'allemand</label>
+          <label class="ck"><input type="checkbox" name="support" value="visa"> Aide aux démarches de visa</label>
+          <label class="ck"><input type="checkbox" name="support" value="travel"> Prise en charge du voyage</label>
+          <label class="ck"><input type="checkbox" name="support" value="mentor">  Tuteur dédié à l'arrivée</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Personne à contacter</legend>
+        <div class="row2">
+          <label>Prénom *<input name="firstName" required maxlength="60" autocomplete="given-name"></label>
+          <label>Nom *<input name="lastName" required maxlength="60" autocomplete="family-name"></label>
+        </div>
+        <label>Fonction<input name="role" maxlength="80" placeholder="Ex. responsable de la formation"></label>
+        <label>E-mail professionnel *<input name="email" type="email" required maxlength="254" autocomplete="email"><small>De préférence sur le domaine de votre site : la vérification va plus vite.</small></label>
+      </fieldset>
+      <label class="ck consent"><input type="checkbox" name="consent" required> J'accepte les <a href="./conditions.html">conditions d'utilisation</a> et la <a href="./confidentialite.html">politique de confidentialité</a>. Je confirme représenter cette entreprise. *</label>
+      <p class="eerr" id="errNew" role="alert" hidden></p>
+      <button class="btn" type="submit" id="bNew">Inscrire l'entreprise</button>
+    </form>
+  </section>
+
+  <section id="pKey" role="tabpanel" aria-labelledby="tabKey" hidden>
+    <form id="fKey" class="eform" novalidate>
+      <label>Clé d'accès<input name="key" required autocomplete="off" spellcheck="false" maxlength="60" placeholder="48 caractères"></label>
+      <label class="ck"><input type="checkbox" name="remember"> Se souvenir de moi sur cet appareil</label>
+      <p class="eerr" id="errKey" role="alert" hidden></p>
+      <button class="btn" type="submit">Ouvrir mon espace</button>
+    </form>
+  </section>
+
+  <section id="pKeyShow" class="ekey" hidden aria-live="polite">
+    <h2>Votre clé d'accès</h2>
+    <p>Elle remplace le mot de passe. <b>Gardez-la précieusement : elle ne sera plus jamais affichée.</b> Sans elle, vous ne pourrez plus ouvrir votre espace.</p>
+    <code id="keyVal"></code>
+    <div class="ebtns"><button type="button" class="btn secondary" id="bCopy">Copier la clé</button><button type="button" class="btn" id="bGo">J'ai gardé ma clé, ouvrir mon espace</button></div>
+  </section>
+
+  <section id="pDash" class="edash" hidden>
+    <h2 id="dName"></h2>
+    <p class="estatus" id="dStatus"></p>
+    <p class="edec" id="dDecision" hidden></p>
+    <dl class="fl" id="dInfo"></dl>
+    <div class="ebtns">
+      <button type="button" class="btn secondary" id="bEdit">Modifier le profil</button>
+      <button type="button" class="btn secondary" id="bOut">Se déconnecter</button>
+      <button type="button" class="btn danger" id="bDel">Supprimer le compte</button>
+    </div>
+    <p class="muted">Prochaine étape : publier vos offres de formation et suivre les candidatures depuis cet espace.</p>
+  </section>
+
+  <section class="engage" aria-labelledby="engE">
+    <h2 id="engE">Nos règles</h2>
+    <ul>
+      <li>Les candidats ne paient jamais : ni pour vous contacter, ni pour candidater.</li>
+      <li>Chaque entreprise est vérifiée avant d'être visible.</li>
+      <li>Le recrutement et le contrat de formation restent votre décision, selon les règles allemandes.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site">
+  <div class="inner">
+    <div class="fl">
+      <a href="./?accueil=1">Accueil</a>
+      <a href="./guide-visa.html">Guide</a>
+      <a href="./a-propos.html">À propos</a>
+      <a href="./faq.html">FAQ</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./confidentialite.html">Confidentialité</a>
+      <a href="./conditions.html">Conditions d'utilisation</a>
+      <a href="./mentions-legales.html">Mentions légales</a>
+      <a href="./cookies.html">Cookies</a>
+    </div>
+    <p>Avertissement : CheckMyVisa est une plateforme privée et indépendante d'aide à la préparation administrative. Nous ne sommes affiliés à aucun gouvernement, ambassade, consulat, ni à aucun prestataire externe officiel (TLScontact, VFS Global, BLS International, etc.).</p>
+    <p>© 2026 CheckMyVisa.</p>
+  </div>
+</footer>
+<script src="./ausbildung-entreprise-config.js"></script>
+<script src="./ausbildung-entreprise.js"></script>
+</body>
+</html>

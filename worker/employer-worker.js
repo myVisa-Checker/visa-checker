@@ -1,0 +1,214 @@
+/* Ausbildung : Worker « visa-employers » — espace entreprise (inscription, profil, vérification par l'équipe).
+   NON DÉPLOYÉ : la page ausbildung-entreprise.html ne l'appelle que si EMP_CONFIG.apiEnabled est vrai (faux par défaut).
+   Configuration : worker/wrangler.employers.toml (liaison KV « KV » dédiée).
+
+   Réglages (Cloudflare > Worker > Settings) :
+     SECRET          (Secret)  longue phrase au hasard : hache les clés d'accès, les e-mails et les adresses IP
+     ADMIN_KEY       (Secret)  clé de l'équipe pour vérifier les entreprises
+     ALLOWED_ORIGIN  (Texte, optionnel)  adresses autorisées séparées par des virgules ; défaut : checkmyvisa.org et www
+
+   Accès sans mot de passe : à l'inscription, une clé d'accès de 48 caractères est affichée UNE seule fois ; seul son hachage est gardé.
+   Une entreprise inscrite est « pending » (en cours de vérification) jusqu'à la décision de l'équipe : rien n'est public à ce stade.
+   Toute modification du nom, de l'immatriculation, du site ou de l'e-mail repasse l'entreprise en vérification.
+   Gratuit pour les candidats : ce Worker ne contient aucune route de paiement ni de mise en relation payante.
+
+   Routes (préfixe /emp) :
+     GET    /emp/health
+     POST   /emp/companies            inscription {sid, consent, company…, contact…} -> {id, accessKey, status}
+                                      `sid` (identifiant de demande) rend l'envoi idempotent : relance ou double clic = même compte, même clé
+     GET    /emp/me                   (Bearer clé) profil et statut de vérification
+     PATCH  /emp/me                   (Bearer clé) modifier le profil
+     DELETE /emp/me                   (Bearer clé) supprimer le compte et ses données
+     GET    /emp/admin/queue?status=  (X-Admin-Key) pending|approved|rejected|suspended, avec indices de vérification ; 10 clés fausses => blocage 15 min
+     POST   /emp/admin/companies/:id/(approve|reject|suspend)  (X-Admin-Key) {note}
+   Tâche planifiée : scheduled() efface chaque nuit les comptes refusés depuis plus de RETAIN.rejected jours. */
+
+const DEFAULT_ORIGINS = "https://checkmyvisa.org,https://www.checkmyvisa.org";
+/* Les 14 métiers du catalogue (ausbildung/data/occupations.json) : un test vérifie que la liste reste identique. */
+const OCCUPATIONS = ["pflegefachkraft", "medizinische_fachangestellte", "fachinformatiker", "kfz_mechatroniker", "elektroniker_betrieb", "elektroniker_energie_gebaeude", "industriemechaniker", "anlagenmechaniker_shk", "lagerlogistik", "berufskraftfahrer", "hotelfach", "koch", "baecker", "verkaeufer"];
+const LEGAL = ["gmbh", "ug", "ag", "ek", "gbr", "kg", "ohg", "gmbh_co_kg", "eg", "public", "other"];
+const CHAMBERS = ["ihk", "hwk", "medical", "none", "other"];
+const SUPPORT = ["housing", "language", "visa", "travel", "mentor"];
+const STATUSES = ["pending", "approved", "rejected", "suspended"];
+const FREEMAIL = ["gmail.com", "googlemail.com", "yahoo.com", "yahoo.de", "yahoo.fr", "hotmail.com", "hotmail.de", "hotmail.fr", "outlook.com", "outlook.de", "live.com", "live.de", "gmx.de", "gmx.net", "gmx.com", "web.de", "t-online.de", "icloud.com", "me.com", "aol.com", "protonmail.com", "proton.me", "mail.de", "freenet.de"];
+const RETAIN = { rejected: 30 };
+const MAX_BODY = 12000;
+const LIM = { sid: /^emp-[0-9a-f]{16}$/, name: 120, reg: 40, court: 80, street: 120, zip: /^\d{5}$/, city: 80, url: 200, sector: 80, first: 60, last: 60, role: 80, email: 254, note: 300, about: 600 };
+
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const sha256 = async (t) => hex(await crypto.subtle.digest("SHA-256", enc.encode(t)));
+const now = () => Date.now();
+
+function origins(env) { return String(env.ALLOWED_ORIGIN || DEFAULT_ORIGINS).split(",").map((s) => s.trim()).filter(Boolean); }
+function cors(req, env) {
+  const o = req.headers.get("Origin") || "", list = origins(env);
+  return { "Access-Control-Allow-Origin": list.includes(o) ? o : list[0], "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Admin-Key", "Access-Control-Max-Age": "86400", Vary: "Origin" };
+}
+const json = (req, env, data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...cors(req, env) } });
+const fail = (req, env, status, error, extra = {}) => json(req, env, { ok: false, error, ...extra }, status);
+
+/* ---------- Lecture et contrôle des champs ---------- */
+const str = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max) : "");
+const emailOk = (e) => e.length <= LIM.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+function urlOk(u) { try { const x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") && /\./.test(x.hostname) && u.length <= LIM.url; } catch (e) { return false; } }
+const host = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch (e) { return ""; } };
+const pick = (a, allowed, max) => (Array.isArray(a) ? [...new Set(a.filter((x) => allowed.includes(x)))].slice(0, max) : []);
+
+/* Renvoie {data} ou {error:"champ"} ; `partial` = modification (seuls les champs envoyés sont contrôlés). */
+function readCompany(b, partial) {
+  const o = {}, has = (k) => !partial || b[k] !== undefined;
+  if (has("name")) { o.name = str(b.name, LIM.name); if (o.name.length < 2) return { error: "name" }; }
+  if (has("legal")) { if (!LEGAL.includes(b.legal)) return { error: "legal" }; o.legal = b.legal; }
+  if (has("register")) { o.register = str(b.register, LIM.reg).toUpperCase(); if (o.register && !/^(HRA|HRB|GNR|PR|VR)\s?\d{1,7}(\s?[A-Z]{1,3})?$/.test(o.register)) return { error: "register" }; }
+  if (has("court")) o.court = str(b.court, LIM.court);
+  if (has("chamber")) { if (!CHAMBERS.includes(b.chamber)) return { error: "chamber" }; o.chamber = b.chamber; }
+  if (has("street")) { o.street = str(b.street, LIM.street); if (o.street.length < 3) return { error: "street" }; }
+  if (has("zip")) { o.zip = str(b.zip, 5); if (!LIM.zip.test(o.zip)) return { error: "zip" }; }
+  if (has("city")) { o.city = str(b.city, LIM.city); if (o.city.length < 2) return { error: "city" }; }
+  if (has("website")) { o.website = str(b.website, LIM.url); if (!urlOk(o.website)) return { error: "website" }; }
+  if (has("sector")) o.sector = str(b.sector, LIM.sector);
+  if (has("about")) o.about = str(b.about, LIM.about);
+  if (has("occupations")) { o.occupations = pick(b.occupations, OCCUPATIONS, OCCUPATIONS.length); if (!o.occupations.length) return { error: "occupations" }; }
+  if (has("support")) o.support = pick(b.support, SUPPORT, SUPPORT.length);
+  if (has("firstName")) { o.firstName = str(b.firstName, LIM.first); if (o.firstName.length < 1) return { error: "firstName" }; }
+  if (has("lastName")) { o.lastName = str(b.lastName, LIM.last); if (o.lastName.length < 1) return { error: "lastName" }; }
+  if (has("role")) o.role = str(b.role, LIM.role);
+  if (has("email")) { o.email = str(b.email, LIM.email).toLowerCase(); if (!emailOk(o.email)) return { error: "email" }; }
+  return { data: o };
+}
+/* Indices pour l'équipe : l'e-mail est-il sur le domaine du site ? Messagerie gratuite ? Immatriculation fournie ? */
+function checks(c) {
+  const d = (c.email || "").split("@")[1] || "", h = host(c.website || "");
+  return { emailMatchesWebsite: !!d && !!h && (d === h || d.endsWith("." + h) || h.endsWith("." + d)), freeMail: FREEMAIL.includes(d), hasRegister: !!c.register };
+}
+const CRITICAL = ["name", "register", "court", "website", "email"];
+
+/* ---------- Stockage ---------- */
+const meta = (c) => ({ s: c.status, t: c.createdAt });
+const save = (env, c) => env.KV.put("c:" + c.id, JSON.stringify(c), { metadata: meta(c) });
+async function load(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null; const raw = await env.KV.get("c:" + id); try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+const keyHash = (env, k) => sha256("k|" + k + (env.SECRET || ""));
+const emailHash = (env, e) => sha256("e|" + e + (env.SECRET || ""));
+const ipOf = async (req, env) => (await sha256((req.headers.get("CF-Connecting-IP") || "0") + "|" + (env.SECRET || ""))).slice(0, 16);
+async function limit(env, key, max, windowSec) {
+  const k = "rl:" + key, n = parseInt((await env.KV.get(k)) || "0", 10) || 0;
+  if (n >= max) return false; await env.KV.put(k, String(n + 1), { expirationTtl: Math.max(60, windowSec) }); return true;
+}
+async function readJson(req) {
+  const len = parseInt(req.headers.get("Content-Length") || "0", 10); if (len > MAX_BODY) return { tooBig: true };
+  const text = await req.text(); if (text.length > MAX_BODY) return { tooBig: true };
+  try { const b = JSON.parse(text || "{}"); return b && typeof b === "object" && !Array.isArray(b) ? { body: b } : { bad: true }; } catch (e) { return { bad: true }; }
+}
+async function isAdmin(req, env) {
+  const key = req.headers.get("X-Admin-Key") || ""; if (!env.ADMIN_KEY || !key) return false;
+  return (await sha256("a|" + key)) === (await sha256("a|" + env.ADMIN_KEY));
+}
+const bearer = (req) => { const m = /^Bearer ([0-9a-f]{48})$/.exec(req.headers.get("Authorization") || ""); return m ? m[1] : ""; };
+async function me(req, env) {
+  const k = bearer(req); if (!k) return null;
+  const id = await env.KV.get("k:" + (await keyHash(env, k))); return id ? load(env, id) : null;
+}
+/* Vue renvoyée à l'entreprise : jamais les hachages internes ni les notes de l'équipe. */
+function ownView(c) { const { kh, eh, notes, ...rest } = c; return { ...rest, decision: c.status === "rejected" || c.status === "suspended" ? (notes || []).slice(-1)[0]?.note || "" : "" }; }
+
+async function scan(env) {
+  const out = []; let cursor; let n = 0;
+  do { const r = await env.KV.list({ prefix: "c:", cursor, limit: 1000 }); out.push(...r.keys); cursor = r.list_complete ? null : r.cursor; n++; } while (cursor && n < 20);
+  return out;
+}
+async function remove(env, c) { await env.KV.delete("c:" + c.id); await env.KV.delete("k:" + c.kh); if (c.eh) await env.KV.delete("e:" + c.eh); }
+async function purge(env) {
+  let deleted = 0; const limitTs = now() - RETAIN.rejected * 86400000;
+  for (const k of await scan(env)) { if (k.metadata && k.metadata.s === "rejected") { const c = await load(env, k.name.slice(2)); if (c && (c.updatedAt || c.createdAt) < limitTs) { await remove(env, c); deleted++; } } }
+  return { deleted };
+}
+
+async function handle(req, env) {
+  const url = new URL(req.url), path = url.pathname.replace(/\/+$/, ""), m = req.method;
+  if (m === "OPTIONS") return new Response(null, { status: 204, headers: cors(req, env) });
+  const o = req.headers.get("Origin"); if (o && m !== "GET" && !origins(env).includes(o)) return fail(req, env, 403, "origin");
+  if (!path.startsWith("/emp")) return fail(req, env, 404, "not_found");
+  if (path === "/emp/health" && m === "GET") return json(req, env, { ok: true, service: "visa-employers" });
+  if (!env.KV || !env.SECRET) return fail(req, env, 503, "not_configured");
+  const ip = await ipOf(req, env);
+  let r;
+
+  /* ----- Équipe : vérification des entreprises ----- */
+  if (path.startsWith("/emp/admin/")) {
+    if (!(await limit(env, "adm:" + ip, 60, 900))) return fail(req, env, 429, "rate");
+    if ((parseInt((await env.KV.get("rl:admbad:" + ip)) || "0", 10) || 0) >= 10) return fail(req, env, 429, "locked");
+    if (!(await isAdmin(req, env))) { await limit(env, "admbad:" + ip, 10, 900); return fail(req, env, 401, "admin"); }
+    if (path === "/emp/admin/queue" && m === "GET") {
+      const st = url.searchParams.get("status") || "pending"; if (!STATUSES.includes(st)) return fail(req, env, 400, "bad_status");
+      const all = await scan(env), counts = {}; for (const k of all) if (k.metadata) counts[k.metadata.s] = (counts[k.metadata.s] || 0) + 1;
+      const ids = all.filter((k) => k.metadata && k.metadata.s === st).sort((a, b) => a.metadata.t - b.metadata.t).slice(0, 100);
+      const items = []; for (const k of ids) { const c = await load(env, k.name.slice(2)); if (c) { const { kh, eh, ...rest } = c; items.push({ ...rest, checks: checks(c) }); } }
+      return json(req, env, { ok: true, items, counts });
+    }
+    const a = /^\/emp\/admin\/companies\/([0-9a-f]{20})\/(approve|reject|suspend)$/.exec(path);
+    if (a && m === "POST") {
+      const c = await load(env, a[1]); if (!c) return fail(req, env, 404, "not_found");
+      r = await readJson(req); const note = str(r.body && r.body.note, LIM.note);
+      if (a[2] !== "approve" && !note) return fail(req, env, 400, "note_required");
+      c.status = { approve: "approved", reject: "rejected", suspend: "suspended" }[a[2]]; c.updatedAt = now();
+      if (a[2] === "approve") c.verifiedAt = now();
+      (c.notes = c.notes || []).push({ ts: now(), action: a[2], note }); c.notes = c.notes.slice(-20);
+      await save(env, c); return json(req, env, { ok: true, id: c.id, status: c.status });
+    }
+    return fail(req, env, 404, "not_found");
+  }
+
+  /* ----- Inscription ----- */
+  if (path === "/emp/companies" && m === "POST") {
+    if (!(await limit(env, "reg:" + ip, 5, 3600))) return fail(req, env, 429, "rate");
+    r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+    const b = r.body;
+    if (b.consent !== true) return fail(req, env, 400, "consent");
+    if (typeof b.sid !== "string" || !LIM.sid.test(b.sid)) return fail(req, env, 400, "sid");
+    const v = readCompany(b, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+    /* Identifiant et clé dérivés de la demande : une relance renvoie exactement le même compte et la même clé. */
+    const id = (await sha256("id|" + b.sid + (env.SECRET || ""))).slice(0, 20);
+    const accessKey = (await sha256("key|" + b.sid + "|" + env.SECRET)).slice(0, 48);
+    const existing = await load(env, id);
+    if (existing) return json(req, env, { ok: true, id, accessKey, status: existing.status }, 200);
+    const eh = await emailHash(env, v.data.email), taken = await env.KV.get("e:" + eh);
+    if (taken && taken !== id) return fail(req, env, 409, "email_taken");
+    const kh = await keyHash(env, accessKey);
+    const c = { id, status: "pending", createdAt: now(), updatedAt: now(), kh, eh, register: "", court: "", sector: "", about: "", role: "", support: [], ...v.data };
+    await env.KV.put("e:" + eh, id); await save(env, c); await env.KV.put("k:" + kh, id);
+    return json(req, env, { ok: true, id, accessKey, status: c.status }, 201);
+  }
+
+  /* ----- Espace de l'entreprise (clé d'accès) ----- */
+  if (path === "/emp/me") {
+    if (!(await limit(env, "me:" + ip, 120, 900))) return fail(req, env, 429, "rate");
+    const c = await me(req, env);
+    if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (m === "GET") return json(req, env, { ok: true, company: ownView(c) });
+    if (m === "DELETE") { await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
+    if (m === "PATCH") {
+      r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+      const v = readCompany(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+      if (v.data.email && v.data.email !== c.email) {
+        const eh = await emailHash(env, v.data.email), taken = await env.KV.get("e:" + eh);
+        if (taken && taken !== c.id) return fail(req, env, 409, "email_taken");
+        await env.KV.delete("e:" + c.eh); await env.KV.put("e:" + eh, c.id); c.eh = eh;
+      }
+      const recheck = CRITICAL.some((k) => v.data[k] !== undefined && v.data[k] !== c[k]);
+      Object.assign(c, v.data); c.updatedAt = now();
+      if (recheck && c.status !== "suspended") { c.status = "pending"; delete c.verifiedAt; }
+      await save(env, c); return json(req, env, { ok: true, company: ownView(c), recheck });
+    }
+    return fail(req, env, 405, "method");
+  }
+  return fail(req, env, 404, "not_found");
+}
+
+export default {
+  async fetch(req, env) {
+    try { return await handle(req, env); } catch (e) { return new Response(JSON.stringify({ ok: false, error: "server" }), { status: 500, headers: { "Content-Type": "application/json", ...cors(req, env) } }); }
+  },
+  async scheduled(event, env, ctx) { ctx.waitUntil(purge(env).then((r) => console.log("employers purge", JSON.stringify(r)))); }
+};
+export { OCCUPATIONS, LEGAL, CHAMBERS, SUPPORT, checks, readCompany };
