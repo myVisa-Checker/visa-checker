@@ -95,3 +95,35 @@ html[dir="rtl"] :where(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,td,th,blockquote,figca
 
 /* ===== 8. Mouvements réduits ===== */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== 9. Bannière de tête par section (site-i18n.js : header.pg-hero) ===== */
+.pg-hero{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;margin-top:6px;margin-bottom:28px;padding-top:30px;padding-bottom:32px;color:#fff;
+  background:linear-gradient(135deg,#0f2a5f 0%,#1d4ed8 100%)}
+.pg-hero::before,.pg-hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.pg-hero::before{width:340px;height:340px;inset-inline-end:-90px;top:-150px;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%)}
+.pg-hero::after{width:220px;height:220px;inset-inline-end:12%;bottom:-150px;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,0) 70%)}
+.pg-in{max-width:100%}
+.pg-hero .pg-tag{display:inline-block;margin:0 0 12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:var(--cm-fs-micro);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.pg-hero h1,.pg-hero .ctitle{margin:0 0 10px;color:#fff!important;text-align:start!important}
+.pg-hero .lead,.pg-hero .csub,.pg-hero .meta{margin:0 0 6px;color:#dbe7ff!important;text-align:start!important;max-width:var(--cm-read)}
+.pg-hero .lead:last-child,.pg-hero .csub:last-child,.pg-hero .meta:last-child{margin-bottom:0}
+.pg-hero .crumbs,.pg-hero .back{margin:0 0 14px;color:rgba(255,255,255,.78)!important}
+.pg-hero .crumbs a,.pg-hero .back a,.pg-hero .lead a,.pg-hero .csub a{color:#fff!important;text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);text-underline-offset:3px}
+.pg-hero a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:4px}
+/* Guides : bleu CheckMyVisa */
+.pg-hero[data-sec="guide"]{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 58%,#3b82f6 100%)}
+/* Ausbildung : bleu nuit et orange */
+.pg-hero[data-sec="aus"]{background:linear-gradient(135deg,#0b1f42 0%,#13336b 100%);box-shadow:inset 0 -4px 0 #f97316}
+.pg-hero[data-sec="aus"] .pg-tag{background:#f97316;color:#fff}
+.pg-hero[data-sec="aus"]::before{background:radial-gradient(circle,rgba(249,115,22,.30),rgba(249,115,22,0) 70%)}
+@media(max-width:599px){.pg-hero{padding-top:22px;padding-bottom:24px;margin-bottom:22px}.pg-hero::before{width:220px;height:220px;top:-110px}}
+/* Le sélecteur de langue et « Retour » au-dessus de la bannière gardent leur place ; plus d'espace vide entre eux et la bannière. */
+.sn-lang+.pg-hero,.back+.pg-hero{margin-top:0}
+
+/* Host & Go (pages hôte, voyageur, annonces) : l'en-tête de chaque étape devient un bandeau bleu nuit et jaune. */
+#hgh .hgh-head{position:relative;isolation:isolate;overflow:hidden;margin:6px 0 18px;padding:22px 22px 24px;border-radius:22px;background:linear-gradient(135deg,#061b3b 0%,#0b2a5b 100%);color:#fff;box-shadow:inset 0 -4px 0 #ffc928,0 14px 30px -22px rgba(6,27,59,.8)}
+#hgh .hgh-head::before{content:"";position:absolute;z-index:-1;width:260px;height:260px;inset-inline-end:-80px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,40,.28),rgba(255,201,40,0) 70%)}
+#hgh .hgh-head h1{color:#fff}
+#hgh .hgh-head p{color:#dbe5f5!important}
+#hgh .hgh-head .hgh-eyebrow{color:#ffc928!important}
+#hgh .hgh-head a{color:#ffc928}

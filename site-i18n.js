@@ -116,7 +116,33 @@
     });
     host.insertBefore(box, host.firstChild);
   }
-  function init() { apply(d.body); switcher(); }
+  /* Bannière de tête des pages de contenu, aux couleurs de la section (guides : bleu ; Ausbildung : bleu nuit et orange ; autres : bleu foncé).
+     Regroupe le fil d'Ariane / « Retour », le titre et le chapeau existants (aucun texte ajouté ni modifié, hormis une étiquette de section).
+     Pages qui ont déjà leur propre bandeau : rien n'est fait. Sans JavaScript, la page reste comme avant. */
+  function hero() {
+    var main = d.querySelector("main"); if (!main || main.hasAttribute("data-no-hero") || d.querySelector(".pg-hero,.hg-hero,.ahero,.pickhero")) return;
+    var h1 = null; for (var c = main.firstElementChild; c; c = c.nextElementSibling) if (c.tagName === "H1") { h1 = c; break; }
+    if (!h1) return;
+    var path = location.pathname, file = path.split("/").pop() || "", sec = /ausbildung/.test(path) ? "aus" : /^guide-/.test(file) ? "guide" : "site";
+    var nodes = [h1], p = h1.previousElementSibling;
+    while (p && (p.classList.contains("crumbs") || p.classList.contains("back"))) { nodes.unshift(p); p = p.previousElementSibling; }
+    for (var n = h1.nextElementSibling, k = 0; n && k < 2 && n.tagName === "P" && /(^|\s)(lead|csub|meta)(\s|$)/.test(n.className); n = n.nextElementSibling, k++) nodes.push(n);
+    var box = d.createElement("header"), inner = d.createElement("div");
+    box.className = "pg-hero"; box.setAttribute("data-sec", sec); inner.className = "pg-in";
+    var tag = { guide: { fr: "Guide visa", en: "Visa guide", ar: "دليل التأشيرة" }, aus: { fr: "Ausbildung", en: "Ausbildung", ar: "Ausbildung" } }[sec];
+    main.insertBefore(box, nodes[0]); box.appendChild(inner);
+    if (tag) { var t = d.createElement("span"); t.className = "pg-tag"; t.setAttribute("aria-hidden", "true"); t.textContent = tag[lang] || tag.fr; inner.appendChild(t); }
+    nodes.forEach(function (x) { inner.appendChild(x); });
+    /* Pleine largeur exacte (sans débordement dû à la barre de défilement) : le texte reste aligné sur la colonne de la page. */
+    function fit() {
+      box.style.marginLeft = box.style.marginRight = box.style.paddingLeft = box.style.paddingRight = "";
+      var r = box.getBoundingClientRect(), vw = d.documentElement.clientWidth, l = Math.max(0, r.left), rr = Math.max(0, vw - r.right);
+      box.style.marginLeft = -l + "px"; box.style.marginRight = -rr + "px";
+      box.style.paddingLeft = Math.max(16, l) + "px"; box.style.paddingRight = Math.max(16, rr) + "px";
+    }
+    fit(); w.addEventListener("resize", fit);
+  }
+  function init() { apply(d.body); switcher(); hero(); }
 
   setAttrs();
   w.SI = { lang: lang, add: add, collect: collect, apply: apply, tr: tr, norm: norm, remember: remember };
