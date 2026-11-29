@@ -8,6 +8,7 @@
   var PRICES = { solo: 100, couple: 180 }; /* dinars par an : exemples, à confirmer */
   var T = {
     fr: {
+      visaH:"Avant de commencer : votre visa", visaP:"Dans beaucoup de pays, rendre des services contre un logement ou des repas, même sans salaire, est considéré comme un travail. Avec un visa touriste ou sans permis de travail, cela peut être interdit et entraîner une expulsion ou une interdiction de retour.", visaChk:"Je m’engage à vérifier, avant chaque échange, que mon visa ou mon titre de séjour m’autorise à le faire dans le pays d’accueil. Je reste seul(e) responsable du respect de ces règles.", visaLink:"Vérifier si j’ai besoin d’un visa →", eVisa:"Cochez l’engagement sur le visa pour continuer.",
       backHome: "Retour à Host & Go", back: "← Retour", join: "Rejoindre →", send: "Envoyer ma demande", fPriv: "Confidentialité", fTerms: "Conditions",
       eb_pl: "VOYAGEUR / WORKER", h_pl: "Choisissez votre formule", lead_pl: "Rejoignez la communauté Host & Go pour échanger avec des hôtes du monde entier.", solo: "Solo", couple: "Couple / amis",
       soloName: "Voyageur solo", coupleName: "Couple / amis", soloFor: "Si vous voyagez seul(e).", coupleFor: "Si vous voyagez à deux.", perYear: "DT par an", featH: "Prévu à l’ouverture (pas encore disponible)",
@@ -26,6 +27,7 @@
       progress: "Étape {n} sur {t}"
     },
     en: {
+      visaH:"Before you start: your visa", visaP:"In many countries, helping out in exchange for accommodation or meals, even without pay, counts as work. On a tourist visa or without a work permit, it may be forbidden and lead to removal or a ban on returning.", visaChk:"I undertake to check, before each exchange, that my visa or residence permit allows it in the host country. I remain solely responsible for following these rules.", visaLink:"Check whether I need a visa →", eVisa:"Please tick the visa commitment to continue.",
       backHome: "Back to Host & Go", back: "← Back", join: "Join →", send: "Send my request", fPriv: "Privacy", fTerms: "Terms",
       eb_pl: "TRAVELLER / WORKER", h_pl: "Choose your plan", lead_pl: "Join the Host & Go community and connect with hosts around the world.", solo: "Solo", couple: "Couple / friends",
       soloName: "Solo traveller", coupleName: "Couple / friends", soloFor: "If you travel on your own.", coupleFor: "If you travel as a pair.", perYear: "TND per year", featH: "Planned for launch (not available yet)",
@@ -44,6 +46,7 @@
       progress: "Step {n} of {t}"
     },
     ar: {
+      visaH:"قبل أن تبدأ: تأشيرتك", visaP:"في كثير من البلدان، يُعتبر تقديم خدمات مقابل السكن أو الطعام عملاً، حتى دون أجر. وبتأشيرة سياحية أو دون تصريح عمل، قد يكون ذلك ممنوعاً ويؤدي إلى الترحيل أو المنع من العودة.", visaChk:"أتعهد بالتحقق قبل كل تبادل من أن تأشيرتي أو تصريح إقامتي يسمح لي بذلك في بلد الاستقبال. وأتحمّل وحدي مسؤولية احترام هذه القواعد.", visaLink:"تحقق هل أحتاج إلى تأشيرة ←", eVisa:"ضع علامة على التعهد الخاص بالتأشيرة للمتابعة.",
       backHome: "العودة إلى Host & Go", back: "رجوع →", join: "← انضم", send: "أرسل طلبي", fPriv: "الخصوصية", fTerms: "الشروط",
       eb_pl: "مسافر / عامل", h_pl: "اختر اشتراكك", lead_pl: "انضم إلى مجتمع Host & Go وتواصل مع مضيفين حول العالم.", solo: "فردي", couple: "زوجان / أصدقاء",
       soloName: "مسافر فردي", coupleName: "زوجان / أصدقاء", soloFor: "إن كنت تسافر وحدك.", coupleFor: "إن كنتما تسافران معاً.", perYear: "دينار في السنة", featH: "مخطط له عند الافتتاح (غير متاح بعد)",
@@ -93,7 +96,14 @@
   }
   [].slice.call(document.querySelectorAll(".hgv-opt")).forEach(function (b) { b.addEventListener("click", function () { plan = b.getAttribute("data-plan"); drawPlan(); }); });
   drawPlan();
-  document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () { if (b.getAttribute("data-go") === "prev") { if (cur > 0) show(cur - 1); } else if (cur < IDS.length - 1) show(cur + 1); }); });
+  /* Engagement visa : première chose à cocher en entrant dans l'espace voyageur / worker (bloque la suite tant qu'il n'est pas coché). */
+  var visaAt = "";
+  $("visaOk").addEventListener("change", function () { visaAt = this.checked ? new Date().toISOString() : ""; if (this.checked) $("error1").textContent = ""; });
+  document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () {
+    if (b.getAttribute("data-go") === "prev") { if (cur > 0) show(cur - 1); return; }
+    if (cur === 0 && !$("visaOk").checked) { $("error1").textContent = T.eVisa; $("visaOk").focus(); return; }
+    if (cur < IDS.length - 1) show(cur + 1);
+  }); });
 
   /* Étapes à venir (aperçu du tableau de bord) */
   var dash = $("dash");
@@ -124,6 +134,7 @@
     var name = $("firstName").value.trim(), mail = $("email").value.trim(), country = $("country").value.trim(), city = $("city").value.trim();
     if (!name || !country || !city || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return err(T.eFields, !name ? $("firstName") : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? $("email") : !country ? $("country") : $("city"));
     if (!$("terms").checked) return err(T.eTerms, $("terms"));
+    if (!$("visaOk").checked) { show(0); $("error1").textContent = T.eVisa; $("visaOk").focus(); return false; }
     $("error2").textContent = ""; $("roleNotice").textContent = "";
     var CFG = window.HG_CONFIG || {};
     if (CFG.apiEnabled && regMail !== mail.toLowerCase()) {      /* le serveur décide : un e-mail hôte ne peut pas devenir voyageur */
@@ -139,7 +150,7 @@
       return;
     }
     var other = roleOf(mail) === "host"; if (other) $("roleNotice").textContent = T.roleNotice;
-    var msg = ["[Host & Go — inscription voyageur / worker]", "Formule : " + (plan === "solo" ? "Solo" : "Couple / amis") + " (" + PRICES[plan] + " DT par an, indicatif)", "Pays : " + country, "Ville : " + city, "Langue de la page : " + lang, other ? "Remarque : e-mail déjà utilisé comme hôte sur cet appareil" : ""].filter(Boolean).join("\n");
+    var msg = ["[Host & Go — inscription voyageur / worker]", "Formule : " + (plan === "solo" ? "Solo" : "Couple / amis") + " (" + PRICES[plan] + " DT par an, indicatif)", "Engagement visa (vérifier que le visa ou le titre de séjour autorise chaque échange) : accepté le " + (visaAt || new Date().toISOString()), "Pays : " + country, "Ville : " + city, "Langue de la page : " + lang, other ? "Remarque : e-mail déjà utilisé comme hôte sur cet appareil" : ""].filter(Boolean).join("\n");
     var btn = $("finish"); btn.disabled = true;
     var ctl = typeof AbortController === "function" ? new AbortController() : null, timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
     (window.CMV_TS ? window.CMV_TS.fetch : function (u, o) { return fetch(u, o); })(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, email: mail, subject: SUBJECT, message: msg, consent: true, hp: $("hp").value || "" }), signal: ctl ? ctl.signal : undefined, credentials: "omit" })

@@ -20,3 +20,11 @@
 .hgv-steps b{display:block;color:var(--ink)}.hgv-steps span.d{color:#4b5b75;font-size:15px;line-height:1.4}
 .hgv-steps .soon{display:inline-block;margin-inline-start:8px;padding:2px 8px;border-radius:999px;background:#eef2fb;color:#34507d;font-size:12px;font-weight:800}
 .hgh-done .hgh-card{text-align:start}.hgh-done .hgh-card h2{text-align:center}.hgv-steps li{text-align:start}
+/* Engagement visa (première étape de l'espace voyageur / worker) */
+.hgv-visa{margin-bottom:16px;border:2px solid #ffc928;background:#fffbea}
+.hgv-visa h2{border:0;padding-top:0;margin:0 0 8px;font-size:1.15rem;color:#0b1f42}
+.hgv-visa h2::before{content:"⚠️ ";}
+.hgv-visa>p{margin:0 0 12px;color:#3d4a5f;line-height:1.55}
+.hgv-visa .hgh-checks label{font-weight:700;color:#0b1f42}
+.hgv-visa .hgh-note{margin:12px 0 0}
+.hgv-visa .hgh-note a{color:#0b4fb3;font-weight:700}
