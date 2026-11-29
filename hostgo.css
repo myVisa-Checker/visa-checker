@@ -123,3 +123,36 @@
 @media(prefers-reduced-motion:reduce){.hg-host,.hg-avc{transition:none}}
 .hg-find .hg-hbody h3{margin:0;color:var(--hg-ink);font-size:1.05rem;line-height:1.3;letter-spacing:0;text-transform:none}
 .hg-ph img{aspect-ratio:1/1}
+/* Haut de page v2 : visuel HostAndGo plein cadre, « Je suis… » et les deux boutons de rôle posés sur le bas de l'image. */
+.hg-hero{display:block;min-height:0;padding:0;background:#08214a;color:#fff}
+.hg-art{position:relative;z-index:1}
+.hg-art-img{display:block;width:100%;height:auto}
+.hg-hero .hg-hero-copy{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hg-hero .hg-roles{position:relative;z-index:2;max-width:none;margin:-78px 0 0;padding:0 16px 58px;text-align:center}
+.hg-hero .hg-roles-label{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 12px;color:#fff;font-size:1.3rem;font-weight:800;letter-spacing:0;text-transform:none}
+.hg-hero .hg-roles-label:before,.hg-hero .hg-roles-label:after{content:"";width:46px;height:3px;border-radius:3px;background:var(--hg-yellow)}
+.hg-hero .hg-roles-row{gap:12px}
+.hg-hero .hg-role{flex-direction:row;justify-content:center;gap:10px;padding:10px 12px;border:2px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(6,27,59,.72);color:#fff;box-shadow:0 8px 22px #0006}
+.hg-hero .hg-role:hover{border-color:var(--hg-yellow)}
+.hg-hero .hg-role-ico{flex:0 0 auto;width:40px;height:40px;background:#061b3b;color:var(--hg-yellow);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.hg-hero .hg-role-ico svg{width:22px;height:22px}
+.hg-hero .hg-role strong{font-size:1.05rem;line-height:1.15}
+.hg-hero .hg-role small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hg-hero .hg-role[aria-pressed="true"]{border-color:var(--hg-yellow);background:var(--hg-yellow);color:#0b1f42}
+.hg-hero .hg-role:focus-visible{outline:3px solid var(--hg-yellow);outline-offset:3px}
+.hg-hero:after{z-index:1}
+@media(max-width:380px){.hg-hero .hg-role{padding:8px 8px;gap:7px}.hg-hero .hg-role-ico{width:34px;height:34px}.hg-hero .hg-role strong{font-size:.95rem}}
+@media(min-width:761px){
+  .hg-hero{padding:96px 24px 90px}
+  .hg-hero:before{content:"";position:absolute;inset:-40px;background:url('./images/hostgo/hero-v2-480.webp') center/cover no-repeat;filter:blur(30px) brightness(.45)}
+  .hg-art{display:flex;align-items:center;justify-content:center;gap:clamp(32px,5vw,72px)}
+  .hg-art-img{width:auto;height:min(600px,calc(100vh - 220px));min-height:420px;aspect-ratio:841/1262;object-fit:cover;object-position:top;border-radius:24px;box-shadow:0 20px 50px #0008}
+  .hg-hero .hg-roles{flex:0 1 380px;margin:0;padding:0}
+  .hg-hero .hg-roles-label{justify-content:flex-start;font-size:1.7rem;margin-bottom:18px}
+  .hg-hero .hg-roles-label:before{display:none}
+  .hg-hero .hg-roles-row{grid-template-columns:1fr;gap:16px}
+  .hg-hero .hg-role{justify-content:flex-start;flex-wrap:wrap;column-gap:14px;row-gap:2px;padding:14px 20px;border-radius:22px;text-align:start}
+  .hg-hero .hg-role-ico{width:48px;height:48px}
+  .hg-hero .hg-role strong{font-size:1.2rem}
+  .hg-hero .hg-role small{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;flex-basis:100%;padding-inline-start:62px;color:inherit;opacity:.85;font-size:14px;max-width:none}
+}
