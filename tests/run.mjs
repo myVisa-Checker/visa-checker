@@ -312,6 +312,12 @@ try {
 }
 
 {
+  const cat = JSON.parse(read("ausbildung/data/occupations.json")), fj = read("ausbildung/fiche.js"), ii = read("ausbildung/i18n.js");
+  ok("Ausbildung : chaque source du catalogue a une date de vérification et une date de revue postérieure ; fiche signale « à revérifier » (FR/EN/AR)", Object.values(cat.sources).every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s.checked) && /^\d{4}-\d{2}-\d{2}$/.test(s.review_by) && s.review_by > s.checked) && /review_by/.test(fj) && (ii.match(/"f\.stale"/g) || []).length === 3);
+  ok("Ausbildung : durées du catalogue identiques à celles du Worker entreprises", (() => { const w = read("worker/employer-worker.js"), m = /const DURATION = \{([^}]*)\}/.exec(w)[1]; const dw = Object.fromEntries([...m.matchAll(/(\w+): (\d+)/g)].map((x) => [x[1], +x[2]])); return cat.occupations.length === Object.keys(dw).length && cat.occupations.every((o) => dw[o.id] === o.duration_months); })());
+}
+
+{
   const oh = read("hostgo-offres.html"), oj = read("hostgo-offres.js");
   ok("Host & Go offres : page sans script en ligne, noindex tant que l'API n'est pas déployée, CSP limitée au Worker visa-hostgo", !/<script(?![^>]*\bsrc=)/.test(oh) && /name="robots" content="noindex"/.test(oh) && /connect-src 'self' https:\/\/visa-hostgo\.rabehfly\.workers\.dev/.test(oh) && !/unsafe-eval/.test(oh));
   ok("Host & Go offres : textes d'offres insérés en textContent (pas d'innerHTML ni eval)", !/innerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(oj));

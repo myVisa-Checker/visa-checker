@@ -1074,107 +1074,107 @@
   "bibb_pay_2025": {
    "title": "BIBB – Vergütungen tarifliche Ausbildung 2025 (tableau récapitulatif, état au 1er oct. 2025)",
    "url": "https://www.bibb.de/dokumente/pdf/2025_Dav-Gesamt%c3%bcbersicht_Ausbildungsverg%c3%bctungen_Bundesgebiet.pdf",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2026-12-31"
   },
   "bmg_pflege": {
    "title": "Ministère fédéral de la Santé – Pflegefachfrau / Pflegefachmann",
    "url": "https://www.bundesgesundheitsministerium.de/themen/gesundheitswesen/gesundheitsberufe/pflegefachmann-pflegefachfrau.html",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-05-31"
   },
   "mig_visa": {
    "title": "Make it in Germany – Visa pour formation professionnelle",
    "url": "https://www.make-it-in-germany.com/fr/visa-reconnaissance/types-visas/formation-professionnelle",
-   "checked": "2026-11-26"
+   "checked": "2026-11-26", "review_by": "2027-05-31"
   },
   "mig_prereq": {
    "title": "Make it in Germany – Conditions préalables pour une formation",
    "url": "https://www.make-it-in-germany.com/fr/etudes-formations/formation-en-allemagne/conditions-prealables",
-   "checked": "2026-11-26"
+   "checked": "2026-11-26", "review_by": "2027-05-31"
   },
   "deutschland_apply": {
    "title": "deutschland.de – Formation en alternance : visa et candidature",
    "url": "https://www.deutschland.de/fr/topic/economie/formation-en-alternance-en-allemagne-visa-candidature",
-   "checked": "2026-11-26"
+   "checked": "2026-11-26", "review_by": "2027-05-31"
   },
   "bibb_fachinformatiker": {
    "title": "BIBB – Fachinformatiker/-in Anwendungsentwicklung",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/80000",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_kfz": {
    "title": "BIBB – Kraftfahrzeugmechatroniker/-in",
    "url": "https://www.bibb.de/dienst/berufesuche/de/index_berufesuche.php/profile/apprenticeship/nh324578",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_elektroniker_betrieb": {
    "title": "BIBB – Elektroniker/-in für Betriebstechnik",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/544554",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_elektroniker_egt": {
    "title": "BIBB – Elektroniker/-in Energie- und Gebäudetechnik",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/xsw478",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_industriemechaniker": {
    "title": "BIBB – Industriemechaniker/-in",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/658658",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_lager": {
    "title": "BIBB – Fachkraft für Lagerlogistik",
    "url": "https://www.bibb.de/de/berufeinfo.php/profile/apprenticeship/89787i6u",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_hotel": {
    "title": "BIBB – Hotelfachmann/-frau",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/hofa22",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_koch": {
    "title": "BIBB – Koch/Köchin",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/koch22",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_verkaeufer": {
    "title": "BIBB – Verkäufer/-in",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/110815",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_shk": {
    "title": "BIBB – Anlagenmechaniker/-in SHK",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/210715",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_baecker": {
    "title": "BIBB – Bäcker/-in",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/baeck28",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_mfa": {
    "title": "BIBB – Medizinische/-r Fachangestellte/-r",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/n233444",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "bibb_bkf": {
    "title": "BIBB – Berufskraftfahrer/-in",
    "url": "https://www.bibb.de/dienst/berufesuche/en/index_berufesuche.php/profile/apprenticeship/67589062",
-   "checked": "2026-11-27"
+   "checked": "2026-11-27", "review_by": "2027-01-31"
   },
   "mig_need_visa": {
    "title": "Make it in Germany – Ai-je besoin d'un visa ?",
    "url": "https://www.make-it-in-germany.com/fr/visa-sejour/procedure-formulaires/besoin-de-visa",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28", "review_by": "2027-05-31"
   },
   "aufenthv_41": {
    "title": "Loi allemande – § 41 AufenthV (ressortissants de certains États)",
    "url": "https://www.gesetze-im-internet.de/aufenthv/__41.html",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28", "review_by": "2027-05-31"
   },
   "aa_missions": {
    "title": "Auswärtiges Amt – Sites des représentations allemandes à l'étranger",
    "url": "https://www.auswaertiges-amt.de/de/ReiseUndSicherheit/deutsche-auslandsvertretungen/03-webseitenav",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28", "review_by": "2027-05-31"
   }
  },
  "general": {

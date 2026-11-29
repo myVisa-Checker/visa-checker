@@ -77,7 +77,7 @@
     const secF = `<h3>${esc(t("f.secF"))}</h3><p>${esc(t("f.how"))}</p>`;
 
     // Sources
-    const srcs = [...used].map((id) => data.sources && data.sources[id]).filter(Boolean).map((s) => `<li>${link(s)}</li>`).join("");
+    const srcs = [...used].map((id) => data.sources && data.sources[id]).filter(Boolean).map((s) => `<li>${link(s)}${s.review_by && s.review_by < new Date().toISOString().slice(0, 10) ? ` <span class="nc">${esc(t("f.stale"))}</span>` : ""}</li>`).join("");
     const secS = `<h3>${esc(t("f.src"))}</h3><ul class="srcs">${srcs}</ul><p class="muted">${esc(t("f.checked", {d: fmtDate(data.verified_on, lang)}))}</p><p class="muted">${esc(t("f.disc"))}</p>`;
 
     const on = chosen && chosen.has(o.id);
