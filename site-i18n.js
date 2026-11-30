@@ -4,7 +4,7 @@
    et s'enregistrent avec SI.add({ "texte français": ["English", "العربية"] }). Un texte sans traduction reste en français. */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "ar"], APPKEY = "dossier-schengen-v2";
+  var LANGS = ["fr", "en", "ar", "es", "pt"], OFFER = ["fr", "en", "ar"], APPKEY = "dossier-schengen-v2";
   var d = document, w = window;
 
   function ls(k, v) {
@@ -12,16 +12,16 @@
     return null;
   }
   function pick() {
-    var m = /[?&]lang=(fr|en|ar)\b/.exec(location.search || "");
+    var m = /[?&]lang=(fr|en|ar|es|pt)\b/.exec(location.search || "");
     if (m) return m[1];
     var s = ls("vc_lang");
-    if (s && LANGS.indexOf(s) >= 0) return s;
+    if (s && OFFER.indexOf(s) >= 0) return s;
     try {
       var raw = ls(APPKEY), o = raw ? JSON.parse(raw) : null;
-      if (o && o.d && LANGS.indexOf(o.d.lang) >= 0) return o.d.lang;
+      if (o && o.d && OFFER.indexOf(o.d.lang) >= 0) return o.d.lang;
     } catch (e) { /* ignore */ }
     var n = String((navigator.languages && navigator.languages[0]) || navigator.language || "").slice(0, 2).toLowerCase();
-    return LANGS.indexOf(n) >= 0 ? n : "fr";
+    return OFFER.indexOf(n) >= 0 ? n : "fr";
   }
   /* Mémorise la langue pour toutes les pages (application, pages de contenu, espaces IA). */
   function remember(l) {
@@ -32,12 +32,16 @@
     } catch (e) { /* ignore */ }
   }
 
-  var lang = pick(), IDX = lang === "en" ? 0 : lang === "ar" ? 1 : -1, DICT = {};
+  var lang = pick(), IDX = lang === "en" ? 0 : lang === "ar" ? 1 : -1, DICT = {}, DX = { es: {}, pt: {} }, EXT = lang === "es" || lang === "pt";
   function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
   function add(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; }
+  /* Langues ajoutées (espagnol, portugais) : SI.addLang("es", { "texte français": "texto" }). Un texte sans traduction s'affiche en anglais, puis en français. */
+  function addLang(l, o) { if (!DX[l]) return; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DX[l][norm(k)] = o[k]; }
   function tr(key) {
+    var nk = norm(key);
+    if (EXT) { var x = DX[lang][nk]; if (x) return x; var en = DICT[nk]; return en && en[0] ? en[0] : null; }
     if (IDX < 0) return null;
-    var e = DICT[norm(key)];
+    var e = DICT[nk];
     return e && e[IDX] ? e[IDX] : null;
   }
 
@@ -73,7 +77,7 @@
   var ATTRS = ["placeholder", "aria-label", "title", "alt"];
   function apply(root) {
     root = root || d.body;
-    if (IDX >= 0) {
+    if (IDX >= 0 || EXT) {
       collect(root).forEach(function (b) {
         var v = tr(b.key);
         if (v != null) b.el.innerHTML = v;
@@ -103,13 +107,13 @@
     if (!host || host.hasAttribute("data-no-switcher") || host.querySelector(".sn-lang")) return;  /* data-no-switcher : page sans sélecteur de lettres (première page Ausbildung) */
     var box = d.createElement("div");
     box.className = "sn-lang"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Langue / Language / اللغة");
-    [["fr", "FR"], ["en", "EN"], ["ar", "عربي"]].forEach(function (p) {
+    [["fr", "FR"], ["en", "EN"], ["es", "ES"], ["pt", "PT"], ["ar", "عربي"]].filter(function (p) { return OFFER.indexOf(p[0]) >= 0 || p[0] === lang; }).forEach(function (p) {
       var b = d.createElement("button");
       b.type = "button"; b.textContent = p[1]; b.setAttribute("data-l", p[0]); b.setAttribute("aria-pressed", String(p[0] === lang));
       b.addEventListener("click", function () {
         if (p[0] === lang) return;
         remember(p[0]);
-        var u = location.search.replace(/([?&])lang=(fr|en|ar)&?/, "$1").replace(/[?&]$/, "");
+        var u = location.search.replace(/([?&])lang=(fr|en|ar|es|pt)&?/, "$1").replace(/[?&]$/, "");
         location.replace(location.pathname + u + location.hash);
       });
       box.appendChild(b);
@@ -145,6 +149,6 @@
   function init() { apply(d.body); switcher(); hero(); }
 
   setAttrs();
-  w.SI = { lang: lang, add: add, collect: collect, apply: apply, tr: tr, norm: norm, remember: remember };
+  w.SI = { lang: lang, add: add, addLang: addLang, offer: OFFER, collect: collect, apply: apply, tr: tr, norm: norm, remember: remember };
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
 })();
