@@ -130,7 +130,7 @@
     const title = o["title_" + I.lang] || o.title_fr;
     const reasons = r.reasons.slice(0, 3).map((x) => `<li>${escapeHtml(t("reason." + x.dimension))}</li>`).join("");
     return `<article class="result-card"><div class="result-top"><span class="rank">#${i + 1}</span><strong><bdi lang="de">${escapeHtml(o.title_de)}</bdi></strong><span class="score" dir="ltr">${r.score}/100</span></div>`
-      + `<small>${escapeHtml(t("conf.label", {v: t("conf." + (["high","medium","low"].includes(r.confidence) ? r.confidence : "low"))}))}</small>`
+      + `<small>${escapeHtml(t("score.note"))} ${escapeHtml(t("conf.label", {v: t("conf." + (["high","medium","low"].includes(r.confidence) ? r.confidence : "low"))}))}</small>`
       + `<p>${escapeHtml(title)} · ${escapeHtml(I.duration(o.duration_months))} · ${escapeHtml(regulated ? t("kind.reg") : t("kind.dual"))}</p>`
       + (regulated ? `<p class="reg-note">${escapeHtml(t("reg.note"))}</p>` : "")
       + `<ul>${reasons || `<li>${escapeHtml(t("reason.empty"))}</li>`}</ul></article>`;
@@ -224,12 +224,24 @@
 
   if (I.lang !== "fr") applyStatic();
 
+  function loadCatalogue() {
+  $("loading").hidden = false; $("loading").textContent = t("loading");
   fetch("./data/occupations.json").then((r) => { if (!r.ok) throw new Error("catalogue"); return r.json(); }).then((data) => {
     if (!data || !Array.isArray(data.occupations) || !data.occupations.length) throw new Error("catalogue");
     catalogue = data; $("pickTitle").textContent = t("pick.title", {n: data.occupations.length}); $("loading").hidden = true;
     const h = takeHandoff(); if (h) restoreHandoff(h); else showPick();
     // Annuaire : facultatif, la fiche reste utilisable sans lui.
   }).catch(() => {
-    $("loading").textContent = t("load.error");
+    $("loading").textContent = t("load.error") + " ";
+    const rb = document.createElement("button"); rb.type = "button"; rb.className = "btn"; rb.id = "retry"; rb.textContent = t("load.retry"); rb.addEventListener("click", loadCatalogue); $("loading").appendChild(rb);
   });
+  }
+  loadCatalogue();
+
+  /* Repli pour les navigateurs sans :has() : classe « on » sur l'option cochée */
+  function syncOptions() { document.querySelectorAll("#aus .option").forEach((l) => { const i = l.querySelector("input"); l.classList.toggle("on", !!(i && i.checked)); }); }
+  document.addEventListener("change", syncOptions);
+  new MutationObserver(syncOptions).observe(document.getElementById("aus") || document.body, { childList: true, subtree: true });
+  syncOptions();
+
 })();

@@ -370,6 +370,36 @@ try {
   ok("Host & Go hôte : aucun consentement ni photo écrit dans le stockage", !/localStorage\.setItem\([^)]*(terms|marketing)/.test(hj) && !/hg_host_draft[^;]*(terms|marketing)/.test(hj));
 }
 
+// ---- Garde-fous de livraison (audit 25 nov. 2026) ----
+{
+  const sw = read("sw.js");
+  const used = new Set();
+  for (const f of ["hostgo.js", "hostgo-hote.js", "hostgo-voyageur.js"]) {
+    const src = read(f);
+    for (const m of src.matchAll(/\["([a-z]{2})","[^"]*"/g)) used.add(m[1]);
+    for (const m of src.matchAll(/\.c:\{([^}]*)\}/g)) for (const k of m[1].matchAll(/([a-z]{2}):"/g)) used.add(k[1]);
+  }
+  const missing = [...used].filter((c) => existsSync("flags/" + c + ".png") && !sw.includes('"flags/' + c + '.png"'));
+  ok("drapeaux Host & Go présents dans le précache", missing.length === 0, missing.join(", "));
+  const hg = read("hostgo.js");
+  ok("Host & Go : aucun profil d'exemple, ou bien étiquetés Exemple en FR/EN/AR", !/demo/.test(hg) || (/badge:"Exemple"/.test(hg) && /badge:"Example"/.test(hg) && /badge:"مثال"/.test(hg)));
+  ok("Host & Go : plus de promesse « Sign In » / réseau mondial", !/Sign In|Global Network|Safe & Secure/.test(hg + read("hostgo.html").replace(/data-i="[a-z]+">[^<]*/g, "")));
+}
+
+{
+  const keysOf = (src, a, b) => new Set([...src.slice(a, b).matchAll(/(?:^|[\s,{])([a-zA-Z_][\w]*):/g)].map((m) => m[1]));
+  const check = (file, dict) => {
+    const lines = read(file).split("\n"), start = lines.findIndex((l) => l.startsWith("  var " + dict + " = {"));
+    if (start < 0) return;
+    const mark = (lg) => lines.findIndex((l, i) => i > start && l.startsWith("    " + lg + ": {"));
+    const a = mark("fr"), b = mark("en"), c = mark("ar"), endIdx = lines.findIndex((l, i) => i > c && l.startsWith("  };"));
+    const [fr, en, ar] = [lines.slice(a + 1, b).join("\n"), lines.slice(b + 1, c).join("\n"), lines.slice(c + 1, endIdx).join("\n")].map((t) => keysOf(t, 0, t.length));
+    const miss = [...fr].filter((k) => !en.has(k) || !ar.has(k));
+    ok("traductions " + file + " (" + dict + ") : mêmes clés en FR/EN/AR", miss.length === 0, miss.slice(0, 8).join(", "));
+  };
+  check("hostgo-hote.js", "T"); check("hostgo-hote.js", "X"); check("hostgo-voyageur.js", "T");
+}
+
 console.log("\n" + pass + " réussis, " + fail + " échoués");
 
 process.exit(fail ? 1 : 0);

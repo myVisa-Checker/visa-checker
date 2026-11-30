@@ -21,9 +21,9 @@
       oneRole: "Un compte Hôte et un compte Voyageur sont distincts : utilisez une adresse e-mail différente pour chaque rôle.",
       eFields: "Merci de renseigner votre prénom, une adresse e-mail valide, votre pays et votre ville.", eTerms: "Vous devez accepter les conditions et la politique de confidentialité.",
       roleNotice: "Cet e-mail est déjà enregistré ici comme compte Hôte. Un compte Hôte ne peut pas servir de compte Voyageur : utilisez une autre adresse e-mail pour ce rôle. Votre demande a tout de même été envoyée.",
-      doneH: "Merci !", doneOk: "Votre demande est enregistrée. Nous vous écrivons dès l’ouverture.", doneFb: "L’envoi direct n’est pas disponible : votre messagerie s’ouvre avec le message prêt. Vous pouvez aussi écrire à ",
-      dashH: "Ce qui vous attend", dashLead: "Voici les 5 étapes pour devenir membre vérifié.", dashDone: "1 / 5 étapes", soon: "Bientôt",
-      dash: [["Créer votre compte", "Votre demande est enregistrée."], ["Activer votre abonnement", "Choisissez et réglez votre formule pour contacter les hôtes."], ["Compléter votre profil", "Présentez-vous : votre histoire, vos photos, vos compétences et vos projets de voyage."], ["Vérifier votre e-mail", "Confirmez votre adresse pour recevoir les messages et les alertes de sécurité."], ["Faire vérifier votre profil", "Notre équipe examine chaque profil pour garder la communauté sûre et fiable."]],
+      doneH: "Merci !", doneOk: "Votre demande est enregistrée. Nous vous écrivons dès l’ouverture.", doneFb: "L’envoi direct n’est pas disponible : votre messagerie s’ouvre avec le message prêt, mais rien n’est envoyé tant que vous ne cliquez pas sur « Envoyer ». Sans messagerie, écrivez-nous à ",
+      dashH: "Ce qui vous attend", dashLead: "Aperçu du futur espace membre : rien n’est encore actif. Voici les 5 étapes prévues pour devenir membre vérifié.", dashDone: "1 / 5 étapes", soon: "Bientôt",
+      dash: [["Créer votre compte", "Votre demande est envoyée à notre équipe par e-mail."], ["Activer votre abonnement", "Choisissez et réglez votre formule pour contacter les hôtes."], ["Compléter votre profil", "Présentez-vous : votre histoire, vos photos, vos compétences et vos projets de voyage."], ["Vérifier votre e-mail", "Confirmez votre adresse pour recevoir les messages et les alertes de sécurité."], ["Faire vérifier votre profil", "Notre équipe examine chaque profil pour garder la communauté sûre et fiable."]],
       progress: "Étape {n} sur {t}"
     },
     en: {
@@ -40,9 +40,9 @@
       oneRole: "A Host account and a Traveller account are separate: use a different e-mail address for each role.",
       eFields: "Please enter your first name, a valid e-mail address, your country and your city.", eTerms: "You must accept the terms and the privacy policy.",
       roleNotice: "This e-mail is already registered here as a Host account. A Host account cannot be used as a Traveller account: please use another e-mail address for this role. Your request has still been sent.",
-      doneH: "Thank you!", doneOk: "Your request is in. We will write to you when it opens.", doneFb: "Direct sending is not available: your e-mail app opens with the message ready. You can also write to ",
-      dashH: "What is next", dashLead: "Here are the 5 steps to become a verified member.", dashDone: "1 / 5 steps", soon: "Soon",
-      dash: [["Create your account", "Your request is in."], ["Activate your membership", "Choose and pay for your plan to contact hosts."], ["Complete your profile", "Introduce yourself: your story, photos, skills and travel plans."], ["Verify your e-mail", "Confirm your address to receive messages and security alerts."], ["Get your profile verified", "Our team reviews every profile to keep the community safe and trustworthy."]],
+      doneH: "Thank you!", doneOk: "Your request is in. We will write to you when it opens.", doneFb: "Direct sending is not available: your e-mail app opens with the message ready, but nothing is sent until you press “Send”. Without an e-mail app, write to us at ",
+      dashH: "What is next", dashLead: "Preview of the future member area: nothing is active yet. Here are the 5 planned steps to become a verified member.", dashDone: "1 / 5 steps", soon: "Soon",
+      dash: [["Create your account", "Your request is sent to our team by e-mail."], ["Activate your membership", "Choose and pay for your plan to contact hosts."], ["Complete your profile", "Introduce yourself: your story, photos, skills and travel plans."], ["Verify your e-mail", "Confirm your address to receive messages and security alerts."], ["Get your profile verified", "Our team reviews every profile to keep the community safe and trustworthy."]],
       progress: "Step {n} of {t}"
     },
     ar: {
@@ -59,9 +59,9 @@
       oneRole: "حساب المضيف وحساب المسافر منفصلان: استخدم بريداً إلكترونياً مختلفاً لكل دور.",
       eFields: "يرجى إدخال اسمك الأول وبريد صالح وبلدك ومدينتك.", eTerms: "يجب قبول الشروط وسياسة الخصوصية.",
       roleNotice: "هذا البريد مسجّل هنا كحساب مضيف. لا يمكن استخدام حساب المضيف كحساب مسافر: استخدم بريداً آخر لهذا الدور. وقد أُرسل طلبك مع ذلك.",
-      doneH: "شكراً!", doneOk: "تم تسجيل طلبك. سنكتب إليك عند الافتتاح.", doneFb: "الإرسال المباشر غير متاح: سيُفتح تطبيق البريد والرسالة جاهزة. يمكنك أيضاً الكتابة إلى ",
-      dashH: "ما ينتظرك", dashLead: "هذه هي الخطوات الخمس لتصبح عضواً موثّقاً.", dashDone: "1 / 5 خطوات", soon: "قريباً",
-      dash: [["أنشئ حسابك", "تم تسجيل طلبك."], ["فعّل اشتراكك", "اختر اشتراكك وادفعه للتواصل مع المضيفين."], ["أكمل ملفك الشخصي", "قدّم نفسك: قصتك وصورك ومهاراتك وخطط سفرك."], ["تحقق من بريدك", "أكّد عنوانك لتتلقى الرسائل وتنبيهات الأمان."], ["وثّق ملفك", "يراجع فريقنا كل ملف للحفاظ على مجتمع آمن وموثوق."]],
+      doneH: "شكراً!", doneOk: "تم تسجيل طلبك. سنكتب إليك عند الافتتاح.", doneFb: "الإرسال المباشر غير متاح: سيُفتح تطبيق البريد والرسالة جاهزة، لكن لن يُرسل شيء حتى تضغط «إرسال». إن لم يتوفر تطبيق بريد فاكتب إلينا على ",
+      dashH: "ما ينتظرك", dashLead: "معاينة لمساحة الأعضاء المستقبلية: لا شيء مفعّل بعد. هذه هي الخطوات الخمس المخططة لتصبح عضواً موثّقاً.", dashDone: "1 / 5 خطوات", soon: "قريباً",
+      dash: [["أنشئ حسابك", "تم إرسال طلبك إلى فريقنا بالبريد."], ["فعّل اشتراكك", "اختر اشتراكك وادفعه للتواصل مع المضيفين."], ["أكمل ملفك الشخصي", "قدّم نفسك: قصتك وصورك ومهاراتك وخطط سفرك."], ["تحقق من بريدك", "أكّد عنوانك لتتلقى الرسائل وتنبيهات الأمان."], ["وثّق ملفك", "يراجع فريقنا كل ملف للحفاظ على مجتمع آمن وموثوق."]],
       progress: "الخطوة {n} من {t}"
     }
   }[lang];
@@ -158,7 +158,23 @@
       .catch(function () { return false; })
       .then(function (sent) {
         if (timer) clearTimeout(timer); btn.disabled = false;
-        if (sent) { if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; show(IDS.length); } else fallback(msg, name, mail);
+        if (sent) { if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length); } else fallback(msg, name, mail);
       });
   });
+
+  /* Brouillon le temps de l'onglet (changement de langue = rechargement) : champs simples seulement, effacé à l'envoi */
+  (function () {
+    var KEY = "hg_draft_traveler", SEL = "input[id]:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=hidden]), textarea[id], select[id]";
+    function nodes() { return [].slice.call(document.querySelectorAll(SEL)); }
+    function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+    function save() { try { var o = {}; nodes().forEach(function (n) { if (n.value) o[n.id] = n.value; }); sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+    var d = load();
+    nodes().forEach(function (n) {
+      if (d[n.id] == null) return;
+      if (n.tagName === "SELECT" && ![].some.call(n.options, function (o) { return o.value === d[n.id]; })) return;
+      n.value = d[n.id];
+    });
+    document.addEventListener("input", save); document.addEventListener("change", save);
+    window.hgClearDraft = function () { try { sessionStorage.removeItem(KEY); } catch (e) {} };
+  })();
 })();
