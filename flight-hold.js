@@ -4,6 +4,7 @@
    FLIGHT_URL vide = module désactivé. FLIGHT_LIVE false = visible seulement avec ?fh=test dans l'adresse.
    Aucune donnée personnelle n'est gardée dans le navigateur. */
 (function () {
+  var SHOW_PAY = false; /* Lancement gratuit : aucun prix ni paiement affiché. Passer à true après la période d'essai. */
   "use strict";
   var FLIGHT_URL = "https://visa-flight.rabehfly.workers.dev";
   /* Mode propriétaire : tant que FLIGHT_LIVE est false, le parcours n'apparaît que dans le navigateur où ?fh=test a été ouvert (le public ne le voit pas).
@@ -14,41 +15,41 @@
     fr: {
       untilT: "Valable jusqu'au", leftT: "Temps restant", stHold: "En attente — billet non émis", stExpired: "Expirée — annulée automatiquement par la compagnie", stIssued: "Payée — billet émis par la compagnie", refresh: "Actualiser le statut",
       expiredNote: "La date limite est dépassée : la compagnie annule automatiquement une réservation non émise. Elle n'est plus valable pour un dossier de visa.", noDeadline: "La compagnie n'a pas communiqué de date limite. Vérifiez-la auprès d'elle avec le code PNR.",
-      cardT: "Réservation vérifiable (code PNR)", cardS: "Réservation réelle en attente de paiement, avec un code PNR que vous pouvez vérifier auprès de la compagnie. Billet non émis.", cardB: "Obtenir mon code PNR",
+      cardT: "Réservation vérifiable (code PNR)", cardS: "Réservation réelle, avec un code PNR que vous pouvez vérifier auprès de la compagnie. Billet non émis.", cardB: "Obtenir mon code PNR",
       title: "Réservation de vol temporaire", close: "Fermer", pax: "Passager (comme sur le passeport)", given: "Prénom(s)", family: "Nom", gender: "Genre", m: "Masculin", f: "Féminin", born: "Date de naissance", mail: "E-mail", phone: "Téléphone (avec indicatif, ex. +21620123456)",
       trip: "Voyage", from: "Aéroport de départ (code, ex. TUN)", to: "Aéroport d'arrivée (code, ex. CDG)", d1: "Date d'aller", d2: "Date de retour (facultatif)", rdv: "Date du rendez-vous consulaire (facultatif)",
-      search: "Chercher des vols", searching: "Recherche en cours…", booking: "Réservation en cours…", found: function (n) { return n + " vol(s) réservable(s) sans paiement"; }, expires: "Valable jusqu'au", book: "Réserver ce vol (attente)",
-      none: "Aucun vol réservable sans paiement sur ces dates. Essayez d'autres dates ou un aéroport proche.", fill: "Merci de remplir tous les champs obligatoires.", net: "Connexion impossible. Réessayez dans un instant.",
+      search: "Chercher des vols", searching: "Recherche en cours…", booking: "Réservation en cours…", found: function (n) { return n + " vol(s) réservable(s)"; }, expires: "Valable jusqu'au", book: "Réserver ce vol (attente)",
+      none: "Aucun vol réservable sur ces dates. Essayez d'autres dates ou un aéroport proche.", fill: "Merci de remplir tous les champs obligatoires.", net: "Connexion impossible. Réessayez dans un instant.",
       badge: "Réservation temporaire — billet non émis", pnr: "Référence de réservation (PNR)", passenger: "Passager", price: "Prix si vous confirmez", print: "Télécharger en PDF / Imprimer", again: "Nouvelle recherche",
       warn: function (d) { return "Attention : cette réservation expire avant votre rendez-vous consulaire (" + d + "). Refaites-la plus près de la date."; },
       legal: "Il s'agit d'une réservation temporaire (mode attente), non émise et à validité limitée, destinée aux démarches de visa. Elle s'annule automatiquement à la date limite fixée par la compagnie si elle n'est pas payée. Nous vous conseillons de la commander à l'approche de votre rendez-vous consulaire. Ce document n'est pas un billet d'avion. Vérifiez auprès du consulat qu'une réservation en attente est acceptée pour votre dossier.",
-      doc: "Réservation en attente de paiement, annulée automatiquement à l'échéance. Ce document n'est pas un billet."
+      doc: "Réservation temporaire, annulée automatiquement à l'échéance. Ce document n'est pas un billet."
     },
     en: {
       untilT: "Valid until", leftT: "Time left", stHold: "On hold — ticket not issued", stExpired: "Expired — automatically cancelled by the airline", stIssued: "Paid — ticket issued by the airline", refresh: "Refresh status",
       expiredNote: "The deadline has passed: the airline automatically cancels a reservation that has not been ticketed. It is no longer valid for a visa file.", noDeadline: "The airline has not given a deadline. Check it with them using the PNR code.",
-      cardT: "Verifiable booking (PNR code)", cardS: "A real booking held until payment, with a PNR code you can check with the airline. Ticket not issued.", cardB: "Get my PNR code",
+      cardT: "Verifiable booking (PNR code)", cardS: "A real temporary booking, with a PNR code you can check with the airline. Ticket not issued.", cardB: "Get my PNR code",
       title: "Temporary flight reservation", close: "Close", pax: "Passenger (as on the passport)", given: "Given name(s)", family: "Family name", gender: "Gender", m: "Male", f: "Female", born: "Date of birth", mail: "Email", phone: "Phone (with country code, e.g. +21620123456)",
       trip: "Trip", from: "Departure airport (code, e.g. TUN)", to: "Arrival airport (code, e.g. CDG)", d1: "Departure date", d2: "Return date (optional)", rdv: "Consular appointment date (optional)",
-      search: "Search flights", searching: "Searching…", booking: "Booking…", found: function (n) { return n + " flight(s) bookable without payment"; }, expires: "Valid until", book: "Hold this flight",
-      none: "No flight can be held without payment on these dates. Try other dates or a nearby airport.", fill: "Please fill in all required fields.", net: "Connection failed. Please try again in a moment.",
+      search: "Search flights", searching: "Searching…", booking: "Booking…", found: function (n) { return n + " flight(s) bookable"; }, expires: "Valid until", book: "Hold this flight",
+      none: "No flight can be held on these dates. Try other dates or a nearby airport.", fill: "Please fill in all required fields.", net: "Connection failed. Please try again in a moment.",
       badge: "Temporary reservation — ticket not issued", pnr: "Booking reference (PNR)", passenger: "Passenger", price: "Price if you confirm", print: "Download as PDF / Print", again: "New search",
       warn: function (d) { return "Warning: this reservation expires before your consular appointment (" + d + "). Book it again closer to the date."; },
       legal: "This is a temporary reservation (on hold), not ticketed and valid for a limited time, intended for visa applications. It is cancelled automatically at the airline's deadline if it is not paid. We advise ordering it close to your consular appointment. This document is not a flight ticket. Check with the consulate that an on-hold reservation is accepted for your application.",
-      doc: "Reservation awaiting payment, automatically cancelled at the deadline. This document is not a ticket."
+      doc: "Temporary reservation, automatically cancelled at the deadline. This document is not a ticket."
     },
     ar: {
       untilT: "صالح حتى", leftT: "الوقت المتبقي", stHold: "معلّق — التذكرة غير مُصدرة", stExpired: "منتهي — ألغته شركة الطيران تلقائيًا", stIssued: "مدفوع — أصدرت الشركة التذكرة", refresh: "تحديث الحالة",
       expiredNote: "انتهت المهلة: تلغي شركة الطيران تلقائيًا الحجز غير المُصدر. لم يعد صالحًا لملف التأشيرة.", noDeadline: "لم تحدد شركة الطيران مهلة. تحقق منها لديها باستخدام رمز PNR.",
-      cardT: "حجز قابل للتحقق (رمز PNR)", cardS: "حجز حقيقي معلّق إلى حين الدفع، مع رمز PNR يمكنك التحقق منه لدى شركة الطيران. التذكرة غير مُصدرة.", cardB: "احصل على رمز PNR",
+      cardT: "حجز قابل للتحقق (رمز PNR)", cardS: "حجز حقيقي مؤقت، مع رمز PNR يمكنك التحقق منه لدى شركة الطيران. التذكرة غير مُصدرة.", cardB: "احصل على رمز PNR",
       title: "حجز طيران مؤقت", close: "إغلاق", pax: "المسافر (كما في جواز السفر)", given: "الاسم الشخصي", family: "اللقب", gender: "الجنس", m: "ذكر", f: "أنثى", born: "تاريخ الميلاد", mail: "البريد الإلكتروني", phone: "الهاتف (مع رمز الدولة، مثل +21620123456)",
       trip: "الرحلة", from: "مطار المغادرة (الرمز، مثل TUN)", to: "مطار الوصول (الرمز، مثل CDG)", d1: "تاريخ الذهاب", d2: "تاريخ العودة (اختياري)", rdv: "تاريخ موعد القنصلية (اختياري)",
-      search: "ابحث عن رحلات", searching: "جارٍ البحث…", booking: "جارٍ الحجز…", found: function (n) { return n + " رحلة قابلة للحجز دون دفع"; }, expires: "صالح حتى", book: "احجز هذه الرحلة (معلّق)",
-      none: "لا توجد رحلة قابلة للحجز دون دفع في هذه التواريخ. جرّب تواريخ أخرى أو مطارًا قريبًا.", fill: "يرجى ملء جميع الحقول الإلزامية.", net: "تعذّر الاتصال. أعد المحاولة بعد قليل.",
+      search: "ابحث عن رحلات", searching: "جارٍ البحث…", booking: "جارٍ الحجز…", found: function (n) { return n + " رحلة قابلة للحجز"; }, expires: "صالح حتى", book: "احجز هذه الرحلة (معلّق)",
+      none: "لا توجد رحلة قابلة للحجز في هذه التواريخ. جرّب تواريخ أخرى أو مطارًا قريبًا.", fill: "يرجى ملء جميع الحقول الإلزامية.", net: "تعذّر الاتصال. أعد المحاولة بعد قليل.",
       badge: "حجز مؤقت — التذكرة غير مُصدرة", pnr: "مرجع الحجز (PNR)", passenger: "المسافر", price: "السعر عند التأكيد", print: "تنزيل PDF / طباعة", again: "بحث جديد",
       warn: function (d) { return "تنبيه: ينتهي هذا الحجز قبل موعد القنصلية (" + d + "). أعد الحجز قرب الموعد."; },
-      legal: "هذا حجز مؤقت (معلّق)، غير مُصدر وصالح لمدة محدودة، مخصص لإجراءات التأشيرة. يُلغى تلقائيًا في الموعد الذي تحدده الشركة إذا لم يُدفع. ننصحك بطلبه قرب موعد القنصلية. هذه الوثيقة ليست تذكرة طيران. تحقق لدى القنصلية من قبول الحجز المعلّق ضمن ملفك.",
-      doc: "حجز في انتظار الدفع، يُلغى تلقائيًا عند انتهاء المهلة. هذه الوثيقة ليست تذكرة."
+      legal: "هذا حجز مؤقت (معلّق)، غير مُصدر وصالح لمدة محدودة، مخصص لإجراءات التأشيرة. يُلغى تلقائيًا في الموعد الذي تحدده الشركة إذا لم يُؤكَّد. ننصحك بطلبه قرب موعد القنصلية. هذه الوثيقة ليست تذكرة طيران. تحقق لدى القنصلية من قبول الحجز المعلّق ضمن ملفك.",
+      doc: "حجز مؤقت، يُلغى تلقائيًا عند انتهاء المهلة. هذه الوثيقة ليست تذكرة."
     }
   };
 
@@ -177,7 +178,7 @@
     cur = { pnr: o.pnr, status: o.status || "hold", payment_required_by: o.payment_required_by };
     dlg.querySelector("#fh-body").innerHTML = '<section class="fh-receipt" id="fh-receipt"><p class="fh-badge">' + t.badge + '</p><p class="fh-k">' + t.pnr + '</p><p class="fh-pnr" dir="ltr">' + esc(o.pnr) + "</p>" +
       '<div class="fh-exp" id="fh-exp" data-state="hold" aria-live="polite"><p class="fh-k">' + t.untilT + '</p><p class="fh-until">' + fmt(o.payment_required_by) + '</p><p class="fh-left" id="fh-left"></p><p class="fh-state" id="fh-state"></p><p class="fh-note" id="fh-note"></p></div>' +
-      '<dl class="fh-dl"><dt>' + t.passenger + "</dt><dd dir=\"ltr\">" + esc(o.passenger.family_name) + " / " + esc(o.passenger.given_name) + "</dd><dt>" + t.price + '</dt><dd dir="ltr">' + esc(o.total_amount) + " " + esc(o.total_currency) + "</dd></dl>" + segs(o.slices) +
+      '<dl class="fh-dl"><dt>' + t.passenger + "</dt><dd dir=\"ltr\">" + esc(o.passenger.family_name) + " / " + esc(o.passenger.given_name) + "</dd>" + (SHOW_PAY ? "<dt>" + t.price + '</dt><dd dir="ltr">' + esc(o.total_amount) + " " + esc(o.total_currency) + "</dd>" : "") + "</dl>" + segs(o.slices) +
       (late ? '<p class="fh-warn fh-noprint">' + t.warn(esc(appt)) + "</p>" : "") + '<p class="fh-doc">' + t.doc + '</p></section>' +
       '<button type="button" class="pay wide fh-noprint" data-fh-print="1">' + t.print + '</button><button type="button" class="chip fh-noprint" data-fh-refresh="1">' + t.refresh + '</button> <button type="button" class="chip fh-noprint" data-fh-again="1">' + t.again + "</button>";
     paint(); clearInterval(tick); tick = setInterval(paint, 30000);
