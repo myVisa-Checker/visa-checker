@@ -171,3 +171,5 @@
 .hg-cb .hg-cb-in p,.hg-cb .hg-cb-in h2{text-align:center}
 .hg-cb p{max-width:560px;margin:0 auto 8px;color:#dbe5f5;line-height:1.6}
 .hg-cb p:last-child{margin-bottom:0}
+
+.hg-cb+.hg-cb{padding-top:0}
