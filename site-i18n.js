@@ -146,7 +146,20 @@
     }
     fit(); w.addEventListener("resize", fit);
   }
-  function init() { apply(d.body); switcher(); hero(); }
+  /* Espagnol / portugais : charge /i18n/<langue>/<page>.js pour chaque dictionnaire de la page, puis applique. */
+  function loadExt(cb) {
+    var src = [], n;
+    Array.prototype.forEach.call(d.querySelectorAll('script[src*="i18n/"]'), function (x) {
+      var m = /i18n\/([\w-]+)\.js/.exec(x.getAttribute("src") || ""); if (m) src.push(m[1]);
+    });
+    n = src.length; if (!n) { cb(); return; }
+    src.forEach(function (name) {
+      var sc = d.createElement("script"); sc.src = "./i18n/" + lang + "/" + name + ".js";
+      sc.onload = sc.onerror = function () { if (--n === 0) cb(); };
+      d.head.appendChild(sc);
+    });
+  }
+  function init() { var go = function () { apply(d.body); switcher(); hero(); }; if (EXT) loadExt(go); else go(); }
 
   setAttrs();
   w.SI = { lang: lang, add: add, addLang: addLang, offer: OFFER, collect: collect, apply: apply, tr: tr, norm: norm, remember: remember };
