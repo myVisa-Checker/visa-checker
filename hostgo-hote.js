@@ -462,6 +462,11 @@
       });
     }, Promise.resolve()).then(function () { return { failed: failed, why: why }; });
   }
+  /* Alerte e-mail à l'équipe pour chaque nouvelle offre (même circuit gratuit que le formulaire : Worker visa-chat -> Make). Sans adresse ni textes ; un échec ne bloque rien : l'offre reste dans la file de modération. */
+  function notifyNew(id, name, mail, city, ci) {
+    var text = ["[Host & Go — nouvelle offre à modérer]", "Offre : " + id, "Prénom : " + name, "Pays : " + (country.value || ci), "Ville : " + city, "Photos jointes : " + phFiles.length, "Langue de la page : " + lang, "À valider sur https://checkmyvisa.org/hostgo-admin.html"].join("\n");
+    try { (window.CMV_TS ? window.CMV_TS.fetch : function (u, o) { return fetch(u, o); })(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, email: mail, subject: SUBJECT, message: text, consent: true, hp: "" }), credentials: "omit", keepalive: true }).catch(function () { /* ignoré */ }); } catch (e) { /* ignoré */ }
+  }
   function apiSubmit(name, mail, city, btn) {
     var tx = function (id) { return $("ta-" + id).value.trim(); }, ci = CODES[COUNTRIES_FR.indexOf(country.value)];
     var body = { sid: sid, consent: true, hp: $("hp").value || "", lang: lang, email: mail, firstName: name, city: city, country: ci, addr: $("addr").value.trim(), zip: $("zip").value.trim(), pv: $("pv").value.trim(), geo: geo || undefined,
@@ -475,6 +480,7 @@
       /* Le serveur a validé et enregistré l'offre (statut « en attente ») : on mémorise le jeton de gestion pour cette session seulement. */
       try { sessionStorage.setItem("hg_manage", JSON.stringify({ id: x.body.id, token: x.body.editToken })); } catch (e) { /* ignoré */ }
       try { if (H) H.setRole(localStorage, mail, "host"); } catch (e) { /* ignoré */ }
+      if (!x.body.duplicate) notifyNew(x.body.id, name, mail, city, ci);
       return uploadPhotos(x.body.id, x.body.editToken).then(function (p) {
         end();
         if (p.failed) { $("error2").textContent = AM.ph.replace("{n}", p.failed).replace("{w}", p.why); return; }
