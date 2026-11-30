@@ -171,8 +171,10 @@
     var e = $(id).querySelector(".hgh-eyebrow"); if (e) e.textContent = T.stepOf.replace("{n}", IDS.indexOf(id) + 1).replace("{t}", IDS.length) + " · " + EB[id];
   });
 
-  var ph = document.createElement("option"); ph.value = ""; ph.textContent = T.pickCountry; country.appendChild(ph);
-  T.countries.forEach(function (n, i) { var o = document.createElement("option"); o.value = COUNTRIES_FR[i]; o.textContent = n; country.appendChild(o); });
+  /* Tous les pays du monde (hostgo-countries.js), avec recherche ; la valeur est le code ISO (tn, br…). */
+  var HC = window.HGCountries;
+  HC.searchable(country, lang, { placeholder: T.pickCountry, legacy: true });
+  function legacyCountry(v) { var i = COUNTRIES_FR.indexOf(v); return i >= 0 ? ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie", "other"][i] : v; }   /* anciens brouillons : nom français -> code */
   var decls = $("decls");
   T.decls.forEach(function (txt) {
     var l = document.createElement("label"), c = document.createElement("input"), s = document.createElement("span");
@@ -281,7 +283,7 @@
   phCount();
   /* Carte de localisation (hostgo-map.js) : facultative, la position part avec la demande pour l'équipe uniquement. */
   var geo = null, hgmap = null;
-  function geoQuery() { var i = COUNTRIES_FR.indexOf(country.value), ci = i >= 0 ? ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie", "other"][i] : "", ok = ci && ci !== "other"; return { addr: $("addr").value, zip: $("zip").value, country: ok ? country.options[country.selectedIndex].textContent : "", cc: ok ? ci : "" }; }
+  function geoQuery() { var ci = country.value, ok = HC.valid(ci); return { addr: $("addr").value, zip: $("zip").value, country: ok ? country.options[country.selectedIndex].textContent : "", cc: ok ? ci : "" }; }
   if (window.HGMap && $("ad-map")) { try { hgmap = window.HGMap.create({ root: $("ad-map"), lang: lang, query: geoQuery, onChange: function (g) { geo = g; sched(); } }); } catch (e) { hgmap = null; } }
   function geoText() { return geo ? geo.lat + ", " + geo.lon + " — https://www.openstreetmap.org/?mlat=" + geo.lat + "&mlon=" + geo.lon + "#map=18/" + geo.lat + "/" + geo.lon : ""; }
   function sum() { var o = country.options[country.selectedIndex]; $("countrySummary").textContent = country.value ? o.textContent : T.none; }
@@ -357,7 +359,8 @@
   function setChecks(box, list) { [].slice.call(box.querySelectorAll("input")).forEach(function (c) { var on = list.indexOf(+c.value) >= 0; c.checked = on; c.parentNode.classList.toggle("on", on); }); }
   function setSel(el, n) { if (typeof n === "number" && n >= 0 && n < el.options.length) el.selectedIndex = n; }
   function apply(d) {
-    if (d.country && [].slice.call(country.options).some(function (o) { return o.value === d.country; })) country.value = d.country;
+    var dc = legacyCountry(d.country); if (dc === "other" && ![].some.call(country.options, function (o) { return o.value === "other"; })) { var xo = document.createElement("option"); xo.value = "other"; xo.textContent = HC.name("other", lang); country.appendChild(xo); }
+    if (dc && [].slice.call(country.options).some(function (o) { return o.value === dc; })) country.value = dc;
     sum();
     if (d.decls) [].slice.call(document.querySelectorAll(".required-check")).forEach(function (c, i) { c.checked = d.decls[i] === true; });
     if (d.types) setChecks(typesBox, d.types);
@@ -464,11 +467,11 @@
   }
   /* Alerte e-mail à l'équipe pour chaque nouvelle offre (même circuit gratuit que le formulaire : Worker visa-chat -> Make). Sans adresse ni textes ; un échec ne bloque rien : l'offre reste dans la file de modération. */
   function notifyNew(id, name, mail, city, ci) {
-    var text = ["[Host & Go — nouvelle offre à modérer]", "Offre : " + id, "Prénom : " + name, "Pays : " + (country.value || ci), "Ville : " + city, "Photos jointes : " + phFiles.length, "Langue de la page : " + lang, "À valider sur https://checkmyvisa.org/hostgo-admin.html"].join("\n");
+    var text = ["[Host & Go — nouvelle offre à modérer]", "Offre : " + id, "Prénom : " + name, "Pays : " + (HC.name(country.value, "fr") || ci), "Ville : " + city, "Photos jointes : " + phFiles.length, "Langue de la page : " + lang, "À valider sur https://checkmyvisa.org/hostgo-admin.html"].join("\n");
     try { (window.CMV_TS ? window.CMV_TS.fetch : function (u, o) { return fetch(u, o); })(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, email: mail, subject: SUBJECT, message: text, consent: true, hp: "" }), credentials: "omit", keepalive: true }).catch(function () { /* ignoré */ }); } catch (e) { /* ignoré */ }
   }
   function apiSubmit(name, mail, city, btn) {
-    var tx = function (id) { return $("ta-" + id).value.trim(); }, ci = CODES[COUNTRIES_FR.indexOf(country.value)];
+    var tx = function (id) { return $("ta-" + id).value.trim(); }, ci = country.value;
     var body = { sid: sid, consent: true, hp: $("hp").value || "", lang: lang, email: mail, firstName: name, city: city, country: ci, addr: $("addr").value.trim(), zip: $("zip").value.trim(), pv: $("pv").value.trim(), geo: geo || undefined,
       types: idx(typesBox), hours: +$("pl-hours").value, days: +$("pl-days").value, stay: +$("pl-stay").value, cal: cal,
       langs: [].slice.call(langsBox.children).map(function (r) { var sl = r.querySelectorAll("select"); return [+sl[0].value, +sl[1].value]; }), lxOn: $("lx-on").checked, amen: idx($("amen")), trav: idx($("trav")),
@@ -499,7 +502,7 @@
     if (!sid) sid = H ? H.newSid() : "";
     if (CFG.apiEnabled && H) { var b0 = $("finish"); b0.disabled = true; sending = true; persist(); return apiSubmit(name, mail, city, b0); }
     var types = [].slice.call(typesBox.querySelectorAll("input:checked")).map(function (c) { return TYPES_FR[+c.value]; }).join(", ");
-    var lines = ["[Host & Go — inscription hôte]", "Pays d'accueil : " + country.value, "Ville : " + city, "Déclarations : 6/6 confirmées", "E-mails d'information : " + ($("marketing").checked ? "oui" : "non"), "Langue de la page : " + lang, "Réf. demande : " + (sid || "n/a"), "",
+    var lines = ["[Host & Go — inscription hôte]", "Pays d'accueil : " + HC.name(country.value, "fr"), "Ville : " + city, "Déclarations : 6/6 confirmées", "E-mails d'information : " + ($("marketing").checked ? "oui" : "non"), "Langue de la page : " + lang, "Réf. demande : " + (sid || "n/a"), "",
       "TYPES D'AIDE : " + types, "HEURES : " + HOURS_FR[+$("pl-hours").value], "JOURS : " + DAYS_FR[+$("pl-days").value], "SÉJOUR MINIMUM : " + STAYS_FR[+$("pl-stay").value],
       "DISPONIBILITÉS : " + (calText() || "non précisées"), "LANGUES : " + (langText() || "non précisées") + " | Échange linguistique : " + ($("lx-on").checked ? "oui" : "non") + ($("lx-note").value.trim() ? " | " + $("lx-note").value.trim() : ""),
       "ÉQUIPEMENTS : " + (picked("amen", AMEN_FR) || "aucun"), "VOYAGEURS ACCEPTÉS : " + (picked("trav", TRAV_FR) || "non précisé"), "ADRESSE : " + $("addr").value.trim() + ($("zip").value.trim() ? ", " + $("zip").value.trim() : ""), "POSITION SUR LA CARTE : " + (geoText() || "non indiquée"), "",

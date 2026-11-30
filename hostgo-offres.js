@@ -76,7 +76,7 @@
   function initFilters() {
     var f = $("filters"); f.setAttribute("aria-label", L.filters);
     var ls = f.querySelectorAll("label"); [L.country, L.cat, L.stay, L.lang, L.trav].forEach(function (t, i) { ls[i].firstChild.nodeValue = t; });
-    fill($("f-country"), L.any, L.countries, COUNTRIES); fill($("f-cat"), L.any, CATS.map(function (c) { return L.cats[c]; }), CATS);
+    window.HGCountries.searchable($("f-country"), lang, { placeholder: L.any, legacy: true }); fill($("f-cat"), L.any, CATS.map(function (c) { return L.cats[c]; }), CATS);
     fill($("f-stay"), L.stayF[0], L.stayF.slice(1), ["1", "3", "4"]); fill($("f-lang"), L.any, L.langs); fill($("f-trav"), L.any, L.travs);
     $("f-reset").textContent = L.reset; $("more").textContent = L.more; $("back-list").textContent = L.back;
     ["f-country", "f-cat", "f-stay", "f-lang", "f-trav"].forEach(function (id) { $(id).addEventListener("change", function () { load(true); }); });
@@ -94,7 +94,7 @@
   function pic(id, n, alt, cls) { var im = new Image(); im.className = cls; im.alt = alt; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.addEventListener("error", function () { im.remove(); }); im.src = photoUrl(id, n); return im; }
   function card(o) {
     var li = el("li", "hgo-item"), h = el("h2", "", (o.cats || []).map(function (c) { return L.cats[c] || ""; }).filter(Boolean).join(" · ") + " — " + o.city);
-    var chips = el("ul", "hgo-chips"); chips.appendChild(el("li", "", L.countries[COUNTRIES.indexOf(o.country)] || ""));
+    var chips = el("ul", "hgo-chips"); chips.appendChild(el("li", "", window.HGCountries.name(o.country, lang)));
     chips.appendChild(el("li", "", L.stays[o.stay] || "")); (o.langs || []).forEach(function (r) { chips.appendChild(el("li", "", (L.langs[r[0]] || "") )); }); (o.trav || []).forEach(function (t) { chips.appendChild(el("li", "", L.travs[t] || "")); });
     var b = el("button", "hgh-btn ghost", L.view); b.type = "button"; b.addEventListener("click", function () { openDetail(o.id, o.firstName); });
     if (typeof o.cover === "number") li.appendChild(pic(o.id, o.cover, L.photoAlt, "hgo-cover")); li.appendChild(h); li.appendChild(el("p", "hgo-meta", fmt(L.from, { n: o.firstName }))); if (o.excerpt) li.appendChild(el("p", "", o.excerpt)); li.appendChild(chips); li.appendChild(b); return li;
@@ -122,7 +122,7 @@
       var o = r.data && r.data.offer; if (!o) return;
       $("list-view").hidden = true; $("detail-view").hidden = false;
       $("h-detail").textContent = (o.cats || []).map(function (c) { return L.cats[c] || ""; }).filter(Boolean).join(" · ") + " — " + o.city;
-      $("d-meta").textContent = fmt(L.from, { n: o.firstName }) + " · " + (L.countries[COUNTRIES.indexOf(o.country)] || "") + " · " + (L.stays[o.stay] || "");
+      $("d-meta").textContent = fmt(L.from, { n: o.firstName }) + " · " + (window.HGCountries.name(o.country, lang)) + " · " + (L.stays[o.stay] || "");
       var box = $("d-texts"); box.textContent = ""; ["place", "stay", "help", "culture", "intro", "info"].forEach(function (k) { if (o.texts && o.texts[k]) { var d = el("div", "hgo-text"); d.appendChild(el("strong", "", L.sec[k])); d.appendChild(el("p", "", o.texts[k])); box.appendChild(d); } });
       var gal = $("d-photos"); gal.textContent = ""; (o.photos || []).forEach(function (p) { gal.appendChild(pic(o.id, p.n, L.photoAlt + " " + (p.n + 1), "hgo-photo")); }); gal.hidden = !(o.photos || []).length;
       $("d-cal-h").textContent = L.cal; var cal = $("d-cal"); cal.textContent = "";

@@ -1,0 +1,68 @@
+/* Host & Go : liste des pays (codes ISO 3166-1 alpha-2, territoires habités) et noms affichés en FR / EN / AR par le navigateur (Intl.DisplayNames).
+   Les pays les plus demandés sont regroupés en tête de liste ; un champ de recherche filtre la liste. « other » (ancienne valeur « Autre ») reste lisible pour les offres déjà enregistrées. */
+(function (root) {
+  "use strict";
+  var CODES = ("ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz " +
+    "de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im in iq ir is it je jm jo jp " +
+    "ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz " +
+    "om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sj sk sl sm sn so sr ss st sv sx sy sz tc td tg th tj tk tl tm tn to tr tt tv tw tz " +
+    "ua ug us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw").split(" ");
+  var TOP = ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie"];
+  /* Noms de secours si le navigateur ne connaît pas Intl.DisplayNames (très anciens navigateurs) */
+  var FALLBACK = {
+    fr: ["Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"],
+    en: ["Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland"],
+    ar: ["تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا"]
+  };
+  var OTHER = { fr: "Autre pays", en: "Other country", ar: "بلد آخر" };
+  var LBL = {
+    fr: { top: "Les plus demandés", all: "Tous les pays", search: "Rechercher un pays…", searchL: "Rechercher un pays" },
+    en: { top: "Most requested", all: "All countries", search: "Search for a country…", searchL: "Search for a country" },
+    ar: { top: "الأكثر طلباً", all: "كل البلدان", search: "ابحث عن بلد…", searchL: "ابحث عن بلد" }
+  };
+  var cache = {};
+  function valid(c) { return CODES.indexOf(String(c || "").toLowerCase()) >= 0; }
+  function name(code, lang) {
+    code = String(code || "").toLowerCase(); lang = LBL[lang] ? lang : "fr";
+    if (code === "other") return OTHER[lang];
+    if (!valid(code)) return "";
+    var k = lang + ":" + code; if (cache[k]) return cache[k];
+    var n = "";
+    try { if (typeof Intl === "object" && Intl.DisplayNames) n = new Intl.DisplayNames([lang], { type: "region" }).of(code.toUpperCase()) || ""; } catch (e) { n = ""; }
+    if (!n || n.toUpperCase() === code.toUpperCase()) { var i = TOP.indexOf(code); n = i >= 0 ? FALLBACK[lang][i] : code.toUpperCase(); }
+    return (cache[k] = n);
+  }
+  function fold(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function sorted(lang) {
+    var coll; try { coll = new Intl.Collator(lang).compare; } catch (e) { coll = function (a, b) { return a < b ? -1 : a > b ? 1 : 0; }; }
+    return CODES.map(function (c) { return [c, name(c, lang)]; }).sort(function (a, b) { return coll(a[1], b[1]); });
+  }
+  /* Remplit un <select> : option vide (placeholder), groupe « les plus demandés », puis tous les pays de A à Z (ou seulement ceux qui contiennent `q`). */
+  function fill(sel, lang, opt) {
+    opt = opt || {}; var keep = sel.value, q = fold(opt.q || ""), doc = sel.ownerDocument, L = LBL[lang] || LBL.fr;
+    while (sel.firstChild) sel.removeChild(sel.firstChild);
+    if (opt.placeholder !== undefined) { var p = doc.createElement("option"); p.value = ""; p.textContent = opt.placeholder; sel.appendChild(p); }
+    function o(c, n) { var x = doc.createElement("option"); x.value = c; x.textContent = n; return x; }
+    var all = sorted(lang).filter(function (r) { return !q || fold(r[1]).indexOf(q) >= 0 || r[0] === q; });
+    if (!q) { var g = doc.createElement("optgroup"); g.label = L.top; TOP.forEach(function (c) { g.appendChild(o(c, name(c, lang))); }); sel.appendChild(g); }
+    var g2 = doc.createElement("optgroup"); g2.label = L.all; all.forEach(function (r) { g2.appendChild(o(r[0], r[1])); }); sel.appendChild(g2);
+    if (opt.legacy && keep === "other") sel.appendChild(o("other", OTHER[lang] || OTHER.fr));
+    if (keep && [].some.call(sel.options, function (x) { return x.value === keep; })) sel.value = keep;
+    return all.length;
+  }
+  /* Ajoute un champ de recherche avant le <select> ; taper « bré » ne garde que Brésil et le sélectionne s'il est seul. */
+  function searchable(sel, lang, opt) {
+    opt = opt || {}; var doc = sel.ownerDocument, L = LBL[lang] || LBL.fr, inp = doc.createElement("input");
+    inp.type = "search"; inp.className = "hg-csearch"; inp.placeholder = L.search; inp.setAttribute("aria-label", L.searchL); inp.autocomplete = "off"; inp.id = sel.id + "-q";
+    sel.parentNode.insertBefore(inp, sel);
+    fill(sel, lang, opt);
+    inp.addEventListener("input", function () {
+      var before = sel.value, n = fill(sel, lang, { placeholder: opt.placeholder, q: inp.value, legacy: opt.legacy });
+      if (n === 1 && inp.value.trim()) { sel.value = sel.options[sel.options.length - 1].value; }
+      if (sel.value !== before) sel.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    return inp;
+  }
+  var api = { CODES: CODES, TOP: TOP, valid: valid, name: name, fill: fill, searchable: searchable };
+  if (typeof module === "object" && module.exports) module.exports = api; else root.HGCountries = api;
+})(this);

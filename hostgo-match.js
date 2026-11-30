@@ -24,7 +24,7 @@
       else if (k === "l") p.langs = ints(v).filter(function (n) { return n <= 6; });
       else if (k === "d") p.dur = Math.max(0, Math.min(5, +v || 0));
       else if (k === "f") p.facts = ints(v).filter(function (n) { return n <= 3; });
-      else if (k === "c") p.dest = CODES.indexOf(v.replace(/^-/, "")) >= 0 ? v.replace(/^-/, "") : "";
+      else if (k === "c") { var cc = v.replace(/^-/, ""); p.dest = /^[a-z]{2}$/.test(cc) ? cc : ""; }
     });
     return p.langs.length ? p : null;
   }
