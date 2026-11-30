@@ -28,3 +28,27 @@
 .hgv-visa .hgh-checks label{font-weight:700;color:#0b1f42}
 .hgv-visa .hgh-note{margin:12px 0 0}
 .hgv-visa .hgh-note a{color:#0b4fb3;font-weight:700}
+/* Profil invité (Guest Preview) */
+.hgv-fs{margin:0;padding:0;border:0;min-width:0}
+.hgv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.hgv-chip{position:relative;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1.5px solid var(--line,#d9e1ec);border-radius:999px;background:#fff;color:#26364f;font-weight:700;font-size:14px;cursor:pointer}
+.hgv-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.hgv-chip:has(input:checked){border-color:#0b2c59;background:#0b2c59;color:#fff}
+.hgv-chip:has(input:focus-visible){outline:3px solid #ffc928;outline-offset:2px}
+#pr .hgh-checks{margin:4px 0 6px}
+#pr select{margin-bottom:6px}
+.hgv-guest{border:2px solid #0b2c59}
+.hgv-guest-k{margin:0 0 4px;color:#b7791f;font-size:12px;font-weight:800;letter-spacing:.12em}
+.hgv-guest h2{border:0;padding-top:0;margin:0 0 14px;font-size:1.15rem}
+.hgv-guest-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hgv-av{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:#0b2c59;color:#ffc928;font-size:22px;font-weight:850}
+.hgv-guest-top b{display:block;font-size:1.1rem;color:#0b1f42}
+.hgv-guest-top span:not(.hgv-av){display:block;color:#52627a;font-size:14px}
+.hgv-guest-top .hgv-new{margin-top:2px;color:#b7791f;font-weight:700;font-size:13px}
+.hgv-gp{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 10px}
+.hgv-gp dt{color:#52627a;font-size:14px}
+.hgv-gp dd{margin:0;color:#0b1f42;font-weight:700;font-size:14px}
+.hgv-gp-about{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#f4f8ff;color:#26364f;line-height:1.5;font-style:italic}
+@media(max-width:380px){.hgv-gp{grid-template-columns:1fr}.hgv-gp dd{margin-bottom:6px}}
+
+.hgv-soon{display:inline-block;margin-inline-start:6px;padding:2px 9px;border-radius:999px;background:#ffc928;color:#0b1f42;font-size:11px;letter-spacing:.08em;vertical-align:middle}

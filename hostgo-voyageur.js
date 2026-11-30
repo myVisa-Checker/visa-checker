@@ -10,6 +10,17 @@
   var T = {
     fr: {
       visaH:"Avant de commencer : votre visa", visaP:"Dans beaucoup de pays, rendre des services contre un logement ou des repas, même sans salaire, est considéré comme un travail. Avec un visa touriste ou sans permis de travail, cela peut être interdit et entraîner une expulsion ou une interdiction de retour.", visaChk:"Je m’engage à vérifier, avant chaque échange, que mon visa ou mon titre de séjour m’autorise à le faire dans le pays d’accueil. Je reste seul(e) responsable du respect de ces règles.", visaLink:"Vérifier si j’ai besoin d’un visa →", eVisa:"Cochez l’engagement sur le visa pour continuer.",
+      next: "Continuer →", eb_pr: "VOTRE PROFIL INVITÉ", h_pr: "Présentez-vous aux hôtes", lead_pr: "Avant d’accepter, l’hôte voit cette présentation. Elle l’aide à savoir si votre séjour lui convient.",
+      purposeL: "Objectif de votre voyage", purposes: ["Choisissez…", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"],
+      langsL: "Langues que vous parlez (au moins une)", langsList: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Autre"],
+      durL: "Durée de séjour souhaitée", durs: ["Pas encore décidé", "Moins d’une semaine", "1 à 2 semaines", "2 à 4 semaines", "1 à 3 mois", "Plus de 3 mois"],
+      factsL: "Pour vérifier la compatibilité avec les règles de la maison", factsList: ["Je fume", "Je voyage avec un animal", "Je travaille à distance (nomade numérique)", "Je voyage avec des enfants"],
+      aboutL: "Quelques mots sur vous (facultatif)", aboutPh: "Ce que vous aimez, ce que vous voulez découvrir, ce que vous pouvez partager…",
+      prPriv: "Votre profil ne sera visible que par les hôtes à qui vous enverrez une demande. Vous pourrez le modifier.",
+      ePurpose: "Choisissez l’objectif de votre voyage.", eLangs: "Indiquez au moins une langue.",
+      gpSoon: "Bientôt", gpK: "APERÇU INVITÉ", gpH: "Ce que verra l’hôte avant d’accepter", gpNew: "Nouveau membre · identité à confirmer à l’ouverture",
+      gpPurpose: "Objectif", gpLangs: "Langues", gpDur: "Durée souhaitée", gpRules: "Règles de la maison", gpNone: "Aucune contrainte particulière", gpPlan: "Formule",
+      gpPriv: "Bientôt : à l’ouverture des comptes, ce profil accompagnera chacune de vos demandes. L’hôte pourra accepter, refuser ou vous demander des précisions. Les avis de séjours précédents s’ajouteront après vos premiers séjours.",
       backHome: "Retour à Host & Go", back: "← Retour", join: "Rejoindre →", send: "Envoyer ma demande", fPriv: "Confidentialité", fTerms: "Conditions",
       eb_pl: "VOYAGEUR / WORKER", h_pl: "Choisissez votre formule", lead_pl: "Rejoignez la communauté Host & Go pour échanger avec des hôtes du monde entier.", solo: "Solo", couple: "Couple / amis",
       soloName: "Voyageur solo", coupleName: "Couple / amis", soloFor: "Si vous voyagez seul(e).", coupleFor: "Si vous voyagez à deux.", perYear: "DT par an", featH: "Prévu à l’ouverture (pas encore disponible)",
@@ -29,6 +40,17 @@
     },
     en: {
       visaH:"Before you start: your visa", visaP:"In many countries, helping out in exchange for accommodation or meals, even without pay, counts as work. On a tourist visa or without a work permit, it may be forbidden and lead to removal or a ban on returning.", visaChk:"I undertake to check, before each exchange, that my visa or residence permit allows it in the host country. I remain solely responsible for following these rules.", visaLink:"Check whether I need a visa →", eVisa:"Please tick the visa commitment to continue.",
+      next: "Continue →", eb_pr: "YOUR GUEST PROFILE", h_pr: "Introduce yourself to hosts", lead_pr: "Before accepting, the host sees this introduction. It helps them know whether your stay suits them.",
+      purposeL: "Purpose of your trip", purposes: ["Choose…", "Cultural discovery", "Learning or practising a language", "Work exchange (help for accommodation)", "Family holiday", "Studies or training", "Other"],
+      langsL: "Languages you speak (at least one)", langsList: ["Arabic", "French", "English", "German", "Italian", "Spanish", "Other"],
+      durL: "Preferred length of stay", durs: ["Not decided yet", "Less than a week", "1 to 2 weeks", "2 to 4 weeks", "1 to 3 months", "More than 3 months"],
+      factsL: "To check compatibility with house rules", factsList: ["I smoke", "I travel with a pet", "I work remotely (digital nomad)", "I travel with children"],
+      aboutL: "A few words about you (optional)", aboutPh: "What you enjoy, what you want to discover, what you can share…",
+      prPriv: "Your profile will only be visible to hosts you send a request to. You can change it later.",
+      ePurpose: "Please choose the purpose of your trip.", eLangs: "Please select at least one language.",
+      gpSoon: "Coming soon", gpK: "GUEST PREVIEW", gpH: "What the host will see before accepting", gpNew: "New member · identity to be confirmed at launch",
+      gpPurpose: "Purpose", gpLangs: "Languages", gpDur: "Preferred stay", gpRules: "House rules", gpNone: "No particular constraints", gpPlan: "Plan",
+      gpPriv: "Coming soon: once accounts open, this profile will go with each of your requests. The host can accept, decline or ask you for more details. Reviews from previous stays will be added after your first stays.",
       backHome: "Back to Host & Go", back: "← Back", join: "Join →", send: "Send my request", fPriv: "Privacy", fTerms: "Terms",
       eb_pl: "TRAVELLER / WORKER", h_pl: "Choose your plan", lead_pl: "Join the Host & Go community and connect with hosts around the world.", solo: "Solo", couple: "Couple / friends",
       soloName: "Solo traveller", coupleName: "Couple / friends", soloFor: "If you travel on your own.", coupleFor: "If you travel as a pair.", perYear: "TND per year", featH: "Planned for launch (not available yet)",
@@ -48,6 +70,17 @@
     },
     ar: {
       visaH:"قبل أن تبدأ: تأشيرتك", visaP:"في كثير من البلدان، يُعتبر تقديم خدمات مقابل السكن أو الطعام عملاً، حتى دون أجر. وبتأشيرة سياحية أو دون تصريح عمل، قد يكون ذلك ممنوعاً ويؤدي إلى الترحيل أو المنع من العودة.", visaChk:"أتعهد بالتحقق قبل كل تبادل من أن تأشيرتي أو تصريح إقامتي يسمح لي بذلك في بلد الاستقبال. وأتحمّل وحدي مسؤولية احترام هذه القواعد.", visaLink:"تحقق هل أحتاج إلى تأشيرة ←", eVisa:"ضع علامة على التعهد الخاص بالتأشيرة للمتابعة.",
+      next: "← متابعة", eb_pr: "ملفك كضيف", h_pr: "قدّم نفسك للمضيفين", lead_pr: "قبل القبول، يطّلع المضيف على هذا التقديم. يساعده ذلك على معرفة إن كانت إقامتك تناسبه.",
+      purposeL: "هدف رحلتك", purposes: ["اختر…", "اكتشاف ثقافي", "تعلّم لغة أو ممارستها", "تبادل خدمات (مساعدة مقابل السكن)", "عطلة عائلية", "دراسة أو تكوين", "أخرى"],
+      langsL: "اللغات التي تتحدثها (لغة واحدة على الأقل)", langsList: ["العربية", "الفرنسية", "الإنجليزية", "الألمانية", "الإيطالية", "الإسبانية", "أخرى"],
+      durL: "مدة الإقامة المرغوبة", durs: ["لم أقرّر بعد", "أقل من أسبوع", "من أسبوع إلى أسبوعين", "من أسبوعين إلى 4 أسابيع", "من شهر إلى 3 أشهر", "أكثر من 3 أشهر"],
+      factsL: "للتحقق من التوافق مع قواعد المنزل", factsList: ["أدخّن", "أسافر مع حيوان أليف", "أعمل عن بُعد (رحّالة رقمي)", "أسافر مع أطفال"],
+      aboutL: "بضع كلمات عنك (اختياري)", aboutPh: "ما تحبه، وما تريد اكتشافه، وما يمكنك مشاركته…",
+      prPriv: "لن يرى ملفك إلا المضيفون الذين ترسل إليهم طلباً. ويمكنك تعديله لاحقاً.",
+      ePurpose: "اختر هدف رحلتك.", eLangs: "اختر لغة واحدة على الأقل.",
+      gpSoon: "قريباً", gpK: "معاينة الضيف", gpH: "ما سيراه المضيف قبل القبول", gpNew: "عضو جديد · يُؤكَّد الهوية عند الافتتاح",
+      gpPurpose: "الهدف", gpLangs: "اللغات", gpDur: "المدة المرغوبة", gpRules: "قواعد المنزل", gpNone: "لا قيود خاصة", gpPlan: "الاشتراك",
+      gpPriv: "قريباً: عند فتح الحسابات سيرافق هذا الملف كل طلباتك. يمكن للمضيف القبول أو الرفض أو طلب توضيحات. وتُضاف تقييمات الإقامات السابقة بعد إقاماتك الأولى.",
       backHome: "العودة إلى Host & Go", back: "رجوع →", join: "← انضم", send: "أرسل طلبي", fPriv: "الخصوصية", fTerms: "الشروط",
       eb_pl: "مسافر / عامل", h_pl: "اختر نوع سفرك", lead_pl: "انضم إلى مجتمع Host & Go وتواصل مع مضيفين حول العالم.", solo: "فردي", couple: "زوجان / أصدقاء",
       soloName: "مسافر فردي", coupleName: "زوجان / أصدقاء", soloFor: "إن كنت تسافر وحدك.", coupleFor: "إن كنتما تسافران معاً.", perYear: "دينار في السنة", featH: "مخطط له عند الافتتاح (غير متاح بعد)",
@@ -67,12 +100,12 @@
     }
   }[lang];
   function $(id) { return document.getElementById(id); }
-  var IDS = ["pl", "ac"], cur = 0, plan = "solo", done = $("done");
+  var IDS = ["pl", "pr", "ac"], cur = 0, plan = "solo", done = $("done");
   if (!done) return;
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", ar: "مسافر / عامل" }[lang]);
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (T[k] != null) el.textContent = T[k]; });
-  var EBL = { pl: T.eb_pl, ac: T.eb_ac };
+  var EBL = { pl: T.eb_pl, pr: T.eb_pr, ac: T.eb_ac };
   IDS.forEach(function (id) { var e = $(id).querySelector(".hgh-eyebrow"); e.textContent = T.progress.replace("{n}", IDS.indexOf(id) + 1).replace("{t}", IDS.length).toUpperCase() + " · " + EBL[id]; });
 
   var bar = $("hgh-progress"); IDS.forEach(function () { bar.appendChild(document.createElement("span")); });
@@ -104,8 +137,39 @@
   document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () {
     if (b.getAttribute("data-go") === "prev") { if (cur > 0) show(cur - 1); return; }
     if (cur === 0 && !$("visaOk").checked) { $("error1").textContent = T.eVisa; $("visaOk").focus(); return; }
+    if (IDS[cur] === "pr" && !checkProfile()) return;
     if (cur < IDS.length - 1) show(cur + 1);
   }); });
+
+  /* Profil invité (Guest Preview) : objectif, langues, durée, habitudes utiles à la compatibilité avec les règles de la maison, présentation. */
+  function opts(sel, list) { list.forEach(function (t, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = t; sel.appendChild(o); }); }
+  opts($("purpose"), T.purposes); $("purpose").options[0].value = ""; opts($("dur"), T.durs);
+  function checks(box, list, cls) { list.forEach(function (t, i) { var l = document.createElement("label"); if (cls) l.className = cls; var c = document.createElement("input"); c.type = "checkbox"; c.value = String(i); var sp = document.createElement("span"); sp.textContent = t; l.appendChild(c); l.appendChild(sp); box.appendChild(l); }); }
+  checks($("langs"), T.langsList, "hgv-chip"); checks($("facts"), T.factsList);
+  $("about").placeholder = T.aboutPh;
+  function picked(box) { return [].slice.call(box.querySelectorAll("input:checked")).map(function (c) { return +c.value; }); }
+  function profile() { return { purpose: $("purpose").value === "" ? -1 : +$("purpose").value, langs: picked($("langs")), dur: +$("dur").value, facts: picked($("facts")), about: $("about").value.trim().slice(0, 400) }; }
+  function checkProfile() {
+    var p = profile(), e = $("error-pr");
+    if (p.purpose < 1) { e.textContent = T.ePurpose; $("purpose").focus(); return false; }
+    if (!p.langs.length) { e.textContent = T.eLangs; var c = $("langs").querySelector("input"); if (c) c.focus(); return false; }
+    e.textContent = ""; return true;
+  }
+  ["purpose", "langs"].forEach(function (id) { $(id).addEventListener("change", function () { $("error-pr").textContent = ""; }); });
+  function guestPreview(name, country) {
+    var p = profile(), dl = $("gp-dl"); dl.textContent = "";
+    $("gp-av").textContent = (name || "?").charAt(0).toUpperCase(); $("gp-name").textContent = name; $("gp-where").textContent = country;
+    function row(k, v) { var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; dl.appendChild(dt); dl.appendChild(dd); }
+    row(T.gpPurpose, T.purposes[p.purpose] || "—");
+    row(T.gpLangs, p.langs.map(function (i) { return T.langsList[i]; }).join(", "));
+    row(T.gpDur, T.durs[p.dur] || T.durs[0]);
+    row(T.gpRules, p.facts.length ? p.facts.map(function (i) { return T.factsList[i]; }).join(" · ") : T.gpNone);
+    row(T.gpPlan, plan === "solo" ? T.soloName : T.coupleName);
+    $("gp-about").textContent = p.about; $("gp-about").hidden = !p.about;
+  }
+  /* Le texte envoyé à l'équipe reste en français (même langue que le reste de la demande). */
+  var FR = { purposes: ["", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"], langs: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Autre"], durs: ["Pas encore décidé", "Moins d’une semaine", "1 à 2 semaines", "2 à 4 semaines", "1 à 3 mois", "Plus de 3 mois"], facts: ["Fume", "Voyage avec un animal", "Travaille à distance", "Voyage avec des enfants"] };
+  function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Langues : " + p.langs.map(function (i) { return FR.langs[i]; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—")]; }
 
   /* Étapes à venir (aperçu du tableau de bord) */
   var dash = $("dash");
@@ -136,6 +200,7 @@
     var name = $("firstName").value.trim(), mail = $("email").value.trim(), country = $("country").value.trim(), city = $("city").value.trim();
     if (!name || !country || !city || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return err(T.eFields, !name ? $("firstName") : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? $("email") : !country ? $("country") : $("city"));
     if (!$("terms").checked) return err(T.eTerms, $("terms"));
+    if (!checkProfile()) { show(1); return false; }
     if (!$("visaOk").checked) { show(0); $("error1").textContent = T.eVisa; $("visaOk").focus(); return false; }
     $("error2").textContent = ""; $("roleNotice").textContent = "";
     var CFG = window.HG_CONFIG || {};
@@ -152,7 +217,7 @@
       return;
     }
     var other = roleOf(mail) === "host"; if (other) $("roleNotice").textContent = T.roleNotice;
-    var msg = ["[Host & Go — inscription voyageur / worker]", "Formule : " + (plan === "solo" ? "Solo" : "Couple / amis") + (SHOW_PRICES ? " (" + PRICES[plan] + " DT par an, indicatif)" : ""), "Engagement visa (vérifier que le visa ou le titre de séjour autorise chaque échange) : accepté le " + (visaAt || new Date().toISOString()), "Pays : " + country, "Ville : " + city, "Langue de la page : " + lang, other ? "Remarque : e-mail déjà utilisé comme hôte sur cet appareil" : ""].filter(Boolean).join("\n");
+    var msg = ["[Host & Go — inscription voyageur / worker]", "Formule : " + (plan === "solo" ? "Solo" : "Couple / amis") + (SHOW_PRICES ? " (" + PRICES[plan] + " DT par an, indicatif)" : ""), "Engagement visa (vérifier que le visa ou le titre de séjour autorise chaque échange) : accepté le " + (visaAt || new Date().toISOString()), "Pays : " + country, "Ville : " + city].concat(profileLines()).concat(["Langue de la page : " + lang, other ? "Remarque : e-mail déjà utilisé comme hôte sur cet appareil" : ""]).filter(Boolean).join("\n");
     var btn = $("finish"); btn.disabled = true;
     var ctl = typeof AbortController === "function" ? new AbortController() : null, timer = ctl ? setTimeout(function () { ctl.abort(); }, 12000) : null;
     (window.CMV_TS ? window.CMV_TS.fetch : function (u, o) { return fetch(u, o); })(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, email: mail, subject: SUBJECT, message: msg, consent: true, hp: $("hp").value || "" }), signal: ctl ? ctl.signal : undefined, credentials: "omit" })
@@ -160,6 +225,7 @@
       .catch(function () { return false; })
       .then(function (sent) {
         if (timer) clearTimeout(timer); btn.disabled = false;
+        guestPreview(name, country);
         if (sent) { if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length); } else fallback(msg, name, mail);
       });
   });

@@ -60,6 +60,30 @@
       <p class="hgh-err" id="error1" role="alert"></p>
     </section>
 
+    <section class="hgh-step" id="pr" hidden aria-labelledby="h-pr">
+      <div class="hgh-head">
+        <p class="hgh-eyebrow" data-i="eb_pr"></p>
+        <h1 id="h-pr" data-i="h_pr"></h1>
+        <p data-i="lead_pr"></p>
+      </div>
+      <div class="hgh-card hgh-form">
+        <label class="hgh-label" for="purpose" data-i="purposeL"></label>
+        <select id="purpose" required></select>
+        <fieldset class="hgv-fs"><legend class="hgh-label" data-i="langsL"></legend><div class="hgv-chips" id="langs"></div></fieldset>
+        <label class="hgh-label" for="dur" data-i="durL"></label>
+        <select id="dur"></select>
+        <fieldset class="hgv-fs"><legend class="hgh-label" data-i="factsL"></legend><div class="hgh-checks" id="facts"></div></fieldset>
+        <label class="hgh-label" for="about" data-i="aboutL"></label>
+        <textarea id="about" rows="4" maxlength="400"></textarea>
+        <p class="hgh-note" data-i="prPriv"></p>
+      </div>
+      <div class="hgh-actions">
+        <button class="hgh-btn ghost" type="button" data-go="prev" data-i="back"></button>
+        <button class="hgh-btn" type="button" data-go="next" data-i="next"></button>
+      </div>
+      <p class="hgh-err" id="error-pr" role="alert"></p>
+    </section>
+
     <section class="hgh-step" id="ac" hidden aria-labelledby="h-ac">
       <div class="hgh-head">
         <p class="hgh-eyebrow" data-i="eb_ac"></p>
@@ -94,6 +118,14 @@
       <h1 data-i="doneH"></h1>
       <p id="doneMsg"></p>
       <p class="hgh-err" id="roleNotice" role="status"></p>
+      <div class="hgh-card hgv-guest" id="guest">
+        <p class="hgv-guest-k"><span data-i="gpK"></span> <span class="hgv-soon" data-i="gpSoon"></span></p>
+        <h2 data-i="gpH"></h2>
+        <div class="hgv-guest-top"><span class="hgv-av" id="gp-av" aria-hidden="true"></span><div><b id="gp-name"></b><span id="gp-where"></span><span class="hgv-new" data-i="gpNew"></span></div></div>
+        <dl class="hgv-gp" id="gp-dl"></dl>
+        <p class="hgv-gp-about" id="gp-about"></p>
+        <p class="hgh-note" data-i="gpPriv"></p>
+      </div>
       <div class="hgh-card">
         <h2 data-i="dashH"></h2>
         <p class="hgh-note" data-i="dashLead"></p>
