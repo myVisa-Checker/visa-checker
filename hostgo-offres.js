@@ -4,7 +4,7 @@
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
   if (["fr", "en", "ar"].indexOf(lang) < 0) lang = "fr";
-  var API = "https://visa-hostgo.rabehfly.workers.dev/hg";
+  var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
   var CATS = ["family", "farm", "garden", "guesthouse", "exchange", "pets"], COUNTRIES = ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie", "other"];
   var REASONS = ["spam", "fake", "unsafe", "inappropriate", "scam", "other"];
   var L = {

@@ -1,4 +1,4 @@
-/* Page d'accueil Ausbildung (maquette « Construisez votre avenir ») : en-tête, vignettes candidat / entreprise, 8 pays, 4 langues, liens, mise en page 390/1280 px.
+/* Page d'accueil Ausbildung (maquette « Construisez votre avenir ») : en-tête, vignettes candidat / entreprise, 10 pays, 4 langues, liens, mise en page 390/1280 px.
    Usage : python3 -m http.server 8770 (racine du dépôt) puis node ausbildung/tests/hub.e2e.cjs [url] */
 "use strict";
 const assert = require("assert"), {chromium} = require("playwright");
@@ -29,8 +29,8 @@ const EXPECT = {
       assert.equal(box[0][0], box[1][0], tag + " : vignettes de même largeur " + JSON.stringify(box));
       if (w >= 1280) assert.equal(box[0][1], box[1][1], tag + " : vignettes de même hauteur sur PC " + JSON.stringify(box));
       assert.ok(await p.$eval(".ah-img", (i) => i.complete && i.naturalWidth > 0), tag + " : image d'en-tête chargée");
-      assert.equal(await p.$$eval(".aflags li", (e) => e.length), 8, tag + " : 8 pays dans le bandeau");
-      assert.equal(await p.$$eval(".cgrid .cc", (e) => e.length), 8, tag + " : 8 cartes pays");
+      assert.equal(await p.$$eval(".aflags li", (e) => e.length), 10, tag + " : 10 pays dans le bandeau");
+      assert.equal(await p.$$eval(".cgrid .cc", (e) => e.length), 10, tag + " : 10 cartes pays");
       assert.equal(await p.$$eval(".cgrid .cc.on", (e) => e.length), 1, tag + " : un seul pays ouvert (Allemagne)");
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, tag + " : pas de défilement horizontal");
       assert.equal((await p.title()).length > 10, true);
@@ -61,5 +61,5 @@ const EXPECT = {
     await ctx.close();
   }
   await browser.close();
-  console.log("Ausbildung page d'accueil (en-tête, vignettes, 8 pays, DE/EN/FR/AR, liens, 390 et 1280 px) : toutes les vérifications sont passées.");
+  console.log("Ausbildung page d'accueil (en-tête, vignettes, 10 pays, DE/EN/FR/AR, liens, 390 et 1280 px) : toutes les vérifications sont passées.");
 })().catch((e) => { console.error(e); process.exit(1); });

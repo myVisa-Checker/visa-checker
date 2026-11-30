@@ -1,7 +1,7 @@
 /* Host & Go : interface de modération. Toute donnée affichée passe par textContent. La clé reste en mémoire (jamais stockée). */
 (function () {
   "use strict";
-  var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://visa-hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
+  var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
   var $ = function (id) { return document.getElementById(id); }, KEY = "", tab = "pending", urls = [], current = null;
   var TABS = [["pending", "En attente"], ["reported", "Signalées"], ["approved", "Approuvées"], ["hidden", "Masquées"], ["rejected", "Refusées"], ["removed", "Retirées"]];
   var COUNTRY = { tn: "Tunisie", ma: "Maroc", dz: "Algérie", fr: "France", de: "Allemagne", it: "Italie", es: "Espagne", pt: "Portugal", be: "Belgique", nl: "Pays-Bas", ie: "Irlande", other: "Autre" };
