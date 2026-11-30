@@ -10,3 +10,5 @@
 .hga-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hga-act .hgh-btn{min-height:44px}
 .hga-warn{background:#fff3cf;border-radius:10px;padding:8px 10px}
 @media(max-width:560px){.hga-grid{grid-template-columns:1fr}}
+.hga-match{margin-top:16px}.hga-match textarea{width:100%;font:inherit}
+.hga-mlist{padding-left:22px;margin:10px 0}.hga-mi{margin:0 0 14px}.hga-mi.off{opacity:.65}.hga-mi ul{margin:6px 0;padding-left:16px;list-style:none}.hga-mi .yes{color:#17663a}.hga-mi .no{color:#b42318}

@@ -80,6 +80,32 @@
     }
     d.focus();
   }
+  /* HostMatch v1 : classement des offres approuvées pour un voyageur (code « hm1… » de son message d'inscription) */
+  function match() {
+    var st = $("m-state"), list = $("m-list"), p = window.HGMatch && window.HGMatch.parse($("m-in").value); list.textContent = "";
+    if (!p) { st.textContent = "Code matching introuvable : collez le message complet ou la ligne « Code matching : hm1… »."; return; }
+    st.textContent = "Calcul…";
+    api("/admin/queue?status=approved").then(function (x) {
+      if (x.status !== 200) { st.textContent = "Erreur de chargement (" + x.status + ")."; return; }
+      return json(x).then(function (j) {
+        var rows = window.HGMatch.rank(j.items || [], p), good = rows.filter(function (r) { return r.m.ok; });
+        st.textContent = good.length + " offre(s) compatible(s) sur " + rows.length + " approuvée(s)" + ((j.items || []).length >= 50 ? " (50 premières offres seulement)" : "") + ".";
+        rows.slice(0, 10).forEach(function (r) {
+          var o = r.offer, li = el("li", undefined, "hga-mi" + (r.m.ok ? "" : " off"));
+          li.appendChild(el("b", (r.m.ok ? r.m.score + " / 100" : "Incompatible") + " — " + (COUNTRY[o.country] || o.country) + ", " + (o.city || "—") + " · " + (o.firstName || "—")));
+          li.appendChild(el("p", (o.cats || []).map(function (c) { return CAT[c] || c; }).join(", "), "hgo-meta"));
+          var ul = el("ul");
+          r.m.block.forEach(function (t) { ul.appendChild(el("li", "✗ " + t, "no")); });
+          r.m.plus.forEach(function (t) { ul.appendChild(el("li", "✓ " + t, "yes")); });
+          r.m.minus.forEach(function (t) { ul.appendChild(el("li", "• " + t)); });
+          li.appendChild(ul);
+          var b = el("button", "Voir l’offre", "hgh-btn ghost"); b.type = "button"; b.addEventListener("click", function () { open(o); }); li.appendChild(b);
+          list.appendChild(li);
+        });
+      });
+    });
+  }
+  $("m-go").addEventListener("click", match);
   $("go").addEventListener("click", login);
   $("key").addEventListener("keydown", function (e) { if (e.key === "Enter") login(); });
   $("out").addEventListener("click", logout);

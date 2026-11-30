@@ -31,9 +31,19 @@
       <p id="state" class="hgo-state" role="status" aria-live="polite"></p>
       <ul id="items" class="hgo-list"></ul>
       <article id="detail" class="hgh-card" hidden tabindex="-1"></article>
+      <section id="match" class="hgh-card hga-match" aria-labelledby="t-match">
+        <h2 id="t-match">HostMatch — trouver des hôtes pour un voyageur</h2>
+        <p class="hgo-meta">Collez le message d’inscription du voyageur (ou sa ligne « Code matching »). Rien n’est envoyé ni enregistré : le calcul se fait dans cette page, sur les offres approuvées.</p>
+        <label for="m-in">Message ou code du voyageur</label>
+        <textarea id="m-in" rows="4" spellcheck="false"></textarea>
+        <button class="hgh-btn" id="m-go" type="button">Trouver les hôtes</button>
+        <p id="m-state" class="hgo-state" role="status" aria-live="polite"></p>
+        <ol id="m-list" class="hga-mlist"></ol>
+      </section>
     </section>
   </div>
 </main>
+<script src="./hostgo-match.js"></script>
 <script src="./hostgo-admin.js"></script>
 <script src="./back.js" defer></script>
 </body>

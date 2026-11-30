@@ -11,7 +11,7 @@
     fr: {
       visaH:"Avant de commencer : votre visa", visaP:"Dans beaucoup de pays, rendre des services contre un logement ou des repas, même sans salaire, est considéré comme un travail. Avec un visa touriste ou sans permis de travail, cela peut être interdit et entraîner une expulsion ou une interdiction de retour.", visaChk:"Je m’engage à vérifier, avant chaque échange, que mon visa ou mon titre de séjour m’autorise à le faire dans le pays d’accueil. Je reste seul(e) responsable du respect de ces règles.", visaLink:"Vérifier si j’ai besoin d’un visa →", eVisa:"Cochez l’engagement sur le visa pour continuer.",
       next: "Continuer →", eb_pr: "VOTRE PROFIL INVITÉ", h_pr: "Présentez-vous aux hôtes", lead_pr: "Avant d’accepter, l’hôte voit cette présentation. Elle l’aide à savoir si votre séjour lui convient.",
-      purposeL: "Objectif de votre voyage", purposes: ["Choisissez…", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"],
+      destL: "Pays où vous souhaitez être accueilli", dests: ["Peu importe", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"], gpDest: "Destination", purposeL: "Objectif de votre voyage", purposes: ["Choisissez…", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"],
       langsL: "Langues que vous parlez (au moins une)", langsList: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Autre"],
       durL: "Durée de séjour souhaitée", durs: ["Pas encore décidé", "Moins d’une semaine", "1 à 2 semaines", "2 à 4 semaines", "1 à 3 mois", "Plus de 3 mois"],
       factsL: "Pour vérifier la compatibilité avec les règles de la maison", factsList: ["Je fume", "Je voyage avec un animal", "Je travaille à distance (nomade numérique)", "Je voyage avec des enfants"],
@@ -41,7 +41,7 @@
     en: {
       visaH:"Before you start: your visa", visaP:"In many countries, helping out in exchange for accommodation or meals, even without pay, counts as work. On a tourist visa or without a work permit, it may be forbidden and lead to removal or a ban on returning.", visaChk:"I undertake to check, before each exchange, that my visa or residence permit allows it in the host country. I remain solely responsible for following these rules.", visaLink:"Check whether I need a visa →", eVisa:"Please tick the visa commitment to continue.",
       next: "Continue →", eb_pr: "YOUR GUEST PROFILE", h_pr: "Introduce yourself to hosts", lead_pr: "Before accepting, the host sees this introduction. It helps them know whether your stay suits them.",
-      purposeL: "Purpose of your trip", purposes: ["Choose…", "Cultural discovery", "Learning or practising a language", "Work exchange (help for accommodation)", "Family holiday", "Studies or training", "Other"],
+      destL: "Country where you would like to stay", dests: ["Any country", "Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland"], gpDest: "Destination", purposeL: "Purpose of your trip", purposes: ["Choose…", "Cultural discovery", "Learning or practising a language", "Work exchange (help for accommodation)", "Family holiday", "Studies or training", "Other"],
       langsL: "Languages you speak (at least one)", langsList: ["Arabic", "French", "English", "German", "Italian", "Spanish", "Other"],
       durL: "Preferred length of stay", durs: ["Not decided yet", "Less than a week", "1 to 2 weeks", "2 to 4 weeks", "1 to 3 months", "More than 3 months"],
       factsL: "To check compatibility with house rules", factsList: ["I smoke", "I travel with a pet", "I work remotely (digital nomad)", "I travel with children"],
@@ -71,7 +71,7 @@
     ar: {
       visaH:"قبل أن تبدأ: تأشيرتك", visaP:"في كثير من البلدان، يُعتبر تقديم خدمات مقابل السكن أو الطعام عملاً، حتى دون أجر. وبتأشيرة سياحية أو دون تصريح عمل، قد يكون ذلك ممنوعاً ويؤدي إلى الترحيل أو المنع من العودة.", visaChk:"أتعهد بالتحقق قبل كل تبادل من أن تأشيرتي أو تصريح إقامتي يسمح لي بذلك في بلد الاستقبال. وأتحمّل وحدي مسؤولية احترام هذه القواعد.", visaLink:"تحقق هل أحتاج إلى تأشيرة ←", eVisa:"ضع علامة على التعهد الخاص بالتأشيرة للمتابعة.",
       next: "← متابعة", eb_pr: "ملفك كضيف", h_pr: "قدّم نفسك للمضيفين", lead_pr: "قبل القبول، يطّلع المضيف على هذا التقديم. يساعده ذلك على معرفة إن كانت إقامتك تناسبه.",
-      purposeL: "هدف رحلتك", purposes: ["اختر…", "اكتشاف ثقافي", "تعلّم لغة أو ممارستها", "تبادل خدمات (مساعدة مقابل السكن)", "عطلة عائلية", "دراسة أو تكوين", "أخرى"],
+      destL: "البلد الذي تودّ الإقامة فيه", dests: ["أي بلد", "تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا"], gpDest: "الوجهة", purposeL: "هدف رحلتك", purposes: ["اختر…", "اكتشاف ثقافي", "تعلّم لغة أو ممارستها", "تبادل خدمات (مساعدة مقابل السكن)", "عطلة عائلية", "دراسة أو تكوين", "أخرى"],
       langsL: "اللغات التي تتحدثها (لغة واحدة على الأقل)", langsList: ["العربية", "الفرنسية", "الإنجليزية", "الألمانية", "الإيطالية", "الإسبانية", "أخرى"],
       durL: "مدة الإقامة المرغوبة", durs: ["لم أقرّر بعد", "أقل من أسبوع", "من أسبوع إلى أسبوعين", "من أسبوعين إلى 4 أسابيع", "من شهر إلى 3 أشهر", "أكثر من 3 أشهر"],
       factsL: "للتحقق من التوافق مع قواعد المنزل", factsList: ["أدخّن", "أسافر مع حيوان أليف", "أعمل عن بُعد (رحّالة رقمي)", "أسافر مع أطفال"],
@@ -143,12 +143,12 @@
 
   /* Profil invité (Guest Preview) : objectif, langues, durée, habitudes utiles à la compatibilité avec les règles de la maison, présentation. */
   function opts(sel, list) { list.forEach(function (t, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = t; sel.appendChild(o); }); }
-  opts($("purpose"), T.purposes); $("purpose").options[0].value = ""; opts($("dur"), T.durs);
+  opts($("purpose"), T.purposes); $("purpose").options[0].value = ""; opts($("dur"), T.durs); opts($("dest"), T.dests);
   function checks(box, list, cls) { list.forEach(function (t, i) { var l = document.createElement("label"); if (cls) l.className = cls; var c = document.createElement("input"); c.type = "checkbox"; c.value = String(i); var sp = document.createElement("span"); sp.textContent = t; l.appendChild(c); l.appendChild(sp); box.appendChild(l); }); }
   checks($("langs"), T.langsList, "hgv-chip"); checks($("facts"), T.factsList);
   $("about").placeholder = T.aboutPh;
   function picked(box) { return [].slice.call(box.querySelectorAll("input:checked")).map(function (c) { return +c.value; }); }
-  function profile() { return { purpose: $("purpose").value === "" ? -1 : +$("purpose").value, langs: picked($("langs")), dur: +$("dur").value, facts: picked($("facts")), about: $("about").value.trim().slice(0, 400) }; }
+  function profile() { return { purpose: $("purpose").value === "" ? -1 : +$("purpose").value, langs: picked($("langs")), dur: +$("dur").value, dest: +$("dest").value || 0, facts: picked($("facts")), about: $("about").value.trim().slice(0, 400) }; }
   function checkProfile() {
     var p = profile(), e = $("error-pr");
     if (p.purpose < 1) { e.textContent = T.ePurpose; $("purpose").focus(); return false; }
@@ -160,6 +160,7 @@
     var p = profile(), dl = $("gp-dl"); dl.textContent = "";
     $("gp-av").textContent = (name || "?").charAt(0).toUpperCase(); $("gp-name").textContent = name; $("gp-where").textContent = country;
     function row(k, v) { var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; dl.appendChild(dt); dl.appendChild(dd); }
+    if (p.dest) row(T.gpDest, T.dests[p.dest]);
     row(T.gpPurpose, T.purposes[p.purpose] || "—");
     row(T.gpLangs, p.langs.map(function (i) { return T.langsList[i]; }).join(", "));
     row(T.gpDur, T.durs[p.dur] || T.durs[0]);
@@ -168,8 +169,9 @@
     $("gp-about").textContent = p.about; $("gp-about").hidden = !p.about;
   }
   /* Le texte envoyé à l'équipe reste en français (même langue que le reste de la demande). */
-  var FR = { purposes: ["", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"], langs: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Autre"], durs: ["Pas encore décidé", "Moins d’une semaine", "1 à 2 semaines", "2 à 4 semaines", "1 à 3 mois", "Plus de 3 mois"], facts: ["Fume", "Voyage avec un animal", "Travaille à distance", "Voyage avec des enfants"] };
-  function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Langues : " + p.langs.map(function (i) { return FR.langs[i]; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—")]; }
+  var FR = { purposes: ["", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"], langs: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Autre"], durs: ["Pas encore décidé", "Moins d’une semaine", "1 à 2 semaines", "2 à 4 semaines", "1 à 3 mois", "Plus de 3 mois"], facts: ["Fume", "Voyage avec un animal", "Travaille à distance", "Voyage avec des enfants"], dests: ["", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"] };
+  function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Langues : " + p.langs.map(function (i) { return FR.langs[i]; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—"), "Pays souhaité : " + (p.dest ? FR.dests[p.dest] : "peu importe"), "Code matching : " + matchCode(p)]; }
+  function matchCode(p) { return "hm1.p" + Math.max(0, p.purpose) + ".l" + p.langs.join(",") + ".d" + p.dur + ".f" + p.facts.join(",") + ".c-" + (p.dest ? ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie"][p.dest - 1] : ""); }
 
   /* Étapes à venir (aperçu du tableau de bord) */
   var dash = $("dash");
