@@ -89,11 +89,11 @@
 
   function render(focusTitle) {
     const item = steps[step];
-    $("progress").textContent = `Étape ${step + 1} sur ${steps.length}`;
+    $("progress").textContent = `Question ${step + 1} sur ${steps.length}`;
     $("progressbar").style.width = `${((step + 1) / steps.length) * 100}%`;
     const track = $("progresstrack");
     track.setAttribute("aria-valuenow", String(step + 1));
-    track.setAttribute("aria-valuetext", `Étape ${step + 1} sur ${steps.length}`);
+    track.setAttribute("aria-valuetext", `Question ${step + 1} sur ${steps.length}`);
     $("questionTitle").textContent = item.title;
     $("questionHint").textContent = item.hint;
     const selected = answers[item.id];

@@ -60,7 +60,10 @@
     }
     track.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(mark); } }, { passive: true });
     if (prev) prev.addEventListener("click", function () { go(cur - 1); }); if (next) next.addEventListener("click", function () { go(cur + 1); });
-    track.addEventListener("keydown", function (e) { var k = e.key, step = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0; if (!step) return; e.preventDefault(); go(cur + step); });
+    track.addEventListener("keydown", function (e) { var k = e.key; if (k === "Home") { e.preventDefault(); go(0); return; } if (k === "End") { e.preventDefault(); go(cards.length - 1); return; } var step = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0; if (!step) return; e.preventDefault(); go(cur + step); });
+    if (!track.id) track.id = "hg-t" + Math.random().toString(36).slice(2, 7);
+    [prev, next].forEach(function (b) { if (b) b.setAttribute("aria-controls", track.id); }); [].slice.call(dots.children).forEach(function (b) { b.setAttribute("aria-controls", track.id); });
+    if (!track.getAttribute("aria-label") && label) track.setAttribute("aria-label", label);
     window.addEventListener("resize", function () { go(cur); });
     go(0); track.scrollLeft = center(0); mark();
   }
