@@ -127,3 +127,6 @@ html[dir="rtl"] :where(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,td,th,blockquote,figca
 #hgh .hgh-head p{color:#dbe5f5!important}
 #hgh .hgh-head .hgh-eyebrow{color:#ffc928!important}
 #hgh .hgh-head a{color:#ffc928}
+
+/* Guides CultureBridge : étiquette sous l'en-tête */
+.cb-tag{display:inline-block;margin:4px 0 14px;padding:4px 12px;border-radius:999px;background:#0b1f42;color:#ffc928;font-weight:700;font-size:13px;letter-spacing:.02em}
