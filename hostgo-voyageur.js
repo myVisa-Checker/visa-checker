@@ -129,7 +129,23 @@
       .catch(function () { return false; })
       .then(function (sent) {
         if (timer) clearTimeout(timer); btn.disabled = false;
-        if (sent) { if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; show(IDS.length); } else fallback(msg, name, mail);
+        if (sent) { if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length); } else fallback(msg, name, mail);
       });
   });
+
+  /* Brouillon le temps de l'onglet (changement de langue = rechargement) : champs simples seulement, effacé à l'envoi */
+  (function () {
+    var KEY = "hg_draft_traveler", SEL = "input[id]:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=hidden]), textarea[id], select[id]";
+    function nodes() { return [].slice.call(document.querySelectorAll(SEL)); }
+    function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+    function save() { try { var o = {}; nodes().forEach(function (n) { if (n.value) o[n.id] = n.value; }); sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+    var d = load();
+    nodes().forEach(function (n) {
+      if (d[n.id] == null) return;
+      if (n.tagName === "SELECT" && ![].some.call(n.options, function (o) { return o.value === d[n.id]; })) return;
+      n.value = d[n.id];
+    });
+    document.addEventListener("input", save); document.addEventListener("change", save);
+    window.hgClearDraft = function () { try { sessionStorage.removeItem(KEY); } catch (e) {} };
+  })();
 })();

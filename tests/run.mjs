@@ -301,6 +301,20 @@ try {
   ok("Host & Go : plus de promesse « Sign In » / réseau mondial", !/Sign In|Global Network|Safe & Secure/.test(hg + read("hostgo.html").replace(/data-i="[a-z]+">[^<]*/g, "")));
 }
 
+{
+  const keysOf = (src, a, b) => new Set([...src.slice(a, b).matchAll(/(?:^|[\s,{])([a-zA-Z_][\w]*):/g)].map((m) => m[1]));
+  const check = (file, dict) => {
+    const lines = read(file).split("\n"), start = lines.findIndex((l) => l.startsWith("  var " + dict + " = {"));
+    if (start < 0) return;
+    const mark = (lg) => lines.findIndex((l, i) => i > start && l.startsWith("    " + lg + ": {"));
+    const a = mark("fr"), b = mark("en"), c = mark("ar"), endIdx = lines.findIndex((l, i) => i > c && l.startsWith("  };"));
+    const [fr, en, ar] = [lines.slice(a + 1, b).join("\n"), lines.slice(b + 1, c).join("\n"), lines.slice(c + 1, endIdx).join("\n")].map((t) => keysOf(t, 0, t.length));
+    const miss = [...fr].filter((k) => !en.has(k) || !ar.has(k));
+    ok("traductions " + file + " (" + dict + ") : mêmes clés en FR/EN/AR", miss.length === 0, miss.slice(0, 8).join(", "));
+  };
+  check("hostgo-hote.js", "T"); check("hostgo-hote.js", "X"); check("hostgo-voyageur.js", "T");
+}
+
 console.log("\n" + pass + " réussis, " + fail + " échoués");
 
 process.exit(fail ? 1 : 0);

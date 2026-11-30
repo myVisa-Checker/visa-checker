@@ -101,7 +101,7 @@
   var X = {
     fr: {
       eb_ph: "PHOTOS", h_ph: "Ajoutez au minimum 3 photos", phDrop: "Glissez-déposez des photos ou…", phAdd: "Ajouter des photos…", phCount: "{n} photo(s) ajoutée(s) · 3 conseillées, 10 au maximum", phCat: "Catégorie", phRemove: "Retirer cette photo",
-      phNotice: "Pour l’instant, vos photos restent sur votre appareil : l’envoi n’est pas encore ouvert. Nous vous les demanderons par e-mail à l’ouverture.", phErr: "Seules les images JPG, PNG ou WebP de 10 Mo maximum sont acceptées (10 photos au plus).",
+      phNotice: "Pour l’instant, vos photos restent sur votre appareil : l’envoi n’est pas encore ouvert. Nous vous les demanderons par e-mail à l’ouverture.", phErr: "Seules les images JPG, PNG ou WebP sont acceptées : 10 Mo par photo, 30 Mo au total, 10 photos au plus.",
       phCats: ["Choisir une catégorie", "La photo nous montre", "Espace de couchage", "Espace de vie", "Tâches / projets", "Échange culturel / loisirs", "Animaux", "Extérieur / jardin", "Nourriture", "Paysage", "Autre"],
       eb_ac: "VOTRE HÉBERGEMENT", h_ac: "Décrivez l’hébergement que vous proposez", eb_cx: "ÉCHANGE CULTUREL", h_cx: "Décrivez l’échange culturel possible chez vous", eb_oi: "INFORMATIONS UTILES", h_oi: "Ajoutez toute autre information utile aux voyageurs (facultatif)",
       tips: { ph: ["Ajoutez uniquement des images qui ne sont pas déjà en ligne ailleurs (comme votre site).", "Une photo de vous et de votre famille ou équipe aide à créer la confiance.", "Nous conseillons des photos de l’hébergement pour montrer clairement ce que vous offrez."], ac: ["Assurez-vous de proposer un endroit propre et sûr pour dormir.", "Si c’est du camping, prévoyez la tente et la literie.", "C’est le bon endroit pour expliquer comment les repas fonctionnent."], cx: ["Des activités où les voyageurs rencontrent votre famille, votre équipe et les habitants.", "Les compétences et connaissances que vous pouvez partager.", "Ce que vous espérez apprendre en accueillant des personnes d’autres cultures."], oi: ["Idées de sorties pendant le temps libre et transports autour de chez vous.", "Ce qu’ils doivent savoir sur votre mode de vie ou les règles de la maison.", "N’ajoutez PAS de site web, d’e-mail ni de numéro de téléphone ici."] },
@@ -117,7 +117,7 @@
     },
     en: {
       eb_ph: "PHOTOS", h_ph: "Add a minimum of 3 photos", phDrop: "Drag and drop photos or…", phAdd: "Add photos…", phCount: "{n} photo(s) added · 3 recommended, 10 at most", phCat: "Category", phRemove: "Remove this photo",
-      phNotice: "For now your photos stay on your device: uploading is not open yet. We will ask you to send them by e-mail when we open.", phErr: "Only JPG, PNG or WebP images up to 10 MB are accepted (10 photos at most).",
+      phNotice: "For now your photos stay on your device: uploading is not open yet. We will ask you to send them by e-mail when we open.", phErr: "Only JPG, PNG or WebP images are accepted: 10 MB per photo, 30 MB in total, 10 photos at most.",
       phCats: ["Choose a category", "Photo shows us/me", "Sleeping area", "Living space", "Tasks/projects", "Cultural exchange/free time", "Pets", "Outdoor space/garden", "Food", "Scenery", "Other"],
       eb_ac: "YOUR ACCOMMODATION", h_ac: "Describe the accommodation you offer", eb_cx: "CULTURAL EXCHANGE", h_cx: "Describe the cultural exchange available at your place", eb_oi: "USEFUL INFORMATION", h_oi: "Add any other relevant information for travellers (optional)",
       tips: { ph: ["Please only add images that are not already online elsewhere (like your website).", "A photo of you and your family or team helps build trust.", "We recommend accommodation photos, so it is clear what you offer."], ac: ["Make sure you can provide a clean and secure place to sleep.", "If camping, you will need to provide tents and bedding.", "This is a good place to explain how meals will work."], cx: ["Social activities where travellers can meet your family, your team and the local community.", "The skills and knowledge you can share.", "What you hope to learn by hosting people from different cultures."], oi: ["Ideas for what they can do in their time off and transport around your area.", "Anything they should know about how you live or your house rules.", "Please do NOT add a website, e-mail or phone number here."] },
@@ -133,7 +133,7 @@
     },
     ar: {
       eb_ph: "الصور", h_ph: "أضف 3 صور على الأقل", phDrop: "اسحب الصور وأفلتها أو…", phAdd: "إضافة صور…", phCount: "تمت إضافة {n} صورة · يُنصح بـ 3 وبحد أقصى 10", phCat: "الفئة", phRemove: "إزالة هذه الصورة",
-      phNotice: "في الوقت الحالي تبقى صورك على جهازك: الرفع غير متاح بعد. سنطلب منك إرسالها بالبريد عند الافتتاح.", phErr: "تُقبل فقط صور JPG أو PNG أو WebP حتى 10 ميغابايت (10 صور كحد أقصى).",
+      phNotice: "في الوقت الحالي تبقى صورك على جهازك: الرفع غير متاح بعد. سنطلب منك إرسالها بالبريد عند الافتتاح.", phErr: "تُقبل فقط صور JPG أو PNG أو WebP: 10 ميغابايت للصورة، 30 ميغابايت في المجموع، 10 صور كحد أقصى.",
       phCats: ["اختر فئة", "الصورة تُظهرنا", "مكان النوم", "مكان المعيشة", "المهام / المشاريع", "التبادل الثقافي / وقت الفراغ", "الحيوانات", "الخارج / الحديقة", "الطعام", "المناظر", "أخرى"],
       eb_ac: "مكان الإقامة", h_ac: "صِف مكان الإقامة الذي تعرضه", eb_cx: "التبادل الثقافي", h_cx: "صِف التبادل الثقافي المتاح عندك", eb_oi: "معلومات مفيدة", h_oi: "أضف أي معلومات أخرى مفيدة للمسافرين (اختياري)",
       tips: { ph: ["أضف فقط صوراً غير منشورة في مكان آخر (مثل موقعك).", "صورة لك ولعائلتك أو فريقك تساعد على بناء الثقة.", "نوصي بإضافة صور مكان الإقامة ليتضح ما تعرضه."], ac: ["تأكد من توفير مكان نظيف وآمن للنوم.", "إن كان التخييم فعليك توفير الخيمة والفراش.", "هذا مكان مناسب لشرح كيفية تدبير الوجبات."], cx: ["أنشطة اجتماعية يلتقي فيها المسافرون بعائلتك وفريقك وأهل المنطقة.", "المهارات والمعارف التي يمكنك مشاركتها.", "ما تأمل تعلّمه باستضافة أشخاص من ثقافات مختلفة."], oi: ["أفكار لما يمكنهم فعله في وقت فراغهم ووسائل النقل حول منطقتك.", "ما ينبغي أن يعرفوه عن أسلوب حياتك أو قواعد المنزل.", "لا تضف موقعاً إلكترونياً أو بريداً أو رقم هاتف هنا."] },
@@ -252,13 +252,13 @@
   }
 
   /* Photos : aperçus et catégories sur l'appareil (l'envoi réel viendra avec le serveur de fichiers) */
-  var phList = $("ph-list"), phFiles = [], PH_MAX = 10, PH_SIZE = 10 * 1024 * 1024;
+  var phList = $("ph-list"), phFiles = [], PH_MAX = 10, PH_SIZE = 10 * 1024 * 1024, PH_TOTAL = 30 * 1024 * 1024;
   T.tips.ph.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; $("tl-ph").appendChild(li); });
   function phCount() { $("ph-count").textContent = T.phCount.replace("{n}", phFiles.length); }
   function phAddFiles(list) {
     var bad = false;
     [].slice.call(list).forEach(function (f) {
-      if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > PH_SIZE || phFiles.length >= PH_MAX) { bad = true; return; }
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > PH_SIZE || phFiles.length >= PH_MAX || phFiles.reduce(function (t, e) { return t + e.file.size; }, f.size) > PH_TOTAL) { bad = true; return; }
       var url = URL.createObjectURL(f), li = document.createElement("li"), img = new Image(), sel = document.createElement("select"), rm = document.createElement("button"), lab = document.createElement("label"), sid = "ph-c" + Date.now() + phFiles.length;
       img.src = url; img.alt = f.name; img.width = 96; img.height = 96; li.className = "hgh-photo";
       sel.id = sid; T.phCats.forEach(function (c, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = c; sel.appendChild(o); });
@@ -362,7 +362,23 @@
         btn.disabled = false;
         var other = false; try { var rl = JSON.parse(localStorage.getItem("hg_roles") || "{}"); other = rl[mail.toLowerCase()] === "traveler"; if (sent && !other) { rl[mail.toLowerCase()] = "host"; localStorage.setItem("hg_roles", JSON.stringify(rl)); } } catch (e) { /* stockage indisponible */ }
         $("roleNotice").textContent = other ? T.roleNotice : "";
-        if (sent) { $("doneMsg").textContent = T.doneOk; show(IDS.length); } else fallback(msg, name, mail);
+        if (sent) { $("doneMsg").textContent = T.doneOk; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length); } else fallback(msg, name, mail);
       });
   });
+
+  /* Brouillon le temps de l'onglet (changement de langue = rechargement) : champs simples seulement, effacé à l'envoi */
+  (function () {
+    var KEY = "hg_draft_hote", SEL = "input[id]:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=hidden]), textarea[id], select[id]";
+    function nodes() { return [].slice.call(document.querySelectorAll(SEL)); }
+    function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+    function save() { try { var o = {}; nodes().forEach(function (n) { if (n.value) o[n.id] = n.value; }); sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+    var d = load();
+    nodes().forEach(function (n) {
+      if (d[n.id] == null) return;
+      if (n.tagName === "SELECT" && ![].some.call(n.options, function (o) { return o.value === d[n.id]; })) return;
+      n.value = d[n.id];
+    });
+    document.addEventListener("input", save); document.addEventListener("change", save);
+    window.hgClearDraft = function () { try { sessionStorage.removeItem(KEY); } catch (e) {} };
+  })();
 })();
