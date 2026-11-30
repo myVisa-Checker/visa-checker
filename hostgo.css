@@ -171,5 +171,6 @@
 .hg-cb .hg-cb-in p,.hg-cb .hg-cb-in h2{text-align:center}
 .hg-cb p{max-width:560px;margin:0 auto 8px;color:#dbe5f5;line-height:1.6}
 .hg-cb p:last-child{margin-bottom:0}
+.hg-cb-img{display:block;width:calc(100% + 2*clamp(20px,4vw,40px));max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-26px calc(-1*clamp(20px,4vw,40px)) 18px;border-bottom:3px solid var(--hg-yellow)}
 
 .hg-cb+.hg-cb{padding-top:0}
