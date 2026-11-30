@@ -112,7 +112,7 @@
   var PAGES = { host: "./hostgo-hote.html", "traveler-worker": "./hostgo-voyageur.html" };
   var CTA = {
     host: ["Devenir hôte : commencer mon inscription →", "Become a host: start my sign-up →", "كن مضيفاً: ابدأ تسجيلي ←"],
-    "traveler-worker": ["Voyageur / Worker : voir les tarifs et s’inscrire →", "Traveller / Worker: see the plans and sign up →", "مسافر / عامل: اطّلع على الاشتراكات وسجّل ←"]
+    "traveler-worker": ["Voyageur / Worker : s’inscrire →", "Traveller / Worker: sign up →", "مسافر / عامل: سجّل ←"]
   };
   function selected(list, attr) { var r = list.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0]; return r ? r.getAttribute(attr) : ""; }
   function syncCta() {
