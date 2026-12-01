@@ -1178,7 +1178,9 @@ function tileHtml(x){
   if(x.u)return '<a class="tile" href="'+x.u+'" target="_blank" rel="noopener noreferrer'+(/[?&](a_aid|ref|Allianceid)=/.test(x.u)?' sponsored':'')+'" aria-label="'+x.n+'">'+inner+'</a>';
   return '<span class="tile tile-static" role="group" aria-label="'+x.n+'">'+inner+'</span>';
 }
-function tilesHtml(list){return '<div class="tiles">'+list.map(tileHtml).join("")+'</div>'}
+/* Transparence : un lien avec identifiant d'affilié est signalé (commission possible pour CheckMyVisa, sans surcoût pour l'utilisateur). */
+var AFFN={fr:"Certains liens sont des liens partenaires : si vous réservez via l'un d'eux, CheckMyVisa peut percevoir une commission, sans surcoût pour vous.",en:"Some links are partner links: if you book through one of them, CheckMyVisa may earn a commission at no extra cost to you.",ar:"بعض الروابط روابط شراكة: إذا حجزت عبر أحدها فقد تحصل CheckMyVisa على عمولة دون أي تكلفة إضافية عليك."};
+function tilesHtml(list){return '<div class="tiles">'+list.map(tileHtml).join("")+'</div>'+(list.some(function(x){return /Allianceid=|[?&]aff(iliate)?[_=]/i.test(x.u||"")})?'<p class="aff-note">'+(AFFN[S.lang]||AFFN.en)+'</p>':'')}
 var SPT={
  local:{fr:"Partenaires locaux",en:"Local partners",ar:"شركاء محليون"},
  sAg:{fr:"Agences de voyages",en:"Travel agencies",ar:"وكالات السفر"},sIns:{fr:"Assurance voyage",en:"Travel insurance",ar:"تأمين السفر"},sCar:{fr:"Location de voiture",en:"Car rental",ar:"تأجير السيارات"},pick:{fr:"Touchez une catégorie pour voir la liste",en:"Tap a category to see the list",ar:"اختر فئة لعرض القائمة"},soon:{fr:"Bientôt disponible",en:"Coming soon",ar:"قريبًا"},

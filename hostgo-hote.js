@@ -34,8 +34,7 @@
       types: ["Jardinage léger", "Aide à la ferme", "Soin des animaux", "Cuisine en famille", "Aide à la maison", "Enseignement et langues", "Accueil et tourisme", "Petits travaux et bricolage", "Informatique et internet", "Garde d’enfants et jeux", "Compagnie aux personnes âgées", "Garde de maison et d’animaux"],
       hours: ["Jusqu’à 2 h par jour", "3 à 4 h par jour", "Maximum 4 à 5 h par jour"], days: ["3 jours par semaine", "4 jours par semaine", "5 jours par semaine"],
       stays: ["Aucun minimum", "1 semaine ou moins", "Au moins 1 semaine", "Au moins 2 semaines", "Au moins 3 semaines", "Au moins 1 mois"],
-      decls: ["Je suis intéressé(e) par l’échange culturel et je propose des possibilités d’apprentissage.", "Je peux fournir gratuitement un hébergement et, si proposé, des repas, sans frais pour le voyageur.", "Je respecte les lois et obligations applicables dans mon pays.", "Je ne suis pas une agence.", "Je ne me suis pas déjà inscrit(e) comme hôte sur Host & Go.", "Je rédigerai mon profil avec mes propres mots."],
-      countries: ["Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande", "Autre"]
+      decls: ["Je suis intéressé(e) par l’échange culturel et je propose des possibilités d’apprentissage.", "Je peux fournir gratuitement un hébergement et, si proposé, des repas, sans frais pour le voyageur.", "Je respecte les lois et obligations applicables dans mon pays.", "Je ne suis pas une agence.", "Je ne me suis pas déjà inscrit(e) comme hôte sur Host & Go.", "Je rédigerai mon profil avec mes propres mots."]
     },
     en: {
       backHome: "Back to Host & Go", eyebrow: "BECOME A HOST & GO HOST", h1a: "Open your door.", h1b: "Share your world.",
@@ -64,8 +63,7 @@
       types: ["Light gardening", "Farm help", "Animal care", "Cooking family meals", "Help around the house", "Teaching and languages", "Hospitality and tourism", "Light DIY and repairs", "Computers and internet", "Childcare and play", "Companionship for the elderly", "House and pet sitting"],
       hours: ["Up to 2 hours a day", "3–4 hours a day", "Maximum 4–5 hours a day"], days: ["3 days a week", "4 days a week", "5 days a week"],
       stays: ["No minimum", "1 week or less", "At least 1 week", "At least 2 weeks", "At least 3 weeks", "At least 1 month"],
-      decls: ["I am interested in cultural exchange and I offer learning opportunities.", "I can provide accommodation free of charge and, if offered, meals, at no cost to the traveller.", "I comply with the laws and obligations that apply in my country.", "I am not an agency.", "I have not already registered as a host on Host & Go.", "I will write my profile in my own words."],
-      countries: ["Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland", "Other"]
+      decls: ["I am interested in cultural exchange and I offer learning opportunities.", "I can provide accommodation free of charge and, if offered, meals, at no cost to the traveller.", "I comply with the laws and obligations that apply in my country.", "I am not an agency.", "I have not already registered as a host on Host & Go.", "I will write my profile in my own words."]
     },
     ar: {
       backHome: "العودة إلى Host & Go", eyebrow: "كن مضيفاً في Host & Go", h1a: "افتح بابك.", h1b: "شارك عالمك.",
@@ -94,8 +92,7 @@
       types: ["بستنة خفيفة", "مساعدة في المزرعة", "العناية بالحيوانات", "إعداد وجبات العائلة", "مساعدة في المنزل", "التعليم واللغات", "الضيافة والسياحة", "أعمال صيانة وإصلاح خفيفة", "الحاسوب والإنترنت", "رعاية الأطفال واللعب", "مرافقة كبار السن", "حراسة المنزل والحيوانات"],
       hours: ["حتى ساعتين يومياً", "من 3 إلى 4 ساعات يومياً", "بحد أقصى 4 إلى 5 ساعات يومياً"], days: ["3 أيام أسبوعياً", "4 أيام أسبوعياً", "5 أيام أسبوعياً"],
       stays: ["بلا حد أدنى", "أسبوع أو أقل", "أسبوع على الأقل", "أسبوعان على الأقل", "3 أسابيع على الأقل", "شهر على الأقل"],
-      decls: ["أهتم بالتبادل الثقافي وأوفّر فرصاً للتعلّم.", "يمكنني توفير الإقامة مجاناً، والوجبات إن عُرضت، دون أي تكلفة على المسافر.", "ألتزم بالقوانين والالتزامات المعمول بها في بلدي.", "لست وكالة.", "لم أسجّل سابقاً كمضيف على Host & Go.", "سأكتب ملفي الشخصي بكلماتي الخاصة."],
-      countries: ["تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا", "أخرى"]
+      decls: ["أهتم بالتبادل الثقافي وأوفّر فرصاً للتعلّم.", "يمكنني توفير الإقامة مجاناً، والوجبات إن عُرضت، دون أي تكلفة على المسافر.", "ألتزم بالقوانين والالتزامات المعمول بها في بلدي.", "لست وكالة.", "لم أسجّل سابقاً كمضيف على Host & Go.", "سأكتب ملفي الشخصي بكلماتي الخاصة."]
     }
   }[lang];
 

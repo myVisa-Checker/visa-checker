@@ -4,7 +4,6 @@
   var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
   var $ = function (id) { return document.getElementById(id); }, KEY = "", tab = "pending", urls = [], current = null;
   var TABS = [["pending", "En attente"], ["reported", "Signalées"], ["approved", "Approuvées"], ["hidden", "Masquées"], ["rejected", "Refusées"], ["removed", "Retirées"]];
-  var COUNTRY = { tn: "Tunisie", ma: "Maroc", dz: "Algérie", fr: "France", de: "Allemagne", it: "Italie", es: "Espagne", pt: "Portugal", be: "Belgique", nl: "Pays-Bas", ie: "Irlande", other: "Autre" };
   var CAT = { family: "Accueil en famille", farm: "Ferme", garden: "Jardin", guesthouse: "Maison d’hôtes", exchange: "Échange culturel", pets: "Animaux" };
   var REASON = { spam: "Spam", fake: "Fausse offre", unsafe: "Danger", inappropriate: "Inapproprié", scam: "Arnaque", other: "Autre" };
   var TXT = { place: "Lieu", stay: "Hébergement", help: "Aide souhaitée", culture: "Échange culturel", intro: "Présentation", info: "Infos utiles" };

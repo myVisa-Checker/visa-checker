@@ -407,6 +407,20 @@ try {
   check("hostgo-hote.js", "T"); check("hostgo-hote.js", "X"); check("hostgo-voyageur.js", "T");
 }
 
+/* Données structurées (JSON-LD) : valides, présentes sur l'accueil, la FAQ et chaque guide ; sitemap complet */
+{
+  const ld = (f) => { const m = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(read(f)); try { return m ? JSON.parse(m[1])["@graph"] : null; } catch (e) { return null; } };
+  const home = ld("index.html"), faq = ld("faq.html");
+  ok("JSON-LD accueil : Organization + WebSite", !!home && home.some((x) => x["@type"] === "Organization") && home.some((x) => x["@type"] === "WebSite"));
+  ok("JSON-LD FAQ : FAQPage avec au moins 5 questions", !!faq && faq.some((x) => x["@type"] === "FAQPage" && x.mainEntity.length >= 5));
+  const guides = readdirSync(".").filter((f) => /^guide-.*\.html$/.test(f)), bad = guides.filter((f) => { const g = ld(f); return !g || !g.some((x) => x["@type"] === "Article" && x.headline) || !g.some((x) => x["@type"] === "BreadcrumbList"); });
+  ok("JSON-LD guides : Article + fil d'Ariane sur chacun des " + guides.length, guides.length >= 20 && !bad.length, bad.join(", "));
+  const sm = read("sitemap.xml");
+  ok("sitemap : accueil Ausbildung (/ausbildung/) présent", sm.includes("https://checkmyvisa.org/ausbildung/<"));
+  ok("pages Ausbildung indexables : balises de partage (Open Graph)", ["ausbildung-candidat", "ausbildung-entreprise", "ausbildung-offres", "ausbildung-radar"].every((f) => /property="og:title"/.test(read(f + ".html"))));
+  ok("liens partenaires (identifiant d'affilié) : mention visible « aff-note »", /var AFFN=/.test(read("visa-app.js")) && /aff-note/.test(read("vc.css")));
+}
+
 console.log("\n" + pass + " réussis, " + fail + " échoués");
 
 process.exit(fail ? 1 : 0);
