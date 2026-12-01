@@ -479,7 +479,13 @@
     $("error2").textContent = AM.sending;
     function end() { btn.disabled = false; sending = false; }
     return api("/offers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (x) {
-      if (!(x.status === 200 || x.status === 201) || !x.body.ok || !x.body.id || !x.body.editToken) { end(); $("error2").textContent = apiMsg(x); return; }
+      if (!(x.status === 200 || x.status === 201) || !x.body.ok || !x.body.id || !x.body.editToken) {
+        end(); $("error2").textContent = apiMsg(x);
+        /* Champ refusé par le serveur : on ramène l'hôte à l'étape concernée, avec le message de cette étape. */
+        var to = { bad_address: "ad", bad_country: "st1", bad_categories: "ty", bad_text_place: "st2", bad_text_stay: "ac", bad_text_help: "st3", bad_text_culture: "cx", bad_text_intro: "st4" }[x.body && x.body.error];
+        if (to && IDS.indexOf(to) >= 0) { var msg = $("error2").textContent, eb = $(to === "st1" ? "error1" : "err-" + to); $("error2").textContent = ""; show(IDS.indexOf(to)); if (validators[to] && validators[to]() && eb) eb.textContent = msg; }
+        return;
+      }
       /* Le serveur a validé et enregistré l'offre (statut « en attente ») : on mémorise le jeton de gestion pour cette session seulement. */
       try { sessionStorage.setItem("hg_manage", JSON.stringify({ id: x.body.id, token: x.body.editToken })); } catch (e) { /* ignoré */ }
       try { if (H) H.setRole(localStorage, mail, "host"); } catch (e) { /* ignoré */ }
@@ -498,6 +504,8 @@
     if (!name || !city || !okMail) return err("error2", T.eFields, !name ? $("firstName") : !okMail ? $("email") : $("city"));
     if (!$("terms").checked) return err("error2", T.eTerms, $("terms"));
     if (!CFG.apiEnabled && store && store.wasSent(mail) && !dupAck) { dupAck = true; return err("error2", DT.dup); }
+    /* Toutes les étapes sont revérifiées avant l'envoi : après la reprise d'un brouillon, l'adresse (gardée pour la session seulement) peut manquer. */
+    for (var vi = 0; vi < LAST; vi++) { var vf = validators[IDS[vi]]; if (vf && !vf()) { show(vi); vf(); return; } }
     $("error2").textContent = "";
     if (!sid) sid = H ? H.newSid() : "";
     if (CFG.apiEnabled && H) { var b0 = $("finish"); b0.disabled = true; sending = true; persist(); return apiSubmit(name, mail, city, b0); }
