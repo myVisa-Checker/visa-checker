@@ -355,7 +355,7 @@ const handler = {
       if (un >= AI_DAILY || gn >= AI_GLOBAL_DAILY) return out({ ok: false, error: "rate" }, 429);
       const t = (v, m) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, m) : "");
       const f = {
-        language: b.language === "en" ? "English" : "français",
+        language: b.language === "en" ? "English" : b.language === "es" ? "español" : "français",
         purpose: t(b.purpose, 40), profile: t(b.profile, 20), country: t(b.country, 60),
         dateFrom: typeof b.dateFrom === "string" && isoOk(b.dateFrom) ? b.dateFrom : "", dateTo: typeof b.dateTo === "string" && isoOk(b.dateTo) ? b.dateTo : "",
         job: t(b.job, 120), income: t(b.income, 40), budget: t(b.budget, 40), lodging: t(b.lodging, 160), ties: t(b.ties, 300), notes: t(b.notes, 500)
@@ -396,7 +396,7 @@ const handler = {
       if (!b || typeof b !== "object" || Array.isArray(b)) return out({ ok: false, error: "json" }, 400);
       const t = (v, m) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, m) : "");
       const reason = t(b.reason, 600), situation = t(b.situation, 1500);
-      const lang = b.lang === "en" ? "English" : b.lang === "ar" ? "العربية" : "français";
+      const lang = b.lang === "en" ? "English" : b.lang === "es" ? "español" : b.lang === "ar" ? "العربية" : "français";
       if (reason.length < 3 || situation.length < 10) return out({ ok: false, error: "missing" }, 400);
       const day = new Date().toISOString().slice(0, 10);
       const uk = "an:" + (await sha256(tok)).slice(0, 24) + ":" + day, gk = "aig:" + day;

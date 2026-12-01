@@ -128,16 +128,17 @@ function partnerLimited(ip) {
 }
 const pc = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
 const pcm = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]+/g, " ").replace(/\r\n?/g, "\n").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
-// Langue demandée par l'interface (fr, en ou ar) : consigne ajoutée aux analyses pour que la réponse soit rédigée dans cette langue.
-const LANG_NAME = { fr: "français", en: "English", ar: "العربية (arabe standard, écriture de droite à gauche)" };
+// Langue demandée par l'interface (fr, en, es ou ar) : consigne ajoutée aux analyses pour que la réponse soit rédigée dans cette langue.
+const LANG_NAME = { fr: "français", en: "English", es: "español", ar: "العربية (arabe standard, écriture de droite à gauche)" };
 const langOf = (body) => { const l = String((body && body.lang) || "").toLowerCase(); return LANG_NAME[l] ? l : ""; };
 const langRule = (l) => (l ? "Langue de la réponse : " + LANG_NAME[l] + ". Rédige toute la réponse dans cette langue (titres et explications compris), même si ces consignes sont en français." : "");
 const SCORE_LINES = {
   fr: ["Score indicatif de conformité : NN/100", "Score : non évaluable"],
   en: ["Indicative compliance score: NN/100", "Score: not assessable"],
+  es: ["Puntuación indicativa de cumplimiento: NN/100", "Puntuación: no evaluable"],
   ar: ["درجة الامتثال التقديرية: NN/100", "الدرجة: غير قابلة للتقييم"]
 };
-const IV_LABELS = { fr: "Clarté, Précision, Niveau de certitude", en: "Clarity, Accuracy, Confidence level", ar: "الوضوح، الدقة، مستوى الثقة" };
+const IV_LABELS = { fr: "Clarté, Précision, Niveau de certitude", en: "Clarity, Accuracy, Confidence level", es: "Claridad, Precisión, Nivel de certeza", ar: "الوضوح، الدقة، مستوى الثقة" };
 function pUrl(v) {
   v = pc(v, 300); if (!v) return "";
   try { const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes(".") ? u.href.slice(0, 300) : null; } catch { return null; }

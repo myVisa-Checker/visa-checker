@@ -2028,7 +2028,7 @@ function aiHtml(){
   var X=AIX[S.lang],f=AIS.f;
   function inp(k,l,ph){return '<label class="q-label" for="ai-'+k+'">'+esc(l)+'</label><input class="sel" id="ai-'+k+'" data-ai="'+k+'" type="text" maxlength="160" autocomplete="off" value="'+escA(f[k])+'">'}
   var h='<section class="aibox"><h2>'+esc(X.title)+'</h2><p class="rf-sub">'+esc(X.intro)+'</p>';
-  h+='<label class="q-label" for="ai-language">'+esc(X.lang)+'</label><select class="sel" id="ai-language" data-ai="language">'+aiOpts({fr:"Français",en:"English",es:"Francés"},f.language)+'</select>';
+  h+='<label class="q-label" for="ai-language">'+esc(X.lang)+'</label><select class="sel" id="ai-language" data-ai="language">'+aiOpts({fr:"Français",en:"English",es:"Español"},f.language)+'</select>';
   h+='<label class="q-label" for="ai-purpose">'+esc(X.purpose)+'</label><select class="sel" id="ai-purpose" data-ai="purpose">'+aiOpts(X.purposes,f.purpose)+'</select>';
   h+='<label class="q-label" for="ai-profile">'+esc(X.prof)+'</label><select class="sel" id="ai-profile" data-ai="profile">'+aiOpts(X.profs,f.profile)+'</select>';
   h+=inp("country",X.country)+'<label class="q-label" for="ai-dateFrom">'+esc(X.from)+'</label><input class="sel" id="ai-dateFrom" data-ai="dateFrom" type="date" value="'+escA(f.dateFrom)+'">';

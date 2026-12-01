@@ -16,6 +16,7 @@
   var LANGS = {
     fr: { dir: 'ltr', label: 'Français' },
     en: { dir: 'ltr', label: 'English' },
+    es: { dir: 'ltr', label: 'Español' },
     ar: { dir: 'rtl', label: 'العربية' }
   };
 
@@ -31,6 +32,12 @@
       theme_toggle: 'Toggle theme', lang_label: 'Language', preview: 'Preview',
       privacy: 'Files are sent to the AI service only when you explicitly start the analysis.',
       disclaimer: 'Indicative help tool: it does not replace the consulate or legal advice. Always check the official requirements.'
+    },
+    es: {
+      hub: 'Volver al inicio', nav_dossier: 'Aïcha', nav_recours: 'Recurso', nav_entretien: 'Consulat Saden', nav_joury: 'Joury',
+      theme_toggle: 'Cambiar de tema', lang_label: 'Idioma', preview: 'Vista previa',
+      privacy: 'Los archivos solo se envían al servicio de IA cuando usted inicia el análisis de forma explícita.',
+      disclaimer: 'Herramienta de ayuda orientativa: no sustituye al consulado ni al asesoramiento jurídico. Compruebe siempre los requisitos oficiales.'
     },
     ar: {
       hub: 'العودة إلى الرئيسية', nav_dossier: 'عائشة', nav_recours: 'الطعن', nav_entretien: 'القنصل سادن', nav_joury: 'جوري',
@@ -110,9 +117,13 @@
   function norm(s) { return String(s == null ? '' : s).replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim(); }
   function lookup(key) {
     if (VC.lang === 'fr') return null;
-    var e = DICT[norm(key)];
+    var k = norm(key), e = DICT[k];
+    if (VC.lang === 'es') return ES[k] || (e && e[0]) || null;
     return e && e[VC.lang === 'en' ? 0 : 1] ? e[VC.lang === 'en' ? 0 : 1] : null;
   }
+  /* Espagnol : VC.addEs({ "texte français": "texto en español" }) (fichiers i18n/es/view-*.js) ; repli sur l'anglais, puis le français. */
+  var ES = {};
+  VC.addEs = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ES[norm(k)] = o[k]; };
   VC.add = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; };
   VC.tx = function (fr, vars) {
     var s = lookup(fr); if (s == null) s = fr;
@@ -216,10 +227,10 @@
   };
   VC.badge = function (kind, text) { return VC.el('span', 'vc-badge vc-badge-' + kind, text); };
   VC.fmtSize = function (b) {
-    var u = VC.lang === 'en' ? ['B', 'KB', 'MB'] : VC.lang === 'ar' ? ['بايت', 'ك.ب', 'م.ب'] : ['o', 'Ko', 'Mo'];
+    var u = VC.lang === 'en' || VC.lang === 'es' ? ['B', 'KB', 'MB'] : VC.lang === 'ar' ? ['بايت', 'ك.ب', 'م.ب'] : ['o', 'Ko', 'Mo'];
     if (b < 1024) return b + ' ' + u[0];
     if (b < 1048576) return Math.round(b / 1024) + ' ' + u[1];
-    return (b / 1048576).toFixed(1).replace('.', VC.lang === 'fr' ? ',' : '.') + ' ' + u[2];
+    return (b / 1048576).toFixed(1).replace('.', VC.lang === 'fr' || VC.lang === 'es' ? ',' : '.') + ' ' + u[2];
   };
   VC.toast = function (msg) {
     var t = VC.el('div', 'vc-toast', msg);

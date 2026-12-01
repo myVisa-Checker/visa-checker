@@ -2,7 +2,7 @@
 <html lang="fr" dir="ltr">
 <head>
 <script>location.replace("view-joury.html")</script>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BTAtBm5jg4CMBwm3uoG2WEsxi5ZcvDFTIY/VpPydJhU=' 'sha256-1Bq/FmFVkTlnkd+B0zb4dbf5skbRlyL8TMztjOeQcsE=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://visa-chat.rabehfly.workers.dev https://visa-proxy.rabehfly.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BTAtBm5jg4CMBwm3uoG2WEsxi5ZcvDFTIY/VpPydJhU=' 'sha256-890otsRiIwoCXfaejYWiSLNxvhJoPZREkOhXGsFCGtc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://visa-chat.rabehfly.workers.dev https://visa-proxy.rabehfly.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f4f7fc">
 <title>Recours &amp; Gestion des Refus – CheckMyVisa</title>
@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="vc.css">
 <link rel="stylesheet" href="harmonie.css">
 <script src="turnstile.js"></script>
-<script src="vc-shared.js"></script><script src="i18n/view-common.js"></script>
+<script src="vc-shared.js"></script><script src="i18n/view-common.js"></script><script src="i18n/es/view-common.js"></script>
 </head>
 <body class="pb-24 md:pb-10">
 <div id="vc-header"></div>
@@ -99,7 +99,7 @@
           </div>
           <div>
             <label class="vc-label" for="g-lang" data-i18n="g_lang">Langue de la lettre</label>
-            <select id="g-lang" class="vc-input"><option value="fr">Français</option><option value="en">English</option></select>
+            <select id="g-lang" class="vc-input"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select>
           </div>
           <div class="sm:col-span-2">
             <label class="vc-label" for="g-facts" data-i18n="g_facts">Vos éléments concrets (dates, montants, employeur…)</label>
@@ -206,6 +206,31 @@
       ins_docs: 'Policy covering the whole Schengen area, at least €30,000, exact travel dates', unrel_docs: 'Original, mutually consistent documents (employer, bank, lodging) with verifiable contacts',
       ret_docs: 'Ties: employment contract, approved leave, property or lease, family, school enrolment', other_docs: 'Documents answering exactly the ground written on the letter'
     },
+    es: {
+      doc_title: 'Recursos y gestión de denegaciones – CheckMyVisa', assistant: 'Asistente 2', h1: 'Recursos y gestión de denegaciones',
+      lead: 'Identifique los motivos de su denegación, compruebe el plazo y genere después una carta de recurso estructurada que completará con sus pruebas.',
+      s1: 'Analizar', s2: 'Redactar', an_h: 'Carta de denegación', dest: 'País de destino', other_c: 'Otro país',
+      r_date: 'Fecha de la decisión', r_days: 'Plazo de recurso indicado en la carta (días)',
+      paste: 'Pegue el texto de la carta (o marque los motivos más abajo)', paste_ph: 'Pegue aquí el texto de la carta de denegación…',
+      detect: 'Detectar los motivos', clear: 'Borrar', motifs_h: 'Motivos de denegación alegados',
+      m_purpose: 'Objeto y condiciones de la estancia no justificados', m_means: 'Medios de subsistencia insuficientes o no demostrados',
+      m_insurance: 'Seguro de viaje no aportado o no válido', m_unreliable: 'Información aportada considerada poco fiable',
+      m_ret: 'Intención de abandonar el territorio no acreditada', m_other: 'Otro motivo (por precisar)',
+      diag_h: 'Diagnóstico', no_date: 'Falta la fecha', pick_one: 'Marque al menos un motivo o inicie la detección para obtener el diagnóstico.',
+      dl_left: 'Quedan {n} día(s)', dl_today: 'Último día', dl_over: 'Plazo superado en {n} día(s)', dl_note: 'Fecha límite estimada: {d}. Fíese del plazo y de la vía de recurso indicados en su carta.',
+      detected: '{n} motivo(s) detectado(s) en el texto.', none_detected: 'Ningún motivo reconocido automáticamente: márquelos manualmente.',
+      fix_h: 'Documentos que adjuntar', gen_h: 'Generador de recursos', g_name: 'Nombre completo (como en el pasaporte)', g_ref: 'N.º de expediente / referencia',
+      g_post: 'Consulado / centro destinatario', g_city: 'Ciudad', g_lang: 'Idioma de la carta',
+      g_facts: 'Sus datos concretos (fechas, importes, empleador…)', g_facts_ph: 'Ej.: empleado en X desde 2019, saldo medio de 3.200 €, vacaciones concedidas del … al …',
+      g_make: 'Generar la carta', out_h: 'Su carta', out_draft: 'Borrador', out_ready: 'Lista para revisar',
+      copy: 'Copiar', dl: 'Descargar .txt', print: 'Imprimir / PDF', copied: 'Carta copiada', copy_fail: 'No se ha podido copiar', need_motif: 'Seleccione primero al menos un motivo.',
+      todo_h: 'Por completar antes de enviar:', todo_none: 'No queda ningún campo [por completar].',
+      privacy: 'Su texto permanece en este navegador: no se envía nada sin su consentimiento.',
+      st_ok: 'Correcto', st_warn: 'Por comprobar', st_err: 'Problema',
+      purpose_docs: 'Itinerario detallado, reservas reembolsables, invitación o programa', means_docs: 'Extractos bancarios recientes (3–6 meses), justificantes de ingresos, carta de asunción de gastos',
+      ins_docs: 'Póliza que cubra todo el espacio Schengen, de al menos 30 000 €, con las fechas exactas del viaje', unrel_docs: 'Documentos originales y coherentes entre sí (empleador, banco, alojamiento) con datos de contacto verificables',
+      ret_docs: 'Vínculos: contrato de trabajo, vacaciones aprobadas, propiedad o contrato de alquiler, familia, matrícula escolar', other_docs: 'Documentos que respondan exactamente al motivo escrito en la carta'
+    },
     ar: {
       doc_title: 'الطعن وإدارة الرفض – CheckMyVisa', assistant: 'المساعد 2', h1: 'الطعن وإدارة الرفض',
       lead: 'حدّد أسباب الرفض وتحقق من الأجل ثم أنشئ رسالة طعن منظمة تكملها بإثباتاتك.',
@@ -270,6 +295,24 @@
         ret: 'Intention to return: my ties to my home country are [to complete: job, approved leave, family, housing, studies]. My return is planned for [to complete].',
         other: 'Other ground: [to complete: quote the ground written on the letter and answer it point by point].'
       }
+    },
+    es: {
+      subj: 'Asunto: Solicitud de reexamen de mi solicitud de visado – expediente n.º {ref}',
+      hello: 'Estimados señores:',
+      intro: 'Tengo el honor de impugnar la decisión de denegación de visado de fecha {date}, de la que he recibido notificación, relativa a mi solicitud n.º {ref}. Les ruego que reexaminen mi expediente a la luz de los elementos que figuran a continuación.',
+      facts: 'Elementos concretos de mi situación: {facts}',
+      motifHead: 'Respuesta a los motivos alegados:',
+      close: 'Quedo a su disposición para cualquier documento complementario y les agradezco la atención prestada a mi solicitud. Atentamente,',
+      pj: 'Documentos adjuntos: copia de la decisión de denegación; copia del pasaporte; {pj}.',
+      todo: '[por completar]',
+      m: {
+        purpose: 'Objeto y condiciones de la estancia: el propósito de mi viaje es [por completar]. Mi programa prevé [por completar: fechas, lugares, alojamiento]. Los justificantes correspondientes se adjuntan a esta carta.',
+        means: 'Medios de subsistencia: dispongo de [por completar: ingresos / ahorros / asunción de gastos]. Los extractos bancarios y los justificantes de ingresos adjuntos lo acreditan.',
+        insurance: 'Seguro: adjunto la póliza n.º [por completar] que cubre el espacio Schengen durante el período del [por completar] al [por completar].',
+        unreliable: 'Fiabilidad de la información: adjunto los originales y los datos de contacto verificables de [por completar: empleador, banco, anfitrión] para disipar cualquier duda.',
+        ret: 'Intención de regreso: mis vínculos en mi país son [por completar: empleo, vacaciones concedidas, familia, vivienda, estudios]. Mi regreso está previsto para el [por completar].',
+        other: 'Otro motivo: [por completar: reproducir literalmente el motivo escrito en la carta y responder punto por punto].'
+      }
     }
   };
 
@@ -313,7 +356,7 @@
       var kind = diff < 0 ? 'err' : diff <= 7 ? 'warn' : 'ok';
       badge.className = 'vc-badge vc-badge-' + kind;
       badge.textContent = diff < 0 ? VC.t('dl_over', { n: -diff }) : diff === 0 ? VC.t('dl_today') : VC.t('dl_left', { n: diff });
-      lastDeadline = end.toLocaleDateString(VC.lang === 'ar' ? 'ar-TN' : VC.lang === 'en' ? 'en-GB' : 'fr-FR');
+      lastDeadline = end.toLocaleDateString(VC.lang === 'ar' ? 'ar-TN' : VC.lang === 'en' ? 'en-GB' : VC.lang === 'es' ? 'es-ES' : 'fr-FR');
       d.appendChild(VC.el('p', 'vc-mute text-xs', VC.t('dl_note', { d: lastDeadline })));
     } else {
       badge.className = 'vc-badge vc-badge-muted'; badge.textContent = VC.t('no_date'); lastDeadline = null;
@@ -338,9 +381,9 @@
     var L = T[$('g-lang').value] || T.fr, td = L.todo;
     var name = $('g-name').value.trim() || td, ref = $('g-ref').value.trim() || td;
     var post = $('g-post').value.trim() || td, city = $('g-city').value.trim() || td;
-    var dv = $('r-date').value, date = dv ? new Date(dv).toLocaleDateString($('g-lang').value === 'en' ? 'en-GB' : 'fr-FR') : td;
+    var dv = $('r-date').value, date = dv ? new Date(dv).toLocaleDateString($('g-lang').value === 'en' ? 'en-GB' : $('g-lang').value === 'es' ? 'es-ES' : 'fr-FR') : td;
     var facts = $('g-facts').value.trim();
-    var now = new Date().toLocaleDateString($('g-lang').value === 'en' ? 'en-GB' : 'fr-FR');
+    var now = new Date().toLocaleDateString($('g-lang').value === 'en' ? 'en-GB' : $('g-lang').value === 'es' ? 'es-ES' : 'fr-FR');
     var pj = keys.map(function (k) { return DICT[$('g-lang').value][MOTIFS[k].docs[0]] || DICT.fr[MOTIFS[k].docs[0]]; }).join(' ; ');
 
     var parts = [

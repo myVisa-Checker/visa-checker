@@ -50,6 +50,27 @@
       doc: "Reservation awaiting payment, automatically cancelled at the deadline. This document is not a ticket.",
       d: ["d", "h", "min"]
     },
+    es: {
+      h1: ["Reserve su vuelo", "con confianza"], sub: "Busque. Reserve sin pagar. Obtenga un código PNR verificable.",
+      allAp: "Todos los aeropuertos", upd: ["Nueva versión disponible", "Actualizar"], trust: ["Código PNR verificable", "Reserva inmediata", "Sin necesidad de pagar el billete"],
+      nav: ["Guía de visados", "Acerca de", "Contacto"], destT: "Destinos populares", destGo: "Buscar un vuelo",
+      stats: [["ES · FR · EN · AR", "Interfaz en 4 idiomas"], ["Reserva verificable", "Código PNR que puede comprobar con la aerolínea"], ["Aerolíneas", "Elija entre varios vuelos"], ["Asistente de IA Aicha", "Revisa su expediente"]],
+      dest: { PAR: "París", DXB: "Dubái", NYC: "Nueva York", IST: "Estambul", LON: "Londres" }, footT: "Reserva en espera: billete no emitido, cancelada automáticamente al vencer el plazo.",
+      one: "Solo ida", rt: "Ida y vuelta", from: "Origen", to: "Destino", d1: "Fecha de ida", d2: "Fecha de vuelta", pax: "Viajeros", adult: "1 adulto", cabin: "Clase",
+      cabins: { economy: "Turista", premium_economy: "Turista premium", business: "Business", first: "Primera" }, search: "Buscar", searching: "Buscando…",
+      ph: "Ciudad o código", pick: "Elija un aeropuerto de la lista.", dates: "Indique la fecha de ida (y la de vuelta si es ida y vuelta).",
+      found: function (n) { return n + " vuelo(s) reservable(s) sin pago"; }, none: "No se puede mantener en espera ningún vuelo sin pago en estas fechas. Pruebe otras fechas o un aeropuerto cercano.",
+      net: "Error de conexión. Inténtelo de nuevo en unos instantes.", expires: "Válido hasta", price: "Precio si lo confirma", book: "Reservar este vuelo", booking: "Reservando…",
+      back: "← Cambiar la búsqueda", pax2: "Pasajero (como en el pasaporte)", given: "Nombre(s)", family: "Apellidos", gender: "Sexo", m: "Hombre", f: "Mujer", born: "Fecha de nacimiento", mail: "Correo electrónico", phone: "Teléfono (con prefijo del país, p. ej. +34…)",
+      rdv: "Fecha de la cita consular (opcional)", confirm: "Obtener mi código PNR", fill: "Rellene todos los campos obligatorios.",
+      untilT: "Válido hasta", leftT: "Tiempo restante", stHold: "En espera — billete no emitido", stExpired: "Caducada — cancelada automáticamente por la aerolínea", stIssued: "Pagada — billete emitido por la aerolínea", refresh: "Actualizar el estado",
+      expiredNote: "El plazo ha vencido: la aerolínea cancela automáticamente una reserva que no se ha emitido. Ya no es válida para un expediente de visado.", noDeadline: "La aerolínea no ha indicado ningún plazo. Compruébelo con ella mediante el código PNR.",
+      badge: "Reserva temporal — billete no emitido", pnr: "Referencia de la reserva (PNR)", passenger: "Pasajero", print: "Descargar en PDF / Imprimir", again: "Nueva búsqueda",
+      warn: function (d) { return "Atención: esta reserva caduca antes de su cita consular (" + d + "). Vuelva a reservarla más cerca de la fecha."; },
+      legal: "Esta es una reserva temporal (en espera), sin billete emitido y válida durante un tiempo limitado, destinada a solicitudes de visado. Se cancela automáticamente al vencer el plazo de la aerolínea si no se paga. No es un billete. Compruebe con el consulado que se acepta una reserva en espera para su solicitud.",
+      doc: "Reserva pendiente de pago, cancelada automáticamente al vencer el plazo. Este documento no es un billete.",
+      d: ["d", "h", "min"]
+    },
     ar: {
       h1: ["احجز رحلتك", "بثقة"], sub: "ابحث. احجز. واحصل على رمز PNR قابل للتحقق.",
       allAp: "كل المطارات", upd: ["إصدار جديد متاح", "تحديث"], trust: ["رمز PNR قابل للتحقق", "حجز فوري", "دون دفع ثمن التذكرة"],
@@ -81,7 +102,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : "fr-FR";
+  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : "fr-FR";
   var fmt = function (iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } };
   var today = function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
@@ -229,6 +250,7 @@
   var X = {
     fr: { sel: "Choisir", det: "Voir les détails", direct: "Direct", stops: function (n) { return n + " escale" + (n > 1 ? "s" : ""); } },
     en: { sel: "Select", det: "View details", direct: "Direct", stops: function (n) { return n + " stop" + (n > 1 ? "s" : ""); } },
+    es: { sel: "Elegir", det: "Ver los detalles", direct: "Directo", stops: function (n) { return n + " escala" + (n > 1 ? "s" : ""); } },
     ar: { sel: "اختيار", det: "عرض التفاصيل", direct: "مباشر", stops: function (n) { return n + (n > 1 ? " توقفات" : " توقف"); } }
   }[L];
   var XP = {
@@ -236,6 +258,8 @@
       babyMax: "Un bébé par adulte au maximum.", born: "Date de naissance", email: "E-mail (la réservation sera envoyée à cette adresse)" },
     en: { lab: ["Adult", "Child (2-11 years)", "Infant (under 2)"], one: ["Adult", "Child", "Infant"], sum: function (a, c, i) { return a + " Adult" + (a > 1 ? "s" : "") + ", " + c + " Child" + (c > 1 ? "ren" : "") + ", " + i + " Infant" + (i > 1 ? "s" : ""); },
       babyMax: "One infant per adult at most.", born: "Date of birth", email: "Email (your booking will be sent here)" },
+    es: { lab: ["Adulto", "Niño (2-11 años)", "Bebé (menos de 2 años)"], one: ["Adulto", "Niño", "Bebé"], sum: function (a, c, i) { return a + " adulto" + (a > 1 ? "s" : "") + ", " + c + " niño" + (c > 1 ? "s" : "") + ", " + i + " bebé" + (i > 1 ? "s" : ""); },
+      babyMax: "Como máximo un bebé por adulto.", born: "Fecha de nacimiento", email: "Correo electrónico (la reserva se enviará a esta dirección)" },
     ar: { lab: ["بالغ", "طفل (2-11 سنة)", "رضيع (أقل من سنتين)"], one: ["بالغ", "طفل", "رضيع"], sum: function (a, c, i) { return a + " بالغ، " + c + " طفل، " + i + " رضيع"; },
       babyMax: "رضيع واحد لكل بالغ كحد أقصى.", born: "تاريخ الميلاد", email: "البريد الإلكتروني (سيُرسل الحجز إليه)" }
   }[L];
@@ -376,7 +400,7 @@
   });
   document.addEventListener("submit", function (e) { if (e.target.id === "vl-form") onSearch(e); else if (e.target.id === "vp-form") onBook(e); });
 
-  var jt = { fr: ["Bonjour !", "Je suis Aïcha, je vérifie votre dossier."], en: ["Hello!", "I am Aicha, I check your file."], ar: ["مرحبًا!", "أنا عائشة، أتحقق من ملفك."] }[L];
+  var jt = { fr: ["Bonjour !", "Je suis Aïcha, je vérifie votre dossier."], en: ["Hello!", "I am Aicha, I check your file."], es: ["¡Hola!", "Soy Aicha, reviso su expediente."], ar: ["مرحبًا!", "أنا عائشة، أتحقق من ملفك."] }[L];
   $("vl-joury-t").innerHTML = "<b>" + esc(jt[0]) + "</b> " + esc(jt[1]);
   /* Nouvelle version : compare la version de cette page à version.json (jamais mis en cache) ; le bouton vide le cache puis recharge. */
   function checkVersion() {
@@ -402,7 +426,7 @@
   paintStatic();
   function plus(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   $("vl-d1").value = plus(30); $("vl-d2").value = plus(37);
-  var phTxt = { fr: "jj/mm/aaaa", en: "dd/mm/yyyy", ar: "يوم/شهر/سنة" }[L];
+  var phTxt = { fr: "jj/mm/aaaa", en: "dd/mm/yyyy", es: "dd/mm/aaaa", ar: "يوم/شهر/سنة" }[L];
   ["vl-d1", "vl-d2"].forEach(function (id) {
     var inp = $(id), ph = document.createElement("span");
     ph.className = "vl-ph"; ph.textContent = phTxt; ph.setAttribute("aria-hidden", "true");

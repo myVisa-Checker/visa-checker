@@ -7,14 +7,15 @@
   var questions = {
     fr: ['Pouvez-vous présenter brièvement le motif de votre voyage ?', 'Pourquoi avez-vous choisi cette destination ?', 'Qui finance votre séjour et comment le justifiez-vous ?', 'Quels sont vos liens et engagements dans votre pays de résidence ?', 'Quelles sont vos dates et votre organisation de voyage ?'],
     en: ['Could you briefly explain the purpose of your trip?', 'Why did you choose this destination?', 'Who will finance your stay and how can you support this?', 'What ties and commitments do you have in your country of residence?', 'What are your travel dates and arrangements?'],
+    es: ['¿Podría explicar brevemente el motivo de su viaje?', '¿Por qué ha elegido este destino?', '¿Quién financia su estancia y cómo puede justificarlo?', '¿Qué vínculos y compromisos tiene en su país de residencia?', '¿Cuáles son sus fechas y su organización del viaje?'],
     ar: ['هل يمكنك شرح سبب سفرك باختصار؟', 'لماذا اخترت هذه الوجهة؟', 'من سيموّل إقامتك وكيف يمكنك إثبات ذلك؟', 'ما هي روابطك والتزاماتك في بلد إقامتك؟', 'ما هي تواريخ سفرك وترتيبات الرحلة؟']
   };
-  var closing = { fr: 'Session terminée. Relisez les retours et assurez-vous que chaque réponse correspond à votre situation réelle.', en: 'Session finished. Read the feedback again and make sure each answer matches your real situation.', ar: 'انتهت الجلسة. أعد قراءة الملاحظات وتأكد من أن كل إجابة تطابق وضعك الحقيقي.' };
+  var closing = { fr: 'Session terminée. Relisez les retours et assurez-vous que chaque réponse correspond à votre situation réelle.', en: 'Session finished. Read the feedback again and make sure each answer matches your real situation.', es: 'Sesión terminada. Vuelva a leer los comentarios y asegúrese de que cada respuesta corresponde a su situación real.', ar: 'انتهت الجلسة. أعد قراءة الملاحظات وتأكد من أن كل إجابة تطابق وضعك الحقيقي.' };
   /* Intitulés que l'IA peut employer dans son retour, selon la langue de l'entretien */
-  var LABELS = { clarity: 'Clarté|Clarity|الوضوح', precision: 'Précision|Accuracy|Precision|الدقة', confidence: 'Niveau de certitude|Confidence level|Level of confidence|Confidence|مستوى الثقة|درجة الثقة|مستوى اليقين' };
+  var LABELS = { clarity: 'Clarté|Clarity|Claridad|الوضوح', precision: 'Précision|Accuracy|Precision|Precisión|الدقة', confidence: 'Niveau de certitude|Nivel de certeza|Nivel de confianza|Confidence level|Level of confidence|Confidence|مستوى الثقة|درجة الثقة|مستوى اليقين' };
   var idx = 0, active = false, answered = 0, feedbacks = [], amode = 'text', rec = null, listening = false, st = { state: 'En attente', kind: 'muted', quality: null, left: null, started: false };
   var por = function () { return $('sd-portrait'); }, SR = window.SpeechRecognition || window.webkitSpeechRecognition,
-    TTS = ('speechSynthesis' in window) && typeof SpeechSynthesisUtterance === 'function', LC = { fr: 'fr-FR', en: 'en-US', ar: 'ar-SA' };
+    TTS = ('speechSynthesis' in window) && typeof SpeechSynthesisUtterance === 'function', LC = { fr: 'fr-FR', en: 'en-US', es: 'es-ES', ar: 'ar-SA' };
   function ivLang() { var v = $('iv-lang').value; return questions[v] ? v : 'fr'; }
   function setState(fr, kind) { st.state = fr; st.kind = kind; $('iv-state').textContent = T(fr); $('iv-state').className = 'vc-badge vc-badge-' + kind; }
   function micLabel(on) { $('iv-mic').textContent = on ? T('■ Arrêter') : T('🎙 Parler (bouton)'); $('iv-mic').setAttribute('aria-pressed', String(!!on)); }
