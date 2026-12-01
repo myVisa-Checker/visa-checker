@@ -133,7 +133,7 @@
     for (var n = h1.nextElementSibling, k = 0; n && k < 2 && n.tagName === "P" && /(^|\s)(lead|csub|meta)(\s|$)/.test(n.className); n = n.nextElementSibling, k++) nodes.push(n);
     var box = d.createElement("header"), inner = d.createElement("div");
     box.className = "pg-hero"; box.setAttribute("data-sec", sec); inner.className = "pg-in";
-    var tag = { guide: { fr: "Guide visa", en: "Visa guide", ar: "دليل التأشيرة" }, aus: { fr: "Ausbildung", en: "Ausbildung", ar: "Ausbildung" } }[sec];
+    var tag = { guide: { fr: "Guide visa", en: "Visa guide", ar: "دليل التأشيرة", es: "Guía de visados", pt: "Guia de vistos" }, aus: { fr: "Ausbildung", en: "Ausbildung", ar: "Ausbildung" } }[sec];
     main.insertBefore(box, nodes[0]); box.appendChild(inner);
     if (tag) { var t = d.createElement("span"); t.className = "pg-tag"; t.setAttribute("aria-hidden", "true"); t.textContent = tag[lang] || tag.fr; inner.appendChild(t); }
     nodes.forEach(function (x) { inner.appendChild(x); });
