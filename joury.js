@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-function pickLang(){var L=["fr","en","ar"],m=/[?&]lang=(fr|en|ar)\b/.exec(location.search||"");if(m)return m[1];try{var s=localStorage.getItem("vc_lang");if(s==="es"||s==="pt")return "en";if(s&&L.indexOf(s)>=0)return s;var raw=localStorage.getItem("dossier-schengen-v2"),o=raw?JSON.parse(raw):null;if(o&&o.d&&L.indexOf(o.d.lang)>=0)return o.d.lang}catch(e){}var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase();return L.indexOf(n)>=0?n:"fr"}
+function pickLang(){var L=["fr","en","ar"],m=/[?&]lang=(fr|en|ar)\b/.exec(location.search||"");if(m)return m[1];try{var s=localStorage.getItem("vc_lang");if(/^(es|pt|zh)$/.test(s))return "en";if(s&&L.indexOf(s)>=0)return s;var raw=localStorage.getItem("dossier-schengen-v2"),o=raw?JSON.parse(raw):null;if(o&&o.d&&L.indexOf(o.d.lang)>=0)return o.d.lang}catch(e){}var n=String((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase();return L.indexOf(n)>=0?n:"fr"}
 function rememberLang(l){try{localStorage.setItem("vc_lang",l);var raw=localStorage.getItem("dossier-schengen-v2"),o=raw?JSON.parse(raw):null;if(o&&o.d){o.d.lang=l;localStorage.setItem("dossier-schengen-v2",JSON.stringify(o))}}catch(e){}}
 
 var API="https://visa-chat.rabehfly.workers.dev",lang=pickLang(),mode="",busy=false,hist=[],pendingFiles=[],aichaPendingFiles=[],interviewCode="",selectedJouryTask="analyse";

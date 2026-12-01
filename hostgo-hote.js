@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "es" || lang === "pt") lang = "en";  /* espagnol / portugais : anglais en attendant la traduction */
+  if (/^(es|pt|zh)$/.test(lang)) lang = "en";  /* espagnol / portugais : anglais en attendant la traduction */
   if (["fr", "en", "ar"].indexOf(lang) < 0) lang = "fr";
   var ENDPOINT = "https://visa-chat.rabehfly.workers.dev/contact", TO = "hostandgo@checkmyvisa.org", SUBJECT = "Partenariat / Autre demande";
   var T = {

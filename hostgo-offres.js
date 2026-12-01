@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "es" || lang === "pt") lang = "en";  /* espagnol / portugais : anglais en attendant la traduction */
+  if (/^(es|pt|zh)$/.test(lang)) lang = "en";  /* espagnol / portugais : anglais en attendant la traduction */
   if (["fr", "en", "ar"].indexOf(lang) < 0) lang = "fr";
   var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
   var CATS = ["family", "farm", "garden", "guesthouse", "exchange", "pets"], COUNTRIES = ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie", "other"];

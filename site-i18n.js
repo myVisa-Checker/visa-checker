@@ -5,7 +5,7 @@
    Un texte sans traduction reste en français ; en espagnol ou en portugais, un texte pas encore traduit s'affiche en anglais. */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "es", "pt", "ar"], APPKEY = "dossier-schengen-v2";
+  var LANGS = ["fr", "en", "es", "pt", "ar", "zh"], APPKEY = "dossier-schengen-v2";
   var d = document, w = window;
 
   function ls(k, v) {
@@ -13,7 +13,7 @@
     return null;
   }
   function pick() {
-    var m = /[?&]lang=(fr|en|es|pt|ar)\b/.exec(location.search || "");
+    var m = /[?&]lang=(fr|en|es|pt|ar|zh)\b/.exec(location.search || "");
     if (m) return m[1];
     var s = ls("vc_lang");
     if (s && LANGS.indexOf(s) >= 0) return s;
@@ -29,12 +29,12 @@
     ls("vc_lang", l);
     try {
       var raw = ls(APPKEY), o = raw ? JSON.parse(raw) : null;
-      if (o && o.d) { o.d.lang = (l === "es" || l === "pt") ? "en" : l; ls(APPKEY, JSON.stringify(o)); }
+      if (o && o.d) { o.d.lang = (/^(es|pt|zh)$/.test(l)) ? "en" : l; ls(APPKEY, JSON.stringify(o)); }
     } catch (e) { /* ignore */ }
   }
 
   /* Colonnes des dictionnaires : [anglais, arabe, espagnol, portugais] ; le français est la clé. */
-  var lang = pick(), IDX = { en: 0, ar: 1, es: 2, pt: 3 }[lang], DICT = {};
+  var lang = pick(), IDX = { en: 0, ar: 1, es: 2, pt: 3, zh: 0 }[lang], DICT = {};
   if (IDX === undefined) IDX = -1;
   function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
   function add(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; }

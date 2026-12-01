@@ -19,8 +19,8 @@
     ar: { dir: 'rtl', label: 'العربية' }
   };
   /* Choix proposés dans le menu : l'espagnol et le portugais s'affichent en anglais tant que ces vues ne sont pas traduites (le choix reste mémorisé). */
-  var CHOICES = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['ar', 'العربية']];
-  function soon(l) { return l === 'es' || l === 'pt'; }
+  var CHOICES = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['ar', 'العربية'], ['zh', '中文']];
+  function soon(l) { return /^(es|pt|zh)$/.test(l); }
 
   var BASE = {
     fr: {

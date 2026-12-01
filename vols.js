@@ -75,7 +75,7 @@
 
   var L = "fr";
   var PREF = "";  /* espagnol / portugais : affichés en anglais en attendant la traduction, le choix reste mémorisé */
-  try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (sl === "es" || sl === "pt") { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
+  try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (/^(es|pt|zh)$/.test(sl)) { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
   var t = T[L];
   document.documentElement.lang = L;
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";

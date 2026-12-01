@@ -379,10 +379,10 @@ function loadState(){
 (function(){var o=loadState();if(o){for(var k in o)S[k]=o[k]}})();
 /* Langue choisie (menu 🌐) : FR / EN / AR traduits ici ; ES et PT s'affichent en anglais tant que l'application n'est pas traduite, sans perdre le choix. */
 var PREF=window.CMVLang?CMVLang.pick():S.lang;
-if(UI[PREF])S.lang=PREF;else if(PREF==="es"||PREF==="pt")S.lang="en";
+if(UI[PREF])S.lang=PREF;else if(/^(es|pt|zh)$/.test(PREF))S.lang="en";
 if(!UI[S.lang])S.lang="fr";
 (function(){try{var q=new URLSearchParams(location.search);if(q.has("accueil")){S.step=0;S.back=0;save();q.delete("accueil");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}catch(e){}})();
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:SCHEMA_V,t:Date.now(),d:S}));localStorage.setItem("vc_lang",(PREF==="es"||PREF==="pt")&&!UI[PREF]?PREF:S.lang)}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:SCHEMA_V,t:Date.now(),d:S}));localStorage.setItem("vc_lang",(/^(es|pt|zh)$/.test(PREF))&&!UI[PREF]?PREF:S.lang)}catch(e){}}
 save(); /* écrit tout de suite l'état migré (l'ancienne clé a été supprimée) */
 /* Effacement complet des données locales (bouton « tout effacer » à brancher si besoin). */
 function wipeLocalData(){try{localStorage.removeItem(KEY);localStorage.removeItem(CORRUPT_KEY);LEGACY_KEYS.forEach(function(k){localStorage.removeItem(k)})}catch(e){}S=sanitizeState(null)}
@@ -2630,7 +2630,7 @@ document.addEventListener("keydown",function(e){
     }
   }
 });
-function renderLang(){var b=$("langBox");if(!b||!window.CMVLang)return;var cur=(PREF==="es"||PREF==="pt")&&!UI[PREF]?PREF:S.lang;if(b.getAttribute("data-cur")===cur)return;b.setAttribute("data-cur",cur);b.innerHTML="";b.appendChild(CMVLang.build(cur,function(l){PREF=l;S.lang=UI[l]?l:"en";save();render();var m=b.querySelector(".cmv-lbtn");if(m)m.focus()}))}
+function renderLang(){var b=$("langBox");if(!b||!window.CMVLang)return;var cur=(/^(es|pt|zh)$/.test(PREF))&&!UI[PREF]?PREF:S.lang;if(b.getAttribute("data-cur")===cur)return;b.setAttribute("data-cur",cur);b.innerHTML="";b.appendChild(CMVLang.build(cur,function(l){PREF=l;S.lang=UI[l]?l:"en";save();render();var m=b.querySelector(".cmv-lbtn");if(m)m.focus()}))}
 $("reset").onclick=function(){S.done={};save();render()};
 loadDeals();
 loadVisaEligibilityRules();

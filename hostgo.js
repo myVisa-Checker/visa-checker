@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (["fr", "en", "ar", "es", "pt"].indexOf(lang) < 0) lang = "fr";
+  if (["fr", "en", "ar", "es", "pt"].indexOf(lang) < 0) lang = lang === "zh" ? "en" : "fr";
   var IX = { fr: 0, en: 1, ar: 2, es: 3, pt: 4 }[lang];
   function t(a) { return a[IX] || a[1]; }  /* es / pt sans traduction : anglais */
   var copy = {
