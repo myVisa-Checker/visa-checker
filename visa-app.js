@@ -84,7 +84,7 @@ en:{stamp:"Travellers of all nationalities",h1:"CheckMyVisa",sub:"Pick your dest
  adv:["Read the refusal form. The ticked box shows the reason to fix.","Choose: an appeal (short deadline, shown on the notification) or a new application, which means new fees.","Fix the reason with new evidence. Funds: regular statements, no sudden large deposit. Purpose of stay: a clear plan and real bookings. Return to your home country: proof of ties (job, family, home).","Stay consistent with your first application. The consulate keeps your file: dates, job and income must be identical.","There is no legal waiting period before you apply again, but do not resubmit the same file unchanged.","No intermediary can promise a visa. A false document can have serious consequences, including an entry ban."]},es:{stamp:"Viajeros de todas las nacionalidades",h1:"CheckMyVisa",sub:"Elija su destino y vaya marcando cada documento a medida que lo reúna.",
  s_country:"Destino",cAvail:"Disponible",cSoon:"Próximamente",soonText:"La lista de documentos de este país llegará pronto.",
  agTitle:"¿Necesita un asesor de visados?",agSub:"Consulte los datos de contacto de los asesores independientes.",
- gov:"Gobernación",govPick:"Elija una gobernación",agCount:function(n){return n+(n>1?" advisors":" advisor")},
+ gov:"Gobernación",govPick:"Elija una gobernación",agCount:function(n){return n+(n>1?" asesores":" asesor")},
  agNone:"Todavía no hay ningún asesor disponible.",payBtn:"Ver las opciones de pago",payWait:"Enlace de pago próximamente",
  codeLabel:"¿Ha recibido un código de acceso? Introdúzcalo",unlock:"Desbloquear",badCode:"Código incorrecto.",contactSoon:"Datos de contacto próximamente",
  agNote:"Los asesores son independientes. CheckMyVisa no garantiza la obtención del visado.",
@@ -93,7 +93,7 @@ en:{stamp:"Travellers of all nationalities",h1:"CheckMyVisa",sub:"Pick your dest
  party:{alone:"Solo/a",family:"En familia"},stay:{hotel:"Hotel / alquiler",hosted:"En casa de un anfitrión"},pay:{self:"Yo mismo/a",sponsor:"Un garante"},
  groups:{purpose:"Su tipo de visado",steps:"Trámites y citas",core:"Documentos básicos",money:"Pruebas financieras",activity:"Su situación profesional",stay:"Viaje y alojamiento",family:"Familia"},
  opt:"Recomendado",of:"de",ready:"listos",
- msg0:"Empiece por la solicitud en France-Visas.",msgN:function(n){return n+" required document"+(n>1?"s":"")+" to gather."},msgDone:"Expediente completo. Compruébelo una última vez en France-Visas.",
+ msg0:"Empiece por la solicitud en France-Visas.",msgN:function(n){return n+(n>1?" documentos por reunir.":" documento por reunir.")},msgDone:"Expediente completo. Compruébelo una última vez en France-Visas.",
  bookTitle:"Reservas de hotel y de vuelo",bookSlot:"Agencias asociadas · próximamente",
  bookText:"El consulado pide una reserva de hotel y de vuelo. Haga solo reservas reales, preferiblemente cancelables. Aquí se propondrán las agencias asociadas.",
  linkFV:"France-Visas Túnez (oficial)",linkTLS:"TLScontact Túnez",
@@ -102,7 +102,7 @@ en:{stamp:"Travellers of all nationalities",h1:"CheckMyVisa",sub:"Pick your dest
  brand:"CheckMyVisa",slogan:"Presente su expediente de visado sin olvidar nada.",homeSub:"Elija su destino, cuéntenos por qué viaja y siga la lista exacta de documentos.",
  s_pass:"Pasaporte",passName:"Túnez",s_dest:"Destino",s_motive:"Motivo del viaje",
  motive:{medical:"Visita médica",other:"Otro motivo"},motiveHint:{medical:"Atención médica, consulta u operación",other:"Turismo, familia, negocios"},
- start:"Empezar",back:"Volver",next:"Continuar",stepWord:function(n){return "Step "+n+" of 2"},stepNames:["Motivo","Perfil","Documentos","Más ayuda"],
+ start:"Empezar",back:"Volver",next:"Continuar",stepWord:function(n){return "Paso "+n+" de 2"},stepNames:["Motivo","Perfil","Documentos","Más ayuda"],
  pTitle:"Su perfil",pSub:"Unas cuantas respuestas para adaptar la lista a su situación.",dTitle:"Sus documentos",dSub:"Marque cada documento a medida que lo reúna.",hTitle:"Análisis con IA",hSub:"Haga analizar su expediente o su denegación.",
  medNote:"Visita médica: el consulado quiere ver una cita real en Francia, el coste de la atención y la prueba de que usted puede pagarla.",gMed:"Su visita médica",
  destTitle:"Su viaje",destSub:"¿Por qué viaja?",
@@ -613,7 +613,7 @@ var FORMN={
 };
 var MAIN={fr:" Déposez la demande auprès du pays où vous passez le plus de nuits (ou du pays d'entrée si les séjours sont égaux).",en:" Apply to the country where you will spend the most nights (or your first country of entry if the stays are equal).",es:" Presente la solicitud en el país en el que pase más noches (o en el país de entrada si las estancias son iguales).",ar:" قدّم الطلب إلى الدولة التي ستقضي فيها أكثر الليالي (أو دولة الدخول الأولى إن تساوت المدد)."};
 var PX={
- appealOther:{fr:["Recours après un refus","Chaque pays Schengen a sa propre procédure. Suivez les instructions de la décision de refus.","—"],en:["Appeal after a refusal","Each Schengen country has its own procedure. Follow the instructions in the refusal decision."],ar:["الطعن بعد الرفض","لكل دولة شنغن إجراؤها الخاص. اتبع التعليمات الواردة في قرار الرفض."]},
+ appealOther:{fr:["Recours après un refus","Chaque pays Schengen a sa propre procédure. Suivez les instructions de la décision de refus.","—"],en:["Appeal after a refusal","Each Schengen country has its own procedure. Follow the instructions in the refusal decision."],es:["Recurso tras una denegación","Cada país Schengen tiene su propio procedimiento. Siga las instrucciones de la resolución de denegación."],ar:["الطعن بعد الرفض","لكل دولة شنغن إجراؤها الخاص. اتبع التعليمات الواردة في قرار الرفض."]},
  msg0:{fr:"Commencez par le formulaire de visa officiel.",en:"Start with the official visa application form.",es:"Empiece por el formulario oficial de visado.",ar:"ابدأ باستمارة التأشيرة الرسمية."},
  link:{fr:"Site officiel du dépôt de demande",en:"Official application page",es:"Sitio oficial de presentación de la solicitud",ar:"الصفحة الرسمية لتقديم الطلب"}
 };
@@ -790,7 +790,7 @@ function cleanDeals(j){
   });
   return out;
 }
-function bpnDate(s,L){var p=s.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);try{return d.toLocaleDateString(L==="ar"?"ar-TN":L==="en"?"en-GB":"fr-FR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return s}}
+function bpnDate(s,L){var p=s.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);try{return d.toLocaleDateString(L==="ar"?"ar-TN":L==="en"?"en-GB":L==="es"?"es-ES":"fr-FR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return s}}
 var BPX={fr:{pick:"Choisissez une catégorie pour découvrir le bon plan"},en:{pick:"Pick a category to discover the deal"},es:{pick:"Elija una categoría para descubrir el chollo"},ar:{pick:"اختر فئة لتكتشف العرض"}};
 var BPI={agence:'<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',hotel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V6M3 16h18v4M21 16v-3a3 3 0 0 0-3-3h-7v6"/></svg>',transfert:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>',carte:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>'};
 function bpnCards(){
@@ -1191,7 +1191,7 @@ function homeHtml(t){
   if(more)h+='<div class="vc-more">'+more+'</div>';
   h+=hfaqHtml();
   var whyIcons=["✦","◎","文","↗","✓"];
-  h+='<section class="why why-showcase" aria-labelledby="why-title"><div class="why-head"><span class="why-eyebrow">'+(L==="ar"?"لماذا نحن؟":L==="en"?"THE CHECKMYVISA ADVANTAGE":"L’AVANTAGE CHECKMYVISA")+'</span><h2 id="why-title">'+t.whyTitle+'</h2><p class="why-lead">'+(L==="ar"?"مرافقة أوضح لتحضير ملف تأشيرتك بثقة.":L==="en"?"A clearer way to prepare your visa file with confidence.":"Une façon plus claire de préparer votre dossier visa, en toute confiance.")+'</p></div><ul class="why-grid">'+t.why.map(function(x,i){return '<li class="why-card"><span class="why-icon" aria-hidden="true">'+whyIcons[i%whyIcons.length]+'</span><span class="why-copy">'+x+'</span><span class="why-check" aria-hidden="true">✓</span></li>'}).join("")+'</ul><p class="why-note">'+t.whyNote+'</p></section>';
+  h+='<section class="why why-showcase" aria-labelledby="why-title"><div class="why-head"><span class="why-eyebrow">'+(L==="ar"?"لماذا نحن؟":L==="en"?"THE CHECKMYVISA ADVANTAGE":L==="es"?"LA VENTAJA CHECKMYVISA":"L’AVANTAGE CHECKMYVISA")+'</span><h2 id="why-title">'+t.whyTitle+'</h2><p class="why-lead">'+(L==="ar"?"مرافقة أوضح لتحضير ملف تأشيرتك بثقة.":L==="en"?"A clearer way to prepare your visa file with confidence.":L==="es"?"Una forma más clara de preparar su expediente de visado con confianza.":"Une façon plus claire de préparer votre dossier visa, en toute confiance.")+'</p></div><ul class="why-grid">'+t.why.map(function(x,i){return '<li class="why-card"><span class="why-icon" aria-hidden="true">'+whyIcons[i%whyIcons.length]+'</span><span class="why-copy">'+x+'</span><span class="why-check" aria-hidden="true">✓</span></li>'}).join("")+'</ul><p class="why-note">'+t.whyNote+'</p></section>';
   return h;
 }
 /* Sponsors: add entries like {name:"Agence X",url:"https://...",tag:{fr:"Voyages à Tunis",en:"Travel in Tunis",ar:"سفر في تونس"}}. SPONSOR_CONTACT is shown as text under the slots. */
@@ -2604,6 +2604,20 @@ en:{m:"Legal notice",c:"Privacy",x:"Close",d:"Last updated: October 2026. This t
  ["How long?","As long as needed to process your request and meet our legal duties, then deletion. You can ask for earlier deletion."],
  ["Storage on your device and third-party services","The site uses no advertising cookies. Your progress and, if you enter them, the Schengen calculator dates are saved on your device (local storage) and are never sent. An unlock code you enter is checked by our server, which keeps only its encrypted fingerprint. Fonts and some partner icons load from third-party servers (for example Google), which then see your IP address."],
  ["Your rights","You can ask for access, correction or deletion of your data, or object to its processing, by writing to us (see the e-mail in the legal notice). In Tunisia these rights are governed by Organic Law No. 2004-63 of 27 July 2004; you may also contact the national personal data protection authority (INPDP)."]]},
+es:{m:"Aviso legal",c:"Privacidad",x:"Cerrar",d:"Última actualización: octubre de 2026. Este texto es una plantilla de buena fe, no un asesoramiento jurídico: haga que lo revise un profesional antes del lanzamiento.",
+ mt:[["Editor del sitio",function(){return L(["Sitio: "+SITE.name+(SITE.domain?" ("+SITE.domain+")":""),SITE.owner&&"Responsable: "+SITE.owner,SITE.status&&"Condición: "+SITE.status,SITE.address&&"Dirección: "+SITE.address,SITE.email&&"Correo electrónico: "+SITE.email,SITE.phone&&"Teléfono: "+SITE.phone,SITE.host&&"Alojamiento: "+SITE.host])}],
+ ["Naturaleza del servicio","CheckMyVisa es una herramienta que ayuda a preparar expedientes de visado. El sitio no está vinculado a ninguna embajada, a TLScontact ni a France-Visas. No presenta solicitudes de visado y nunca garantiza su obtención: la decisión corresponde únicamente a las autoridades. Compruebe siempre los documentos exigidos en los sitios oficiales."],
+ ["Socios y enlaces","Las reservas de hotel y otros servicios las ofrecen sitios asociados independientes. Sus precios, plazos y servicios son de su exclusiva responsabilidad; usted paga directamente al sitio elegido, no a CheckMyVisa. Para un expediente de visado, pida únicamente reservas realmente cancelables."],
+ ["Enlaces externos y de socios","El sitio contiene enlaces a sitios de terceros. Algunos enlaces pueden ser de socios: en ese caso podemos percibir una comisión sin coste adicional para usted."],
+ ["Propiedad intelectual","Los nombres, logotipos y marcas de terceros pertenecen a sus propietarios y se utilizan únicamente para identificarlos. El contenido y el código del sitio están protegidos; cualquier reutilización requiere nuestro consentimiento."],
+ ["Responsabilidad","La información es orientativa y puede cambiar. No podemos ser considerados responsables de una denegación de visado, de un error de introducción de datos del cliente ni de un cambio de normas de las autoridades."]],
+ ct:[["¿Quién es el responsable de sus datos?",function(){return "El responsable es el editor indicado en el aviso legal."+(SITE.email?" Contacto: "+SITE.email+".":"")}],
+ ["¿Qué datos recopilamos?","Si reserva un vuelo a través de nuestro servicio: nombre y apellidos tal como figuran en el pasaporte, fecha de nacimiento, dirección de correo electrónico y número de teléfono. No envíe nunca una copia del pasaporte ni un número de tarjeta bancaria."],
+ ["¿Para qué?","Únicamente para crear la reserva aérea solicitada. No vendemos sus datos."],
+ ["¿Quién los recibe?","Nuestro proveedor de reservas aéreas (Duffel) y los servicios técnicos que transmiten la solicitud (Cloudflare). Si utiliza el generador de cartas o el analizador, lo que escriba se envía a un servicio de IA (Google Gemini) para redactar el texto; nuestro servidor no lo conserva."],
+ ["¿Durante cuánto tiempo?","El tiempo necesario para tramitar su solicitud y cumplir nuestras obligaciones legales, y después se suprimen. Puede pedir la supresión antes."],
+ ["Almacenamiento en su dispositivo y servicios de terceros","El sitio no utiliza cookies publicitarias. Su progreso y, si los introduce, las fechas de la calculadora Schengen se guardan en su dispositivo (almacenamiento local) y no se envían. Nuestro servidor verifica un código de desbloqueo introducido y solo conserva su huella cifrada. Las fuentes y algunos iconos de socios se cargan desde servidores de terceros (por ejemplo, Google), que entonces ven su dirección IP."],
+ ["Sus derechos","Puede solicitar el acceso, la rectificación o la supresión de sus datos, u oponerse a su tratamiento, escribiéndonos (véase el correo electrónico en el aviso legal). En Túnez, estos derechos están regulados por la Ley Orgánica n.º 2004-63 de 27 de julio de 2004; también puede acudir a la Autoridad nacional de protección de datos personales (INPDP)."]]},
 ar:{m:"الإشعار القانوني",c:"الخصوصية",x:"إغلاق",d:"آخر تحديث: أكتوبر 2026. هذا النص نموذج بحسن نية وليس استشارة قانونية: اطلب من مختص مراجعته قبل الإطلاق.",
  mt:[["ناشر الموقع",function(){return L(["الموقع: "+SITE.name+(SITE.domain?" ("+SITE.domain+")":""),SITE.owner&&"المسؤول: "+SITE.owner,SITE.status&&"الصفة: "+SITE.status,SITE.address&&"العنوان: "+SITE.address,SITE.email&&"البريد الإلكتروني: "+SITE.email,SITE.phone&&"الهاتف: "+SITE.phone,SITE.host&&"الاستضافة: "+SITE.host])}],
  ["طبيعة الخدمة","CheckMyVisa أداة تساعد على تحضير ملفات التأشيرة. الموقع غير تابع لأي سفارة أو TLScontact أو France-Visas. لا يقدّم طلبات التأشيرة ولا يضمن الحصول عليها أبدًا: القرار للسلطات وحدها. تحقق دائمًا من الوثائق المطلوبة في المواقع الرسمية."],
