@@ -7,6 +7,7 @@
 //   - Liaisons « Rate Limiting » (Settings > Bindings > Rate limiting) :
 //       AI_RATE_LIMITER   : limite partagée par visiteur, ex. 10 requêtes / 60 s
 //       AI_GLOBAL_LIMITER : plafond global de toutes les requêtes IA, ex. 120 requêtes / 60 s (maîtrise du coût Gemini)
+//       FORM_RATE_LIMITER : formulaires contact et partenaires, par visiteur, ex. 5 requêtes / 60 s (partagée entre instances ; en plus de la limite horaire en mémoire)
 //     Sans elles, seule la limite en mémoire (souple, par instance) s'applique.
 //   - TURNSTILE_SECRET (secret) : active la vérification Turnstile des POST.
 //     TURNSTILE_REQUIRED = "1" (texte) : refuse les POST si le secret manque (évite de tourner sans protection par oubli).
@@ -118,6 +119,12 @@ const PARTNER_LOGO_MAX = 300000;      // caractères de la data URL du logo
 const PR_MAX = 5, PR_WINDOW = 60 * 60 * 1000; // 5 demandes par heure et par visiteur (limite souple, en mémoire)
 const phits = new Map();
 const PARTNER_CATS = { agence: "Agence de voyages", hotel: "Hôtel et hébergement", transport: "Transport et mobilité", assurance: "Assurance et services digitaux", autre: "Autre activité" };
+/** Formulaires (contact, partenaires) : limite en mémoire (souple) + liaison Cloudflare FORM_RATE_LIMITER si elle existe (partagée entre instances). Ne bloque jamais si la liaison est en panne. */
+async function formLimited(env, key) {
+  if (partnerLimited(key)) return true;
+  try { if (env.FORM_RATE_LIMITER) { const r = await env.FORM_RATE_LIMITER.limit({ key }); if (r && r.success === false) return true; } } catch (e) { console.log("form rate limiter", e && e.message); }
+  return false;
+}
 function partnerLimited(ip) {
   const now = Date.now();
   if (phits.size > 2000) { for (const [k, v] of phits) if (now - v.t > PR_WINDOW) phits.delete(k); if (phits.size > 2000) phits.clear(); }
@@ -203,7 +210,7 @@ function partnerText(p) {
 const CONTACT_SUBJECTS = ["Question sur le fonctionnement de l'assistant IA", "Suggestion d'un nouveau pays / d'une nouvelle destination", "Signaler une erreur ou une mise à jour consulaire", "Problème technique / Bug sur le site", "Partenariat / Autre demande"];
 async function handleContact(request, env, out) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (partnerLimited("c:" + ip)) return out({ error: "rate" }, 429);
+  if (await formLimited(env, "c:" + ip)) return out({ error: "rate" }, 429);
   if (Number(request.headers.get("Content-Length") || 0) > 20000) return out({ error: "invalid" }, 413);
   const raw = await request.text();
   if (raw.length > 20000) return out({ error: "invalid" }, 413);
@@ -224,7 +231,7 @@ async function handleContact(request, env, out) {
 }
 async function handlePartner(request, env, out) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (partnerLimited(ip)) return out({ error: "rate" }, 429);
+  if (await formLimited(env, ip)) return out({ error: "rate" }, 429);
   const len = parseInt(request.headers.get("Content-Length") || "0", 10);
   if (len > PARTNER_MAX_BODY) return out({ error: "invalid" }, 413);
   const raw = await request.text();

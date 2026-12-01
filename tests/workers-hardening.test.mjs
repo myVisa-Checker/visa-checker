@@ -136,6 +136,11 @@ assert.equal((await chatCall(cenv(), { mode: "interview", code: "x".repeat(600) 
   assert.equal((await chatCall(cenv({ AI_RATE_LIMITER: allow, AI_GLOBAL_LIMITER: deny }), msg, { ip: "6.6.6.2" })).status, 429, "plafond global");
   assert.equal((await chatCall(cenv({ AI_RATE_LIMITER: allow, AI_GLOBAL_LIMITER: allow }), msg, { ip: "6.6.6.3" })).status, 200, "liaisons présentes et d'accord");
   assert.equal((await chatCall(cenv({ AI_RATE_LIMITER: { limit: async () => { throw new Error("panne"); } } }), msg, { ip: "6.6.6.4" })).status, 200, "panne de la liaison : repli sur la limite en mémoire");
+  // Formulaires contact / partenaires : liaison FORM_RATE_LIMITER (partagée entre instances) ; panne de la liaison = repli sur la limite en mémoire
+  const cbody = { subject: "x", name: "Test", email: "t@example.com", message: "Bonjour", hp: "" };
+  assert.equal((await chatCall(cenv({ FORM_RATE_LIMITER: deny }), cbody, { path: "/contact", ip: "6.6.7.1" })).status, 429, "contact : limite partagée");
+  assert.equal((await chatCall(cenv({ FORM_RATE_LIMITER: deny }), {}, { path: "/partner", ip: "6.6.7.2" })).status, 429, "partenaire : limite partagée");
+  assert.notEqual((await chatCall(cenv({ FORM_RATE_LIMITER: { limit: async () => { throw new Error("panne"); } } }), cbody, { path: "/contact", ip: "6.6.7.3" })).status, 429, "contact : panne de la liaison, pas de blocage");
   // Turnstile obligatoire sans secret : POST refusés (oubli de configuration visible) ; sans l'option, comportement inchangé
   assert.equal((await chatCall(cenv({ TURNSTILE_REQUIRED: "1" }), msg, { ip: "6.6.6.5" })).status, 403, "Turnstile exigé mais non configuré");
 }
