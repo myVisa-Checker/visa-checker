@@ -1,4 +1,4 @@
-/* Host & Go : liste des pays (codes ISO 3166-1 alpha-2, territoires habités) et noms affichés en FR / EN / AR par le navigateur (Intl.DisplayNames).
+/* Host & Go : liste des pays (codes ISO 3166-1 alpha-2, territoires habités) et noms affichés en FR / EN / ES / PT / AR par le navigateur (Intl.DisplayNames).
    Les pays les plus demandés sont regroupés en tête de liste ; un champ de recherche filtre la liste. « other » (ancienne valeur « Autre ») reste lisible pour les offres déjà enregistrées. */
 (function (root) {
   "use strict";
@@ -12,13 +12,17 @@
   var FALLBACK = {
     fr: ["Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"],
     en: ["Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland"],
-    ar: ["تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا"]
+    ar: ["تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا"],
+    es: ["Túnez", "Marruecos", "Argelia", "Francia", "Alemania", "Italia", "España", "Portugal", "Bélgica", "Países Bajos", "Irlanda"],
+    pt: ["Tunísia", "Marrocos", "Argélia", "França", "Alemanha", "Itália", "Espanha", "Portugal", "Bélgica", "Países Baixos", "Irlanda"]
   };
-  var OTHER = { fr: "Autre pays", en: "Other country", ar: "بلد آخر" };
+  var OTHER = { fr: "Autre pays", en: "Other country", ar: "بلد آخر", es: "Otro país", pt: "Outro país" };
   var LBL = {
     fr: { top: "Les plus demandés", all: "Tous les pays", search: "Rechercher un pays…", searchL: "Rechercher un pays" },
     en: { top: "Most requested", all: "All countries", search: "Search for a country…", searchL: "Search for a country" },
-    ar: { top: "الأكثر طلباً", all: "كل البلدان", search: "ابحث عن بلد…", searchL: "ابحث عن بلد" }
+    ar: { top: "الأكثر طلباً", all: "كل البلدان", search: "ابحث عن بلد…", searchL: "ابحث عن بلد" },
+    es: { top: "Los más solicitados", all: "Todos los países", search: "Buscar un país…", searchL: "Buscar un país" },
+    pt: { top: "Os mais procurados", all: "Todos os países", search: "Procurar um país…", searchL: "Procurar um país" }
   };
   var cache = {};
   function valid(c) { return CODES.indexOf(String(c || "").toLowerCase()) >= 0; }

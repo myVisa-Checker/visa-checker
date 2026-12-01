@@ -1,6 +1,6 @@
 /* CheckMyVisa – cache limité au shell et aux assets statiques.
    Aucune API, donnée utilisateur ou requête POST n'est mise en cache. */
-const VERSION = "2026.12.01.1031"; /*@version*/
+const VERSION = "2026.12.01.2112"; /*@version*/
 const SHELL = "vc-shell-" + VERSION;
 const PRECACHE = [
   "./",
@@ -49,6 +49,7 @@ const PRECACHE = [
   "flags/pt.png",
   "flags/tn.png",
   "hostgo-teaser.css",
+  "lang-menu.js",
   "site-i18n.js",
   "i18n/common.js",
   "i18n/404.js",

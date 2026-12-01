@@ -4,7 +4,7 @@
   if (!f) return;
   var TO = "contact@checkmyvisa.org";
   var ENDPOINT = "https://visa-chat.rabehfly.workers.dev/contact";
-  var LI = { fr: 0, en: 1, ar: 2 }[(window.SI && window.SI.lang) || "fr"] || 0;
+  var LI = { fr: 0, en: 1, ar: 2, es: 1, pt: 1 }[(window.SI && window.SI.lang) || "fr"] || 0;  /* es / pt : anglais en attendant */
   var MSG = {
     "name": [
       "Merci d'indiquer votre nom complet.",

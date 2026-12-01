@@ -18,6 +18,9 @@
     en: { dir: 'ltr', label: 'English' },
     ar: { dir: 'rtl', label: 'العربية' }
   };
+  /* Choix proposés dans le menu : l'espagnol et le portugais s'affichent en anglais tant que ces vues ne sont pas traduites (le choix reste mémorisé). */
+  var CHOICES = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['ar', 'العربية']];
+  function soon(l) { return l === 'es' || l === 'pt'; }
 
   var BASE = {
     fr: {
@@ -40,17 +43,19 @@
     }
   };
 
-  var VC = w.VC = { lang: 'fr', page: {}, active: '', api: { base: 'https://visa-chat.rabehfly.workers.dev' } };
+  var VC = w.VC = { lang: 'fr', pref: '', page: {}, active: '', api: { base: 'https://visa-chat.rabehfly.workers.dev' } };
 
   /* ---------- Langue & thème (appliqués avant le premier affichage) ---------- */
   function detectLang() {
     var s = LS.get('vc_lang');
+    if (soon(s)) { VC.pref = s; return 'en'; }
     if (s && LANGS[s]) return s;
     try {
       var raw = LS.get('dossier-schengen-v2'), o = raw ? JSON.parse(raw) : null;
       if (o && o.d && LANGS[o.d.lang]) return o.d.lang;
     } catch (e) { /* ignore */ }
     var n = String(navigator.language || 'fr').slice(0, 2).toLowerCase();
+    if (soon(n)) { VC.pref = n; return 'en'; }
     return LANGS[n] ? n : 'fr';
   }
   function applyLangAttrs() {
@@ -356,7 +361,8 @@
           (VC.active === it[0] ? ' aria-current="page"' : '') + '>' + icon(it[2], 18) +
           '<span>' + (it[0] === 'recours' ? '' : '<i class="vc-ia">IA</i> ') + VC.t('nav_' + it[0]) + '</span></a>';
       }
-      for (var k in LANGS) opts += '<option value="' + k + '"' + (k === VC.lang ? ' selected' : '') + '>' + LANGS[k].label + '</option>';
+      var cur = VC.pref || VC.lang;
+      CHOICES.forEach(function (c) { opts += '<option value="' + c[0] + '"' + (c[0] === cur ? ' selected' : '') + '>🌐 ' + c[1] + '</option>'; });
       var moon = 'M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z';
       var sun = 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6L4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 17a5 5 0 100-10 5 5 0 000 10z';
       head.innerHTML =
@@ -386,8 +392,9 @@
   }
 
   VC.setLang = function (l) {
-    if (!LANGS[l]) return;
-    VC.lang = l; LS.set('vc_lang', l);
+    if (!LANGS[l] && !soon(l)) return;
+    VC.pref = soon(l) ? l : ''; LS.set('vc_lang', l);
+    l = soon(l) ? 'en' : l; VC.lang = l;
     try {
       var raw = LS.get('dossier-schengen-v2'), o = raw ? JSON.parse(raw) : null;
       if (o && o.d) { o.d.lang = l; LS.set('dossier-schengen-v2', JSON.stringify(o)); }

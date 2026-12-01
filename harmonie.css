@@ -135,3 +135,25 @@ html[dir="rtl"] :where(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,td,th,blockquote,figca
 .hg-csearch{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:11px 14px 11px 38px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2364748b' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px 50%;font:inherit;color:#0b1f42}
 [dir=rtl] .hg-csearch{padding:11px 38px 11px 14px;background-position:calc(100% - 12px) 50%}
 .hg-csearch:focus{outline:none;border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.18)}
+
+/* Menu des langues « 🌐 FR ▾ » (lang-menu.js) : commun à toutes les pages */
+.cmv-lang{position:relative;display:inline-block;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.cmv-lbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;min-width:44px;padding:4px 12px;border:1px solid #d6dbe1;border-radius:999px;background:#fff;color:#1e3a8a;font:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.cmv-lbtn:hover{border-color:#93a4c3}
+.cmv-lbtn:focus-visible,.cmv-lmenu li:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.cmv-globe{font-size:15px;line-height:1}
+.cmv-caret{font-size:11px;opacity:.75;transition:transform .15s}
+.cmv-lang.open .cmv-caret{transform:rotate(180deg)}
+.cmv-lmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:50;min-width:180px;max-height:min(70vh,320px);overflow-y:auto;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #d6dbe1;border-radius:12px;box-shadow:0 10px 30px rgba(15,23,42,.18)}
+.cmv-lmenu[hidden]{display:none}
+.cmv-lmenu li{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border-radius:8px;color:#0f172a;cursor:pointer;font-weight:500}
+.cmv-lmenu li:hover,.cmv-lmenu li:focus{background:#eef2ff}
+.cmv-lmenu li[aria-selected="true"]{background:#1d4ed8;color:#fff}
+.cmv-lc{min-width:24px;font-weight:700;font-size:12px;opacity:.8}
+.cmv-lmenu li[dir="rtl"] .cmv-ln{font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;font-size:15px}
+:root[data-theme="dark"] .cmv-lbtn{background:#111827;color:#dbeafe;border-color:#374151}:root[data-theme="dark"] .cmv-lmenu{background:#111827;border-color:#374151}:root[data-theme="dark"] .cmv-lmenu li{color:#e5e7eb}:root[data-theme="dark"] .cmv-lmenu li:hover,:root[data-theme="dark"] .cmv-lmenu li:focus{background:#1f2937}
+.lang .cmv-lang{display:block}
+#langBox.lang{border:0;overflow:visible;background:none;border-radius:0}
+.lang .cmv-lbtn{border:1px solid #d6dbe1;background:#fff;color:#1e3a8a;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-width:44px;padding:4px 12px}
+:root[data-theme="dark"] .lang .cmv-lbtn,.dark .lang .cmv-lbtn{background:#111827;color:#dbeafe;border-color:#374151}
+.cmv-code{white-space:nowrap}.cmv-lmenu li .cmv-ln{font-size:15px}
