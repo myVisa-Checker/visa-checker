@@ -3,8 +3,8 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "es" || lang === "pt") lang = "en"; /* provisoire : anglais tant que l’espagnol et le portugais de Host & Go ne sont pas rédigés */
-  if (["fr", "en", "ar"].indexOf(lang) < 0) lang = "fr";
+  if (lang === "pt") lang = "en"; /* provisoire : anglais tant que le portugais de Host & Go n’est pas rédigé */
+  if (["fr", "en", "es", "ar"].indexOf(lang) < 0) lang = "fr";
   var ENDPOINT = "https://visa-chat.rabehfly.workers.dev/contact", TO = "hostandgo@checkmyvisa.org", SUBJECT = "Partenariat / Autre demande";
   var T = {
     fr: {
@@ -66,6 +66,36 @@
       stays: ["No minimum", "1 week or less", "At least 1 week", "At least 2 weeks", "At least 3 weeks", "At least 1 month"],
       decls: ["I am interested in cultural exchange and I offer learning opportunities.", "I can provide accommodation free of charge and, if offered, meals, at no cost to the traveller.", "I comply with the laws and obligations that apply in my country.", "I am not an agency.", "I have not already registered as a host on Host & Go.", "I will write my profile in my own words."],
       countries: ["Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland", "Other"]
+    },
+    es: {
+      backHome: "Volver a Host & Go", eyebrow: "CONVIÉRTASE EN ANFITRIÓN DE HOST & GO", h1a: "Abra su puerta.", h1b: "Comparta su mundo.",
+      lead: "Acoja a viajeros, comparta su cultura y cree encuentros que importan.",
+      countryQ: "¿En qué país le gustaría acoger?", pickCountry: "Elija su país", before: "ANTES DE CONTINUAR", verify: "Compruebe sus datos",
+      accType: "Tipo de cuenta", accHost: "Anfitrión", yourCountry: "Su país", none: "Sin seleccionar", confirm: "Confirmo que:",
+      noAccount: "Las cuentas todavía no están abiertas: su solicitud entra en la lista de espera y le escribiremos en cuanto se abran.",
+      back: "← Volver", next: "Continuar →", eyebrow2: "SUS DATOS", h2: "Sus datos de contacto",
+      privacyLead: "Solo su nombre podrá mostrarse en su futuro perfil público. Sus datos de contacto no se mostrarán nunca.",
+      firstName: "Su nombre", email: "Su dirección de correo electrónico", city: "Su ciudad", about: "Cuéntenos sobre su lugar (opcional)",
+      termsPre: "He leído y acepto las", termsLink: "condiciones generales", termsMid: "y la", privLink: "política de privacidad",
+      marketing: "Acepto recibir correos sobre las novedades de Host & Go (opcional).", send: "Enviar mi solicitud",
+      fPriv: "Privacidad", fTerms: "Condiciones", doneH: "¡Gracias!",
+      doneOk: "Su solicitud ha llegado. Le escribiremos cuando se abra.",
+      doneFb: "El envío directo no está disponible: se abre su aplicación de correo con el mensaje preparado, pero no se envía nada hasta que pulse «Enviar». Sin aplicación de correo, escríbanos a ",
+      roleNotice: "Este correo ya está registrado aquí como cuenta de viajero. Una cuenta de viajero no puede usarse como cuenta de anfitrión: utilice otra dirección de correo para este papel. Su solicitud se ha enviado de todos modos.",
+      progress: "Paso {n} de {t}",
+      eCountry: "Elija su país.", eChecks: "Confirme todas las afirmaciones para continuar.",
+      eFields: "Introduzca su nombre, una dirección de correo válida y su ciudad.", eTerms: "Debe aceptar las condiciones y la política de privacidad.",
+      tipsT: "Algunos consejos:", min: "Escriba al menos 20 caracteres para que los viajeros puedan conocerle.", chars: "caracteres",
+      eb_st2: "SU LUGAR", h_st2: "Describa su lugar", eb_st3: "LA AYUDA QUE LE GUSTARÍA", h_st3: "Describa el tipo de ayuda que le gustaría", eb_st4: "USTED", h_st4: "Preséntese",
+      tips: { st2: ["Describa el alojamiento y el espacio que ofrece: habitación, entorno, lo que está incluido.", "Diga qué le gusta de su zona y por qué a los viajeros también les gustará.", "Sea claro sobre lo que ofrece: comidas, internet, cualquier otra cosa."], st3: ["Explique lo que hará el viajero: tareas, horas al día, días a la semana.", "Diga si trabajarán codo con codo y qué competencias le gustaría compartir o aprender.", "Sea claro sobre lo que no se espera."], st4: ["Cuéntenos sobre usted, su familia o las personas implicadas.", "Mencione los idiomas que habla.", "Escriba con sus propias palabras: sea usted mismo."] },
+      stepOf: "PASO {n} DE {t}", eb_ty: "TIPOS DE AYUDA", h_ty: "¿Qué tipo de ayuda le gustaría?", ty_lead: "Elija una o varias actividades.", eTy: "Elija al menos un tipo de ayuda.",
+      eb_pl: "HORARIO", h_pl: "Defina el horario", pl_hours: "Horas de ayuda", pl_days: "Días de ayuda", pl_stay: "Estancia mínima",
+      pl_tip: "Un intercambio equilibrado: como máximo 4–5 horas al día y 5 días a la semana, con 2 días libres.",
+      types: ["Jardinería ligera", "Ayuda en la granja", "Cuidado de animales", "Cocinar para la familia", "Ayuda en la casa", "Enseñanza e idiomas", "Hostelería y turismo", "Bricolaje y reparaciones ligeras", "Informática e internet", "Cuidado y juegos con niños", "Compañía a personas mayores", "Cuidado de la casa y de mascotas"],
+      hours: ["Hasta 2 horas al día", "3–4 horas al día", "Máximo 4–5 horas al día"], days: ["3 días a la semana", "4 días a la semana", "5 días a la semana"],
+      stays: ["Sin mínimo", "1 semana o menos", "Al menos 1 semana", "Al menos 2 semanas", "Al menos 3 semanas", "Al menos 1 mes"],
+      decls: ["Me interesa el intercambio cultural y ofrezco oportunidades de aprendizaje.", "Puedo ofrecer alojamiento gratuito y, si se ofrecen, comidas, sin coste para el viajero.", "Cumplo las leyes y obligaciones que se aplican en mi país.", "No soy una agencia.", "No me he registrado ya como anfitrión en Host & Go.", "Escribiré mi perfil con mis propias palabras."],
+      countries: ["Túnez", "Marruecos", "Argelia", "Francia", "Alemania", "Italia", "España", "Portugal", "Bélgica", "Países Bajos", "Irlanda", "Otro"]
     },
     ar: {
       backHome: "العودة إلى Host & Go", eyebrow: "كن مضيفاً في Host & Go", h1a: "افتح بابك.", h1b: "شارك عالمك.",
@@ -132,6 +162,22 @@
       eb_ad: "ADDRESS", h_ad: "Enter the address where you’ll be hosting", addrL: "Address (street and house/flat number)", zipL: "Postal code (optional)", ad_tip: "Your exact address will never be shown online: only our team sees it to check your request.", eAddr: "Please enter the address where you will host.",
       pvL: "Private message for the team (optional)"
     },
+    es: {
+      eb_ph: "FOTOS", h_ph: "Añada un mínimo de 3 fotos", phDrop: "Arrastre y suelte fotos o…", phAdd: "Añadir fotos…", phCount: "{n} foto(s) añadida(s) · 3 recomendadas, 10 como máximo", phCat: "Categoría", phRemove: "Quitar esta foto",
+      phNotice: "Por ahora sus fotos se quedan en su dispositivo: la subida todavía no está abierta. Le pediremos que las envíe por correo cuando se abra.", phErr: "Solo se aceptan imágenes JPG, PNG o WebP: 10 MB por foto, 30 MB en total, 10 fotos como máximo.",
+      phCats: ["Elija una categoría", "La foto nos muestra a nosotros/a mí", "Zona de dormir", "Espacio de vida", "Tareas/proyectos", "Intercambio cultural/tiempo libre", "Animales", "Espacio exterior/jardín", "Comida", "Paisaje", "Otro"],
+      eb_ac: "SU ALOJAMIENTO", h_ac: "Describa el alojamiento que ofrece", eb_cx: "INTERCAMBIO CULTURAL", h_cx: "Describa el intercambio cultural que ofrece su lugar", eb_oi: "INFORMACIÓN ÚTIL", h_oi: "Añada cualquier otra información relevante para los viajeros (opcional)",
+      tips: { ph: ["Añada solo imágenes que no estén ya en línea en otro sitio (como su página web).", "Una foto suya con su familia o su equipo ayuda a generar confianza.", "Recomendamos fotos del alojamiento, para que quede claro lo que ofrece."], ac: ["Asegúrese de poder ofrecer un lugar limpio y seguro donde dormir.", "Si es camping, deberá proporcionar tiendas y ropa de cama.", "Es un buen sitio para explicar cómo funcionarán las comidas."], cx: ["Actividades sociales en las que los viajeros puedan conocer a su familia, a su equipo y a la comunidad local.", "Las competencias y conocimientos que puede compartir.", "Lo que espera aprender al acoger a personas de culturas distintas."], oi: ["Ideas de lo que pueden hacer en su tiempo libre y transporte por su zona.", "Cualquier cosa que deban saber sobre su forma de vida o las normas de su casa.", "NO añada aquí una página web, un correo ni un teléfono."] },
+      eb_av: "DISPONIBILIDAD", h_av: "Indique su disponibilidad", lead_av: "Toque un mes para cambiar su estado. Es opcional.", prevYear: "Año anterior", nextYear: "Año siguiente", calHelp: "Meses del año",
+      months: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+      states: ["Sin especificar", "Se buscan viajeros: consultas muy bienvenidas", "Disponibilidad parcial", "Sin disponibilidad"],
+      eb_lg: "IDIOMAS", h_lg: "Cuéntenos qué idiomas habla o está aprendiendo", lead_lg: "Opcional.", addLang: "+ Añadir un idioma", lxOn: "Sí, muéstrenme como anfitrión interesado en el intercambio de idiomas.", lxNote: "¿Algo más que decir sobre el intercambio de idiomas? (opcional)", langLbl: "Idioma", levelLbl: "Nivel", rmLang: "Quitar este idioma",
+      langs: ["Árabe", "Francés", "Inglés", "Alemán", "Italiano", "Español", "Portugués", "Turco", "Ruso", "Otro"], levels: ["Principiante", "Intermedio", "Fluido", "Nativo"],
+      eb_am: "INSTALACIONES", h_am: "Seleccione lo que se aplica a usted y a su lugar", lead_am: "Opcional.", amH: "Su lugar", trH: "¿Puede aceptar estos tipos de viajeros?",
+      amen: ["Acceso a internet", "Animales en casa", "Fumadores", "Internet limitado"], trav: ["Nómadas digitales", "Familias", "Campistas/autocaravanas", "Viajan con animales"],
+      eb_ad: "DIRECCIÓN", h_ad: "Introduzca la dirección donde acogerá", addrL: "Dirección (calle y número de casa/piso)", zipL: "Código postal (opcional)", ad_tip: "Su dirección exacta no se mostrará nunca en línea: solo nuestro equipo la ve para comprobar su solicitud.", eAddr: "Introduzca la dirección donde acogerá.",
+      pvL: "Mensaje privado para el equipo (opcional)"
+    },
     ar: {
       eb_ph: "الصور", h_ph: "أضف 3 صور على الأقل", phDrop: "اسحب الصور وأفلتها أو…", phAdd: "إضافة صور…", phCount: "تمت إضافة {n} صورة · يُنصح بـ 3 وبحد أقصى 10", phCat: "الفئة", phRemove: "إزالة هذه الصورة",
       phNotice: "في الوقت الحالي تبقى صورك على جهازك: الرفع غير متاح بعد. سنطلب منك إرسالها بالبريد عند الافتتاح.", phErr: "تُقبل فقط صور JPG أو PNG أو WebP: 10 ميغابايت للصورة، 30 ميغابايت في المجموع، 10 صور كحد أقصى.",
@@ -150,7 +196,7 @@
     }
   }[lang];
   Object.keys(X).forEach(function (k) { if (k === "tips") Object.keys(X.tips).forEach(function (t) { T.tips[t] = X.tips[t]; }); else T[k] = X[k]; });
-  var SHORT = { fr: ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], ar: [] }[lang];
+  var SHORT = { fr: ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"], ar: [] }[lang];
   var LABELS_PH = ["", "Photo de nous", "Couchage", "Espace de vie", "Tâches / projets", "Échange culturel / loisirs", "Animaux", "Extérieur / jardin", "Nourriture", "Paysage", "Autre"];
   var MONTHS_FR = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"], STATES_FR = ["", "Besoin", "Partiel", "Indisponible"];
   var LANGS_FR = ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Portugais", "Turc", "Russe", "Autre"], LEVELS_FR = ["Débutant", "Intermédiaire", "Courant", "Langue maternelle"];
@@ -165,7 +211,7 @@
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (T[k] != null) el.textContent = T[k]; });
-  document.title = "Host & Go — " + ({ fr: "Devenir hôte", en: "Become a host", ar: "كن مضيفاً" }[lang]);
+  document.title = "Host & Go — " + ({ fr: "Devenir hôte", en: "Become a host", es: "Ser anfitrión", ar: "كن مضيفاً" }[lang]);
   if (lang === "fr") { var hi = $("hero-img"), hr = $("hero"); if (hi && hr) { hi.hidden = false; hr.classList.add("hgh-hero--img"); } }
   var EB = { st2: T.eb_st2, ac: T.eb_ac, ty: T.eb_ty, pl: T.eb_pl, av: T.eb_av, st3: T.eb_st3, cx: T.eb_cx, lg: T.eb_lg, st4: T.eb_st4, am: T.eb_am, ad: T.eb_ad, oi: T.eb_oi, ph: T.eb_ph, st5: T.eyebrow2 };
   Object.keys(EB).forEach(function (id) {
@@ -338,6 +384,7 @@
   var DR = {
     fr: { title: "Reprendre votre inscription ?", text: "Une inscription est en cours sur cet appareil (étape {n} sur {t}). Par sécurité, vos coordonnées et votre adresse ne sont conservées que pendant la session de ce navigateur : après sa fermeture, vous les saisirez de nouveau.", resume: "Reprendre", restart: "Recommencer", saved: "Brouillon enregistré sur cet appareil.", clear: "Effacer mon brouillon", fail: "Sauvegarde automatique impossible sur cet appareil : ne fermez pas cette page avant l’envoi.", photos: "Vos photos ne sont pas enregistrées : ajoutez-les de nouveau.", choose: "Choisissez « Reprendre » ou « Recommencer » pour continuer.", dup: "Une demande avec cet e-mail a déjà été envoyée depuis cet appareil. Cliquez de nouveau sur « Envoyer » pour la renvoyer quand même.", photosBanner: "{n} photo(s) étaient prévues : elles ne sont pas enregistrées et devront être ajoutées de nouveau." },
     en: { title: "Resume your application?", text: "An application is in progress on this device (step {n} of {t}). For your security, your contact details and address are only kept for this browser session: after it is closed, you will enter them again.", resume: "Resume", restart: "Start over", saved: "Draft saved on this device.", clear: "Delete my draft", fail: "Automatic saving is not possible on this device: do not close this page before sending.", photos: "Your photos are not saved: please add them again.", choose: "Choose “Resume” or “Start over” to continue.", dup: "A request with this e-mail was already sent from this device. Click “Send” again to send it anyway.", photosBanner: "{n} photo(s) were planned: they are not saved and will need to be added again." },
+    es: { title: "¿Reanudar su solicitud?", text: "Hay una solicitud en curso en este dispositivo (paso {n} de {t}). Por su seguridad, sus datos de contacto y su dirección solo se conservan durante esta sesión del navegador: cuando se cierre, deberá volver a introducirlos.", resume: "Reanudar", restart: "Empezar de nuevo", saved: "Borrador guardado en este dispositivo.", clear: "Eliminar mi borrador", fail: "El guardado automático no es posible en este dispositivo: no cierre esta página antes de enviar.", photos: "Sus fotos no se guardan: vuelva a añadirlas.", choose: "Elija «Reanudar» o «Empezar de nuevo» para continuar.", dup: "Ya se envió una solicitud con este correo desde este dispositivo. Pulse «Enviar» de nuevo para enviarla de todos modos.", photosBanner: "Estaban previstas {n} foto(s): no se guardan y habrá que volver a añadirlas." },
     ar: { title: "هل تريد استئناف تسجيلك؟", text: "يوجد تسجيل قيد الإنجاز على هذا الجهاز (الخطوة {n} من {t}). حفاظاً على أمانك، لا تُحفظ بيانات الاتصال والعنوان إلا خلال جلسة هذا المتصفح: بعد إغلاقه ستُدخلها من جديد.", resume: "استئناف", restart: "البدء من جديد", saved: "تم حفظ المسودة على هذا الجهاز.", clear: "حذف مسودتي", fail: "الحفظ التلقائي غير ممكن على هذا الجهاز: لا تغلق هذه الصفحة قبل الإرسال.", photos: "لم تُحفظ صورك: يرجى إضافتها من جديد.", choose: "اختر «استئناف» أو «البدء من جديد» للمتابعة.", dup: "سبق إرسال طلب بهذا البريد الإلكتروني من هذا الجهاز. اضغط «إرسال» مرة أخرى لإرساله على أي حال.", photosBanner: "كان مخططاً لـ {n} صورة: لم تُحفظ وستحتاج إلى إضافتها من جديد." }
   }, DT = DR[lang], H = window.HGDraft || null, store = null;
   try { store = H ? H.create({ local: window.localStorage, session: window.sessionStorage, steps: IDS.length }) : null; } catch (e) { store = null; }
@@ -420,6 +467,7 @@
   var AM = {
     fr: { ok: "Votre offre est enregistrée et en attente de vérification. Elle ne sera visible qu’après validation par notre équipe.", net: "Connexion impossible ou interrompue. Vos informations sont conservées : réessayez, aucune offre en double ne sera créée.", slow: "Le serveur met trop de temps à répondre. Réessayez dans un instant : aucune offre en double ne sera créée.", srv: "Le service est momentanément indisponible. Réessayez plus tard.", role: "Cette adresse e-mail est déjà utilisée comme voyageur. Utilisez une autre adresse pour proposer un accueil.", reg: "Cette adresse e-mail a déjà une offre hôte.", rate: "Trop de demandes. Patientez un peu avant de réessayer.", bad: "Le serveur a refusé certaines informations. Vérifiez le formulaire (code : {c}).", ph: "Offre enregistrée, mais {n} photo(s) n’ont pas pu être envoyées : {w}. Vous pouvez réessayer.", phType: "format non reconnu (JPG, PNG ou WebP réels uniquement)", phBig: "photo trop lourde (2 Mo maximum)", phTot: "taille totale dépassée (10 Mo)", phNet: "connexion interrompue", sending: "Envoi en cours…" },
     en: { ok: "Your offer is saved and awaiting review. It will only be visible after our team validates it.", net: "Connection failed or interrupted. Your details are kept: try again, no duplicate offer will be created.", slow: "The server is taking too long to answer. Try again in a moment: no duplicate offer will be created.", srv: "The service is temporarily unavailable. Please try again later.", role: "This e-mail address is already used as a traveller. Please use another address to offer hosting.", reg: "This e-mail address already has a host offer.", rate: "Too many requests. Please wait a little before trying again.", bad: "The server rejected some information. Please check the form (code: {c}).", ph: "Offer saved, but {n} photo(s) could not be uploaded: {w}. You can try again.", phType: "unrecognised format (real JPG, PNG or WebP only)", phBig: "photo too large (2 MB max)", phTot: "total size exceeded (10 MB)", phNet: "connection interrupted", sending: "Sending…" },
+    es: { ok: "Su oferta se ha guardado y está pendiente de revisión. Solo será visible cuando nuestro equipo la valide.", net: "Conexión fallida o interrumpida. Sus datos se conservan: inténtelo de nuevo, no se creará ninguna oferta duplicada.", slow: "El servidor tarda demasiado en responder. Inténtelo de nuevo en un momento: no se creará ninguna oferta duplicada.", srv: "El servicio no está disponible momentáneamente. Inténtelo más tarde.", role: "Esta dirección de correo ya se utiliza como viajero. Utilice otra dirección para ofrecer acogida.", reg: "Esta dirección de correo ya tiene una oferta de acogida.", rate: "Demasiadas solicitudes. Espere un poco antes de volver a intentarlo.", bad: "El servidor ha rechazado algunos datos. Revise el formulario (código: {c}).", ph: "Oferta guardada, pero no se han podido subir {n} foto(s): {w}. Puede volver a intentarlo.", phType: "formato no reconocido (solo JPG, PNG o WebP reales)", phBig: "foto demasiado grande (2 MB como máximo)", phTot: "tamaño total superado (10 MB)", phNet: "conexión interrumpida", sending: "Enviando…" },
     ar: { ok: "تم حفظ عرضك وهو بانتظار المراجعة. لن يظهر إلا بعد موافقة فريقنا.", net: "تعذّر الاتصال أو انقطع. معلوماتك محفوظة: أعد المحاولة ولن يُنشأ عرض مكرر.", slow: "الخادم يتأخر في الرد. أعد المحاولة بعد قليل ولن يُنشأ عرض مكرر.", srv: "الخدمة غير متاحة مؤقتاً. حاول لاحقاً.", role: "هذا البريد مستخدم كمسافر. استخدم بريداً آخر لتقديم الاستضافة.", reg: "لهذا البريد عرض استضافة بالفعل.", rate: "طلبات كثيرة. انتظر قليلاً ثم أعد المحاولة.", bad: "رفض الخادم بعض المعلومات. راجع النموذج (الرمز: {c}).", ph: "تم حفظ العرض لكن تعذّر رفع {n} صورة: {w}. يمكنك إعادة المحاولة.", phType: "صيغة غير معروفة (JPG أو PNG أو WebP حقيقية فقط)", phBig: "الصورة كبيرة (2 ميغابايت كحد أقصى)", phTot: "تجاوز الحجم الإجمالي (10 ميغابايت)", phNet: "انقطع الاتصال", sending: "جارٍ الإرسال…" }
   }[lang] || {};
   function sniff(u8) {
