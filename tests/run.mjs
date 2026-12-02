@@ -73,7 +73,7 @@ console.log("Réservation de vol temporaire (module flight-hold)");
   ok("clic « Billet d'avion » ouvre vols.html (si le module est actif)", /data-need[\s\S]{0,40}|nd\.dataset\.need==="flight"/.test(read("visa-app.js")) && /vols\.html/.test(read("visa-app.js")));
   ok("vols.html : CSP autorise le Worker visa-flight, scripts locaux seulement", /connect-src[^"]*visa-flight\.rabehfly\.workers\.dev/.test(read("vols.html")) && !/<script(?![^>]*src=)/.test(read("vols.html")));
   ok("Worker : /flight/places et classe de cabine validée", /\/flight\/places/.test(fw) && /CABINS/.test(fw));
-  ok("vols.js : FR/EN/ES/AR et page inactive tant que le module est caché", (read("vols.js").match(/untilT:/g) || []).length === 4 && /FH\.enabled\(\)/.test(read("vols.js")));
+  ok("vols.js : FR/EN/ES/PT/AR et page inactive tant que le module est caché", (read("vols.js").match(/untilT:/g) || []).length === 5 && /FH\.enabled\(\)/.test(read("vols.js")));
   ok("fichiers du module dans le cache hors ligne", /"flight-hold\.js"/.test(read("sw.js")) && /"flight-hold\.css"/.test(read("sw.js")));
   ok("récapitulatif : mention « non émis » et date limite présentes en FR/EN/ES/AR", (fh.match(/badge:/g) || []).length === 4 && (fh.match(/doc:/g) || []).length === 4);
 }
@@ -256,8 +256,8 @@ try {
 {
   const hh = read("hotels.html"), hj = read("hotels.js"), swc = read("sw.js");
   ok("hotels.html : CSP autorise le Worker visa-flight, scripts locaux seulement", /connect-src[^"]*visa-flight\.rabehfly\.workers\.dev/.test(hh) && !/<script(?![^>]*src=)/.test(hh));
-  ok("hotels.js : FR/EN/ES/AR et page inactive tant que le module est caché", (hj.match(/confirm:/g) || []).length === 4 && (hj.match(/whyT:/g) || []).length === 4 && /FH\.enabled\(\)/.test(hj));
-  ok("hotels.js : réservation d'hôtel annoncée « bientôt » si le Worker la ferme", /booking_disabled/.test(hj) && (hj.match(/soon:/g) || []).length === 4);
+  ok("hotels.js : FR/EN/ES/PT/AR et page inactive tant que le module est caché", (hj.match(/confirm:/g) || []).length === 5 && (hj.match(/whyT:/g) || []).length === 5 && /FH\.enabled\(\)/.test(hj));
+  ok("hotels.js : réservation d'hôtel annoncée « bientôt » si le Worker la ferme", /booking_disabled/.test(hj) && (hj.match(/soon:/g) || []).length === 5);
   ok("hotels : fichiers dans le cache hors ligne", ["hotels.html", "hotels.js", "hotels.css", "images/hero-hotels.jpg"].every((f) => swc.includes('"' + f + '"') && existsSync(f)));
   ok("« Réservation d'hôtel » ouvre hotels.html seulement pour le propriétaire", /need==="hotel"&&ownerFlight\(\)\)\{location\.href="\.\/hotels\.html"/.test(read("visa-app.js")));
 }
