@@ -3,7 +3,7 @@
 
 /* ---------- Vitrine (accueil) : visuel unique, même format 3:2 et même largeur que les autres vitrines ---------- */
 .hg-teaser .hg-in{display:none}
-html[lang="fr"] .hg-teaser .hg-in[lang="fr"],html[lang="en"] .hg-teaser .hg-in[lang="en"],html[lang="ar"] .hg-teaser .hg-in[lang="ar"]{display:block}
+html[lang="fr"] .hg-teaser .hg-in[lang="fr"],html[lang="en"] .hg-teaser .hg-in[lang="en"],html[lang="ar"] .hg-teaser .hg-in[lang="ar"],html[lang="es"] .hg-teaser .hg-in[lang="en"],html[lang="pt"] .hg-teaser .hg-in[lang="en"],html[lang="zh"] .hg-teaser .hg-in[lang="en"]{display:block}
 body[data-step]:not([data-step="0"]) .hg-teaser{display:none}
 .hg-teaser .hg-link{position:absolute;inset:0;line-height:0}
 .hg-teaser .hg-link img{display:block;width:100%;height:100%;object-fit:cover}
