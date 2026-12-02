@@ -87,6 +87,7 @@
     "pay": null
    },
    "title_en": "Nursing professional",
+   "title_es": "Profesional de enfermería",
    "title_ar": "ممرّض/ة مؤهَّل/ة"
   },
   {
@@ -94,6 +95,7 @@
    "title_de": "Medizinische/r Fachangestellte/r",
    "title_fr": "Assistant(e) médical(e)",
    "title_en": "Medical assistant",
+   "title_es": "Asistente médico/a",
    "title_ar": "مساعد / مساعدة طبّية (في العيادة)",
    "category": "health",
    "training_type": "dual",
@@ -229,6 +231,7 @@
     ]
    },
    "title_en": "IT specialist",
+   "title_es": "Especialista en informática",
    "title_ar": "أخصائي/ة في تكنولوجيا المعلومات"
   },
   {
@@ -318,6 +321,7 @@
     ]
    },
    "title_en": "Automotive mechatronics technician",
+   "title_es": "Mecatrónico/a de automoción",
    "title_ar": "فنّي/ة ميكاترونيك السيارات"
   },
   {
@@ -397,6 +401,7 @@
     ]
    },
    "title_en": "Electronics technician for industrial systems",
+   "title_es": "Electrónico/a de sistemas industriales",
    "title_ar": "فنّي/ة إلكترونيات للأنظمة الصناعية"
   },
   {
@@ -404,6 +409,7 @@
    "title_de": "Elektroniker/in – Fachrichtung Energie- und Gebäudetechnik",
    "title_fr": "Électronicien(ne) – énergie et technique du bâtiment",
    "title_en": "Electronics technician – energy and building technology",
+   "title_es": "Electrónico/a – energía y técnica de edificios",
    "title_ar": "فني كهرباء – الطاقة وتقنيات المباني",
    "category": "electrical_building",
    "training_type": "dual",
@@ -552,6 +558,7 @@
     ]
    },
    "title_en": "Industrial mechanic",
+   "title_es": "Mecánico/a industrial",
    "title_ar": "ميكانيكي/ة صناعي/ة"
   },
   {
@@ -628,6 +635,7 @@
     ]
    },
    "title_en": "Plumbing, heating and air-conditioning technician",
+   "title_es": "Instalador/a de fontanería, calefacción y climatización",
    "title_ar": "فنّي/ة تركيبات الصحي والتدفئة والتكييف"
   },
   {
@@ -704,6 +712,7 @@
     ]
    },
    "title_en": "Warehouse logistics specialist",
+   "title_es": "Especialista en logística de almacén",
    "title_ar": "أخصائي/ة لوجستيك المستودعات"
   },
   {
@@ -711,6 +720,7 @@
    "title_de": "Berufskraftfahrer/in",
    "title_fr": "Chauffeur(se) professionnel(le)",
    "title_en": "Professional driver",
+   "title_es": "Conductor/a profesional",
    "title_ar": "سائق محترف",
    "category": "logistics",
    "training_type": "dual",
@@ -855,6 +865,7 @@
     ]
    },
    "title_en": "Hotel specialist",
+   "title_es": "Empleado/a polivalente de hotel",
    "title_ar": "مختص/ة في العمل الفندقي"
   },
   {
@@ -933,6 +944,7 @@
     ]
    },
    "title_en": "Cook",
+   "title_es": "Cocinero/a",
    "title_ar": "طبّاخ/ة"
   },
   {
@@ -940,6 +952,7 @@
    "title_de": "Bäcker/in",
    "title_fr": "Boulanger(ère)",
    "title_en": "Baker",
+   "title_es": "Panadero/a",
    "title_ar": "خبّاز / خبّازة",
    "category": "gastronomy",
    "training_type": "dual",
@@ -1067,6 +1080,7 @@
     ]
    },
    "title_en": "Sales assistant",
+   "title_es": "Vendedor/a",
    "title_ar": "بائع/ة"
   }
  ],

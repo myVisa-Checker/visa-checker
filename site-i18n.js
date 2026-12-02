@@ -53,7 +53,7 @@
     var kids = root.children, i;
     for (i = 0; i < kids.length; i++) {
       var el = kids[i];
-      if (SKIP[el.nodeName.toUpperCase()] || el.hasAttribute("data-no-i18n")) continue;
+      if (SKIP[el.nodeName.toUpperCase()] || (el.hasAttribute("data-no-i18n") && !(EXT && el.hasAttribute("data-i18n-ext")))) continue;
       if (el.querySelector(BLOCKSEL)) { collect(el, out); continue; }
       var t = norm(el.textContent);
       if (!t) continue;
@@ -95,6 +95,38 @@
       var og = d.querySelectorAll('meta[property="og:title"],meta[property="og:description"]');
       Array.prototype.forEach.call(og, function (x) { var v = tr(x.getAttribute("content")); if (v) x.setAttribute("content", v.replace(/<[^>]*>/g, "")); });
     }
+  }
+  /* Espagnol / portugais, pages dont le texte est aussi produit par JavaScript : traduction des nœuds de texte et des attributs
+     dont le texte français est exactement une clé du dictionnaire (un texte absent du dictionnaire reste inchangé). */
+  function textPass(root) {
+    var walker = d.createTreeWalker(root, 4, null), nodes = [], n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentNode;
+      if (!p || SKIP[p.nodeName.toUpperCase()] || (p.closest && p.closest("[data-no-i18n]:not([data-i18n-ext])"))) continue;
+      if (/\S/.test(n.nodeValue)) nodes.push(n);
+    }
+    nodes.forEach(function (t) {
+      var v = DX[lang][norm(t.nodeValue)];
+      if (v) t.nodeValue = t.nodeValue.replace(/\S[\s\S]*\S|\S/, v.replace(/<[^>]*>/g, ""));
+    });
+    var els = root.nodeType === 1 ? [root].concat([].slice.call(root.querySelectorAll("*"))) : [];
+    els.forEach(function (el) {
+      ATTRS.forEach(function (a) {
+        if (!el.hasAttribute || !el.hasAttribute(a)) return;
+        var v = DX[lang][norm(el.getAttribute(a))];
+        if (v) el.setAttribute(a, v.replace(/<[^>]*>/g, ""));
+      });
+    });
+  }
+  function watch() {
+    if (!w.MutationObserver) return;
+    var main = d.querySelector("[data-i18n-ext]"); if (!main) return;
+    var busy = false;
+    new MutationObserver(function (list) {
+      if (busy) return; busy = true;
+      list.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (nd) { if (nd.nodeType === 1) textPass(nd); else if (nd.nodeType === 3 && nd.parentNode) textPass(nd.parentNode); }); });
+      busy = false;
+    }).observe(main, { childList: true, subtree: true });
   }
   function setAttrs() {
     var h = d.documentElement;
@@ -152,6 +184,7 @@
     Array.prototype.forEach.call(d.querySelectorAll('script[src*="i18n/"]'), function (x) {
       var m = /i18n\/([\w-]+)\.js/.exec(x.getAttribute("src") || ""); if (m) src.push(m[1]);
     });
+    var ext = d.querySelector("[data-i18n-ext]"); if (ext && ext.getAttribute("data-i18n-ext")) src.push(ext.getAttribute("data-i18n-ext"));
     n = src.length; if (!n) { cb(); return; }
     src.forEach(function (name) {
       var sc = d.createElement("script"); sc.src = "./i18n/" + lang + "/" + name + ".js";
@@ -159,7 +192,7 @@
       d.head.appendChild(sc);
     });
   }
-  function init() { var go = function () { apply(d.body); switcher(); hero(); }; if (EXT) loadExt(go); else go(); }
+  function init() { var go = function () { apply(d.body); if (EXT) { var mx = d.querySelector("[data-i18n-ext]"); if (mx) { textPass(mx); watch(); } } switcher(); hero(); }; if (EXT) loadExt(go); else go(); }
 
   setAttrs();
   w.SI = { lang: lang, add: add, addLang: addLang, offer: OFFER, collect: collect, apply: apply, tr: tr, norm: norm, remember: remember };
