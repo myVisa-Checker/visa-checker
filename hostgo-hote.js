@@ -3,8 +3,8 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (/^(pt|zh)$/.test(lang)) lang = "en"; /* provisoire : anglais tant que le portugais et le chinois de Host & Go ne sont pas rédigés */
-  if (["fr", "en", "es", "ar"].indexOf(lang) < 0) lang = "fr";
+  if (lang === "zh") lang = "en";
+  if (["fr", "en", "es", "ar", "pt"].indexOf(lang) < 0) lang = "fr";
   var ENDPOINT = "https://visa-chat.rabehfly.workers.dev/contact", TO = "hostandgo@checkmyvisa.org", SUBJECT = "Partenariat / Autre demande";
   var T = {
     fr: {
@@ -95,6 +95,36 @@
       decls: ["Me interesa el intercambio cultural y ofrezco oportunidades de aprendizaje.", "Puedo ofrecer alojamiento gratuito y, si se ofrecen, comidas, sin coste para el viajero.", "Cumplo las leyes y obligaciones que se aplican en mi país.", "No soy una agencia.", "No me he registrado ya como anfitrión en Host & Go.", "Escribiré mi perfil con mis propias palabras."],
       countries: ["Túnez", "Marruecos", "Argelia", "Francia", "Alemania", "Italia", "España", "Portugal", "Bélgica", "Países Bajos", "Irlanda", "Otro"]
     },
+    pt: {
+      backHome: "Voltar ao Host & Go", eyebrow: "TORNE-SE ANFITRIÃO HOST & GO", h1a: "Abra a sua porta.", h1b: "Partilhe o seu mundo.",
+      lead: "Receba viajantes, partilhe a sua cultura e crie encontros enriquecedores.",
+      countryQ: "Em que país gostaria de receber viajantes?", pickCountry: "Escolha o seu país", before: "ANTES DE CONTINUAR", verify: "Verifique os seus dados",
+      accType: "Tipo de conta", accHost: "Anfitrião", yourCountry: "O seu país", none: "Não selecionado", confirm: "Confirmo que:",
+      noAccount: "As contas ainda não estão abertas: o seu pedido será incluído na lista de espera e entraremos em contacto consigo quando abrirem.",
+      back: "← Voltar", next: "Continuar →", eyebrow2: "OS SEUS CONTACTOS", h2: "Os seus contactos",
+      privacyLead: "Apenas o seu primeiro nome poderá aparecer no seu futuro perfil público. Os seus dados de contacto nunca serão apresentados.",
+      firstName: "O seu primeiro nome", email: "O seu endereço de e-mail", city: "A sua cidade", about: "Fale-nos sobre o espaço que disponibiliza (opcional)",
+      termsPre: "Li e aceito os", termsLink: "termos e condições", termsMid: "e a", privLink: "política de privacidade",
+      marketing: "Aceito receber e-mails sobre as novidades do Host & Go (opcional).", send: "Enviar o meu pedido",
+      fPriv: "Privacidade", fTerms: "Termos", doneH: "Obrigado!",
+      doneOk: "O seu pedido foi registado. Entraremos em contacto consigo quando o serviço abrir.",
+      doneFb: "O envio direto não está disponível: a sua aplicação de e-mail abre com a mensagem preparada, mas nada é enviado até carregar em «Enviar». Se não tiver uma aplicação de e-mail, escreva-nos para ",
+      roleNotice: "Este e-mail já está registado como conta de Viajante. Uma conta de Viajante não pode ser utilizada como conta de Anfitrião: use outro endereço de e-mail para este perfil. Ainda assim, o seu pedido foi enviado.",
+      progress: "Etapa {n} de {t}",
+      eCountry: "Selecione o seu país.", eChecks: "Confirme todas as declarações para continuar.",
+      eFields: "Indique o seu primeiro nome, um endereço de e-mail válido e a sua cidade.", eTerms: "Tem de aceitar os termos e a política de privacidade.",
+      tipsT: "Algumas sugestões:", min: "Escreva pelo menos 20 caracteres para que os viajantes o possam conhecer.", chars: "caracteres",
+      eb_st2: "O SEU ESPAÇO", h_st2: "Descreva o espaço que disponibiliza", eb_st3: "A AJUDA PRETENDIDA", h_st3: "Descreva a ajuda de que necessita", eb_st4: "SOBRE SI", h_st4: "Apresente-se",
+      tips: { st2: ["Descreva o alojamento e o espaço disponibilizado: quarto, envolvente e o que está incluído.", "Diga o que mais gosta na sua região e porque é que os viajantes também irão gostar.", "Especifique o que oferece: refeições, acesso à internet ou outros elementos."], st3: ["Explique o que o viajante irá fazer: tarefas, horas por dia e dias por semana.", "Diga se irão realizar as tarefas em conjunto e que competências gostaria de partilhar ou aprender.", "Seja claro sobre aquilo que não é esperado."], st4: ["Fale de si, da sua família ou das pessoas envolvidas.", "Indique os idiomas que fala.", "Escreva pelas suas próprias palavras: seja autêntico."] },
+      stepOf: "ETAPA {n} DE {t}", eb_ty: "TIPOS DE AJUDA", h_ty: "Que tipo de ajuda pretende?", ty_lead: "Escolha uma ou várias atividades.", eTy: "Escolha pelo menos um tipo de ajuda.",
+      eb_pl: "HORÁRIO", h_pl: "Defina o horário", pl_hours: "Horas de ajuda", pl_days: "Dias de ajuda", pl_stay: "Estadia mínima",
+      pl_tip: "Uma troca equilibrada: no máximo 4 a 5 horas por dia e 5 dias por semana, com 2 dias de descanso.",
+      types: ["Jardinagem ligeira", "Ajuda na quinta", "Cuidados com animais", "Preparação das refeições da família", "Ajuda nas tarefas domésticas", "Ensino e idiomas", "Acolhimento e turismo", "Pequenas reparações e bricolage", "Informática e internet", "Cuidados e atividades com crianças", "Companhia a pessoas idosas", "Vigilância da casa e cuidados com animais"],
+      hours: ["Até 2 horas por dia", "3 a 4 horas por dia", "Máximo de 4 a 5 horas por dia"], days: ["3 dias por semana", "4 dias por semana", "5 dias por semana"],
+      stays: ["Sem duração mínima", "1 semana ou menos", "Pelo menos 1 semana", "Pelo menos 2 semanas", "Pelo menos 3 semanas", "Pelo menos 1 mês"],
+      decls: ["Tenho interesse no intercâmbio cultural e ofereço oportunidades de aprendizagem.", "Posso disponibilizar alojamento gratuito e, se aplicável, refeições, sem custos para o viajante.", "Cumpro as leis e obrigações aplicáveis no meu país.", "Não sou uma agência.", "Ainda não me registei como anfitrião no Host & Go.", "Vou escrever o meu perfil pelas minhas próprias palavras."],
+      countries: ["Tunísia", "Marrocos", "Argélia", "França", "Alemanha", "Itália", "Espanha", "Portugal", "Bélgica", "Países Baixos", "Irlanda", "Outro"]
+    },
     ar: {
       backHome: "العودة إلى Host & Go", eyebrow: "كن مضيفاً في Host & Go", h1a: "افتح بابك.", h1b: "شارك عالمك.",
       lead: "استقبل المسافرين وشاركهم ثقافتك وابنِ لقاءات غنية بالمعنى.",
@@ -175,6 +205,22 @@
       eb_ad: "DIRECCIÓN", h_ad: "Introduzca la dirección donde acogerá", addrL: "Dirección (calle y número de casa/piso)", zipL: "Código postal (opcional)", ad_tip: "Su dirección exacta no se mostrará nunca en línea: solo nuestro equipo la ve para comprobar su solicitud.", eAddr: "Introduzca la dirección donde acogerá.",
       pvL: "Mensaje privado para el equipo (opcional)"
     },
+    pt: {
+      eb_ph: "FOTOGRAFIAS", h_ph: "Adicione pelo menos 3 fotografias", phDrop: "Arraste e largue fotografias ou…", phAdd: "Adicionar fotografias…", phCount: "{n} fotografia(s) adicionada(s) · 3 recomendadas, 10 no máximo", phCat: "Categoria", phRemove: "Remover esta fotografia",
+      phNotice: "Por enquanto, as suas fotografias permanecem no seu dispositivo: o envio ainda não está disponível. Quando abrirmos, pediremos que as envie por e-mail.", phErr: "Só são aceites imagens JPG, PNG ou WebP: 10 MB por fotografia, 30 MB no total e um máximo de 10 fotografias.",
+      phCats: ["Escolha uma categoria", "O que mostra a fotografia", "Zona de dormir", "Espaço de convívio", "Tarefas / projetos", "Intercâmbio cultural / tempos livres", "Animais", "Exterior / jardim", "Comida", "Paisagem", "Outro"],
+      eb_ac: "O SEU ALOJAMENTO", h_ac: "Descreva o alojamento que oferece", eb_cx: "INTERCÂMBIO CULTURAL", h_cx: "Descreva o intercâmbio cultural possível no seu espaço", eb_oi: "INFORMAÇÕES ÚTEIS", h_oi: "Acrescente outras informações úteis para os viajantes (opcional)",
+      tips: { ph: ["Adicione apenas imagens que não estejam já publicadas noutro local (por exemplo, no seu site).", "Uma fotografia sua com a família ou a equipa ajuda a criar confiança.", "Recomendamos fotografias do alojamento para mostrar claramente o que oferece."], ac: ["Certifique-se de que disponibiliza um espaço limpo e seguro para dormir.", "Se for campismo, deverá disponibilizar a tenda e a roupa de cama.", "Este é o local indicado para explicar como serão organizadas as refeições."], cx: ["Atividades sociais que permitam aos viajantes conhecer a sua família, a sua equipa e a comunidade local.", "As competências e os conhecimentos que pode partilhar.", "O que espera aprender ao receber pessoas de outras culturas."], oi: ["Sugestões de atividades para os tempos livres e informações sobre os transportes na sua zona.", "O que devem saber sobre o seu modo de vida ou as regras da casa.", "NÃO adicione aqui um site, endereço de e-mail ou número de telefone."] },
+      eb_av: "DISPONIBILIDADE", h_av: "Indique a sua disponibilidade", lead_av: "Toque num mês para alterar o respetivo estado. Este campo é opcional.", prevYear: "Ano anterior", nextYear: "Ano seguinte", calHelp: "Meses do ano",
+      months: ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
+      states: ["Não especificado", "Procura-se viajantes: os pedidos são bem-vindos", "Disponibilidade parcial", "Sem disponibilidade"],
+      eb_lg: "IDIOMAS", h_lg: "Indique os idiomas que fala ou está a aprender", lead_lg: "Opcional.", addLang: "+ Adicionar um idioma", lxOn: "Sim, quero ser apresentado como anfitrião interessado no intercâmbio linguístico.", lxNote: "Há mais alguma coisa a dizer sobre o intercâmbio linguístico? (opcional)", langLbl: "Idioma", levelLbl: "Nível", rmLang: "Remover este idioma",
+      langs: ["Árabe", "Francês", "Inglês", "Alemão", "Italiano", "Espanhol", "Português", "Turco", "Russo", "Outro"], levels: ["Iniciante", "Intermédio", "Fluente", "Língua materna"],
+      eb_am: "EQUIPAMENTOS", h_am: "Assinale o que se aplica a si e ao seu espaço", lead_am: "Opcional.", amH: "O seu espaço", trH: "Pode receber estes tipos de viajantes?",
+      amen: ["Acesso à internet", "Animais em casa", "Fumadores", "Internet limitada"], trav: ["Nómadas digitais", "Famílias", "Campistas / autocaravanas", "Viajantes com animais"],
+      eb_ad: "MORADA", h_ad: "Indique a morada onde irá receber os viajantes", addrL: "Morada (rua e número)", zipL: "Código postal (opcional)", ad_tip: "A sua morada exata nunca será apresentada online: apenas a nossa equipa a verá para verificar o seu pedido.", eAddr: "Indique a morada onde irá receber os viajantes.",
+      pvL: "Mensagem privada para a equipa (opcional)"
+    },
     ar: {
       eb_ph: "الصور", h_ph: "أضف 3 صور على الأقل", phDrop: "اسحب الصور وأفلتها أو…", phAdd: "إضافة صور…", phCount: "تمت إضافة {n} صورة · يُنصح بـ 3 وبحد أقصى 10", phCat: "الفئة", phRemove: "إزالة هذه الصورة",
       phNotice: "في الوقت الحالي تبقى صورك على جهازك: الرفع غير متاح بعد. سنطلب منك إرسالها بالبريد عند الافتتاح.", phErr: "تُقبل فقط صور JPG أو PNG أو WebP: 10 ميغابايت للصورة، 30 ميغابايت في المجموع، 10 صور كحد أقصى.",
@@ -193,7 +239,7 @@
     }
   }[lang];
   Object.keys(X).forEach(function (k) { if (k === "tips") Object.keys(X.tips).forEach(function (t) { T.tips[t] = X.tips[t]; }); else T[k] = X[k]; });
-  var SHORT = { fr: ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"], ar: [] }[lang];
+  var SHORT = { fr: ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"], en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], es: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"], pt: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"], ar: [] }[lang];
   var LABELS_PH = ["", "Photo de nous", "Couchage", "Espace de vie", "Tâches / projets", "Échange culturel / loisirs", "Animaux", "Extérieur / jardin", "Nourriture", "Paysage", "Autre"];
   var MONTHS_FR = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"], STATES_FR = ["", "Besoin", "Partiel", "Indisponible"];
   var LANGS_FR = ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Portugais", "Turc", "Russe", "Autre"], LEVELS_FR = ["Débutant", "Intermédiaire", "Courant", "Langue maternelle"];
