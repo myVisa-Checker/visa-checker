@@ -415,7 +415,7 @@ function loadState(){
   }catch(err){}
   return null;
 }
-(function(){var o=loadState();if(o){for(var k in o)S[k]=o[k]}})();
+(function(){var o=loadState();if(o){for(var k in o)S[k]=o[k]}else{try{var v=localStorage.getItem("vc_lang");if(v&&UI[v])S.lang=v}catch(e){}}})();
 if(!UI[S.lang])S.lang="fr";
 (function(){try{var q=new URLSearchParams(location.search);if(q.has("accueil")){S.step=0;S.back=0;save();q.delete("accueil");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}catch(e){}})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify({v:SCHEMA_V,t:Date.now(),d:S}));localStorage.setItem("vc_lang",S.lang)}catch(e){}}
@@ -1111,7 +1111,7 @@ function genCountry(o){
     ["fr","en","ar"].forEach(function(l){it[l]=[genText(it[l][0],l,c),genText(it[l][1],l,c)]});
   });
   var r=Object.assign({},o);
-  r.msgDone=({fr:"Dossier complet. Vérifiez une dernière fois sur le site officiel "+de+".",en:"File complete. Check once more on the official website of "+en+".",es:"File complete. Check once more on the official website of "+en+".",ar:"الملف مكتمل. تحقق مرة أخيرة على الموقع الرسمي لدولة "+c.n.ar+"."})[S.lang];
+  r.msgDone=({fr:"Dossier complet. Vérifiez une dernière fois sur le site officiel "+de+".",en:"File complete. Check once more on the official website of "+en+".",es:"Expediente completo. Compruébelo una última vez en el sitio oficial de "+c.n.es+".",ar:"الملف مكتمل. تحقق مرة أخيرة على الموقع الرسمي لدولة "+c.n.ar+"."})[S.lang];
   r.medNote=genText(r.medNote,S.lang,c);
   r.disc=String(r.disc).replace(/France-Visas, /g,"").replace(/France-Visas و/g,"");
   return r;
@@ -2247,11 +2247,11 @@ function evIntro(c){
   if(!o)return c.intro;
   var a=EVADJ[S.origin],t=o[c.id][0],n=c.n;
   var T={
-   evisa:{fr:"e-visa pour les passeports "+a.fr,en:"e-visa for "+a.en+" passports",es:"e-visa for "+a.en+" passports",ar:"تأشيرة إلكترونية لجواز السفر "+a.ar},
-   mixed:{fr:"e-visa ou visa à l'arrivée pour les passeports "+a.fr,en:"e-visa or visa on arrival for "+a.en+" passports",es:"e-visa or visa on arrival for "+a.en+" passports",ar:"تأشيرة إلكترونية أو عند الوصول لجواز السفر "+a.ar},
-   eta:{fr:"autorisation électronique de voyage (ETA) pour les passeports "+a.fr+", qui n'est pas un visa",en:"electronic travel authorisation (ETA) for "+a.en+" passports, which is not a visa",es:"electronic travel authorisation (ETA) for "+a.en+" passports, which is not a visa",ar:"إذن سفر إلكتروني (ETA) لجواز السفر "+a.ar+"، وهو ليس تأشيرة"},
-   cond:{fr:"démarche en ligne possible sous conditions pour les passeports "+a.fr,en:"online procedure possible under conditions for "+a.en+" passports",es:"online procedure possible under conditions for "+a.en+" passports",ar:"إجراء إلكتروني ممكن بشروط لجواز السفر "+a.ar},
-   check:{fr:"statut à confirmer pour les passeports "+a.fr,en:"status to confirm for "+a.en+" passports",es:"status to confirm for "+a.en+" passports",ar:"الوضع يحتاج إلى تأكيد لجواز السفر "+a.ar}
+   evisa:{fr:"e-visa pour les passeports "+a.fr,en:"e-visa for "+a.en+" passports",es:"e-visa para los pasaportes "+a.es,ar:"تأشيرة إلكترونية لجواز السفر "+a.ar},
+   mixed:{fr:"e-visa ou visa à l'arrivée pour les passeports "+a.fr,en:"e-visa or visa on arrival for "+a.en+" passports",es:"e-visa o visado a la llegada para los pasaportes "+a.es,ar:"تأشيرة إلكترونية أو عند الوصول لجواز السفر "+a.ar},
+   eta:{fr:"autorisation électronique de voyage (ETA) pour les passeports "+a.fr+", qui n'est pas un visa",en:"electronic travel authorisation (ETA) for "+a.en+" passports, which is not a visa",es:"autorización electrónica de viaje (ETA) para los pasaportes "+a.es+", que no es un visado",ar:"إذن سفر إلكتروني (ETA) لجواز السفر "+a.ar+"، وهو ليس تأشيرة"},
+   cond:{fr:"démarche en ligne possible sous conditions pour les passeports "+a.fr,en:"online procedure possible under conditions for "+a.en+" passports",es:"trámite en línea posible con condiciones para los pasaportes "+a.es,ar:"إجراء إلكتروني ممكن بشروط لجواز السفر "+a.ar},
+   check:{fr:"statut à confirmer pour les passeports "+a.fr,en:"status to confirm for "+a.en+" passports",es:"estado por confirmar para los pasaportes "+a.es,ar:"الوضع يحتاج إلى تأكيد لجواز السفر "+a.ar}
   }[t];
   return {fr:n.fr+" : "+T.fr+" (Wikipedia, novembre 2026).",en:n.en+": "+T.en+" (Wikipedia, November 2026).",es:n.en+": "+T.en+" (Wikipedia, November 2026).",ar:n.ar+": "+T.ar+" (ويكيبيديا، نوفمبر 2026)."};
 }
@@ -2271,7 +2271,7 @@ function evNotes(c){
     r.ar.unshift("مدة الإقامة حسب مصدرنا: "+st.ar+" (للاسترشاد).");
   }
   if(ex){r.fr=ex.fr.concat(r.fr);r.en=ex.en.concat(r.en);r.ar=ex.ar.concat(r.ar)}
-  var g={fr:"Ces conditions concernent un passeport "+a.fr.replace(/s$/,"")+". Confirmez les règles et les frais sur le portail officiel avant de payer.",en:"These conditions are for "+(/^[AEIOU]/.test(a.en)?"an ":"a ")+a.en+" passport. Confirm the rules and fees on the official portal before paying.",es:"These conditions are for "+(/^[AEIOU]/.test(a.en)?"an ":"a ")+a.en+" passport. Confirm the rules and fees on the official portal before paying.",ar:"هذه الشروط خاصة بجواز السفر "+a.ar+". تأكد من القواعد والرسوم على البوابة الرسمية قبل الدفع."};
+  var g={fr:"Ces conditions concernent un passeport "+a.fr.replace(/s$/,"")+". Confirmez les règles et les frais sur le portail officiel avant de payer.",en:"These conditions are for "+(/^[AEIOU]/.test(a.en)?"an ":"a ")+a.en+" passport. Confirm the rules and fees on the official portal before paying.",es:"Estas condiciones se refieren a un pasaporte "+a.es.replace(/s$/,"")+". Confirme las normas y las tasas en el portal oficial antes de pagar.",ar:"هذه الشروط خاصة بجواز السفر "+a.ar+". تأكد من القواعد والرسوم على البوابة الرسمية قبل الدفع."};
   r.fr.push(g.fr);r.en.push(g.en);r.ar.push(g.ar);
   return r;
 }

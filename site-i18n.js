@@ -4,7 +4,7 @@
    et s'enregistrent avec SI.add({ "texte français": ["English", "العربية"] }). Un texte sans traduction reste en français. */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "ar", "es", "pt"], OFFER = ["fr", "en", "ar"], APPKEY = "dossier-schengen-v2";
+  var LANGS = ["fr", "en", "ar", "es", "pt"], OFFER = ["fr", "en", "es", "ar"], APPKEY = "dossier-schengen-v2";
   var d = document, w = window;
 
   function ls(k, v) {
