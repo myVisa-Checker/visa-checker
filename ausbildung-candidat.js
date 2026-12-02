@@ -3,6 +3,10 @@
   "use strict";
   var d = document, P = window.AusPays, cards = d.getElementById("cards"), q = d.getElementById("cq"), list = d.getElementById("clist"), btn = d.getElementById("cbtn");
   var URL = "./ausbildung/";
+  var lang = window.SI && window.SI.lang || "fr";
+  var pt = lang === "pt";
+  var coming = pt ? "Informações em breve" : coming;
+  var noCountry = pt ? "Nenhum país encontrado" : noCountry;
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function mk(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   P.forEach(function (p) {
