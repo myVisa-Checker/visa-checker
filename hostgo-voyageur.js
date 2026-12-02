@@ -3,8 +3,8 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "es" || lang === "pt") lang = "en"; /* provisoire : anglais tant que l’espagnol et le portugais de Host & Go ne sont pas rédigés */
-  if (["fr", "en", "ar"].indexOf(lang) < 0) lang = "fr";
+  if (lang === "pt") lang = "en"; /* provisoire : anglais tant que le portugais de Host & Go n’est pas rédigé */
+  if (["fr", "en", "es", "ar"].indexOf(lang) < 0) lang = "fr";
   var ENDPOINT = "https://visa-chat.rabehfly.workers.dev/contact", TO = "hostandgo@checkmyvisa.org", SUBJECT = "Partenariat / Autre demande";
   var PRICES = { solo: 100, couple: 180 }; /* dinars par an : exemples, à confirmer */
   var SHOW_PRICES = false; /* Lancement gratuit : aucun prix ni paiement affiché. Passer à true pour les réafficher. */
@@ -69,6 +69,36 @@
       dash: [["Create your account", "Your request is sent to our team by e-mail."], ["Choose your profile", "Say whether you travel alone or as a pair, to contact hosts."], ["Complete your profile", "Introduce yourself: your story, photos, skills and travel plans."], ["Verify your e-mail", "Confirm your address to receive messages and security alerts."], ["Get your profile verified", "Our team reviews every profile to keep the community safe and trustworthy."]],
       progress: "Step {n} of {t}"
     },
+    es: {
+      visaH:"Antes de empezar: su visado", visaP:"En muchos países, ayudar a cambio de alojamiento o de comidas, aunque sea sin remuneración, se considera trabajo. Con un visado de turista o sin permiso de trabajo, puede estar prohibido y conllevar la expulsión o la prohibición de volver.", visaChk:"Me comprometo a comprobar, antes de cada intercambio, que mi visado o mi permiso de residencia lo permite en el país de acogida. Sigo siendo el único responsable de respetar estas normas.", visaLink:"Comprobar si necesito un visado →", eVisa:"Marque el compromiso sobre el visado para continuar.",
+      next: "Continuar →", eb_pr: "SU PERFIL DE HUÉSPED", h_pr: "Preséntese a los anfitriones", lead_pr: "Antes de aceptar, el anfitrión ve esta presentación. Le ayuda a saber si su estancia le conviene.",
+      destL: "País donde le gustaría alojarse", dests: ["Cualquier país", "Túnez", "Marruecos", "Argelia", "Francia", "Alemania", "Italia", "España", "Portugal", "Bélgica", "Países Bajos", "Irlanda"], gpDest: "Destino", purposeL: "Motivo de su viaje", purposes: ["Elija…", "Descubrimiento cultural", "Aprender o practicar un idioma", "Intercambio de servicios (ayuda a cambio de alojamiento)", "Vacaciones en familia", "Estudios o formación", "Otro"],
+      langsL: "Idiomas que habla (al menos uno)", langsList: ["Árabe", "Francés", "Inglés", "Alemán", "Italiano", "Español", "Otro"],
+      durL: "Duración de estancia preferida", durs: ["Todavía no decidido", "Menos de una semana", "De 1 a 2 semanas", "De 2 a 4 semanas", "De 1 a 3 meses", "Más de 3 meses"],
+      factsL: "Para comprobar la compatibilidad con las normas de la casa", factsList: ["Fumo", "Viajo con un animal", "Trabajo a distancia (nómada digital)", "Viajo con niños"],
+      aboutL: "Unas palabras sobre usted (opcional)", aboutPh: "Lo que le gusta, lo que quiere descubrir, lo que puede compartir…",
+      prPriv: "Su perfil solo será visible para los anfitriones a los que envíe una solicitud. Podrá modificarlo más tarde.",
+      ePurpose: "Elija el motivo de su viaje.", eLangs: "Seleccione al menos un idioma.",
+      gpSoon: "Próximamente", gpK: "VISTA PREVIA DEL HUÉSPED", gpH: "Lo que verá el anfitrión antes de aceptar", gpNew: "Miembro nuevo · identidad por confirmar en el lanzamiento",
+      gpPurpose: "Motivo", gpLangs: "Idiomas", gpDur: "Estancia preferida", gpRules: "Normas de la casa", gpNone: "Sin ninguna restricción particular", gpPlan: "Plan",
+      gpPriv: "Próximamente: cuando se abran las cuentas, este perfil acompañará cada una de sus solicitudes. El anfitrión podrá aceptar, rechazar o pedirle más detalles. Las valoraciones de estancias anteriores se añadirán después de sus primeras estancias.",
+      backHome: "Volver a Host & Go", back: "← Volver", join: "Unirme →", send: "Enviar mi solicitud", fPriv: "Privacidad", fTerms: "Condiciones",
+      eb_pl: "VIAJERO / WORKER", h_pl: "Elija su plan", lead_pl: "Únase a la comunidad Host & Go y conecte con anfitriones de todo el mundo.", solo: "Solo", couple: "Pareja / amigos",
+      soloName: "Viajero solo", coupleName: "Pareja / amigos", soloFor: "Si viaja por su cuenta.", coupleFor: "Si viaja en pareja.", perYear: "TND al año", featH: "Previsto para el lanzamiento (todavía no disponible)",
+      feats: ["Contactar con anfitriones y proyectos de acogida", "Intercambiar con anfitriones y viajeros", "Perfiles de anfitriones revisados por nuestro equipo antes de publicarse", "Practicar un idioma nuevo con otros miembros", "Asistencia por correo electrónico"],
+      payLater: "Host & Go es gratuito en el lanzamiento.",
+      eb_ac: "CREE SU CUENTA", h_ac: "Cree su cuenta de viajero", lead_ac: "Las cuentas todavía no están abiertas: su plaza queda reservada en la lista de espera.", chosenFree: "Perfil elegido: {p}", chosen: "Plan elegido: {p} — {n} TND al año (orientativo)",
+      firstName: "Su nombre", email: "Su dirección de correo electrónico", country: "Su país", city: "Su ciudad",
+      termsPre: "He leído y acepto las", termsLink: "condiciones generales", termsMid: "y la", privLink: "política de privacidad",
+      noAccount: "Por ahora no se pide ninguna contraseña. Le escribiremos en cuanto se abra.",
+      oneRole: "Una cuenta de anfitrión y una cuenta de viajero son independientes: utilice una dirección de correo distinta para cada papel.",
+      eFields: "Introduzca su nombre, una dirección de correo válida, su país y su ciudad.", eTerms: "Debe aceptar las condiciones y la política de privacidad.",
+      roleNotice: "Este correo ya está registrado aquí como cuenta de anfitrión. Una cuenta de anfitrión no puede usarse como cuenta de viajero: utilice otra dirección de correo para este papel. Su solicitud se ha enviado de todos modos.",
+      doneH: "¡Gracias!", doneOk: "Su solicitud ha llegado. Le escribiremos cuando se abra.", doneFb: "El envío directo no está disponible: se abre su aplicación de correo con el mensaje preparado, pero no se envía nada hasta que pulse «Enviar». Sin aplicación de correo, escríbanos a ",
+      dashH: "Lo que viene", dashLead: "Vista previa de la futura área de miembros: todavía no hay nada activo. Estos son los 5 pasos previstos para convertirse en miembro verificado.", dashDone: "1 / 5 pasos", soon: "Pronto",
+      dash: [["Cree su cuenta", "Su solicitud se envía a nuestro equipo por correo electrónico."], ["Elija su perfil", "Indique si viaja solo o en pareja, para contactar con anfitriones."], ["Complete su perfil", "Preséntese: su historia, fotos, competencias y planes de viaje."], ["Verifique su correo", "Confirme su dirección para recibir mensajes y alertas de seguridad."], ["Haga verificar su perfil", "Nuestro equipo revisa cada perfil para que la comunidad sea segura y fiable."]],
+      progress: "Paso {n} de {t}"
+    },
     ar: {
       visaH:"قبل أن تبدأ: تأشيرتك", visaP:"في كثير من البلدان، يُعتبر تقديم خدمات مقابل السكن أو الطعام عملاً، حتى دون أجر. وبتأشيرة سياحية أو دون تصريح عمل، قد يكون ذلك ممنوعاً ويؤدي إلى الترحيل أو المنع من العودة.", visaChk:"أتعهد بالتحقق قبل كل تبادل من أن تأشيرتي أو تصريح إقامتي يسمح لي بذلك في بلد الاستقبال. وأتحمّل وحدي مسؤولية احترام هذه القواعد.", visaLink:"تحقق هل أحتاج إلى تأشيرة ←", eVisa:"ضع علامة على التعهد الخاص بالتأشيرة للمتابعة.",
       next: "← متابعة", eb_pr: "ملفك كضيف", h_pr: "قدّم نفسك للمضيفين", lead_pr: "قبل القبول، يطّلع المضيف على هذا التقديم. يساعده ذلك على معرفة إن كانت إقامتك تناسبه.",
@@ -104,7 +134,7 @@
   var IDS = ["pl", "pr", "ac"], cur = 0, plan = "solo", done = $("done");
   if (!done) return;
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", ar: "مسافر / عامل" }[lang]);
+  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", es: "Viajero / Worker", ar: "مسافر / عامل" }[lang]);
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (T[k] != null) el.textContent = T[k]; });
   var EBL = { pl: T.eb_pl, pr: T.eb_pr, ac: T.eb_ac };
   IDS.forEach(function (id) { var e = $(id).querySelector(".hgh-eyebrow"); e.textContent = T.progress.replace("{n}", IDS.indexOf(id) + 1).replace("{t}", IDS.length).toUpperCase() + " · " + EBL[id]; });
@@ -198,6 +228,7 @@
   var regMail = "";
   var AM = { fr: { wait: "Vérification…", role: "Cette adresse e-mail est déjà utilisée comme compte Hôte. Utilisez une autre adresse pour le rôle Voyageur.", rate: "Trop de demandes. Patientez un peu.", net: "Connexion impossible. Réessayez.", srv: "Service momentanément indisponible. Réessayez plus tard." },
     en: { wait: "Checking…", role: "This e-mail address is already used as a Host account. Please use another address for the Traveller role.", rate: "Too many requests. Please wait a little.", net: "Connection failed. Please try again.", srv: "Service temporarily unavailable. Please try again later." },
+    es: { wait: "Comprobando…", role: "Esta dirección de correo ya se utiliza como cuenta de anfitrión. Utilice otra dirección para el papel de viajero.", rate: "Demasiadas solicitudes. Espere un poco.", net: "No se ha podido conectar. Inténtelo de nuevo.", srv: "Servicio no disponible momentáneamente. Inténtelo más tarde." },
     ar: { wait: "جارٍ التحقق…", role: "هذا البريد مستخدم كحساب مضيف. استخدم بريداً آخر لدور المسافر.", rate: "طلبات كثيرة. انتظر قليلاً.", net: "تعذّر الاتصال. أعد المحاولة.", srv: "الخدمة غير متاحة مؤقتاً. حاول لاحقاً." } }[lang] || {};
   $("finish").addEventListener("click", function () {
     var name = $("firstName").value.trim(), mail = $("email").value.trim(), country = $("country").value.trim(), city = $("city").value.trim();
