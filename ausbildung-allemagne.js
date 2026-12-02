@@ -308,7 +308,7 @@
   };
   var LANGS = ["de", "en", "es", "fr", "ar", "pt"], d = document, w = window;
   function pick() {
-    var m = /[?&]lang=(de|en|es|fr|ar)\b/.exec(location.search || "");
+    var m = /[?&]lang=(de|en|es|fr|ar|pt)\b/.exec(location.search || "");
     if (m) return m[1];
     if (w.SI && w.SI.lang === "zh") return "en";
     return (w.SI && LANGS.indexOf(w.SI.lang) >= 0) ? w.SI.lang : "fr";
