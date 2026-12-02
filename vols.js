@@ -100,6 +100,7 @@
   var t = T[L];
   document.documentElement.lang = L;
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  if (L === "es") document.title = "Reservar un vuelo | CheckMyVisa";
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };

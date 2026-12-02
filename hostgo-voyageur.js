@@ -83,7 +83,7 @@
       gpPurpose: "Motivo", gpLangs: "Idiomas", gpDur: "Estancia preferida", gpRules: "Normas de la casa", gpNone: "Sin ninguna restricción particular", gpPlan: "Plan",
       gpPriv: "Próximamente: cuando se abran las cuentas, este perfil acompañará cada una de sus solicitudes. El anfitrión podrá aceptar, rechazar o pedirle más detalles. Las valoraciones de estancias anteriores se añadirán después de sus primeras estancias.",
       backHome: "Volver a Host & Go", back: "← Volver", join: "Unirme →", send: "Enviar mi solicitud", fPriv: "Privacidad", fTerms: "Condiciones",
-      eb_pl: "VIAJERO / WORKER", h_pl: "Elija su plan", lead_pl: "Únase a la comunidad Host & Go y conecte con anfitriones de todo el mundo.", solo: "Solo", couple: "Pareja / amigos",
+      eb_pl: "VIAJERO / TRABAJADOR", h_pl: "Elija su plan", lead_pl: "Únase a la comunidad Host & Go y conecte con anfitriones de todo el mundo.", solo: "Solo", couple: "Pareja / amigos",
       soloName: "Viajero solo", coupleName: "Pareja / amigos", soloFor: "Si viaja por su cuenta.", coupleFor: "Si viaja en pareja.", perYear: "TND al año", featH: "Previsto para el lanzamiento (todavía no disponible)",
       feats: ["Contactar con anfitriones y proyectos de acogida", "Intercambiar con anfitriones y viajeros", "Perfiles de anfitriones revisados por nuestro equipo antes de publicarse", "Practicar un idioma nuevo con otros miembros", "Asistencia por correo electrónico"],
       payLater: "Host & Go es gratuito en el lanzamiento.",
@@ -134,7 +134,7 @@
   var IDS = ["pl", "pr", "ac"], cur = 0, plan = "solo", done = $("done");
   if (!done) return;
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", es: "Viajero / Worker", ar: "مسافر / عامل" }[lang]);
+  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", es: "Viajero / trabajador", ar: "مسافر / عامل" }[lang]);
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (T[k] != null) el.textContent = T[k]; });
   var EBL = { pl: T.eb_pl, pr: T.eb_pr, ac: T.eb_ac };
   IDS.forEach(function (id) { var e = $(id).querySelector(".hgh-eyebrow"); e.textContent = T.progress.replace("{n}", IDS.indexOf(id) + 1).replace("{t}", IDS.length).toUpperCase() + " · " + EBL[id]; });
