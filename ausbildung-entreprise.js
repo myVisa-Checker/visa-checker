@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var CFG = window.EMP_CONFIG || {}, API = CFG.api || "", ON = !!CFG.apiEnabled;
+  var T = function (s) { var v = window.SI && window.SI.tr && window.SI.tr(s); if (!v) return s; return (/^\s/.test(s) ? " " : "") + v.replace(/<[^>]*>/g, "") + (/\s$/.test(s) ? " " : ""); };
+  var LG = (window.SI && window.SI.lang) || "fr", OT = function (o) { return (LG === "es" && o.title_es) || o.title_fr; };
   var $ = function (id) { return document.getElementById(id); };
   var LS = "emp_key", key = "", editing = false, occ = [];
   var LEGAL = {gmbh: "GmbH", ug: "UG (haftungsbeschränkt)", ag: "AG", ek: "e.K.", gbr: "GbR", kg: "KG", ohg: "OHG", gmbh_co_kg: "GmbH & Co. KG", eg: "eG", public: "Organisme public", other: "Autre"};
@@ -30,7 +32,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d.httpStatus = r.status; return d; }); })
       .catch(function () { return {ok: false, error: "network"}; });
   }
-  function msgOf(d) { if (d.error === "invalid" || d.error === "consent") return "Vérifiez " + (FIELD[d.field || d.error] || "le formulaire") + "."; return ERR[d.error] || "Une erreur est survenue. Réessayez."; }
+  function msgOf(d) { if (d.error === "invalid" || d.error === "consent") return T("Vérifiez ") + T(FIELD[d.field || d.error] || "le formulaire") + "."; return T(ERR[d.error] || "Une erreur est survenue. Réessayez."); }
   function sid() { var a = new Uint8Array(8); crypto.getRandomValues(a); return "emp-" + Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
 
   /* Métiers : lus dans le catalogue officiel du module */
@@ -39,7 +41,7 @@
     occ.forEach(function (o) {
       var l = document.createElement("label"); l.className = "ck";
       var i = document.createElement("input"); i.type = "checkbox"; i.name = "occupations"; i.value = o.id; i.checked = !!(selected && selected.indexOf(o.id) >= 0);
-      l.appendChild(i); l.appendChild(document.createTextNode(" " + o.title_fr + " "));
+      l.appendChild(i); l.appendChild(document.createTextNode(" " + OT(o) + " "));
       var s = document.createElement("small"); s.textContent = "(" + o.title_de + ")"; l.appendChild(s); box.appendChild(l);
     });
   }
@@ -66,7 +68,7 @@
 
   $("fNew").addEventListener("submit", function (e) {
     e.preventDefault(); var f = e.target, o = read(f), bad = check(o, f);
-    if (bad) { err("errNew", "Vérifiez " + FIELD[bad] + "."); var el = f.elements[bad]; if (el && el.focus) el.focus(); return; }
+    if (bad) { err("errNew", T("Vérifiez ") + T(FIELD[bad]) + "."); var el = f.elements[bad]; if (el && el.focus) el.focus(); return; }
     if (!ON) { err("errNew", "Les inscriptions ouvrent bientôt. Écrivez-nous depuis la page Contact."); return; }
     err("errNew", ""); $("bNew").disabled = true;
     var p;
@@ -88,7 +90,7 @@
 
   $("fKey").addEventListener("submit", function (e) {
     e.preventDefault(); var v = (e.target.elements.key.value || "").replace(/\s+/g, "").toLowerCase();
-    if (!/^[0-9a-f]{48}$/.test(v)) { err("errKey", "La clé contient 48 caractères (chiffres et lettres a à f)."); return; }
+    if (!/^[0-9a-f]{48}$/.test(v)) { err("errKey", T("La clé contient 48 caractères (chiffres et lettres a à f).")); return; }
     if (!ON) { err("errKey", "L'espace entreprise ouvre bientôt."); return; }
     key = v; if (e.target.elements.remember.checked) store(false, key); err("errKey", ""); open();
   });
@@ -100,15 +102,15 @@
   function dash(c, recheck) {
     current = c; show("pDash"); window.scrollTo(0, 0);
     $("dName").textContent = c.name;
-    var st = STATUS[c.status] || STATUS.pending; $("dStatus").textContent = st[0] + " : " + (recheck ? "votre modification sera vérifiée. " : "") + st[1];
+    var st = STATUS[c.status] || STATUS.pending; $("dStatus").textContent = T(st[0]) + " : " + (recheck ? T("votre modification sera vérifiée. ") : "") + T(st[1]);
     $("dStatus").className = "estatus " + c.status;
-    $("dDecision").hidden = !c.decision; $("dDecision").textContent = c.decision ? "Motif : " + c.decision : "";
+    $("dDecision").hidden = !c.decision; $("dDecision").textContent = c.decision ? T("Motif : ") + c.decision : "";
     var dl = $("dInfo"); dl.textContent = "";
-    row(dl, "Forme juridique", LEGAL[c.legal]); row(dl, "Registre", [c.register, c.court].filter(Boolean).join(", "));
-    row(dl, "Chambre", CHAMBER[c.chamber]); row(dl, "Adresse", c.street + ", " + c.zip + " " + c.city); row(dl, "Site", c.website);
-    row(dl, "Métiers", (c.occupations || []).map(function (id) { var o = occ.filter(function (x) { return x.id === id; })[0]; return o ? o.title_fr : id; }).join(", "));
-    row(dl, "Aides", (c.support || []).map(function (s) { return SUPPORT[s]; }).join(", "));
-    row(dl, "Contact", [c.firstName + " " + c.lastName, c.role, c.email].filter(Boolean).join(" · "));
+    row(dl, T("Forme juridique"), T(LEGAL[c.legal])); row(dl, T("Registre"), [c.register, c.court].filter(Boolean).join(", "));
+    row(dl, T("Chambre"), T(CHAMBER[c.chamber])); row(dl, T("Adresse"), c.street + ", " + c.zip + " " + c.city); row(dl, T("Site"), c.website);
+    row(dl, T("Métiers"), (c.occupations || []).map(function (id) { var o = occ.filter(function (x) { return x.id === id; })[0]; return o ? OT(o) : id; }).join(", "));
+    row(dl, T("Aides"), (c.support || []).map(function (s) { return T(SUPPORT[s]); }).join(", "));
+    row(dl, T("Contact"), [c.firstName + " " + c.lastName, c.role, c.email].filter(Boolean).join(" · "));
     offersInit(c);
   }
 
@@ -119,7 +121,7 @@
   function payFields(values) {
     var f = $("fOffer"), o = occOf(f.elements.occupation.value), years = Math.ceil((o.duration_months || 36) / 12), box = $("oPay"); box.textContent = "";
     for (var i = 0; i < years; i++) {
-      var l = document.createElement("label"); l.textContent = "Indemnité mensuelle brute, année " + (i + 1) + " (€) *";
+      var l = document.createElement("label"); l.textContent = T("Indemnité mensuelle brute, année ") + (i + 1) + " (€) *";
       var inp = document.createElement("input"); inp.type = "number"; inp.min = "0"; inp.max = "5000"; inp.step = "1"; inp.inputMode = "numeric"; inp.name = "pay"; inp.required = true; if (values && values[i] != null) inp.value = values[i];
       l.appendChild(inp); box.appendChild(l);
     }
@@ -127,14 +129,14 @@
   }
   function minHint() {
     var f = $("fOffer"), o = occOf(f.elements.occupation.value), years = Math.ceil((o.duration_months || 36) / 12);
-    if (NO_MIN_PAY.indexOf(o.id) >= 0) { $("oMin").textContent = "Soins infirmiers : l'indemnité relève de la loi sur les professions de soins (PflBG), pas du barème minimal général."; return; }
+    if (NO_MIN_PAY.indexOf(o.id) >= 0) { $("oMin").textContent = T("Soins infirmiers : l'indemnité relève de la loi sur les professions de soins (PflBG), pas du barème minimal général."); return; }
     var mp = minFor(f.elements.start.value).slice(0, years);
-    $("oMin").textContent = "Minimum légal pour un début en " + (String(f.elements.start.value).slice(0, 4) || "cette année") + " : " + mp.map(function (x, i) { return "année " + (i + 1) + " : " + x + " €"; }).join(", ") + " (sauf convention collective).";
+    $("oMin").textContent = T("Minimum légal pour un début en ") + (String(f.elements.start.value).slice(0, 4) || T("cette année")) + " : " + mp.map(function (x, i) { return T("année ") + (i + 1) + " : " + x + " €"; }).join(", ") + T(" (sauf convention collective).");
   }
   function offersInit(c) {
     var ok = c.status === "approved"; $("oLocked").hidden = ok; $("oTools").hidden = !ok; $("fOffer").hidden = true; $("bNewOffer").hidden = false;
     var sel = $("oOcc"); sel.textContent = "";
-    (c.occupations || []).forEach(function (id) { var o = occOf(id), op = document.createElement("option"); op.value = id; op.textContent = o.title_fr + (o.title_de ? " (" + o.title_de + ")" : ""); sel.appendChild(op); });
+    (c.occupations || []).forEach(function (id) { var o = occOf(id), op = document.createElement("option"); op.value = id; op.textContent = OT(o) + (o.title_de ? " (" + o.title_de + ")" : ""); sel.appendChild(op); });
     loadOffers(); loadApps();
   }
   function loadOffers() {
@@ -143,23 +145,23 @@
       if (!d.items.length) { var p = document.createElement("p"); p.className = "muted"; p.textContent = "Aucune offre pour le moment."; box.appendChild(p); return; }
       d.items.forEach(function (x) {
         var card = document.createElement("article"); card.className = "ocard";
-        var h = document.createElement("h3"); h.textContent = occOf(x.occupation).title_fr; card.appendChild(h);
-        var st = document.createElement("p"); st.className = "ost " + x.status; st.textContent = (OSTATUS[x.status] || x.status) + (x.decision ? " : " + x.decision : ""); card.appendChild(st);
-        var meta = document.createElement("p"); meta.className = "muted"; meta.textContent = "Début " + x.start + " · " + x.places + " place" + (x.places > 1 ? "s" : "") + " · allemand " + x.german + " · " + x.city + " · " + x.pay.join(" / ") + " € par mois"; card.appendChild(meta);
+        var h = document.createElement("h3"); h.textContent = OT(occOf(x.occupation)); card.appendChild(h);
+        var st = document.createElement("p"); st.className = "ost " + x.status; st.textContent = (T(OSTATUS[x.status] || "") || x.status) + (x.decision ? " : " + x.decision : ""); card.appendChild(st);
+        var meta = document.createElement("p"); meta.className = "muted"; meta.textContent = T("Début ") + x.start + " · " + x.places + " " + T(x.places > 1 ? "places" : "place") + T(" · allemand ") + x.german + " · " + x.city + " · " + x.pay.join(" / ") + T(" € par mois"); card.appendChild(meta);
         var bar = document.createElement("div"); bar.className = "ebtns";
         function btn(label, cls, fn) { var b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = label; b.addEventListener("click", fn); bar.appendChild(b); }
         if (x.status !== "hidden") {
           btn("Modifier", "btn secondary", function () { openOffer(x); });
           btn(x.status === "published" ? "Fermer l'offre" : "Remettre en ligne", "btn secondary", function () { api("PATCH", "/me/offers/" + x.id, {status: x.status === "published" ? "closed" : "published"}).then(function (r) { if (r.ok) loadOffers(); else alert(omsg(r)); }); });
         }
-        btn("Supprimer", "btn danger", function () { if (confirm("Supprimer cette offre ?")) api("DELETE", "/me/offers/" + x.id).then(function () { loadOffers(); }); });
+        btn("Supprimer", "btn danger", function () { if (confirm(T("Supprimer cette offre ?"))) api("DELETE", "/me/offers/" + x.id).then(function () { loadOffers(); }); });
         card.appendChild(bar); box.appendChild(card);
       });
     });
   }
   function omsg(d) {
-    if (d.error === "invalid" && d.field === "pay_min") return "L'indemnité est inférieure au minimum légal (" + (d.min || []).map(function (x, i) { return "année " + (i + 1) + " : " + x + " €"; }).join(", ") + "). Si une convention collective s'applique, cochez la case correspondante.";
-    if (d.error === "invalid") return "Vérifiez " + (OFIELD[d.field] || "le formulaire") + ".";
+    if (d.error === "invalid" && d.field === "pay_min") return T("L'indemnité est inférieure au minimum légal (") + (d.min || []).map(function (x, i) { return T("année ") + (i + 1) + " : " + x + " €"; }).join(", ") + T("). Si une convention collective s'applique, cochez la case correspondante.");
+    if (d.error === "invalid") return T("Vérifiez ") + T(OFIELD[d.field] || "le formulaire") + ".";
     return {not_verified: "Votre entreprise doit d'abord être vérifiée.", too_many: "Vous avez atteint le nombre maximal d'offres (30).", hidden: "Cette offre a été masquée par l'équipe."}[d.error] || msgOf(d);
   }
   function openOffer(x) {
@@ -181,9 +183,9 @@
       applyUrl: f.elements.applyUrl.value.trim(), applyEmail: f.elements.applyEmail.value.trim()};
     if (o.applyUrl && !/^https?:\/\//i.test(o.applyUrl)) o.applyUrl = "https://" + o.applyUrl;
     if (!editOffer) o.occupation = f.elements.occupation.value;
-    if (!o.start) { err("errOffer", "Vérifiez " + OFIELD.start + "."); return; }
-    if (o.pay.some(isNaN)) { err("errOffer", "Vérifiez " + OFIELD.pay + "."); return; }
-    if (o.description.length < 30) { err("errOffer", "Vérifiez " + OFIELD.description + "."); return; }
+    if (!o.start) { err("errOffer", T("Vérifiez ") + T(OFIELD.start) + "."); return; }
+    if (o.pay.some(isNaN)) { err("errOffer", T("Vérifiez ") + T(OFIELD.pay) + "."); return; }
+    if (o.description.length < 30) { err("errOffer", T("Vérifiez ") + T(OFIELD.description) + "."); return; }
     $("bOffer").disabled = true;
     api(editOffer ? "PATCH" : "POST", editOffer ? "/me/offers/" + editOffer.id : "/me/offers", o).then(function (d) {
       $("bOffer").disabled = false;
@@ -194,7 +196,7 @@
   /* ---------- Candidatures reçues ---------- */
   var ASTEPS = [["received", "📥 Reçue"], ["interview", "💬 Entretien"], ["contract", "📝 Contrat signé"], ["visa", "🛂 Démarches de visa"], ["arrived", "🎉 Arrivé en Allemagne"], ["rejected", "❌ Non retenue"]];
   var GERMAN_L = {none: "aucune notion", A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2"};
-  function region(code) { try { return new Intl.DisplayNames(["fr"], {type: "region"}).of(code) || code; } catch (e) { return code; } }
+  function region(code) { try { return new Intl.DisplayNames([LG === "es" ? "es" : "fr"], {type: "region"}).of(code) || code; } catch (e) { return code; } }
   function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function loadApps() {
     var box = $("aList"); box.textContent = "";
@@ -204,9 +206,9 @@
       d.items.forEach(function (x) {
         var c = x.candidate, card = mk("article", "ocard acand");
         card.appendChild(mk("h3", "", c.firstName + " " + c.lastName));
-        card.appendChild(mk("p", "muted", occOf(x.offer.occupation).title_fr + " · début " + x.offer.start + " · reçue le " + new Date(x.createdAt).toLocaleDateString("fr-FR")));
+        card.appendChild(mk("p", "muted", OT(occOf(x.offer.occupation)) + T(" · début ") + x.offer.start + T(" · reçue le ") + new Date(x.createdAt).toLocaleDateString(LG === "es" ? "es-ES" : "fr-FR")));
         var dl = mk("dl", "fl");
-        row(dl, "Nationalité", region(c.nationality)); row(dl, "Pays de résidence", region(c.country)); row(dl, "Allemand", GERMAN_L[c.german] || c.german);
+        row(dl, "Nationalité", region(c.nationality)); row(dl, "Pays de résidence", region(c.country)); row(dl, "Allemand", T(GERMAN_L[c.german] || "") || c.german);
         card.appendChild(dl);
         var mail = mk("p"); var a = mk("a", "", "✉ " + c.email); a.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Ihre Bewerbung: " + (occOf(x.offer.occupation).title_de || "Ausbildung")); mail.appendChild(a);
         if (c.cvUrl && /^https:\/\//.test(c.cvUrl)) { mail.appendChild(document.createTextNode(" · ")); var cv = mk("a", "", "Voir le CV"); cv.href = c.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer nofollow"; mail.appendChild(cv); }
@@ -237,7 +239,7 @@
   });
   $("bOut").addEventListener("click", function () { key = ""; store(false, ""); location.reload(); });
   $("bDel").addEventListener("click", function () {
-    if (!confirm("Supprimer définitivement le compte de l'entreprise et toutes ses données ?")) return;
+    if (!confirm(T("Supprimer définitivement le compte de l'entreprise et toutes ses données ?"))) return;
     api("DELETE", "/me").then(function (d) { if (d.ok) { key = ""; store(false, ""); alert("Compte supprimé."); location.reload(); } else alert(msgOf(d)); });
   });
   $("tabNew").addEventListener("click", function () { tab("new"); });
