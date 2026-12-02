@@ -5,15 +5,15 @@
   var URL = "./ausbildung/";
   var lang = window.SI && window.SI.lang || "fr";
   var pt = lang === "pt";
-  var coming = pt ? "Informações em breve" : "Infos à venir";
-  var noCountry = pt ? "Nenhum país encontrado" : "Aucun pays trouvé";
+  var coming = pt ? "Informações em breve" : coming;
+  var noCountry = pt ? "Nenhum país encontrado" : noCountry;
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function mk(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   P.forEach(function (p) {
     var a = mk(p.ready ? "a" : "div", "cc" + (p.ready ? " on" : " off")); if (p.ready) a.href = URL;
     var f = mk("span", "fl"); f.innerHTML = p.flag; a.appendChild(f);
     a.appendChild(mk("b", "", p.name)); a.appendChild(mk("small", "", p.system));
-    if (!p.ready) a.appendChild(mk("em", "", "Infos à venir"));
+    if (!p.ready) a.appendChild(mk("em", "", coming));
     cards.appendChild(a);
   });
   function fill(filter) {
@@ -23,10 +23,10 @@
       var li = mk("li"); li.setAttribute("role", "option");
       var a = mk(p.ready ? "a" : "span", p.ready ? "" : "off"); if (p.ready) a.href = URL; else li.setAttribute("aria-disabled", "true");
       var f = mk("span", "fl"); f.innerHTML = p.flag; a.appendChild(f);
-      a.appendChild(mk("span", "ln", p.name)); a.appendChild(mk("small", "", p.ready ? p.system : "Infos à venir"));
+      a.appendChild(mk("span", "ln", p.name)); a.appendChild(mk("small", "", p.ready ? p.system : coming));
       li.appendChild(a); list.appendChild(li); k++;
     });
-    if (!k) { var e = mk("li", "none", "Aucun pays trouvé"); list.appendChild(e); }
+    if (!k) { var e = mk("li", "none", noCountry); list.appendChild(e); }
   }
   function open(v) { fill(v); list.hidden = false; q.setAttribute("aria-expanded", "true"); }
   function close() { list.hidden = true; q.setAttribute("aria-expanded", "false"); }
