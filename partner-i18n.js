@@ -8,6 +8,11 @@
 
   function pick() {
     var l = "";
+    /* Provisoire : l'espagnol et le portugais de cette page ne sont pas encore rédigés, on affiche l'anglais. */
+    try {
+      var vl = (/[?&]lang=(es|pt)\b/.exec(location.search || "") || [])[1] || localStorage.getItem("vc_lang");
+      if (vl === "es" || vl === "pt") return "en";
+    } catch (e) {}
     try {
       var m = /[?&]lang=(fr|en|ar)\b/.exec(location.search || "");
       if (m) l = m[1];
