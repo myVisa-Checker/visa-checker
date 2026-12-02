@@ -17,11 +17,12 @@
     fr: { dir: 'ltr', label: 'Français' },
     en: { dir: 'ltr', label: 'English' },
     es: { dir: 'ltr', label: 'Español' },
+    pt: { dir: 'ltr', label: 'Português' },
     ar: { dir: 'rtl', label: 'العربية' }
   };
-  /* Choix proposés dans le menu : l'espagnol et le portugais s'affichent en anglais tant que ces vues ne sont pas traduites (le choix reste mémorisé). */
+  /* Le chinois reste temporairement servi en anglais ; le portugais est traduit dans ces vues. */
   var CHOICES = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['ar', 'العربية'], ['zh', '中文']];
-  function soon(l) { return /^(pt|zh)$/.test(l); }
+  function soon(l) { return l === 'zh'; }
 
   var BASE = {
     fr: {
@@ -41,6 +42,12 @@
       theme_toggle: 'Cambiar de tema', lang_label: 'Idioma', preview: 'Vista previa',
       privacy: 'Los archivos solo se envían al servicio de IA cuando usted inicia el análisis de forma explícita.',
       disclaimer: 'Herramienta de ayuda orientativa: no sustituye al consulado ni al asesoramiento jurídico. Compruebe siempre los requisitos oficiales.'
+    },
+    pt: {
+      hub: 'Voltar ao início', nav_dossier: 'Aïcha', nav_recours: 'Recurso', nav_entretien: 'Consulat Saden', nav_joury: 'Joury',
+      theme_toggle: 'Alterar o tema', lang_label: 'Idioma', preview: 'Pré-visualização',
+      privacy: 'Os ficheiros só são enviados para o serviço de IA quando inicia explicitamente a análise.',
+      disclaimer: 'Ferramenta de apoio meramente indicativa: não substitui o consulado nem o aconselhamento jurídico. Consulte sempre os requisitos oficiais.'
     },
     ar: {
       hub: 'العودة إلى الرئيسية', nav_dossier: 'عائشة', nav_recours: 'الطعن', nav_entretien: 'القنصل سادن', nav_joury: 'جوري',
@@ -124,11 +131,13 @@
     if (VC.lang === 'fr') return null;
     var k = norm(key), e = DICT[k];
     if (VC.lang === 'es') return ES[k] || (e && e[0]) || null;
+    if (VC.lang === 'pt') return PT[k] || (e && e[0]) || null;
     return e && e[VC.lang === 'en' ? 0 : 1] ? e[VC.lang === 'en' ? 0 : 1] : null;
   }
   /* Espagnol : VC.addEs({ "texte français": "texto en español" }) (fichiers i18n/es/view-*.js) ; repli sur l'anglais, puis le français. */
-  var ES = {};
+  var ES = {}, PT = {};
   VC.addEs = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ES[norm(k)] = o[k]; };
+  VC.addPt = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) PT[norm(k)] = o[k]; };
   VC.add = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; };
   VC.tx = function (fr, vars) {
     var s = lookup(fr); if (s == null) s = fr;
@@ -232,10 +241,10 @@
   };
   VC.badge = function (kind, text) { return VC.el('span', 'vc-badge vc-badge-' + kind, text); };
   VC.fmtSize = function (b) {
-    var u = VC.lang === 'en' || VC.lang === 'es' ? ['B', 'KB', 'MB'] : VC.lang === 'ar' ? ['بايت', 'ك.ب', 'م.ب'] : ['o', 'Ko', 'Mo'];
+    var u = VC.lang === 'en' || VC.lang === 'es' ? ['B', 'KB', 'MB'] : VC.lang === 'ar' ? ['بايت', 'ك.ب', 'م.ب'] : VC.lang === 'pt' ? ['B', 'KB', 'MB'] : ['o', 'Ko', 'Mo'];
     if (b < 1024) return b + ' ' + u[0];
     if (b < 1048576) return Math.round(b / 1024) + ' ' + u[1];
-    return (b / 1048576).toFixed(1).replace('.', VC.lang === 'fr' || VC.lang === 'es' ? ',' : '.') + ' ' + u[2];
+    return (b / 1048576).toFixed(1).replace('.', VC.lang === 'fr' || VC.lang === 'es' || VC.lang === 'pt' ? ',' : '.') + ' ' + u[2];
   };
   VC.toast = function (msg) {
     var t = VC.el('div', 'vc-toast', msg);
