@@ -1,4 +1,4 @@
-/* Ausbildung Career Matcher : textes de l'interface en français, anglais et arabe.
+/* Ausbildung Career Matcher : textes de l'interface en français, anglais, espagnol et arabe.
    Le français est la langue source (celle du HTML). La langue vient du sélecteur du site (window.SI.lang).
    Aucune donnée n'est stockée ici : ce fichier ne contient que des textes. */
 (function (root, factory) {
@@ -396,6 +396,200 @@
     "f.reform": "BIBB notes that this training is being reformed: check the version in force."
   };
 
+  const es = {
+    "meta.title": "Ausbildung en Alemania: encuentre su oficio | CheckMyVisa",
+    "meta.desc": "Responda a unas preguntas para descubrir los oficios de la Ausbildung (formación profesional dual en Alemania) que se ajustan a sus intereses y competencias. Orientación indicativa, gratuita y sin ningún documento personal.",
+    "meta.ogdesc": "Un cuestionario de 3 a 4 minutos para descubrir los oficios de la Ausbildung que le convienen.",
+
+    "aria.crumbs": "Ruta de navegación", "crumb.home": "Inicio", "crumb.sep": "›",
+    "hero.eyebrow": "SU PROYECTO · ALEMANIA",
+    "hero.h1": "Encuentre una Ausbildung que le convenga.",
+    "hero.p": "Unas preguntas para descubrir los oficios de la formación profesional dual en Alemania que se ajustan a sus intereses, a sus competencias y a su manera de trabajar.",
+    "trust.free": "✓ Gratis", "trust.time": "✓ 3–4 minutos", "trust.nodoc": "✓ Sin documentos personales",
+    "loading": "Cargando el catálogo…",
+    "load.error": "El catálogo no está disponible temporalmente. Compruebe su conexión e inténtelo de nuevo.",
+    "load.retry": "Reintentar", "score.note": "Puntuación orientativa, no una probabilidad de admisión.",
+    "aria.quiz": "Cuestionario", "aria.progress": "Progreso", "aria.results": "Resultados",
+    "step.n": "Paso {n} de {total}",
+    "btn.back": "Volver", "btn.next": "Continuar", "btn.finish": "Ver mis resultados", "btn.start": "Volver al inicio del cuestionario", "btn.pick": "Volver a la selección de oficios",
+    "btn.edit": "Modificar mis respuestas", "btn.restart": "Empezar de nuevo", "btn.print": "Imprimir / guardar en PDF",
+
+    "q.education.title": "Su formación", "q.education.hint": "¿Cuál es su nivel de estudios más alto?",
+    "o.education.middle_school": "Educación secundaria obligatoria (primer ciclo)", "o.education.secondary_no_bac": "Bachillerato sin superar", "o.education.baccalaureat": "Bachillerato superado",
+    "o.education.vocational": "Formación profesional", "o.education.bac2": "Bac +2 (dos años de estudios superiores)", "o.education.licence": "Grado universitario (Licence)", "o.education.master": "Máster o superior",
+    "q.experience.title": "Su experiencia", "q.experience.hint": "¿Qué ha hecho ya? Marque todas las respuestas que correspondan. «Ninguna experiencia» no se puede combinar con las demás.",
+    "o.experience.professional": "Experiencia profesional", "o.experience.internship": "Prácticas", "o.experience.personal_projects": "Proyectos personales", "o.experience.training": "Formación complementaria", "o.experience.none": "Ninguna experiencia",
+    "q.german.title": "Sus idiomas", "q.german.hint": "¿Cuál es su nivel actual de alemán?",
+    "o.german.A0": "Ninguno", "o.german.A1": "A1 — principiante", "o.german.A2": "A2 — elemental", "o.german.B1": "B1 — intermedio", "o.german.B2": "B2 — intermedio alto", "o.german.C1": "C1 o superior",
+    "q.interests.title": "Sus intereses", "q.interests.hint": "Elija uno o varios ámbitos.",
+    "o.interests.health": "Salud y cuidado de las personas", "o.interests.technology": "Informática y tecnología", "o.interests.automotive": "Automoción y mecánica",
+    "o.interests.electronics": "Electricidad y electrónica", "o.interests.industry": "Industria y maquinaria", "o.interests.logistics": "Logística y transporte",
+    "o.interests.hospitality": "Hostelería y turismo", "o.interests.cooking": "Cocina y gastronomía", "o.interests.sales": "Comercio y ventas",
+    "o.interests.construction": "Instalación y construcción", "o.interests.helping_people": "Ayudar a los demás", "o.interests.problem_solving": "Resolver problemas",
+    "q.environment.title": "Su entorno ideal", "q.environment.hint": "¿Dónde se imagina trabajando?",
+    "o.environment.office": "Oficina y ordenador", "o.environment.workshop": "Taller y máquinas", "o.environment.hospital": "Hospital, consulta médica y cuidados",
+    "o.environment.hotel": "Hotel y recepción", "o.environment.shop": "Tienda y contacto con clientes", "o.environment.warehouse": "Almacén, logística y transporte", "o.environment.kitchen": "Cocina, panadería y restaurante",
+    "o.environment.construction_site": "Obra y trabajo de campo", "o.environment.factory": "Fábrica y producción", "o.environment.open": "Abierto a varios entornos",
+    "q.project.title": "Su proyecto en Alemania", "q.project.hint": "¿Cuándo quiere empezar?",
+    "o.project.soon": "Lo antes posible", "o.project.3_6": "Dentro de 3 a 6 meses", "o.project.6_12": "Dentro de 6 a 12 meses", "o.project.later": "Más adelante", "o.project.exploring": "Todavía estoy explorando",
+
+    "sk.title": "¿Qué competencias tiene?", "sk.hint": "Puede marcar competencias que haya aprendido por su cuenta.", "sk.aria": "Competencias",
+    "skill.logic": "Lógica", "skill.analytical_thinking": "Análisis", "skill.programming": "Programación", "skill.troubleshooting": "Diagnóstico y reparación de averías",
+    "skill.mechanical_reasoning": "Mecánica", "skill.manual_precision": "Precisión manual", "skill.communication": "Comunicación", "skill.organization": "Organización",
+    "skill.teamwork": "Trabajo en equipo", "skill.empathy": "Escucha y empatía", "skill.planning": "Planificación", "skill.creativity": "Creatividad",
+    "skill.numeracy": "Cálculo", "skill.reliability": "Fiabilidad", "skill.electrical_reasoning": "Trabajos eléctricos", "skill.service_mindset": "Espíritu de servicio", "skill.attention_to_detail": "Atención al detalle", "skill.safety_awareness": "Cumplimiento de las normas de seguridad",
+    "dm.title": "¿En qué ámbito(s) tiene experiencia?", "dm.hint": "Prácticas, empleo, formación práctica o proyecto personal.", "dm.aria": "Ámbitos de experiencia",
+    "dom.it": "Informática / web", "dom.automotive": "Automoción / mecánica", "dom.electrical": "Electricidad / electrónica", "dom.health": "Salud / cuidados",
+    "dom.logistics": "Logística / transporte", "dom.hospitality": "Hostelería / turismo", "dom.retail": "Comercio / ventas / atención al cliente", "dom.cooking": "Cocina / restauración",
+    "dom.construction": "Construcción / instalación", "dom.manufacturing": "Industria / fabricación", "dom.social": "Trabajo social / voluntariado",
+    "mob.title": "¿Está dispuesto/a a mudarse a Alemania?", "mob.yes": "Sí, estoy dispuesto/a", "mob.no": "No, no estoy dispuesto/a", "mob.consider": "Todavía tengo que pensarlo", "mob.hint": "Esta pregunta se refiere a su deseo de mudarse. Su situación administrativa (visado) es aparte.", "mob.visa": "Mi visado está en trámite", "mob.other": "Mi situación es distinta",
+
+    "res.eyebrow": "SU ORIENTACIÓN", "res.title": "Los oficios que le convienen",
+    "res.sub": "Esta clasificación es una primera orientación, no una promesa de empleo.",
+    "res.none": "No tenemos suficientes respuestas coincidentes para ofrecer una clasificación útil. Empiece de nuevo y seleccione al menos un ámbito, una competencia o un entorno.",
+    "conf.label": "Fiabilidad de la clasificación: {v}", "conf.high": "alta", "conf.medium": "media", "conf.low": "baja",
+    "kind.dual": "Formación dual", "kind.reg": "Formación regulada",
+    "reg.note": "Esta formación depende de un marco reglamentario distinto del de la Ausbildung dual clásica: compruebe sus requisitos ante los organismos oficiales competentes.",
+    "reason.empty": "Añada competencias o intereses para afinar este resultado.",
+    "reason.skills": "Sus competencias coinciden con varias competencias útiles en este oficio.",
+    "reason.interests": "Este ámbito coincide con sus intereses.",
+    "reason.environments": "El entorno de trabajo coincide con sus preferencias.",
+    "reason.experience": "Su experiencia o sus proyectos son relevantes para este oficio.",
+
+    "ready.title": "Qué preparar",
+    "ready.german.unknown": "Su nivel de alemán está por precisar.",
+    "ready.german.below_b1": "Prevea mejorar su alemán. El nivel exigido depende de la formación, del centro y del procedimiento de residencia.",
+    "ready.german.b1_plus": "Su nivel declarado es B1 o superior; compruebe de todos modos los requisitos de la formación y del procedimiento de residencia.",
+    "ready.school.with": "Nivel de estudios declarado: {edu}. Los requisitos académicos varían según el oficio, el Land y la empresa; compruébelos con el centro o con el empleador.",
+    "ready.school.without": "Los requisitos académicos varían según el oficio, el Land y la empresa. Compruébelos con el centro o con el empleador.",
+    "ready.project.with": "Su horizonte de salida declarado: {when}.", "ready.project.without": "Su calendario de salida está por precisar.",
+    "ready.mobility.yes": "Indica que está dispuesto/a a mudarse a Alemania.", "ready.mobility.no": "Por ahora no desea mudarse.", "ready.mobility.consider": "Todavía está decidiendo si se muda a Alemania.", "ready.mobility.visa_pending": "Su visado está en trámite: esto no cambia su deseo de mudarse.", "ready.mobility.unknown": "Su movilidad está por hablar.", "ready.mobility.other": "Su situación es distinta; está por aclarar.",
+    "ready.visa": "Esta clasificación no comprueba su elegibilidad para el visado y no garantiza ni un contrato de formación ni una decisión administrativa.",
+    "disclaimer": "Orientación meramente indicativa. La puntuación mide una coincidencia con las preferencias y competencias declaradas, no una probabilidad de ser contratado/a ni de obtener un visado.",
+    "edu.middle_school": "educación secundaria obligatoria (primer ciclo)", "edu.secondary_no_bac": "bachillerato sin superar", "edu.baccalaureat": "bachillerato superado", "edu.vocational": "formación profesional",
+    "edu.bac2": "bac +2 (dos años de estudios superiores)", "edu.licence": "grado universitario", "edu.master": "máster o superior",
+    "avail.soon": "lo antes posible", "avail.3_6": "dentro de 3 a 6 meses", "avail.6_12": "dentro de 6 a 12 meses", "avail.later": "más adelante", "avail.exploring": "todavía está explorando el proyecto",
+
+    "next.title": "¿Y después?",
+    "next.p": "Formarse en Alemania exige también una solicitud de residencia sólida. Prepare sus documentos con CheckMyVisa y compruebe después las normas en los sitios oficiales.",
+    "next.visa": "Preparar mi solicitud de visado", "next.guide": "Leer nuestra guía de la Ausbildung",
+    "legal": "Las duraciones, los reglamentos y las retribuciones de formación del catálogo proceden de fuentes oficiales (BIBB, Ministerio Federal de Sanidad), releídas el 27/11/2026; los listados de empresas solo enlazan con sus páginas oficiales, sin ninguna oferta verificada. Los requisitos pueden variar según la formación, el empleador y el lugar. El resultado no predice ni un contrato de formación ni un visado. Ninguna de sus respuestas se envía ni se guarda.",
+    "aria.stages": "Etapas del recorrido",
+    "stage.country": "País",
+    "stage.germany": "Alemania",
+    "stage.job": "Oficio",
+    "stage.profile": "Perfil",
+    "stage.result": "Resultado",
+    "pick.title": "¡{n} oficios disponibles!",
+    "pick.intro": "Elija su oficio para obtener una orientación más precisa. Puede elegir varios.",
+    "pick.h": "Su oficio",
+    "pick.sub": "Seleccione uno o varios oficios, o continúe sin elegir: el cuestionario le ayudará.",
+    "pick.info": "Puede elegir varios oficios",
+    "pick.search": "Buscar un oficio",
+    "pick.ph": "Buscar un oficio…",
+    "pick.none": "Ningún oficio coincide con esta búsqueda.",
+    "pick.sum0": "Ningún oficio seleccionado",
+    "pick.sum1": "1 oficio seleccionado",
+    "pick.sumN": "{n} oficios seleccionados",
+    "pick.clear": "Borrar todo",
+    "pick.back": "← Volver",
+    "pick.next": "Siguiente →",
+    "pick.fiche": "Ver la ficha",
+    "pick.reg": "formación regulada",
+    "aria.sectors": "Filtrar por sector",
+    "sector.all": "Todos",
+    "sector.health": "Salud",
+    "sector.it": "Informática",
+    "sector.tech": "Oficios técnicos y manuales",
+    "sector.logistics": "Logística y transporte",
+    "sector.hospitality": "Hostelería y alimentación",
+    "sector.retail": "Comercio",
+    "more.h": "La Ausbildung en pocas palabras",
+    "more.1.b": "Aprender trabajando",
+    "more.1.s": "Formación dual: clases en una escuela profesional y práctica en una empresa.",
+    "more.2.b": "Un oficio concreto",
+    "more.2.s": "Cada formación conduce a un oficio reconocido. Su duración la fija el texto oficial de cada oficio: consulte la ficha.",
+    "more.3.b": "Un recorrido guiado",
+    "more.3.s": "Fichas detalladas, una clasificación explicable y después lo que hay que preparar para su proyecto.",
+    "how.1.b": "1. Elija",
+    "how.1.s": "uno o varios oficios que le atraigan.",
+    "how.2.b": "2. Responda",
+    "how.2.s": "a 6 preguntas breves sobre su perfil (3 a 4 minutos).",
+    "how.3.b": "3. Descubra",
+    "how.3.s": "sus opciones, lo que debe preparar y después su expediente de visado.",
+    "guide.link": "Leer nuestra guía de la Ausbildung",
+    "res.noenough": "{title}: no hay suficientes respuestas coincidentes para este oficio en esta fase.",
+    "nc": "No confirmado",
+    "f.back": "← Volver a los oficios",
+    "f.choose": "Añadir a mi selección",
+    "f.chosen": "En mi selección ✓",
+    "f.names": "Nombre del oficio",
+    "f.de": "Alemán (oficial)",
+    "f.fr": "Francés",
+    "f.en": "Inglés",
+    "f.ar": "Árabe",
+    "f.secA": "A. Visión general",
+    "f.secB": "B. La formación",
+    "f.secC": "C. Dinero y costes",
+    "f.secD": "D. Perspectivas",
+    "f.secE": "E. Cómo presentar la candidatura", "f.offers": "Ver las ofertas de formación para este oficio",
+    "f.secF": "G. Cómo funciona la formación en Alemania", "f.how": "La Ausbildung es la formación profesional en alternancia de Alemania, llamada también «sistema dual». Se aprende un oficio en una empresa (contrato de formación, retribución) y se asiste a clases en una escuela profesional (Berufsschule). Se es a la vez empleado/a de la empresa y alumno/a de la escuela, y se realiza un examen final ante la cámara competente.",
+    "f.secV": "F. Visado y residencia",
+    "f.v.intro": "Presentar la candidatura funciona igual para todos. Solo el derecho a venir a Alemania depende de su nacionalidad:",
+    "f.v.eu": "Unión Europea, Islandia, Liechtenstein, Noruega y Suiza: ni visado ni permiso de residencia.",
+    "f.v.free": "Australia, Canadá, Corea del Sur, Israel, Japón, Nueva Zelanda, Reino Unido y Estados Unidos: entrada sin visado y después solicitud del permiso de residencia en Alemania en un plazo de 90 días y antes de empezar la formación.",
+    "f.v.other": "Todas las demás nacionalidades: visado nacional que hay que obtener antes de salir, en la embajada o el consulado de Alemania de su país de residencia.",
+    "f.v.missions": "Encontrar la embajada o el consulado de Alemania",
+    "f.v.trap": "Atención: poder entrar sin visado como turista (90 días en el espacio Schengen) no permite hacer una Ausbildung. Los brasileños, por ejemplo, siguen necesitando el visado nacional antes de salir.",
+    "f.prep.h": "¿Ya tiene su contrato? Prepare su visado con CheckMyVisa",
+    "f.prep.docs": "Documentos de viaje: su lista personalizada",
+    "f.prep.aicha": "Aïcha: revisión de documentos",
+    "f.prep.saden": "Saden: simulacro de entrevista consular",
+    "f.prep.joury": "Joury: análisis si se le deniega el visado",
+    "f.tasks": "Tareas cotidianas",
+    "f.dur": "Duración",
+    "f.type": "Tipo de formación",
+    "f.type.dual": "Dual: empresa y escuela profesional",
+    "f.type.reg": "Formación regulada en una escuela de enfermería",
+    "f.body": "Organismo competente",
+    "f.ord": "Texto oficial",
+    "f.admission": "Requisitos de admisión",
+    "f.german": "Nivel de alemán exigido",
+    "f.skills": "Competencias y materias",
+    "f.diploma": "Titulación obtenida",
+    "f.pay": "Retribución durante la formación",
+    "f.pay.scope": "Sector {s}",
+    "f.pay.year": "Año {n}",
+    "f.pay.note": "Media de convenio colectivo de 2025, en euros brutos al mes. La retribución real puede diferir; se aplican cotizaciones sociales.",
+    "f.after": "Salario tras la formación",
+    "f.costs": "Costes de la formación",
+    "f.gross": "Bruto / neto",
+    "f.gross.t": "Los importes anteriores son brutos. Neto: no confirmado.",
+    "f.career": "Trayectorias profesionales",
+    "f.sectors": "Sectores que contratan",
+    "f.pros": "Ventajas",
+    "f.cons": "Inconvenientes",
+    "f.src": "Fuentes oficiales",
+    "f.checked": "Información comprobada el {d}.",
+    "f.stale": "pendiente de volver a comprobar",
+    "f.g.visa_contract": "Contrato de formación y visado",
+    "f.g.visa_language": "Idioma",
+    "f.g.visa_funds": "Fondos exigidos",
+    "f.g.visa_after": "Duración de la estancia",
+    "f.g.visa_search": "Visado para buscar plaza",
+    "f.g.diploma": "Título exigido",
+    "f.g.recognition": "Reconocimiento de su título",
+    "f.g.age": "Edad",
+    "f.g.apply": "Candidatura",
+    "f.g.where": "Dónde buscar",
+    "f.docs": "Documentos que preparar",
+    "f.docs.t": "CV y carta de motivación. Los demás documentos (títulos traducidos, etc.) dependen del empleador: no confirmado.",
+    "f.warn": "No pague nunca a un intermediario que prometa un contrato o un visado: nadie puede garantizarlos.",
+    "f.intl": "Candidatura desde el extranjero: {x}",
+    "f.disc": "Información orientativa, que debe contrastarse con las fuentes oficiales antes de cualquier trámite. CheckMyVisa no es un organismo oficial.",
+    "f.reform": "El BIBB señala que esta formación está siendo reformada: compruebe la versión en vigor."
+  };
+
   const ar = {
     "meta.title": "التكوين المهني بالتناوب في ألمانيا (Ausbildung): اعثر على مهنتك | CheckMyVisa",
     "meta.desc": "أجب عن بضعة أسئلة لتكتشف مهن Ausbildung (التكوين المهني بالتناوب في ألمانيا) التي تناسب اهتماماتك ومهاراتك. توجيه إرشادي ومجاني ودون أي وثيقة شخصية.",
@@ -590,7 +784,7 @@
     "f.reform": "يشير BIBB إلى أن إصلاح هذا التكوين جارٍ: تحقّق من النسخة السارية."
   };
 
-  const DICT = { fr, en, ar };
+  const DICT = { fr, en, es, ar };
 
   /* Durée en mois → texte (années et mois) avec les accords de chaque langue. */
   function arCount(n, one, two, few, many) {
@@ -605,6 +799,10 @@
       and = " and ";
       years = y ? y + (y > 1 ? " years" : " year") : "";
       mon = m ? m + (m > 1 ? " months" : " month") : "";
+    } else if (lang === "es") {
+      and = " y ";
+      years = y ? y + (y > 1 ? " años" : " año") : "";
+      mon = m ? m + (m > 1 ? " meses" : " mes") : "";
     } else if (lang === "ar") {
       and = " و";
       years = y ? arCount(y, "سنة", "سنتان", "سنوات", "سنة") : "";
@@ -631,6 +829,7 @@
   if (root && root.SI && typeof root.SI.add === "function") {
     const k = {};
     k[fr["meta.title"]] = [en["meta.title"], ar["meta.title"]];
+    if (root.SI.addLang) { const x = {}; x[fr["meta.title"]] = es["meta.title"]; x[fr["meta.desc"]] = es["meta.desc"]; x[fr["meta.ogdesc"]] = es["meta.ogdesc"]; root.SI.addLang("es", x); }
     k[fr["meta.desc"]] = [en["meta.desc"], ar["meta.desc"]];
     k[fr["meta.ogdesc"]] = [en["meta.ogdesc"], ar["meta.ogdesc"]];
     root.SI.add(k);
