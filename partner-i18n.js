@@ -4,18 +4,18 @@
    restent en français : seuls les textes affichés sont traduits. */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "es", "ar"];
+  var LANGS = ["fr", "en", "es", "ar", "pt"];
 
   function pick() {
     var l = "";
     try {
-      var m = /[?&]lang=(fr|en|es|ar)\b/.exec(location.search || "");
+      var m = /[?&]lang=(fr|en|es|ar|pt)\b/.exec(location.search || "");
       if (m) l = m[1];
     } catch (e) {}
     if (!l) {
       try {
         var saved = localStorage.getItem("vc_lang");
-        if (["fr", "en", "es", "ar"].indexOf(saved) >= 0) l = saved;
+        if (["fr", "en", "es", "ar", "pt"].indexOf(saved) >= 0) l = saved;
       } catch (e) {}
     }
     if (!l) {
@@ -97,6 +97,69 @@
       "WhatsApp Business ou Telegram": "WhatsApp Business o Telegram",
       "+216 ... ou @compte": "+216 ... o @cuenta",
       "Autre lien (YouTube, X, Google Maps...)": "Otro enlace (YouTube, X, Google Maps...)"
+    },
+    pt: {
+      "Partenaires | CheckMyVisa": "Parceiros | CheckMyVisa",
+      "Devenez partenaire de CheckMyVisa : agences de voyages, hôtels, transport, assurance et services utiles aux voyageurs. Remplissez votre demande en quelques minutes.": "Torne-se parceiro da CheckMyVisa: agências de viagens, hotéis, transportes, seguros e serviços úteis para viajantes. Preencha o seu pedido em poucos minutos.",
+      "Navigation principale": "Navegação principal", "Accueil": "Início", "Partenaires": "Parceiros", "Contact": "Contacto", "Confidentialité": "Privacidade", "À propos": "Sobre nós", "Conditions d'utilisation": "Termos de utilização",
+      "Réseau professionnel": "Rede profissional", "Construisons un meilleur parcours voyageur.": "Vamos construir uma melhor experiência para os viajantes.",
+      "Nous développons un réseau de professionnels fiables pour aider les voyageurs à préparer leur séjour : agences de voyages, hôtels, transporteurs, assurances et services numériques.": "Estamos a desenvolver uma rede de profissionais de confiança para ajudar os viajantes a preparar a sua estadia: agências de viagens, hotéis, transportadoras, seguradoras e serviços digitais.",
+      "Devenir partenaire": "Tornar-se parceiro", "Vous représentez une entreprise utile aux voyageurs ? Choisissez votre profil, puis remplissez votre demande : elle nous parvient par e-mail et chaque proposition est examinée avant toute publication. Aucun partenariat ni avantage commercial n'est présumé.": "Representa uma empresa que presta serviços úteis aos viajantes? Escolha o seu perfil e preencha o pedido: recebê-lo-emos por e-mail e cada proposta será analisada antes de qualquer publicação. Não é presumida qualquer parceria nem vantagem comercial.",
+      "Les étapes": "Etapas", "Choisissez votre profil": "Escolha o seu perfil", "Remplissez la demande": "Preencha o pedido", "Nous vous répondons par e-mail": "Responderemos por e-mail",
+      "Agence de voyages": "Agência de viagens", "Billets, réservations et accompagnement voyage.": "Bilhetes, reservas e assistência em viagem.",
+      "Hôtel et hébergement": "Hotel e alojamento", "Hôtels, résidences, maisons d'hôtes et riads.": "Hotéis, residências, casas de hóspedes e riads.",
+      "Transport et mobilité": "Transportes e mobilidade", "Transferts aéroport, location de véhicules, chauffeurs.": "Transferes de aeroporto, aluguer de viaturas e motoristas.",
+      "Assurance et services digitaux": "Seguros e serviços digitais", "Assurance voyage, eSIM, transfert d'argent, cartes.": "Seguro de viagem, eSIM, transferências de dinheiro e cartões.",
+      "Autre activité": "Outra atividade", "Un autre service utile aux voyageurs ? Présentez-le-nous.": "Presta outro serviço útil para viajantes? Apresente-no-lo.",
+      "Continuer": "Continuar", "Mentions légales": "Aviso legal",
+      "Avertissement : CheckMyVisa est une plateforme privée et indépendante d'aide à la préparation administrative. Nous ne sommes affiliés à aucun gouvernement, ambassade, consulat, ni à aucun prestataire externe officiel (TLScontact, VFS Global, BLS International, etc.).": "Aviso: a CheckMyVisa é uma plataforma privada e independente de apoio à preparação administrativa. Não estamos afiliados a qualquer governo, embaixada, consulado ou prestador externo oficial (TLScontact, VFS Global, BLS International, etc.).",
+      "Les partenaires restent responsables de leurs prestations, tarifs et conditions.": "Os parceiros continuam a ser responsáveis pelos seus serviços, preços e condições.",
+      "CheckMyVisa est un service d'information indépendant. Les partenaires restent responsables de leurs prestations, tarifs et conditions.": "A CheckMyVisa é um serviço de informação independente. Os parceiros continuam a ser responsáveis pelos seus serviços, preços e condições.",
+      "Demande de partenariat": "Pedido de parceria", "Fermer la fenêtre": "Fechar a janela", "Annuler": "Cancelar", "Envoyer ma demande": "Enviar o meu pedido",
+      "Tunisie": "Tunísia", "Maroc": "Marrocos", "Algérie": "Argélia", "France": "França", "Autre pays": "Outro país",
+      "Référencement gratuit sur le site": "Listagem gratuita no site", "Bon plan ou réduction pour les voyageurs": "Oferta especial ou desconto para viajantes", "Lien partenaire avec commission": "Ligação de parceiro com comissão", "Autre, à discuter": "Outro, a combinar",
+      "Licence ou numéro d'enregistrement": "Licença ou número de registo", "Registre du commerce, licence d'agence de voyages ou IATA.": "Registo comercial, licença de agência de viagens ou código IATA.",
+      "Services proposés": "Serviços disponibilizados", "Billets d'avion": "Bilhetes de avião", "Réservations d'hôtel": "Reservas de hotel", "Assurance voyage": "Seguro de viagem", "Accompagnement du dossier de voyage": "Apoio na preparação do processo de viagem", "Voyages organisés": "Viagens organizadas", "Transferts et location de voiture": "Transferes e aluguer de automóveis",
+      "Réservations annulables pour un dossier de visa ?": "Reservas canceláveis para um processo de visto?", "Villes ou pays où vous intervenez": "Cidades ou países onde opera",
+      "Type d'établissement": "Tipo de estabelecimento", "Hôtel": "Hotel", "Résidence ou appart-hôtel": "Residência ou apart-hotel", "Maison d'hôtes ou riad": "Casa de hóspedes ou riad", "Auberge": "Hostel", "Autre": "Outro",
+      "Classement": "Classificação", "Non classé": "Não classificado", "1 étoile": "1 estrela", "2 étoiles": "2 estrelas", "3 étoiles": "3 estrelas", "4 étoiles": "4 estrelas", "5 étoiles": "5 estrelas",
+      "Adresse de l'établissement": "Morada do estabelecimento", "Lien Google Maps ou Booking": "Ligação do Google Maps ou Booking",
+      "Annulation gratuite possible (réservation pour visa) ?": "É possível cancelar gratuitamente (reserva para visto)?", "Tarif à partir de (par nuit)": "Preço a partir de (por noite)", "Ex. 120 DT": "Ex.: 120 TND",
+      "Type de service": "Tipo de serviço", "Transferts aéroport": "Transferes de aeroporto", "Location de voitures": "Aluguer de automóveis", "Chauffeur privé": "Motorista privado", "Transport interurbain": "Transporte interurbano",
+      "Villes ou aéroports desservis": "Cidades ou aeroportos servidos", "Taille de la flotte": "Dimensão da frota", "Ex. 12 véhicules": "Ex.: 12 veículos",
+      "eSIM ou internet voyage": "eSIM ou internet em viagem", "Transfert d'argent": "Transferência de dinheiro", "Carte bancaire ou paiement voyage": "Cartão bancário ou pagamento em viagem",
+      "Agrément ou licence": "Autorização ou licença", "Assureur, banque, opérateur ou établissement de paiement agréé.": "Seguradora, banco, operador ou instituição de pagamento autorizada.", "Pays couverts": "Países abrangidos",
+      "Votre type d'activité": "O seu tipo de atividade", "Nom de l'entreprise": "Nome da empresa", "Pays": "País", "Ville": "Cidade", "Site web": "Site", "https://www.votre-site.com": "https://www.o-seu-site.com", "Si vous en avez un.": "Se tiver.",
+      "Présentez votre activité": "Apresente a sua atividade", "Ce que vous proposez, depuis quand, pour quels voyageurs (20 caractères minimum).": "O que oferece, desde quando e a que tipo de viajantes se destina (mínimo de 20 caracteres).",
+      "Avantage proposé aux voyageurs": "Vantagem oferecida aos viajantes", "Ex. -10 % avec un code, tarif négocié, service offert": "Ex.: 10% de desconto com um código, preço negociado ou serviço gratuito", "Facultatif.": "Opcional.",
+      "Type de collaboration souhaité": "Tipo de colaboração pretendida", "Nom et prénom": "Nome e apelido", "Fonction": "Função", "E-mail": "E-mail", "Téléphone ou WhatsApp": "Telefone ou WhatsApp",
+      "Votre entreprise": "A sua empresa", "Présence en ligne": "Presença online", "Ajoutez ceux que vous avez : cela accélère la vérification de votre entreprise.": "Adicione os dados que tiver: isso acelera a verificação da sua empresa.",
+      "Votre logo": "O seu logótipo", "Retirer": "Remover", "Aperçu du logo": "Pré-visualização do logótipo",
+      "PNG, JPG ou WebP, fond transparent de préférence, 5 Mo maximum : le logo est réduit automatiquement (512 px). Le SVG n'est pas accepté ; exportez-le en PNG.": "PNG, JPG ou WebP, de preferência com fundo transparente, máximo de 5 MB: o logótipo é reduzido automaticamente (512 px). O formato SVG não é aceite; exporte-o em PNG.",
+      "Votre activité": "A sua atividade", "Votre proposition": "A sua proposta", "Votre contact": "Os seus contactos",
+      "J'accepte que CheckMyVisa me contacte au sujet de cette demande et, après validation et accord écrit, publie le nom et le logo de mon entreprise.": "Aceito que a CheckMyVisa me contacte sobre este pedido e que, após validação e autorização escrita, publique o nome e o logótipo da minha empresa.",
+      "Ne pas remplir": "Não preencher", "Champ obligatoire.": "Campo obrigatório.", "Adresse de site invalide (ex. https://www.exemple.com).": "Endereço de site inválido (ex.: https://www.exemplo.com).", "Lien ou identifiant invalide.": "Ligação ou identificador inválido.",
+      "Choisissez au moins une option.": "Escolha pelo menos uma opção.", "Adresse invalide.": "Endereço inválido.", "Décrivez votre activité en 20 caractères au moins.": "Descreva a sua atividade em pelo menos 20 caracteres.",
+      "Adresse e-mail invalide.": "Endereço de e-mail inválido.", "Numéro invalide (ex. +216 20 000 000).": "Número inválido (ex.: +216 20 000 000).", "Votre accord est nécessaire pour envoyer la demande.": "É necessário dar o seu consentimento para enviar o pedido.",
+      "Le logo n'est pas prêt, choisissez-le à nouveau.": "O logótipo ainda não está pronto; selecione-o novamente.", "Format non accepté. Utilisez un fichier PNG, JPG ou WebP.": "Formato não aceite. Utilize um ficheiro PNG, JPG ou WebP.",
+      "Fichier trop lourd (5 Mo maximum).": "Ficheiro demasiado grande (máximo de 5 MB).", "Image illisible. Essayez un autre fichier.": "Não foi possível ler a imagem. Experimente outro ficheiro.", "Image illisible.": "Não foi possível ler a imagem.",
+      "Logo trop lourd même après réduction. Choisissez une image plus simple.": "O logótipo continua demasiado pesado depois da redução. Escolha uma imagem mais simples.",
+      "Un champ est à corriger.": "Há um campo que precisa de ser corrigido.", "{0} champs sont à corriger.": "Há {0} campos que precisam de ser corrigidos.",
+      "Envoi en cours…": "A enviar…", "Choisir…": "Escolher…", "Oui": "Sim", "Non": "Não", "Demande envoyée": "Pedido enviado",
+      "Merci {0} ! Nous examinons chaque demande et vous répondons à {1}. Aucun partenariat n'est présumé tant que vous n'avez pas reçu notre confirmation écrite.": "Obrigado, {0}! Vamos analisar o seu pedido e responder para {1}. A parceria só será considerada confirmada depois de receber a nossa confirmação por escrito.",
+      "Fermer": "Fechar", "Trop de demandes": "Demasiados pedidos", "Veuillez réessayer dans une heure, ou écrivez-nous à {0}.": "Tente novamente dentro de uma hora ou escreva-nos para {0}.",
+      "Dernière étape : envoyez par e-mail": "Última etapa: envie por e-mail",
+      "L'envoi automatique n'est pas disponible pour le moment. Votre demande est prête : ouvrez votre messagerie puis envoyez-la à {0}.": "O envio automático não está disponível de momento. O seu pedido está pronto: abra o seu e-mail e envie-o para {0}.",
+      "L'envoi automatique n'est pas disponible pour le moment. Votre demande est prête : ouvrez votre messagerie, <b>joignez votre logo</b> puis envoyez-la à {0}.": "O envio automático não está disponível de momento. O seu pedido está pronto: abra o seu e-mail, <b>anexe o seu logótipo</b> e envie-o para {0}.",
+      "Ouvrir ma messagerie": "Abrir o meu e-mail", "Copier la demande": "Copiar o pedido", "Texte de la demande": "Texto do pedido", "Modifier ma demande": "Editar o meu pedido",
+      "Demande copiée. Collez-la dans votre e-mail.": "Pedido copiado. Cole-o no seu e-mail.", "Copie impossible : sélectionnez le texte ci-dessous.": "Não foi possível copiar: selecione o texto abaixo.",
+      "Vous représentez une entreprise utile aux voyageurs ? Choisissez votre profil, puis remplissez votre demande : elle nous parvient par e-mail et chaque proposition est examinée avant toute publication. Aucun partenariat ni avantage commercial n'est présumé.": "Representa uma empresa que presta serviços úteis aos viajantes? Escolha o seu perfil e preencha o pedido: recebê-lo-emos por e-mail e cada proposta será analisada antes de qualquer publicação. Não é presumida qualquer parceria nem vantagem comercial.",
+      "facebook.com/votrepage": "facebook.com/a-sua-pagina",
+      "Veuillez réessayer dans une heure, ou écrivez-nous à {0}.": "Tente novamente dentro de uma hora ou escreva-nos para {0}.",
+      "@votrecompte ou lien": "@a-sua-conta ou ligação",
+      "WhatsApp Business ou Telegram": "WhatsApp Business ou Telegram",
+      "+216 ... ou @compte": "+216 ... ou @conta",
+      "Autre lien (YouTube, X, Google Maps...)": "Outra ligação (YouTube, X, Google Maps...)"
     },
     en: {
       "Partenaires | CheckMyVisa": "Partners | CheckMyVisa",
