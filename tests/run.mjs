@@ -163,7 +163,7 @@ const swSrc = read("sw.js");
 const pre = [...(swSrc.match(/const PRECACHE = \[([\s\S]*?)\];/) || ["", ""])[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 ok("liste de précache lue", pre.length > 10, String(pre.length));
 for (const u of pre) ok("précache : " + u, u === "./" ? existsSync("index.html") : existsSync(u));
-for (const f of ["visa-app.js", "visa-pwa.js", "avatar3d.js", "redact.js"]) ok("précache contient " + f, pre.includes(f));
+for (const f of ["visa-app.min.js", "visa-pwa.js", "avatar3d.js", "redact.js"]) ok("précache contient " + f, pre.includes(f));
 
 console.log("Pages : CSP, 404, fichiers hérités");
 for (const f of ["index.html", "joury.html", "aicha.html", "partenaires.html", "a-propos.html", "guide-visa.html", "faq.html", "contact.html", "conditions.html", "confidentialite.html"]) {
@@ -405,6 +405,14 @@ try {
     ok("traductions " + file + " (" + dict + ") : mêmes clés en FR/EN/AR", miss.length === 0, miss.slice(0, 8).join(", "));
   };
   check("hostgo-hote.js", "T"); check("hostgo-hote.js", "X"); check("hostgo-voyageur.js", "T");
+}
+
+/* Version minifiée de l'accueil : jamais périmée par rapport à visa-app.js, et réellement chargée par la page et le cache hors ligne */
+{
+  const min = readFileSync("visa-app.min.js", "utf8"), sum = createHash("sha256").update(readFileSync("visa-app.js")).digest("hex").slice(0, 16);
+  ok("visa-app.min.js à jour (relancer node tools/build-min.mjs si ce test échoue)", min.startsWith("/* visa-app.js sha256:" + sum + " */"));
+  ok("visa-app.min.js : syntaxe valide et plus légère que la source", (() => { try { new vm.Script(min); return min.length < readFileSync("visa-app.js", "utf8").length; } catch (e) { return false; } })());
+  ok("accueil : charge visa-app.min.js (jamais la source) ; lang-menu.js en defer", /src="visa-app\.min\.js" defer/.test(read("index.html")) && !/src="visa-app\.js"/.test(read("index.html")) && /src="lang-menu\.js" defer/.test(read("index.html")));
 }
 
 /* Données structurées (JSON-LD) : valides, présentes sur l'accueil, la FAQ et chaque guide ; sitemap complet */

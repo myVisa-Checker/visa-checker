@@ -1,6 +1,6 @@
 /* CheckMyVisa – cache limité au shell et aux assets statiques.
    Aucune API, donnée utilisateur ou requête POST n'est mise en cache. */
-const VERSION = "2026.12.01.2143"; /*@version*/
+const VERSION = "2026.12.02.0258"; /*@version*/
 const SHELL = "vc-shell-" + VERSION;
 const PRECACHE = [
   "./",
@@ -18,7 +18,7 @@ const PRECACHE = [
   "i18n/view-joury.js",
   "i18n/view-entretien.js",
   "vc.css",
-  "visa-app.js",
+  "visa-app.min.js",
   "flight-hold.js",
   "turnstile.js",
   "flight-hold.css",
@@ -204,7 +204,7 @@ const LAZY = [
 
 /* Fichiers sans lesquels l'application ne démarre pas : si l'un manque, l'installation échoue
    et l'ancienne version reste en place (au lieu d'installer un cache incomplet). */
-const CRITICAL = ["index.html", "vc.css", "visa-app.js", "visa-pwa.js", "vc-shared.js", "manifest.json"];
+const CRITICAL = ["index.html", "vc.css", "visa-app.min.js", "visa-pwa.js", "vc-shared.js", "manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
