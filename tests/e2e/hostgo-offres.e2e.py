@@ -3,6 +3,7 @@
 Optionnel : python3 tests/e2e/hostgo-offres.e2e.py (playwright + chromium + node)."""
 import json, os, subprocess, sys, threading, http.server, socketserver, functools, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import _guard  # garde-fou : jamais le vrai Worker
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -38,16 +39,16 @@ with sync_playwright() as pw:
     b = pw.chromium.launch()
     # 1. Worker pas déployé : message clair dans les 3 langues, rien de simulé
     for lg, w in [("fr", "pas encore ouvertes"), ("en", "not open yet"), ("ar", "غير مفتوحة بعد")]:
-        c = b.new_context(viewport={"width": 390, "height": 844}, locale=lg); c.route("**/visa-hostgo.rabehfly.workers.dev/**", lambda r: r.fulfill(status=404, body="<html>Not found</html>", content_type="text/html", headers=CORS))
+        c = b.new_context(viewport={"width": 390, "height": 844}, locale=lg); c.route("**/hostgo.rabehfly.workers.dev/**", lambda r: r.fulfill(status=404, body="<html>Not found</html>", content_type="text/html", headers=CORS))
         p = c.new_page(); p.goto(B + f"?lang={lg}"); settle(p)
         ok(f"[{lg}] API absente : « offres pas encore ouvertes », aucune carte", w in p.inner_text("#state") and cards(p) == 0, p.inner_text("#state"))
         ok(f"[{lg}] dir correct", p.evaluate("document.documentElement.dir") == ("rtl" if lg == "ar" else "ltr")); c.close()
     # 2. Hors ligne ou erreur serveur : pas de faux « bientôt ouvert »
-    c = b.new_context(locale="fr"); c.route("**/visa-hostgo.rabehfly.workers.dev/**", lambda r: r.fulfill(status=500, body="{}", content_type="application/json", headers=CORS))
+    c = b.new_context(locale="fr"); c.route("**/hostgo.rabehfly.workers.dev/**", lambda r: r.fulfill(status=500, body="{}", content_type="application/json", headers=CORS))
     p = c.new_page(); p.goto(B); settle(p); ok("erreur serveur : message d'erreur (pas « pas encore ouvertes »)", "Chargement impossible" in p.inner_text("#state"), p.inner_text("#state")); c.close()
 
     # 3. Avec l'API réelle
-    c = b.new_context(viewport={"width": 390, "height": 844}, locale="fr"); c.route("**/visa-hostgo.rabehfly.workers.dev/**", forward)
+    c = b.new_context(viewport={"width": 390, "height": 844}, locale="fr"); c.route("**/hostgo.rabehfly.workers.dev/**", forward)
     p = c.new_page(); errs = []; p.on("pageerror", lambda e: errs.append(str(e))); p.goto(B); settle(p)
     ok("5 offres approuvées affichées, compteur", cards(p) == 5 and "5 offre" in p.inner_text("#state"), p.inner_text("#state"))
     ok("aucune coordonnée dans la liste", not any(x in p.inner_text("#results") for x in ["@", "rue du Test", "seed"]))
@@ -85,7 +86,7 @@ with sync_playwright() as pw:
 
     # 4. Anglais et arabe : libellés traduits, pas de français résiduel
     for lg, words in [("en", ["Find a hosting offer", "Reset filters"]), ("ar", ["ابحث عن عرض استضافة", "إعادة ضبط المرشحات"])]:
-        c = b.new_context(viewport={"width": 390, "height": 844}, locale=lg); c.route("**/visa-hostgo.rabehfly.workers.dev/**", forward)
+        c = b.new_context(viewport={"width": 390, "height": 844}, locale=lg); c.route("**/hostgo.rabehfly.workers.dev/**", forward)
         p = c.new_page(); p.goto(B + f"?lang={lg}"); settle(p); t = p.inner_text("body")
         ok(f"[{lg}] page traduite avec offres", all(w in t for w in words) and cards(p) == 5 and not any(w in t for w in ["Catégorie", "Séjour", "Réinitialiser", "Voir l’offre"]), t[:160])
         ok(f"[{lg}] pas de défilement horizontal", not p.evaluate("document.documentElement.scrollWidth>innerWidth+1")); c.close()

@@ -3,6 +3,7 @@
 Optionnel : python3 tests/e2e/hostgo-pages.e2e.py (nécessite playwright + chromium)."""
 import threading, http.server, socketserver, functools, os, sys, collections
 from playwright.sync_api import sync_playwright
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import _guard  # garde-fou : jamais le vrai Worker
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass

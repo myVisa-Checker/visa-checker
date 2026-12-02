@@ -3,6 +3,7 @@
 Optionnel : python3 tests/e2e/hostgo-parcours.e2e.py (playwright + chromium + node)."""
 import atexit, json, os, subprocess, sys, threading, http.server, socketserver, functools, urllib.request, urllib.error, time
 from playwright.sync_api import sync_playwright
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import _guard  # garde-fou : jamais le vrai Worker
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -44,8 +45,8 @@ def forward_for():
     return f
 def ctx(b, lang="fr-FR", api_on=True):
     c = b.new_context(locale=lang)
-    if api_on: c.add_init_script("window.HG_CONFIG={apiEnabled:true,api:'https://visa-hostgo.rabehfly.workers.dev/hg'}")
-    c.route("**/visa-hostgo.rabehfly.workers.dev/**", forward_for()); return c
+    if api_on: c.add_init_script("window.HG_CONFIG={apiEnabled:true,api:'https://hostgo.rabehfly.workers.dev/hg'}")
+    c.route("**/hostgo.rabehfly.workers.dev/**", forward_for()); return c
 TXT = "Texte de test suffisamment long pour valider."
 import struct, zlib
 def _ch(t, d): return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
@@ -54,7 +55,7 @@ def next_(p): p.locator("section:not([hidden]) [data-go=next]").click()
 def step(p): return p.evaluate("() => [...document.querySelectorAll('.hgh-step')].findIndex(x=>!x.hidden)")
 def host_publish(p, email, city):
     p.goto(f"http://127.0.0.1:{PORT}/hostgo-hote.html"); p.wait_for_selector("#st1")
-    p.select_option("#country", "Tunisie")
+    p.select_option("#country", "tn")
     for c in p.locator(".required-check").all(): c.check()
     p.click("#continue1")
     p.fill("#ta-st2", TXT + " lieu"); next_(p); p.fill("#ta-ac", TXT + " hebergement"); next_(p)
@@ -127,7 +128,7 @@ with sync_playwright() as pw:
     def traveller(email, lang="fr-FR"):
         c = ctx(b, lang); c.route("**/visa-chat.rabehfly.workers.dev/**", lambda r: r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body='{"ok":true}'))
         p = c.new_page(); p.on("pageerror", lambda e: errs.append(str(e))); p.goto(f"http://127.0.0.1:{PORT}/hostgo-voyageur.html"); p.wait_for_timeout(400)
-        p.locator("section:not([hidden]) [data-go=next]").click(); p.fill("#firstName", "Lina"); p.fill("#email", email); p.fill("#country", "France"); p.fill("#city", "Lyon"); p.check("#terms"); p.click("#finish"); p.wait_for_timeout(1200)
+        p.check("#visaOk"); p.locator("section:not([hidden]) [data-go=next]").click(); p.select_option("#purpose", "1"); p.locator("#langs input").first.check(); p.locator("section:not([hidden]) [data-go=next]").click(); p.fill("#firstName", "Lina"); p.fill("#email", email); p.fill("#country", "France"); p.fill("#city", "Lyon"); p.check("#terms"); p.click("#finish"); p.wait_for_timeout(1200)
         return c, p
     c = ctx(b); p = c.new_page(); host_publish(p, "hote2@example.com", "Sousse"); c.close()
     c, p = traveller("hote2@example.com")
