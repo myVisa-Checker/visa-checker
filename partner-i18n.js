@@ -92,7 +92,11 @@
       "Demande copiée. Collez-la dans votre e-mail.": "Solicitud copiada. Péguela en su correo electrónico.", "Copie impossible : sélectionnez le texte ci-dessous.": "No se pudo copiar. Seleccione el texto siguiente.",
       "Vous représentez une entreprise utile aux voyageurs ? Choisissez votre profil, puis remplissez votre demande : elle nous parvient par e-mail et chaque proposition est examinée avant toute publication. Aucun partenariat ni avantage commercial n'est présumé.": "¿Representa a una empresa que ofrece servicios útiles a los viajeros? Elija su perfil y complete la solicitud: la recibiremos por correo electrónico y revisaremos cada propuesta antes de publicarla. No se presupone ninguna colaboración ni ventaja comercial.",
       "facebook.com/votrepage": "facebook.com/supagina",
-      "Veuillez réessayer dans une heure, ou écrivez-nous à {0}.": "Vuelva a intentarlo dentro de una hora o escríbanos a {0}."
+      "Veuillez réessayer dans une heure, ou écrivez-nous à {0}.": "Vuelva a intentarlo dentro de una hora o escríbanos a {0}.",
+      "@votrecompte ou lien": "@su cuenta o enlace",
+      "WhatsApp Business ou Telegram": "WhatsApp Business o Telegram",
+      "+216 ... ou @compte": "+216 ... o @cuenta",
+      "Autre lien (YouTube, X, Google Maps...)": "Otro enlace (YouTube, X, Google Maps...)"
     },
     en: {
       "Partenaires | CheckMyVisa": "Partners | CheckMyVisa",
