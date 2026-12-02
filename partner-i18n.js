@@ -9,7 +9,7 @@
   function pick() {
     var l = "";
     try {
-      var m = /[?&]lang=(fr|en|es|ar)\\b/.exec(location.search || "");
+      var m = /[?&]lang=(fr|en|es|ar)\b/.exec(location.search || "");
       if (m) l = m[1];
     } catch (e) {}
     if (!l) {
