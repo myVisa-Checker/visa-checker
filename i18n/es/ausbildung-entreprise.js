@@ -194,7 +194,7 @@ SI.addLang("es", {
  "Fermer l'offre": "Cerrar la oferta",
  "Remettre en ligne": "Volver a publicar",
  "Supprimer": "Eliminar",
- "Supprimer cette offre ?": "¿Eliminar esta oferta?",
+ "Supprimer cette offre ?": "Eliminar esta oferta?",
  "L'indemnité est inférieure au minimum légal (": "La retribución es inferior al mínimo legal (",
  "). Si une convention collective s'applique, cochez la case correspondante.": "). Si se aplica un convenio colectivo, marque la casilla correspondiente.",
  "Votre entreprise doit d'abord être vérifiée.": "Su empresa debe estar verificada primero.",
@@ -220,7 +220,7 @@ SI.addLang("es", {
  "Étape de la candidature": "Etapa de la candidatura",
  "Étape enregistrée ✓ Le candidat la voit dans son espace.": "Etapa guardada ✓ El candidato la ve en su espacio.",
  "Enregistrer les modifications": "Guardar los cambios",
- "Supprimer définitivement le compte de l'entreprise et toutes ses données ?": "¿Eliminar definitivamente la cuenta de la empresa y todos sus datos?",
+ "Supprimer définitivement le compte de l'entreprise et toutes ses données ?": "Eliminar definitivamente la cuenta de la empresa y todos sus datos?",
  "Compte supprimé.": "Cuenta eliminada.",
  "aucune notion": "sin conocimientos"
 });

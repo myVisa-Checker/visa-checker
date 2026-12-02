@@ -4,7 +4,7 @@ SI.addLang("es", {
  "Contactez l'équipe CheckMyVisa : question sur l'assistant IA, suggestion de destination, correction d'une information ou problème technique.": "Contacte con el equipo de CheckMyVisa: pregunta sobre el asistente de IA, sugerencia de destino, corrección de información o problema técnico.",
  "Accueil › Contact": "Inicio › Contacto",
  "Contactez l'équipe CheckMyVisa": "Contacte con el equipo de CheckMyVisa",
- "Une question, une suggestion ou un retour technique ?": "¿Una pregunta, una sugerencia o un aviso técnico?",
+ "Une question, une suggestion ou un retour technique ?": "Una pregunta, una sugerencia o un aviso técnico?",
  "Chez CheckMyVisa, nous accompagnons les voyageurs du monde entier dans la préparation et la vérification de leurs dossiers de visa. Que vous rencontriez un souci technique avec notre assistant IA, que vous souhaitiez proposer l'ajout d'une nouvelle destination ou signaler une mise à jour réglementaire, notre équipe est à votre écoute.": "En CheckMyVisa acompañamos a viajeros de todo el mundo en la preparación y revisión de sus solicitudes de visado. Tanto si tiene un problema técnico con nuestro asistente de IA como si desea proponer un nuevo destino o señalar una actualización normativa, nuestro equipo le escucha.",
  "Avant de nous écrire : rappel important": "Antes de escribirnos: recordatorio importante",
  "Assistance technique et éditoriale uniquement : CheckMyVisa est un outil indépendant d'aide à la préparation administrative. Nous ne traitons aucune demande de visa, n'avons accès à aucun dossier consulaire en cours et ne pouvons pas intervenir auprès des ambassades, consulats ou centres de dépôt (TLScontact, VFS Global, BLS International, etc.).": "Solo asistencia técnica y editorial: CheckMyVisa es una herramienta independiente de ayuda para la preparación administrativa. No tramitamos ninguna solicitud de visado, no tenemos acceso a ningún expediente consular en curso y no podemos intervenir ante embajadas, consulados o centros de presentación (TLScontact, VFS Global, BLS International, etc.).",
@@ -30,11 +30,11 @@ SI.addLang("es", {
  "J'accepte que mes informations soient utilisées uniquement pour répondre à ma demande, conformément à la Politique de confidentialité.": "Acepto que mi información se utilice únicamente para responder a mi solicitud, de conformidad con la Política de privacidad.",
  "Envoyer le message": "Enviar el mensaje",
  "Questions fréquentes avant de contacter le support": "Preguntas frecuentes antes de contactar con el soporte",
- "CheckMyVisa couvre-t-il toutes les destinations internationales ?": "¿Cubre CheckMyVisa todos los destinos internacionales?",
+ "CheckMyVisa couvre-t-il toutes les destinations internationales ?": "Cubre CheckMyVisa todos los destinos internacionales?",
  "Oui. CheckMyVisa est conçu pour accompagner les voyageurs du monde entier quelle que soit leur nationalité ou leur pays de destination. De nouveaux pays et critères consulaires sont ajoutés régulièrement.": "Sí. CheckMyVisa está diseñado para acompañar a viajeros de todo el mundo, sea cual sea su nacionalidad o su país de destino. Se añaden regularmente nuevos países y criterios consulares.",
- "Pouvez-vous vérifier mon dossier par e-mail à ma place ?": "¿Pueden revisar mi expediente por correo electrónico en mi lugar?",
+ "Pouvez-vous vérifier mon dossier par e-mail à ma place ?": "Pueden revisar mi expediente por correo electrónico en mi lugar?",
  "Non. Toutes les pré-vérifications s'effectuent directement et automatiquement via notre outil en ligne afin de garantir la confidentialité et le traitement immédiat de vos informations.": "No. Todas las revisiones previas se realizan directa y automáticamente a través de nuestra herramienta en línea, para garantizar la confidencialidad y el tratamiento inmediato de su información.",
- "L'utilisation de CheckMyVisa est-elle gratuite ?": "¿Es gratuito usar CheckMyVisa?",
+ "L'utilisation de CheckMyVisa est-elle gratuite ?": "Es gratuito usar CheckMyVisa?",
  "Oui, l'accès à nos guides et à l'assistant de base est gratuit, financé par l'affichage de publicités non intrusives.": "Sí, el acceso a nuestras guías y al asistente básico es gratuito, financiado con la publicación de anuncios poco intrusivos.",
  "Éditeur du site : Rabeh Tlili, Tunis, Tunisie (voir les Mentions légales).": "<strong>Editor del sitio:</strong> Rabeh Tlili, Túnez, Túnez (véase el <a href=\"./mentions-legales.html\">Aviso legal</a>)."
 });

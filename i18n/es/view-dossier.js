@@ -13,7 +13,7 @@ VC.addEs({
  "Importer les justificatifs": "Importar los justificantes",
  "Contrôles du dossier": "Comprobaciones del expediente",
  "Rapport de synthèse": "Informe de síntesis",
- "Un refus de visa ?": "¿Le han denegado un visado?",
+ "Un refus de visa ?": "Le han denegado un visado?",
  "Si votre demande a déjà été refusée, Joury analyse les motifs du refus et prépare la suite.": "Si su solicitud ya ha sido denegada, Joury analiza los motivos de la denegación y prepara los pasos siguientes.",
  "Parler à IA Joury →": "Hablar con <i class=\"vc-ia\">IA</i> Joury →",
  "1. Importer les documents": "1. Importar los documentos",
@@ -67,6 +67,6 @@ VC.addEs({
  "Score non évaluable avec les pièces fournies": "Puntuación no evaluable con los documentos aportados",
  "Complétude apparente du dossier · /100": "Integridad aparente del expediente · /100",
  "Ajoutez au moins un document.": "Añada al menos un documento.",
- "Vos documents et les informations saisies seront transmis au service IA pour analyse. Continuer ?": "Sus documentos y la información introducida se enviarán al servicio de IA para su análisis. ¿Continuar?",
+ "Vos documents et les informations saisies seront transmis au service IA pour analyse. Continuer ?": "Sus documentos y la información introducida se enviarán al servicio de IA para su análisis. Continuar?",
  "Score non évaluable": "Puntuación no evaluable"
 });

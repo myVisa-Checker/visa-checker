@@ -47,6 +47,6 @@ SI.addLang("es", {
  "Retraité": "Jubilado",
  "Prouver ses moyens financiers : relevés, revenus, prise en charge": "Demostrar sus medios económicos: extractos, ingresos, asunción de gastos",
  "Comment présenter une situation financière claire et crédible, sans éveiller de soupçons.": "Cómo presentar una situación económica clara y creíble, sin levantar sospechas.",
- "Ai-je besoin d'un visa ? Vérifier les conditions d'entrée": "¿Necesito un visado? Comprobar las condiciones de entrada",
+ "Ai-je besoin d'un visa ? Vérifier les conditions d'entrée": "Necesito un visado? Comprobar las condiciones de entrada",
  "La méthode pas à pas pour savoir quelle démarche s'applique à votre nationalité, votre destination et votre motif de voyage.": "El método paso a paso para saber qué trámite se aplica a su nacionalidad, su destino y el motivo de su viaje."
 });

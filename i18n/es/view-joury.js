@@ -51,7 +51,7 @@ VC.addEs({
  "Situation professionnelle, ressources, attaches, changements depuis le dépôt…": "Situación laboral, recursos, vínculos, cambios desde la presentación de la solicitud…",
  "Copier la lettre": "Copiar la carta",
  "VOTRE ASSISTANTE": "SU ASISTENTE",
- "Une question pour Joury ?": "¿Una pregunta para Joury?",
+ "Une question pour Joury ?": "Una pregunta para Joury?",
  "Échangez sur un motif précis ou demandez une clarification du rapport.": "Hable de un motivo concreto o pida una aclaración del informe.",
  "Bonjour, je suis Joury. Ajoutez votre notification de refus pour que je puisse examiner les motifs exacts. Je ne supposerai aucun motif avant d'avoir lu la décision.": "Hola, soy Joury. Añada su notificación de denegación para que pueda examinar los motivos exactos. No supondré ningún motivo antes de haber leído la decisión.",
  "Votre question à Joury": "Su pregunta para Joury",

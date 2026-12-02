@@ -45,7 +45,7 @@ SI.addLang("es", {
  "Avertissement : ce guide est fourni à titre informatif et pédagogique par CheckMyVisa. Les exigences consulaires variant selon chaque pays et évoluant régulièrement, veillez toujours à vérifier la liste officielle publiée par l'ambassade, le consulat ou le portail gouvernemental de votre destination avant de déposer votre demande.": "Aviso: esta guía se ofrece con fines informativos y didácticos por CheckMyVisa. Como los requisitos consulares varían según cada país y cambian con regularidad, compruebe siempre la lista oficial publicada por la embajada, el consulado o el portal gubernamental de su destino antes de presentar su solicitud.",
  "Tableau récapitulatif": "Cuadro resumen",
  "Point d'attention": "Punto de atención",
- "Ai-je besoin d'un visa ? Vérifier les conditions d'entrée": "¿Necesito un visado? Comprobar las condiciones de entrada",
+ "Ai-je besoin d'un visa ? Vérifier les conditions d'entrée": "Necesito un visado? Comprobar las condiciones de entrada",
  "La méthode pas à pas pour savoir quelle démarche s'applique à votre nationalité, votre destination et votre motif de voyage.": "El método paso a paso para saber qué trámite se aplica a su nacionalidad, su destino y el motivo de su viaje.",
  "Entretien consulaire : se préparer et éviter les erreurs": "Entrevista consular: prepararse y evitar errores",
  "Les questions fréquentes, la bonne façon d'y répondre et les erreurs à éviter.": "Las preguntas frecuentes, la forma correcta de responder y los errores que hay que evitar."

@@ -44,7 +44,7 @@ SI.addLang("es", {
  "Situation": "Situación",
  "À vérifier": "A comprobar",
  "Erreur courante": "Error habitual",
- "Ai-je besoin d'un visa ? Vérifier les conditions d'entrée": "¿Necesito un visado? Comprobar las condiciones de entrada",
+ "Ai-je besoin d'un visa ? Vérifier les conditions d'entrée": "Necesito un visado? Comprobar las condiciones de entrada",
  "La méthode pas à pas pour savoir quelle démarche s'applique à votre nationalité, votre destination et votre motif de voyage.": "El método paso a paso para saber qué trámite se aplica a su nacionalidad, su destino y el motivo de su viaje.",
  "Réservation de vol et d'hôtel pour un visa : ce que les consulats attendent": "Reserva de vuelo y de hotel para un visado: qué esperan los consulados",
  "Réservation, billet payé ou billet flexible : comment justifier votre voyage et votre hébergement sans prendre de risque financier ni présenter de faux documents.": "Reserva, billete pagado o billete flexible: cómo justificar su viaje y su alojamiento sin asumir un riesgo económico ni presentar documentos falsos."

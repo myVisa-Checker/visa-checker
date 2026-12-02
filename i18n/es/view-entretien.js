@@ -11,7 +11,7 @@ VC.addEs({
  "Code d’accès requis": "Código de acceso obligatorio",
  "Langue": "Idioma",
  "Mode d’échange avec Consulat Saden": "Modo de intercambio con Consulat Saden",
- "COMMENT VOULEZ-VOUS RÉPONDRE ?": "¿CÓMO QUIERE RESPONDER?",
+ "COMMENT VOULEZ-VOUS RÉPONDRE ?": "CÓMO QUIERE RESPONDER?",
  "⌨ Écrire": "<span aria-hidden=\"true\">⌨</span> Escribir",
  "🎙 Parler": "<span aria-hidden=\"true\">🎙</span> Hablar",
  "Vous répondez par écrit.": "Responde por escrito.",

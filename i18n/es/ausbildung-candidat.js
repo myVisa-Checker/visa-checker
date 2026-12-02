@@ -19,7 +19,7 @@ SI.addLang("es", {
  "Japon": "Japón",
  "Vocational Education and Training (VET)": "Educación y formación profesional (VET)",
  "Vocational and trade training": "Formación profesional y de oficios",
- "🧭 Radar de réalisme : quel pays est possible pour moi ?": "🧭 Radar de realismo: ¿qué país es posible para mí?",
+ "🧭 Radar de réalisme : quel pays est possible pour moi ?": "🧭 Radar de realismo: qué país es posible para mí?",
  "👤 Mon espace candidat": "👤 Mi espacio de candidato",
  "Voir les offres de formation": "Ver las ofertas de formación",
  "100 % gratuit pour les candidats : nos engagements": "100 % gratis para los candidatos: nuestros compromisos",

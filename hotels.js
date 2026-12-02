@@ -75,8 +75,8 @@
       badge: "Reserva de hotel confirmada", ref: "Referencia de la reserva", hotel: "Hotel", stay: "Estancia", who: "Viajeros", total: "Total", cancelUntil: "Cancelación gratuita hasta el",
       print: "Descargar en PDF / Imprimir", again: "Nueva búsqueda",
       doc: "Confirmación de reserva de hotel. Muestre la referencia en el hotel. Cancele antes de la fecha indicada si ya no la necesita.",
-      whyT: "¿Por qué elegir CheckMyVisa?", why: [["Reserva verificable", "con una referencia del hotel"], ["Confirmación inmediata", "PDF para descargar"], ["Asistente de IA Joury", "responde a sus preguntas"], ["Viaje con tranquilidad", "cancelación gratuita comprobada"]],
-      joT: "Joury, su asistente de viaje", joP: "¿Necesita una reserva de hotel para su solicitud de visado? Le ayudo a elegir.", joL: ["Condiciones claras", "Confirmación lista para descargar", "Cancelación gratuita comprobada"], joB: "Hablar con Joury",
+      whyT: "Por qué elegir CheckMyVisa?", why: [["Reserva verificable", "con una referencia del hotel"], ["Confirmación inmediata", "PDF para descargar"], ["Asistente de IA Joury", "responde a sus preguntas"], ["Viaje con tranquilidad", "cancelación gratuita comprobada"]],
+      joT: "Joury, su asistente de viaje", joP: "Necesita una reserva de hotel para su solicitud de visado? Le ayudo a elegir.", joL: ["Condiciones claras", "Confirmación lista para descargar", "Cancelación gratuita comprobada"], joB: "Hablar con Joury",
       jb: ["¡Hola!", "Soy Joury, le ayudo con su viaje."], footT: "Los hoteles se reservan a través de socios de reserva. Cancelación gratuita hasta la fecha indicada en cada habitación.",
       legal: "Esta es una reserva real en el hotel, cancelable gratuitamente hasta la fecha indicada. Después pueden aplicarse gastos. El visado no está garantizado: la decisión corresponde al consulado."
     },

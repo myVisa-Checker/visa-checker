@@ -127,7 +127,7 @@ SI.addLang("es", {
  "Allemand": "Alemán",
  "Métiers": "Oficios",
  "Enregistrer": "Guardar",
- "Supprimer votre compte et toutes vos candidatures ? Cette action est définitive.": "¿Eliminar su cuenta y todas sus candidaturas? Esta acción es definitiva.",
+ "Supprimer votre compte et toutes vos candidatures ? Cette action est définitive.": "Eliminar su cuenta y todas sus candidaturas? Esta acción es definitiva.",
  "Compte supprimé.": "Cuenta eliminada.",
  "Chargement…": "Cargando…",
  "Candidature envoyée ✓ L'entreprise vous répondra par e-mail.": "Candidatura enviada ✓ La empresa le responderá por correo electrónico.",
@@ -136,6 +136,6 @@ SI.addLang("es", {
  "Préparer mon dossier de visa avec Aïcha": "Preparar mi expediente de visado con Aïcha",
  "Mon message": "Mi mensaje",
  "Retirer ma candidature": "Retirar mi candidatura",
- "Retirer cette candidature ? L'entreprise ne la verra plus.": "¿Retirar esta candidatura? La empresa ya no la verá.",
+ "Retirer cette candidature ? L'entreprise ne la verra plus.": "Retirar esta candidatura? La empresa ya no la verá.",
  "aucune notion": "sin conocimientos"
 });
