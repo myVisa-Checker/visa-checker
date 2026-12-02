@@ -80,6 +80,30 @@
       jb: ["¡Hola!", "Soy Joury, le ayudo con su viaje."], footT: "Los hoteles se reservan a través de socios de reserva. Cancelación gratuita hasta la fecha indicada en cada habitación.",
       legal: "Esta es una reserva real en el hotel, cancelable gratuitamente hasta la fecha indicada. Después pueden aplicarse gastos. El visado no está garantizado: la decisión corresponde al consulado."
     },
+    pt: {
+      h1: ["Reserve o seu hotel", "para um visto sem preocupações"], sub: "Obtenha uma reserva de hotel com cancelamento gratuito para o seu pedido de visto.",
+      trust: ["Confirmação imediata", "Confirmação em PDF", "Cancelamento gratuito"], tab: "Hotéis adequados para vistos", nav: ["Guia de vistos", "Sobre nós", "Contacto"],
+      upd: ["Nova versão disponível", "Atualizar"], to: "Destino", ph: "Cidade", d1: "Entrada", d2: "Saída", pax: "Viajantes", search: "Pesquisar", searching: "A pesquisar…",
+      pick: "Escolha uma cidade da lista.", dates: "Indique uma data de entrada e uma data de saída posterior.", net: "Não foi possível estabelecer ligação. Tente novamente dentro de instantes.",
+      adult: "Adulto", adults: "Adultos", child: "Criança", children: "Crianças", lAdult: "Adultos", lChild: "Crianças (0-17 anos)", age: "Idade da criança", yrs: "ano(s)",
+      found: function (n) { return n + " hotel(is) encontrado(s)"; }, none: "Não há hotéis disponíveis nestas datas. Experimente outras datas ou outra cidade.", nights: function (n) { return "por " + n + " noite(s)"; },
+      kmC: function (k) { return "a " + k + " km do centro"; }, rev: function (s, n) { return s + "/10" + (n ? " · " + n + " avaliações" : ""); },
+      ck: ["Confirmação imediata", "Confirmação em PDF", "Apenas são apresentadas quartos com cancelamento gratuito"], select: "Selecionar", loading: "A carregar…",
+      back: "← Voltar aos hotéis", rooms: "Quartos com cancelamento gratuito", noRooms: "Não há quartos com cancelamento gratuito neste hotel para estas datas. Escolha outro hotel.",
+      free: function (d) { return "Cancelamento gratuito até " + d; }, due: "A pagar no hotel", reserve: "Reservar este quarto", vf: "Adequado para visto", checkin: "Entrada a partir das", checkout: "Saída antes das",
+      boards: { room_only: "Só alojamento", breakfast: "Pequeno-almoço incluído", half_board: "Meia pensão", full_board: "Pensão completa", all_inclusive: "Tudo incluído" },
+      beds: { single: "cama individual", double: "cama de casal", queen: "cama queen size", king: "cama king size", twin: "camas individuais", sofa_bed: "sofá-cama", bunk: "beliches" },
+      guests: "Viajantes (como no passaporte)", given: "Nome(s) próprio(s)", family: "Apelido", born: "Data de nascimento", mail: "E-mail (a confirmação será enviada para este endereço)", phone: "Telefone (com indicativo do país, ex.: +351…)",
+      confirm: "Confirmar a reserva", booking: "Reserva em curso…", fill: "Preencha todos os campos obrigatórios.",
+      soon: "A reserva de hotéis estará disponível em breve. A sua pesquisa foi registada: volte dentro de alguns dias.",
+      badge: "Reserva de hotel confirmada", ref: "Referência da reserva", hotel: "Hotel", stay: "Estadia", who: "Viajantes", total: "Total", cancelUntil: "Cancelamento gratuito até",
+      print: "Transferir em PDF / Imprimir", again: "Nova pesquisa",
+      doc: "Confirmação de reserva de hotel. Apresente a referência no hotel. Cancele antes da data indicada se já não precisar da reserva.",
+      whyT: "Porquê escolher a CheckMyVisa?", why: [["Reserva verificável", "com uma referência do hotel"], ["Confirmação imediata", "em PDF para transferir"], ["Assistente de IA Joury", "responde às suas perguntas"], ["Viaje com tranquilidade", "cancelamento gratuito verificado"]],
+      joT: "Joury, a sua assistente de viagem", joP: "Precisa de uma reserva de hotel para o seu pedido de visto? Ajudo-o a escolher.", joL: ["Condições claras", "Confirmação pronta a transferir", "Cancelamento gratuito verificado"], joB: "Falar com a Joury",
+      jb: ["Olá!", "Sou a Joury e ajudo-o com a sua viagem."], footT: "Os hotéis são reservados através de parceiros de reserva. O cancelamento é gratuito até à data indicada para cada quarto.",
+      legal: "Trata-se de uma reserva real no hotel, que pode ser cancelada gratuitamente até à data indicada. Depois desse prazo, poderão aplicar-se taxas. Não existe qualquer garantia de obtenção do visto: a decisão cabe ao consulado."
+    },
     ar: {
       h1: ["احجز فندقك", "لتأشيرة بلا قلق"], sub: "احصل على حجز فندقي يمكنك إلغاؤه مجانًا لملف التأشيرة.",
       trust: ["تأكيد فوري", "تأكيد بصيغة PDF", "إلغاء مجاني"], tab: "فنادق مناسبة للتأشيرة", nav: ["دليل التأشيرة", "من نحن", "اتصل بنا"],
@@ -107,15 +131,15 @@
   };
 
   var L = "fr";
-  var PREF = "";  /* espagnol / portugais : affichés en anglais en attendant la traduction, le choix reste mémorisé */
-  try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (/^(es|pt|zh)$/.test(sl)) { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
+  var PREF = "";  /* chinois : affiché en anglais en attendant la traduction, le choix reste mémorisé */
+  try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (/^(es|zh)$/.test(sl)) { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
   var t = T[L];
-  document.documentElement.lang = L; if (L === "es") document.title = "Reservar un hotel | CheckMyVisa";
+  document.documentElement.lang = L; if (L === "es") document.title = "Reservar un hotel | CheckMyVisa"; else if (L === "pt") document.title = "Reservar hotel | CheckMyVisa";
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : "fr-FR";
+  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : L === "pt" ? "pt-PT" : "fr-FR";
   var dtf = function (iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } };
   var dmy = function (iso) { try { return new Date(String(iso).slice(0, 10) + "T12:00:00").toLocaleDateString(locale, { dateStyle: "medium" }); } catch (e) { return ""; } };
   var money = function (a, c) { try { return new Intl.NumberFormat(locale, { style: "currency", currency: c, maximumFractionDigits: 2 }).format(parseFloat(a)); } catch (e) { return a + " " + c; } };

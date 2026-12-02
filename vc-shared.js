@@ -1,5 +1,5 @@
 /* CheckMyVisa – socle UI partagé (JavaScript vanilla, sans dépendance)
-   - thème clair/sombre, langues FR/EN/AR (RTL automatique)
+   - thème clair/sombre, langues FR/EN/ES/PT/AR (RTL automatique)
    - en-tête + barre de navigation mobile commune aux 3 vues
    - petits utilitaires (el, badge, toast, tailles de fichiers)
    Seules les préférences de thème et de langue sont stockées localement. */
@@ -120,9 +120,9 @@
     if (pageTitle !== 'doc_title') d.title = pageTitle;
   };
 
-  /* ---------- Dictionnaire FR → EN/AR pour le contenu statique et les messages des scripts ----------
+  /* ---------- Dictionnaires FR → EN/AR/ES/PT pour le contenu statique et les messages des scripts ----------
      Le français est la langue source : le texte français d'un bloc sert de clé.
-     VC.add({ "texte français": ["English", "العربية"] }) enregistre les traductions (fichiers i18n/view-*.js).
+     VC.add({ "texte français": ["English", "العربية"] }) enregistre EN/AR ; VC.addEs et VC.addPt enregistrent ES/PT.
      VC.tx("texte français", {var: valeur}) renvoie le texte dans la langue courante ({var} est remplacé).
      Un texte sans traduction reste en français. */
   var DICT = {}, SKIPTX = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, SVG: 1, TEMPLATE: 1, TEXTAREA: 1 }, TXATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
