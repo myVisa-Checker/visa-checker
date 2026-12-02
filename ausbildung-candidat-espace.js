@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var CFG = window.EMP_CONFIG || {}, API = CFG.api || "", ON = !!CFG.apiEnabled;
+  var T = function (s) { var v = window.SI && window.SI.tr && window.SI.tr(s); if (!v) return s; return (/^\s/.test(s) ? " " : "") + v.replace(/<[^>]*>/g, "") + (/\s$/.test(s) ? " " : ""); };
+  var LG = (window.SI && window.SI.lang) || "fr", OT = function (o) { return (LG === "es" && o.title_es) || o.title_fr; };
   var $ = function (id) { return document.getElementById(id); };
   var LS = "cand_key", key = "", editing = false, occ = [], current = null, target = null;
   var COUNTRIES = "AF ZA AL DZ DE AD AO AG SA AR AM AU AT AZ BS BH BD BB BE BZ BJ BT BY MM BO BA BW BR BN BG BF BI KH CM CA CV CF CL CN CY CO KM CG CD KR KP CR CI HR CU DK DJ DM EG AE EC ER ES EE SZ US ET FJ FI FR GA GM GE GH GR GD GT GN GQ GW GY HT HN HU IN ID IQ IR IE IS IL IT JM JP JO KZ KE KG KI XK KW LA LS LV LB LR LY LI LT LU MK MG MY MW MV ML MT MA MH MU MR MX FM MD MC MN ME MZ NA NR NP NI NE NG NO NZ OM UG UZ PK PW PS PA PG PY NL PE PH PL PT QA DO CZ RO GB RU RW KN SM VC LC SB SV WS ST SN RS SC SL SG SK SI SO SD SS LK SE CH SR SY TJ TW TZ TD TH TL TG TO TT TN TM TR TV UA UY VU VA VE VN YE ZM ZW".split(" ");
@@ -15,7 +17,7 @@
   var ERR = {email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous avec votre clé.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez.", offer_unavailable: "Cette offre n'est plus disponible.", already_applied: "Vous avez déjà postulé à cette offre.", too_many: "Vous avez déjà 20 candidatures en cours. Retirez-en une pour postuler ailleurs.", closed: "Cette candidature est déjà close.", not_found: "Candidature introuvable."};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function region(code) { try { return new Intl.DisplayNames(["fr"], {type: "region"}).of(code) || code; } catch (e) { return code; } }
+  function region(code) { try { return new Intl.DisplayNames([LG === "es" ? "es" : "fr"], {type: "region"}).of(code) || code; } catch (e) { return code; } }
   function store(get, val) { try { if (get) return localStorage.getItem(LS) || ""; if (val) localStorage.setItem(LS, val); else localStorage.removeItem(LS); } catch (e) { /* stockage indisponible */ } return ""; }
   function show(id) {
     ["pNew", "pKey", "pKeyShow", "pDash", "pApps", "pApply"].forEach(function (x) { $(x).hidden = x !== id && !(x === "pApps" && id === "pDash") && !(x === "pApply" && id === "pDash" && target); });
@@ -30,21 +32,21 @@
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .catch(function () { return {ok: false, error: "network"}; });
   }
-  function msgOf(d) { if (d.error === "invalid" || d.error === "consent") return "Vérifiez " + (FIELD[d.field || d.error] || "le formulaire") + "."; return ERR[d.error] || "Une erreur est survenue. Réessayez."; }
+  function msgOf(d) { if (d.error === "invalid" || d.error === "consent") return T("Vérifiez ") + T(FIELD[d.field || d.error] || "le formulaire") + "."; return T(ERR[d.error] || "Une erreur est survenue. Réessayez."); }
   function sid() { var a = new Uint8Array(8); crypto.getRandomValues(a); return "cand-" + Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
   function occOf(id) { return occ.filter(function (x) { return x.id === id; })[0] || {id: id, title_fr: id, title_de: ""}; }
   function row(dl, k, v) { if (!v) return; dl.appendChild(el("dt", "", k)); dl.appendChild(el("dd", "", v)); }
-  function offerLine(o, company) { return occOf(o.occupation).title_fr + " · " + company + " · " + o.city + " · début " + o.start; }
+  function offerLine(o, company) { return OT(occOf(o.occupation)) + " · " + company + " · " + o.city + T(" · début ") + o.start; }
 
   /* Listes de pays, triées par nom en français */
-  var sorted = COUNTRIES.map(function (c) { return [c, region(c)]; }).sort(function (a, b) { return a[1].localeCompare(b[1], "fr"); });
+  var sorted = COUNTRIES.map(function (c) { return [c, region(c)]; }).sort(function (a, b) { return a[1].localeCompare(b[1], LG === "es" ? "es" : "fr"); });
   ["nationality", "country"].forEach(function (n) { var s = $("fNew").elements[n]; sorted.forEach(function (c) { var op = el("option", "", c[1]); op.value = c[0]; s.appendChild(op); }); });
 
   function renderOcc(selected) {
     var box = $("occList"); box.textContent = "";
     occ.forEach(function (o) {
       var l = el("label", "ck"), i = el("input"); i.type = "checkbox"; i.name = "occupations"; i.value = o.id; i.checked = selected.indexOf(o.id) >= 0;
-      l.appendChild(i); l.appendChild(document.createTextNode(" " + o.title_fr)); box.appendChild(l);
+      l.appendChild(i); l.appendChild(document.createTextNode(" " + OT(o))); box.appendChild(l);
     });
   }
 
@@ -55,8 +57,8 @@
     if (EU.indexOf(nat) >= 0) { t = "Pas de visa"; p = "Avec votre nationalité (Union européenne, EEE ou Suisse), vous pouvez faire votre formation en Allemagne sans visa ni titre de séjour."; }
     else if (FREE41.indexOf(nat) >= 0) { t = "Visa facultatif"; p = "Avec votre nationalité, vous pouvez entrer en Allemagne sans visa et demander le titre de séjour pour la formation sur place, dans les 90 jours. Votre contrat de formation signé est indispensable."; }
     else { t = "Visa nécessaire"; p = "Avec votre nationalité, il faut un visa de formation professionnelle demandé à l'ambassade ou au consulat d'Allemagne avant le départ, avec votre contrat de formation signé."; }
-    box.appendChild(el("h3", "", "Votre situation : " + t));
-    box.appendChild(el("p", "", p));
+    box.appendChild(el("h3", "", T("Votre situation : ") + T(t)));
+    box.appendChild(el("p", "", T(p)));
     var links = el("p", "muted"), L = [["./guide-ausbildung.html", "Guide Ausbildung"], ["./view-dossier.html", "Aïcha : vos documents"], ["./view-entretien.html", "Saden : préparer l'entretien"], ["./view-joury.html", "Joury"]];
     L.forEach(function (x, i) { if (i) links.appendChild(document.createTextNode(" · ")); var a = el("a", "", x[1]); a.href = x[0]; links.appendChild(a); });
     box.appendChild(links);
@@ -80,7 +82,7 @@
   }
   $("fNew").addEventListener("submit", function (e) {
     e.preventDefault(); var f = e.target, o = read(f), bad = check(o, f);
-    if (bad) { err("errNew", "Vérifiez " + FIELD[bad] + "."); var x = f.elements[bad]; if (x && x.focus) x.focus(); return; }
+    if (bad) { err("errNew", T("Vérifiez ") + T(FIELD[bad]) + "."); var x = f.elements[bad]; if (x && x.focus) x.focus(); return; }
     if (!ON) { err("errNew", "Les comptes candidats ouvrent bientôt."); return; }
     err("errNew", ""); $("bNew").disabled = true;
     var p;
@@ -100,7 +102,7 @@
   $("bGo").addEventListener("click", function () { open(); });
   $("fKey").addEventListener("submit", function (e) {
     e.preventDefault(); var v = (e.target.elements.key.value || "").replace(/\s+/g, "").toLowerCase();
-    if (!/^[0-9a-f]{48}$/.test(v)) { err("errKey", "La clé contient 48 caractères (chiffres et lettres a à f)."); return; }
+    if (!/^[0-9a-f]{48}$/.test(v)) { err("errKey", T("La clé contient 48 caractères (chiffres et lettres a à f).")); return; }
     if (!ON) { err("errKey", "Les comptes candidats ouvrent bientôt."); return; }
     key = v; if (e.target.elements.remember.checked) store(false, key); err("errKey", ""); open();
   });
@@ -108,11 +110,11 @@
 
   function dash(u) {
     current = u; show("pDash"); window.scrollTo(0, 0);
-    $("dName").textContent = "Bonjour " + u.firstName;
+    $("dName").textContent = T("Bonjour ") + u.firstName;
     var dl = $("dInfo"); dl.textContent = "";
-    row(dl, "Nom", u.firstName + " " + u.lastName); row(dl, "E-mail", u.email);
-    row(dl, "Nationalité", region(u.nationality)); row(dl, "Pays", region(u.country)); row(dl, "Allemand", GERMAN_L[u.german]);
-    row(dl, "Métiers", (u.occupations || []).map(function (id) { return occOf(id).title_fr; }).join(", "));
+    row(dl, T("Nom"), u.firstName + " " + u.lastName); row(dl, T("E-mail"), u.email);
+    row(dl, T("Nationalité"), region(u.nationality)); row(dl, T("Pays"), region(u.country)); row(dl, T("Allemand"), T(GERMAN_L[u.german] || "") || u.german);
+    row(dl, T("Métiers"), (u.occupations || []).map(function (id) { return OT(occOf(id)); }).join(", "));
     row(dl, "CV", u.cvUrl);
     visaBox(u.nationality);
     if (target) { $("apOffer").textContent = offerLine(target, target.company.name); $("fApply").reset(); err("errApply", ""); }
@@ -126,14 +128,14 @@
   });
   $("bOut").addEventListener("click", function () { key = ""; store(false, ""); location.href = location.pathname; });
   $("bDel").addEventListener("click", function () {
-    if (!confirm("Supprimer votre compte et toutes vos candidatures ? Cette action est définitive.")) return;
+    if (!confirm(T("Supprimer votre compte et toutes vos candidatures ? Cette action est définitive."))) return;
     api("DELETE", "/cand/me").then(function (d) { if (d.ok) { key = ""; store(false, ""); alert("Compte supprimé."); location.href = location.pathname; } else alert(msgOf(d)); });
   });
 
   /* ---------- Candidature ---------- */
   $("fApply").addEventListener("submit", function (e) {
     e.preventDefault(); var msg = (e.target.elements.message.value || "").trim();
-    if (msg.length < 50) { err("errApply", "Vérifiez " + FIELD.message + "."); return; }
+    if (msg.length < 50) { err("errApply", T("Vérifiez ") + T(FIELD.message) + "."); return; }
     $("bApply").disabled = true;
     api("POST", "/cand/me/applications", {offerId: target.id, message: msg}).then(function (d) {
       $("bApply").disabled = false;
@@ -147,26 +149,26 @@
     var ol = el("ol", "tl"), idx = -1;
     STEPS.forEach(function (s, i) { if (a.history.some(function (h) { return h.status === s[0]; }) || a.status === s[0]) idx = Math.max(idx, i); });
     if (a.status !== "rejected" && a.status !== "withdrawn") idx = Math.max(idx, STEPS.map(function (s) { return s[0]; }).indexOf(a.status));
-    STEPS.forEach(function (s, i) { var li = el("li", i < idx ? "done" : i === idx ? "now" : "", s[1]); if (i === idx) li.setAttribute("aria-current", "step"); ol.appendChild(li); });
+    STEPS.forEach(function (s, i) { var li = el("li", i < idx ? "done" : i === idx ? "now" : "", T(s[1])); if (i === idx) li.setAttribute("aria-current", "step"); ol.appendChild(li); });
     return ol;
   }
   function loadApps(justSent) {
-    var box = $("aList"); box.textContent = "Chargement…";
+    var box = $("aList"); box.textContent = T("Chargement…");
     api("GET", "/cand/me/applications").then(function (d) {
       box.textContent = ""; if (!d.ok) { box.appendChild(el("p", "eerr", msgOf(d))); return; }
       if (justSent) box.appendChild(el("p", "okmsg", "Candidature envoyée ✓ L'entreprise vous répondra par e-mail."));
       if (!d.items.length) { var p = el("p", "muted", "Aucune candidature pour le moment. "); var a = el("a", "", "Voir les offres"); a.href = "./ausbildung-offres.html"; p.appendChild(a); box.appendChild(p); return; }
       d.items.forEach(function (x) {
         var card = el("article", "ocard");
-        card.appendChild(el("h3", "", occOf(x.offer.occupation).title_fr));
-        card.appendChild(el("p", "muted", x.offer.companyName + " · " + x.offer.city + " · début " + x.offer.start + " · envoyée le " + new Date(x.createdAt).toLocaleDateString("fr-FR")));
+        card.appendChild(el("h3", "", OT(occOf(x.offer.occupation))));
+        card.appendChild(el("p", "muted", x.offer.companyName + " · " + x.offer.city + T(" · début ") + x.offer.start + T(" · envoyée le ") + new Date(x.createdAt).toLocaleDateString(LG === "es" ? "es-ES" : "fr-FR")));
         card.appendChild(timeline(x));
-        card.appendChild(el("p", "ost " + x.status, STATUS_TXT[x.status] || x.status));
+        card.appendChild(el("p", "ost " + x.status, T(STATUS_TXT[x.status] || "") || x.status));
         if (x.status === "contract" || x.status === "visa") { var pv = el("p", "muted"); var av = el("a", "", "Préparer mon dossier de visa avec Aïcha"); av.href = "./view-dossier.html"; pv.appendChild(av); card.appendChild(pv); }
         var det = el("details"); det.appendChild(el("summary", "", "Mon message")); det.appendChild(el("p", "txt", x.message)); card.appendChild(det);
         if (["received", "interview", "contract", "visa"].indexOf(x.status) >= 0) {
           var bar = el("div", "ebtns"), b = el("button", "btn secondary", "Retirer ma candidature"); b.type = "button";
-          b.addEventListener("click", function () { if (confirm("Retirer cette candidature ? L'entreprise ne la verra plus.")) api("POST", "/cand/me/applications/" + x.id + "/withdraw").then(function (r) { if (r.ok) loadApps(); else alert(msgOf(r)); }); });
+          b.addEventListener("click", function () { if (confirm(T("Retirer cette candidature ? L'entreprise ne la verra plus."))) api("POST", "/cand/me/applications/" + x.id + "/withdraw").then(function (r) { if (r.ok) loadApps(); else alert(msgOf(r)); }); });
           bar.appendChild(b); card.appendChild(bar);
         }
         box.appendChild(card);
