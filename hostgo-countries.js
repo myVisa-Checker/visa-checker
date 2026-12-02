@@ -37,6 +37,13 @@
     return (cache[k] = n);
   }
   function fold(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  /* « t » garde les pays dont le nom commence par t, dans n'importe quelle langue du site (Tunisie, Tunisia, Túnez, تونس…) ; un mot du nom suffit (« unis » ne convient pas, « états » oui). */
+  var LANGS5 = ["fr", "en", "es", "pt", "ar"];
+  function starts(code, q) {
+    return LANGS5.some(function (l) {
+      return fold(name(code, l)).split(/[\s\-'’()]+/).some(function (w) { return w.indexOf(q) === 0; });
+    });
+  }
   function sorted(lang) {
     var coll; try { coll = new Intl.Collator(lang).compare; } catch (e) { coll = function (a, b) { return a < b ? -1 : a > b ? 1 : 0; }; }
     return CODES.map(function (c) { return [c, name(c, lang)]; }).sort(function (a, b) { return coll(a[1], b[1]); });
@@ -47,7 +54,8 @@
     while (sel.firstChild) sel.removeChild(sel.firstChild);
     if (opt.placeholder !== undefined) { var p = doc.createElement("option"); p.value = ""; p.textContent = opt.placeholder; sel.appendChild(p); }
     function o(c, n) { var x = doc.createElement("option"); x.value = c; x.textContent = n; return x; }
-    var all = sorted(lang).filter(function (r) { return !q || fold(r[1]).indexOf(q) >= 0 || r[0] === q; });
+    var all = sorted(lang).filter(function (r) { return !q || r[0] === q || starts(r[0], q); });
+    if (q) { var cur = function (r) { return fold(r[1]).indexOf(q) === 0 ? 0 : 1; }; all = all.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return cur(a[0]) - cur(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
     if (!q) { var g = doc.createElement("optgroup"); g.label = L.top; TOP.forEach(function (c) { g.appendChild(o(c, name(c, lang))); }); sel.appendChild(g); }
     var g2 = doc.createElement("optgroup"); g2.label = L.all; all.forEach(function (r) { g2.appendChild(o(r[0], r[1])); }); sel.appendChild(g2);
     if (opt.legacy && keep === "other") sel.appendChild(o("other", OTHER[lang] || OTHER.fr));
@@ -63,8 +71,10 @@
     inp.addEventListener("input", function () {
       var before = sel.value, n = fill(sel, lang, { placeholder: opt.placeholder, q: inp.value, legacy: opt.legacy });
       if (n === 1 && inp.value.trim()) { sel.value = sel.options[sel.options.length - 1].value; }
+      sel.size = inp.value.trim() && n > 1 && !sel.value ? Math.min(n + 1, 6) : 0;  /* liste ouverte sous le champ tant qu'on cherche */
       if (sel.value !== before) sel.dispatchEvent(new Event("change", { bubbles: true }));
     });
+    sel.addEventListener("change", function () { if (sel.value) sel.size = 0; });
     return inp;
   }
   var api = { CODES: CODES, TOP: TOP, valid: valid, name: name, fill: fill, searchable: searchable };
