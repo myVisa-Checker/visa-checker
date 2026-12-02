@@ -89,15 +89,9 @@
       "L'envoi automatique n'est pas disponible pour le moment. Votre demande est prête : ouvrez votre messagerie puis envoyez-la à {0}.": "El envío automático no está disponible por el momento. Su solicitud está lista: abra su correo electrónico y envíela a {0}.",
       "L'envoi automatique n'est pas disponible pour le moment. Votre demande est prête : ouvrez votre messagerie, <b>joignez votre logo</b> puis envoyez-la à {0}.": "El envío automático no está disponible por el momento. Su solicitud está lista: abra su correo electrónico, <b>adjunte su logotipo</b> y envíela a {0}.",
       "Ouvrir ma messagerie": "Abrir mi correo", "Copier la demande": "Copiar la solicitud", "Texte de la demande": "Texto de la solicitud", "Modifier ma demande": "Modificar mi solicitud",
-      "Demande copiée. Collez-la dans votre e-mail.": "Solicitud copiada. Péguela en su correo electrónico.", "Copie impossible : sélectionnez le texte ci-dessous.": "No se pudo copiar. Seleccione el texto siguiente."
-      "Construisons un meilleur parcours voyageur.": "Construyamos una mejor experiencia para los viajeros.",
+      "Demande copiée. Collez-la dans votre e-mail.": "Solicitud copiada. Péguela en su correo electrónico.", "Copie impossible : sélectionnez le texte ci-dessous.": "No se pudo copiar. Seleccione el texto siguiente.",
       "Vous représentez une entreprise utile aux voyageurs ? Choisissez votre profil, puis remplissez votre demande : elle nous parvient par e-mail et chaque proposition est examinée avant toute publication. Aucun partenariat ni avantage commercial n'est présumé.": "¿Representa a una empresa que ofrece servicios útiles a los viajeros? Elija su perfil y complete la solicitud: la recibiremos por correo electrónico y revisaremos cada propuesta antes de publicarla. No se presupone ninguna colaboración ni ventaja comercial.",
-      "Mentions légales": "Aviso legal",
       "facebook.com/votrepage": "facebook.com/supagina",
-      "Nom de l'entreprise": "Nombre de la empresa",
-      "Nom et prénom": "Nombre y apellidos",
-      "Champ obligatoire.": "Campo obligatorio.",
-      "Demande envoyée": "Solicitud enviada",
       "Veuillez réessayer dans une heure, ou écrivez-nous à {0}.": "Vuelva a intentarlo dentro de una hora o escríbanos a {0}."
     },
     en: {
