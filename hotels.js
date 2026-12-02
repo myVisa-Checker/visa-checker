@@ -131,7 +131,7 @@
   };
 
   var L = "fr";
-  var PREF = "";  /* espagnol / portugais : affichés en anglais en attendant la traduction, le choix reste mémorisé */
+  var PREF = "";  /* chinois : affiché en anglais en attendant la traduction, le choix reste mémorisé */
   try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (/^(es|zh)$/.test(sl)) { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
   var t = T[L];
   document.documentElement.lang = L; if (L === "es") document.title = "Reservar un hotel | CheckMyVisa"; else if (L === "pt") document.title = "Reservar hotel | CheckMyVisa";
