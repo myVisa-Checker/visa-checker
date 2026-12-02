@@ -38,6 +38,19 @@
       legal: "This is a temporary reservation (on hold), not ticketed and valid for a limited time, intended for visa applications. It is cancelled automatically at the airline's deadline if it is not paid. We advise ordering it close to your consular appointment. This document is not a flight ticket. Check with the consulate that an on-hold reservation is accepted for your application.",
       doc: "Temporary reservation, automatically cancelled at the deadline. This document is not a ticket."
     },
+    es: {
+      untilT: "Válida hasta", leftT: "Tiempo restante", stHold: "En espera — billete no emitido", stExpired: "Caducada — cancelada automáticamente por la aerolínea", stIssued: "Pagada — billete emitido por la aerolínea", refresh: "Actualizar el estado",
+      expiredNote: "El plazo ha vencido: la aerolínea cancela automáticamente una reserva que no se ha emitido. Ya no es válida para un expediente de visado.", noDeadline: "La aerolínea no ha indicado ningún plazo. Compruébelo con ella mediante el código PNR.",
+      cardT: "Reserva verificable (código PNR)", cardS: "Una reserva real, con un código PNR que puede comprobar con la aerolínea. Billete no emitido.", cardB: "Obtener mi código PNR",
+      title: "Reserva de vuelo temporal", close: "Cerrar", pax: "Pasajero (como en el pasaporte)", given: "Nombre(s)", family: "Apellido", gender: "Sexo", m: "Masculino", f: "Femenino", born: "Fecha de nacimiento", mail: "Correo electrónico", phone: "Teléfono (con prefijo del país, p. ej. +21620123456)",
+      trip: "Viaje", from: "Aeropuerto de salida (código, p. ej. TUN)", to: "Aeropuerto de llegada (código, p. ej. CDG)", d1: "Fecha de ida", d2: "Fecha de regreso (opcional)", rdv: "Fecha de la cita consular (opcional)",
+      search: "Buscar vuelos", searching: "Buscando…", booking: "Reservando…", found: function (n) { return n + " vuelo(s) reservable(s)"; }, expires: "Válida hasta", book: "Reservar este vuelo (en espera)",
+      none: "No hay ningún vuelo reservable en estas fechas. Pruebe con otras fechas o con un aeropuerto cercano.", fill: "Rellene todos los campos obligatorios.", net: "No se ha podido conectar. Inténtelo de nuevo en un momento.",
+      badge: "Reserva temporal — billete no emitido", pnr: "Referencia de la reserva (PNR)", passenger: "Pasajero", price: "Precio si la confirma", print: "Descargar en PDF / Imprimir", again: "Nueva búsqueda",
+      warn: function (d) { return "Atención: esta reserva caduca antes de su cita consular (" + d + "). Vuelva a hacerla más cerca de la fecha."; },
+      legal: "Se trata de una reserva temporal (en espera), no emitida y de validez limitada, destinada a los trámites de visado. Se cancela automáticamente en la fecha límite fijada por la aerolínea si no se paga. Le aconsejamos pedirla cerca de su cita consular. Este documento no es un billete de avión. Compruebe con el consulado que se acepta una reserva en espera para su expediente.",
+      doc: "Reserva temporal, cancelada automáticamente al vencer el plazo. Este documento no es un billete."
+    },
     ar: {
       untilT: "صالح حتى", leftT: "الوقت المتبقي", stHold: "معلّق — التذكرة غير مُصدرة", stExpired: "منتهي — ألغته شركة الطيران تلقائيًا", stIssued: "مدفوع — أصدرت الشركة التذكرة", refresh: "تحديث الحالة",
       expiredNote: "انتهت المهلة: تلغي شركة الطيران تلقائيًا الحجز غير المُصدر. لم يعد صالحًا لملف التأشيرة.", noDeadline: "لم تحدد شركة الطيران مهلة. تحقق منها لديها باستخدام رمز PNR.",
@@ -57,7 +70,7 @@
 
   function lang() { var l = document.documentElement.lang; return T[l] ? l : "fr"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function fmt(iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(lang() === "ar" ? "ar-TN" : lang() === "en" ? "en-GB" : "fr-FR", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } }
+  function fmt(iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(lang() === "ar" ? "ar-TN" : lang() === "en" ? "en-GB" : lang() === "es" ? "es-ES" : "fr-FR", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } }
   function owner() {
     var q = location.search;
     try {
@@ -155,7 +168,7 @@
   }
 
   function left(ms) {
-    var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), u = { fr: ["j", "h", "min"], en: ["d", "h", "min"], ar: ["ي", "س", "د"] }[lang()];
+    var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), u = { fr: ["j", "h", "min"], en: ["d", "h", "min"], es: ["d", "h", "min"], ar: ["ي", "س", "د"] }[lang()];
     return (d ? d + " " + u[0] + " " : "") + (d || h ? h + " " + u[1] + " " : "") + (m % 60) + " " + u[2];
   }
 
