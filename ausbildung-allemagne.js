@@ -306,11 +306,11 @@
       "disc": "معلومات إرشادية، روجعت بتاريخ 27/11/2026 على المصادر أعلاه. تحقق دائماً لدى الجهات المختصة قبل أي إجراء."
     }
   };
-  var LANGS = ["de", "en", "es", "fr", "ar"], d = document, w = window;
+  var LANGS = ["de", "en", "es", "fr", "ar", "pt"], d = document, w = window;
   function pick() {
     var m = /[?&]lang=(de|en|es|fr|ar)\b/.exec(location.search || "");
     if (m) return m[1];
-    if (w.SI && (/^(pt|zh)$/.test(w.SI.lang))) return "en";  /* espagnol / portugais : anglais en attendant la traduction */
+    if (w.SI && w.SI.lang === "zh") return "en";
     return (w.SI && LANGS.indexOf(w.SI.lang) >= 0) ? w.SI.lang : "fr";
   }
   var lang = pick();
