@@ -54,6 +54,8 @@ const EXPECT = {
   // accueil → vignette Ausbildung → page d'accueil Ausbildung
   {
     const ctx = await browser.newContext({viewport: {width: 390, height: 844}, serviceWorkers: "block"}), p = await ctx.newPage();
+    // Visiteur de retour : sa langue est déjà enregistrée (sinon l'écran « choix de la langue » de la première visite recouvre l'accueil).
+    await ctx.addInitScript(() => { try { localStorage.setItem("vc_lang", "fr"); } catch (e) { /* ignore */ } });
     await p.goto(`${BASE}/?accueil=1`); await p.waitForSelector("a.aus-link", {state: "attached"});
     const hrefs = await p.$$eval("a.aus-link", (e) => e.map((a) => a.getAttribute("href")));
     assert.ok(hrefs.length >= 1 && hrefs.every((h) => h === "./ausbildung-allemagne.html"), "carte d'accueil → hub : " + hrefs);
