@@ -1195,7 +1195,11 @@ function homeHtml(t){
   h+=hfaqHtml();
   var whyIcons=["✦","◎","文","↗","✓"];
   h+='<section class="why why-showcase" aria-labelledby="why-title"><div class="why-head"><span class="why-eyebrow">'+(L==="ar"?"لماذا نحن؟":L==="en"?"THE CHECKMYVISA ADVANTAGE":L==="es"?"LA VENTAJA CHECKMYVISA":"L’AVANTAGE CHECKMYVISA")+'</span><h2 id="why-title">'+t.whyTitle+'</h2><p class="why-lead">'+(L==="ar"?"مرافقة أوضح لتحضير ملف تأشيرتك بثقة.":L==="en"?"A clearer way to prepare your visa file with confidence.":L==="es"?"Una forma más clara de preparar su expediente de visado con confianza.":"Une façon plus claire de préparer votre dossier visa, en toute confiance.")+'</p></div><ul class="why-grid">'+t.why.map(function(x,i){return '<li class="why-card"><span class="why-icon" aria-hidden="true">'+whyIcons[i%whyIcons.length]+'</span><span class="why-copy">'+x+'</span><span class="why-check" aria-hidden="true">✓</span></li>'}).join("")+'</ul><p class="why-note">'+t.whyNote+'</p></section>';
-  return h;
+  /* Puces de catégories (accueil) : accès direct aux quatre services, en une rangée qui défile. */
+  var CH={fr:["Host & Go","First90","Safe Landing","Formation professionnelle"],en:["Host & Go","First90","Safe Landing","Vocational training"],es:["Host & Go","First90","Safe Landing","Formación profesional"],ar:["Host & Go","First90","Safe Landing","التكوين المهني"]};
+  var cl=CH[L]||CH.en,cu=["./hostgo.html","#first90-teaser","./safelanding/web/index.html","./ausbildung-allemagne.html"],ci=["🏡","🧭","🛬","🎓"];
+  var chips='<nav class="home-chips" aria-label="'+(L==="ar"?"خدماتنا":L==="es"?"Nuestros servicios":L==="fr"?"Nos services":"Our services")+'">'+cl.map(function(x,i){return '<a class="chip" href="'+cu[i]+'"><span class="chip-i" aria-hidden="true">'+ci[i]+'</span><span>'+x+'</span></a>'}).join("")+'</nav>';
+  return chips+h;
 }
 /* Sponsors: add entries like {name:"Agence X",url:"https://...",tag:{fr:"Voyages à Tunis",en:"Travel in Tunis",ar:"سفر في تونس"}}. SPONSOR_CONTACT is shown as text under the slots. */
 var SPONSORS=[];
