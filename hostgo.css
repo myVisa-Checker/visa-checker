@@ -176,3 +176,27 @@
 .hg-cb+.hg-cb{padding-top:0}
 
 .hg-cb .hg-cb-link a{color:#ffc928;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* Section « Comment ça marche » (voyageurs / hôtes, 3 étapes, façons de voyager) */
+.hg-how{padding:36px clamp(18px,3.2vw,48px) 30px;background:#fff;max-width:880px;margin:0 auto}
+.hg-how h2{margin:0 0 18px;text-align:center;color:var(--hg-ink);font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:850;line-height:1.15}
+.hg-how h3{margin:30px 0 14px;text-align:center;color:var(--hg-ink);font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:800}
+.hg-how-tabs{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--hg-blue);border-radius:999px;overflow:hidden}
+.hg-how-tab{min-height:48px;border:0;background:#fff;color:var(--hg-blue);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.hg-how-tab[aria-selected="true"]{background:var(--hg-blue);color:#fff}
+.hg-how-tab:focus-visible,.hg-how-cta:focus-visible{outline:3px solid var(--hg-yellow);outline-offset:2px}
+.hg-how-def{padding:18px 6px 4px;text-align:center}
+.hg-how-def p{margin:0 0 14px;font-size:1.08rem;line-height:1.55;color:var(--hg-ink)}
+.hg-how-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:999px;background:var(--hg-yellow);color:#111;font-weight:800;text-decoration:none}
+.hg-how-steps{list-style:none;counter-reset:hw;margin:24px 0 0;padding:0;display:grid;gap:14px;background:#f4f7fc;border-radius:20px;padding:18px}
+.hg-how-steps li{counter-increment:hw;position:relative;display:grid;gap:2px;padding-left:46px}
+.hg-how-steps li::before{content:counter(hw);position:absolute;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hg-navy);color:#fff;font-weight:800}
+.hg-how-steps b{font-size:1.1rem;color:var(--hg-ink)}
+.hg-how-steps span{color:var(--hg-muted);line-height:1.5}
+.hg-how-ways{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hg-how-ways li{display:flex;align-items:flex-start;gap:14px;padding:14px;border:1px solid #dce5f1;border-radius:16px;background:#fff}
+.hg-how-ico{flex:0 0 auto;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff8dd;color:var(--hg-navy)}
+.hg-how-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hg-how-ways b{display:block;color:var(--hg-ink)}
+.hg-how-ways span{color:var(--hg-muted);line-height:1.45}
+@media(min-width:760px){.hg-how-steps{grid-template-columns:repeat(3,1fr)}.hg-how-ways{grid-template-columns:repeat(3,1fr)}.hg-how-ways li{flex-direction:column}}

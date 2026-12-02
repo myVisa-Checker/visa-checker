@@ -28,6 +28,7 @@
     { id: "pets", icon: "paw", t: ["Animaux et gardiennage", "Pets & house-sitting", "الحيوانات وحراسة المنزل", "Animales y cuidado de casas", "Animais e cuidado da casa"], d: ["Gardez la maison et prenez soin des animaux", "Mind the home and care for pets", "احرس المنزل واعتنِ بالحيوانات", "Cuida la casa y a los animales", "Cuide da casa e dos animais"] }
   ];
   var P = {
+    user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/>',
     home: '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6"/>',
     plane: '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
     users: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M16 5.2a3 3 0 0 1 0 5.6M21 20v-1a5 5 0 0 0-3.5-4.8"/>',
@@ -74,6 +75,56 @@
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (copy[k] != null) el.textContent = copy[k]; });
   ["headline", "secure", "global", "human", "together"].forEach(function (k) { var el = document.querySelector('[data-i="' + k + '"]'); if (el && copy[k]) el.innerHTML = copy[k]; });
   document.title = { fr: "Host & Go — Voyage · Échange · Rencontre", ar: "Host & Go — سفر · تبادل · انتماء", es: "Host & Go — Viaje · Intercambio · Encuentro", pt: "Host & Go — Viagem · Intercâmbio · Encontro" }[lang] || "Host & Go — Travel · Exchange · Belong";
+
+  /* Section « Comment ça marche » : deux rôles (voyageur / hôte), trois étapes, trois façons de voyager. Textes propres à Host & Go ; aucune promesse : le réseau est en construction. */
+  (function () {
+    var trust = $("safety"); if (!trust || !trust.parentNode) return;
+    var H = {
+      title: ["Comment ça marche", "How it works", "كيف يعمل", "Cómo funciona", "Como funciona"],
+      tabT: ["Voyageurs", "Travellers", "المسافرون", "Viajeros", "Viajantes"],
+      tabH: ["Hôtes", "Hosts", "المضيفون", "Anfitriones", "Anfitriões"],
+      defT: ["Un voyageur découvre un pays en vivant chez ses habitants : il donne un coup de main, partage le quotidien et apprend la culture locale.", "A traveller discovers a country by living with local people: they lend a hand, share daily life and learn the local culture.", "المسافر يكتشف بلداً بالعيش مع أهله: يساعد، ويشارك الحياة اليومية، ويتعرّف على الثقافة المحلية.", "Un viajero descubre un país viviendo con sus habitantes: echa una mano, comparte el día a día y aprende la cultura local.", "Um viajante descobre um país a viver com os seus habitantes: dá uma ajuda, partilha o dia a dia e aprende a cultura local."],
+      defH: ["Un hôte ouvre sa maison, partage son quotidien et accueille un voyageur pour un échange simple, clair et respectueux.", "A host opens their home, shares daily life and welcomes a traveller for a simple, clear and respectful exchange.", "المضيف يفتح بيته، ويشارك حياته اليومية، ويستقبل مسافراً في تبادل بسيط وواضح ومحترم.", "Un anfitrión abre su casa, comparte el día a día y acoge a un viajero en un intercambio sencillo, claro y respetuoso.", "Um anfitrião abre a sua casa, partilha o dia a dia e acolhe um viajante numa troca simples, clara e respeitosa."],
+      ctaT: ["Créer mon profil voyageur", "Create my traveller profile", "أنشئ ملفي كمسافر", "Crear mi perfil de viajero", "Criar o meu perfil de viajante"],
+      ctaH: ["Créer mon profil hôte", "Create my host profile", "أنشئ ملفي كمضيف", "Crear mi perfil de anfitrión", "Criar o meu perfil de anfitrião"],
+      steps: [
+        [["Créez votre profil", "Create your profile", "أنشئ ملفك", "Crea tu perfil", "Crie o seu perfil"], ["Présentez-vous en quelques lignes. Des vérifications sont prévues avant l’ouverture.", "Introduce yourself in a few lines. Checks are planned before opening.", "عرّف بنفسك في بضعة أسطر. التحقق مُخطَّط له قبل الافتتاح.", "Preséntate en unas líneas. Hay verificaciones previstas antes de la apertura.", "Apresente-se em poucas linhas. Estão previstas verificações antes da abertura."]],
+        [["Échangez avec les hôtes", "Talk with hosts", "تواصل مع المضيفين", "Habla con los anfitriones", "Fale com os anfitriões"], ["Contactez un hôte, parlez du séjour et de ce que chacun attend de l’autre.", "Contact a host and talk about the stay and what each side expects.", "تواصل مع مضيف وتحدّثا عن الإقامة وما يتوقعه كل طرف.", "Contacta con un anfitrión y habla de la estancia y de lo que espera cada parte.", "Contacte um anfitrião e fale da estadia e do que cada um espera."]],
+        [["Vivez comme un local", "Live like a local", "عِش كأهل البلد", "Vive como un local", "Viva como um local"], ["Découvrez une culture, des personnes et des savoir-faire.", "Discover a culture, people and skills.", "اكتشف ثقافة وأشخاصاً ومهارات.", "Descubre una cultura, personas y saberes.", "Descubra uma cultura, pessoas e saberes."]]
+      ],
+      howT: ["Comment voyagez-vous ?", "How are you travelling?", "كيف تسافر؟", "Cómo viajas?", "Como viaja?"],
+      ways: [
+        [["Seul(e)", "Solo", "بمفردك", "Solo/a", "Sozinho/a"], ["Un profil individuel : vous contactez les hôtes pour vous-même.", "A single profile: you contact hosts for yourself.", "ملف فردي: تتواصل مع المضيفين لنفسك.", "Un perfil individual: contactas con los anfitriones por ti mismo.", "Um perfil individual: contacta os anfitriões por si."], "user"],
+        [["En famille ou en groupe", "With family or a group", "مع العائلة أو مجموعة", "En familia o en grupo", "Em família ou em grupo"], ["Chaque adulte a son profil ; reliez-les pour écrire aux hôtes ensemble.", "Each adult has a profile; link them to write to hosts together.", "لكل بالغ ملفه؛ اربطها لمراسلة المضيفين معاً.", "Cada adulto tiene su perfil; vincúlalos para escribir juntos a los anfitriones.", "Cada adulto tem o seu perfil; ligue-os para escrever juntos aos anfitriões."], "users"],
+        [["En duo", "As a pair", "كثنائي", "En pareja o dúo", "Em dupla"], ["Amis ou couple : un profil à deux, pour candidater ensemble.", "Friends or couple: one shared profile to apply together.", "أصدقاء أو زوجان: ملف مشترك للتقدّم معاً.", "Amigos o pareja: un perfil compartido para presentarse juntos.", "Amigos ou casal: um perfil partilhado para se candidatarem juntos."], "chat"]
+      ]
+    };
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    var sec = el("section", "hg-how"); sec.id = "how"; sec.setAttribute("aria-labelledby", "hg-how-t");
+    var h = el("h2", "", t(H.title)); h.id = "hg-how-t"; sec.appendChild(h);
+    var tabs = el("div", "hg-how-tabs"); tabs.setAttribute("role", "tablist");
+    var panel = el("div", "hg-how-def"); panel.setAttribute("role", "tabpanel");
+    var p = el("p"), cta = el("a", "hg-how-cta");
+    panel.appendChild(p); panel.appendChild(cta);
+    var tb = [["tabT", "defT", "ctaT", "./hostgo-voyageur.html"], ["tabH", "defH", "ctaH", "./hostgo-hote.html"]].map(function (k, i) {
+      var b = el("button", "hg-how-tab", t(H[k[0]])); b.type = "button"; b.setAttribute("role", "tab");
+      b.addEventListener("click", function () { pick(i); }); tabs.appendChild(b); return b;
+    });
+    function pick(i) {
+      var k = [["tabT", "defT", "ctaT", "./hostgo-voyageur.html"], ["tabH", "defH", "ctaH", "./hostgo-hote.html"]][i];
+      tb.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
+      p.textContent = t(H[k[1]]); cta.textContent = t(H[k[2]]); cta.href = k[3];
+    }
+    sec.appendChild(tabs); sec.appendChild(panel); pick(0);
+    var ol = el("ol", "hg-how-steps");
+    H.steps.forEach(function (s) { var li = el("li"); li.appendChild(el("b", "", t(s[0]))); li.appendChild(el("span", "", t(s[1]))); ol.appendChild(li); });
+    sec.appendChild(ol);
+    var h3 = el("h3", "", t(H.howT)); sec.appendChild(h3);
+    var ul = el("ul", "hg-how-ways");
+    H.ways.forEach(function (w) { var li = el("li"); var ic = el("span", "hg-how-ico"); ic.innerHTML = svg(w[2]); li.appendChild(ic); var d = el("div"); d.appendChild(el("b", "", t(w[0]))); d.appendChild(el("span", "", t(w[1]))); li.appendChild(d); ul.appendChild(li); });
+    sec.appendChild(ul);
+    trust.parentNode.insertBefore(sec, trust.nextSibling);
+  })();
 
   /* Rôles */
   var ROLE_ICON = { host: "home", "traveler-worker": "plane" };
