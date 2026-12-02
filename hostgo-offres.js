@@ -72,7 +72,7 @@
   }[lang];
   var $ = function (id) { return document.getElementById(id); };
   var page = 0, total = 0, current = null, busy = false, filters = {};
-  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; if (lang === "es") document.title = "Host & Go — Ofertas de alojamiento";
   [].forEach.call(document.querySelectorAll("[data-i]"), function (e) { var v = L[e.getAttribute("data-i")]; if (typeof v === "string") e.textContent = v; });
   function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
