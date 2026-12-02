@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
+  if (lang === "es" || lang === "pt") lang = "en"; /* provisoire : anglais tant que l’espagnol et le portugais de Host & Go ne sont pas rédigés */
   if (["fr", "en", "ar"].indexOf(lang) < 0) lang = "fr";
   var IX = { fr: 0, en: 1, ar: 2 }[lang];
   function t(a) { return a[IX]; }
