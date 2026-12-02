@@ -3,8 +3,8 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (/^(pt|zh)$/.test(lang)) lang = "en"; /* provisoire : anglais tant que le portugais et le chinois de Host & Go ne sont pas rédigés */
-  if (["fr", "en", "es", "ar"].indexOf(lang) < 0) lang = "fr";
+  if (lang === "zh") lang = "en";
+  if (["fr", "en", "es", "ar", "pt"].indexOf(lang) < 0) lang = "fr";
   var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
   var CATS = ["family", "farm", "garden", "guesthouse", "exchange", "pets"];
   var REASONS = ["spam", "fake", "unsafe", "inappropriate", "scam", "other"];
@@ -53,6 +53,21 @@
       stays: ["Sin mínimo", "1 semana o menos", "Al menos 1 semana", "Al menos 2 semanas", "Al menos 3 semanas", "Al menos 1 mes"], stayF: ["Cualquier estancia", "Estancia de 1 semana como máximo", "Estancia de 2 semanas como máximo", "Estancia de 3 semanas como máximo"],
       langs: ["Árabe", "Francés", "Inglés", "Alemán", "Italiano", "Español", "Portugués", "Turco", "Ruso", "Otro"], travs: ["Nómadas digitales", "Familias", "Campistas/autocaravanas", "Viajan con animales"],
       months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], states: ["", "Se buscan viajeros", "Disponibilidad parcial", "Sin disponibilidad"]
+    },
+    pt: {
+      backHome: "Voltar ao Host & Go", fPriv: "Privacidade", fTerms: "Condições", eyebrow: "OFERTAS DE ACOLHIMENTO", title: "Encontrar uma oferta de acolhimento", lead: "São apresentadas apenas as ofertas analisadas pela nossa equipa.",
+      any: "Todas", reset: "Limpar filtros", more: "Ver mais ofertas", back: "← Voltar às ofertas", country: "País", cat: "Categoria", stay: "Estadia", lang: "Idioma", trav: "Viajantes", filters: "Filtros",
+      loading: "A carregar…", none: "Não existem ofertas que correspondam a estes filtros.", count: "{n} oferta(s)", closed: "As ofertas ainda não estão disponíveis. Volte em breve: não existe nenhuma oferta publicada neste momento.", err: "Não foi possível carregar. Tente novamente dentro de instantes.",
+      photoAlt: "Fotografia do local de acolhimento", view: "Ver oferta", contact: "Ver dados de contacto", report: "Denunciar esta oferta", from: "Proposta por {n}", notFound: "Esta oferta já não está disponível.",
+      sec: { place: "O local", stay: "O alojamento", help: "Ajuda pretendida", culture: "Cultura e intercâmbio", intro: "Apresentação", info: "Outras informações" }, cal: "Disponibilidade",
+      free: "Ainda tem {n} contacto(s) gratuito(s).", contactIs: "Contacto de {n}:", unlockText: "Já utilizou os seus contactos gratuitos. Se a equipa Host & Go lhe forneceu um código de acesso, introduza-o aqui.", unlockLabel: "Código de acesso", unlockGo: "Desbloquear",
+      badCode: "Código inválido ou já utilizado.", unlocked: "Acesso ilimitado ativado até {d}.", reasonL: "Motivo da denúncia", noteL: "Detalhes (opcional)", reportGo: "Enviar denúncia", reported: "Obrigado. A sua denúncia foi enviada à equipa.", rate: "Demasiados pedidos. Tente novamente mais tarde.",
+      reasons: { spam: "Publicidade ou spam", fake: "Anúncio falso", unsafe: "Perigo ou falta de segurança", inappropriate: "Conteúdo impróprio", scam: "Burla ou pedido de dinheiro", other: "Outro" },
+      cats: { family: "Vida em família", farm: "Quintas e agricultura", garden: "Jardinagem", guesthouse: "Casas de hóspedes", exchange: "Intercâmbio cultural", pets: "Animais e cuidado da casa" },
+      countries: ["Tunísia", "Marrocos", "Argélia", "França", "Alemanha", "Itália", "Espanha", "Portugal", "Bélgica", "Países Baixos", "Irlanda", "Outro"],
+      stays: ["Sem duração mínima", "1 semana ou menos", "Pelo menos 1 semana", "Pelo menos 2 semanas", "Pelo menos 3 semanas", "Pelo menos 1 mês"], stayF: ["Todas as estadias", "Estadia até 1 semana", "Estadia até 2 semanas", "Estadia até 3 semanas"],
+      langs: ["Árabe", "Francês", "Inglês", "Alemão", "Italiano", "Espanhol", "Português", "Turco", "Russo", "Outro"], travs: ["Nómadas digitais", "Famílias", "Campistas / autocaravanas", "Viajantes com animais"],
+      months: ["Jan.", "Fev.", "Mar.", "Abr.", "Mai.", "Jun.", "Jul.", "Ago.", "Set.", "Out.", "Nov.", "Dez."], states: ["", "Procura-se viajantes", "Disponibilidade parcial", "Sem disponibilidade"]
     },
     ar: {
       backHome: "العودة إلى Host & Go", fPriv: "الخصوصية", fTerms: "الشروط", eyebrow: "عروض الاستضافة", title: "ابحث عن عرض استضافة", lead: "تُعرض فقط العروض التي راجعها فريقنا.",
