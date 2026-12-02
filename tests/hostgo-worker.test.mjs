@@ -83,8 +83,11 @@ await t("validation : champs obligatoires, consentement, pays, textes, bornes", 
   await bad({ consent: false }, "consent_required"); await bad({ sid: "x" }, "bad_sid"); await bad({ email: "pas-un-mail" }, "bad_email");
   await bad({ country: "xx" }, "bad_country"); await bad({ cats: ["castle"], types: undefined }, "bad_categories"); await bad({ firstName: "  " }, "bad_name");
   await bad({ addr: "ab" }, "bad_address"); await bad({ stay: 9 }, "bad_stay"); await bad({ texts: { ...offer(1).texts, place: "court" } }, "bad_text_place");
+  await bad({ country: "TN-" }, "bad_country"); await bad({ country: "aq" }, "bad_country");
   const r = await call(env, "/hg/offers", { method: "POST", body: [] }); assert.equal(r.status, 400);
   assert.equal([...env.KV.m.keys()].filter((k) => k.startsWith("o:")).length, 0);
+  const br = await call(env, "/hg/offers", { method: "POST", body: offer(11, { country: "br" }) }); assert.equal(br.status, 201, "Brésil accepté");
+  const gl = await call(env, "/hg/offers?country=br", {}); assert.equal(gl.status, 200, "filtre Brésil accepté");
 });
 
 await t("validation : champs inconnus ignorés, textes tronqués, aucune injection de statut", async () => {

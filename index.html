@@ -62,6 +62,7 @@
 
 
 
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://checkmyvisa.org/#org","name":"CheckMyVisa","url":"https://checkmyvisa.org/","logo":"https://checkmyvisa.org/icons/icon-192.png","email":"contact@checkmyvisa.org"},{"@type":"WebSite","@id":"https://checkmyvisa.org/#site","url":"https://checkmyvisa.org/","name":"CheckMyVisa","inLanguage":"fr","publisher":{"@id":"https://checkmyvisa.org/#org"}}]}</script>
 </head>
 <body>
 <nav class="sitenav in-app" aria-label="Navigation principale">
@@ -80,12 +81,7 @@
     <div class="top">
       <span class="brand" id="brand"></span>
       <button type="button" class="home-btn" id="homeBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <div class="lang" role="group" aria-label="Langue / Language / اللغة">
-        <button type="button" id="l-fr" aria-pressed="true">FR</button>
-        <button type="button" id="l-en" aria-pressed="false">EN</button>
-        <button type="button" id="l-es" aria-pressed="false">ES</button>
-        <button type="button" id="l-ar" aria-pressed="false">عربي</button>
-      </div>
+      <div class="lang" id="langBox"></div>
     </div>
     <div class="ptop" id="ptop" hidden></div>
     <div class="stepper" id="stepper" hidden></div>
@@ -252,7 +248,8 @@
 <script src="turnstile.js" defer></script>
 <script src="flight-hold.js" defer></script>
 <script src="lang-first.js" defer></script>
-<script src="visa-app.js" defer></script>
+<script src="lang-menu.js" defer></script>
+<script src="visa-app.min.js" defer></script>
 
 <script src="visa-pwa.js" defer></script>
 <script src="avatar3d.js" defer></script>

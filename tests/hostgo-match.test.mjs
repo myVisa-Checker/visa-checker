@@ -13,7 +13,7 @@ t("code : aller-retour et lecture dans un message complet", () => {
 });
 t("code : absent, sans langue ou pays inconnu", () => {
   assert.equal(M.parse("bonjour"), null); assert.equal(M.parse("hm1.p1.l.d2"), null);
-  assert.equal(M.parse("hm1.p1.l1.c-xx").dest, "");
+  assert.equal(M.parse("hm1.p1.l1.c-x1").dest, ""); assert.equal(M.parse("hm1.p1.l1.c-br").dest, "br");
 });
 t("profil idéal : 100, compatible", () => { const r = M.score(base, { purpose: 1, langs: [1], dur: 3, facts: [], dest: "de" }); assert.equal(r.ok, true); assert.equal(r.score, 100); });
 t("bloquants : pays, langue, durée trop courte, animal, enfants", () => {

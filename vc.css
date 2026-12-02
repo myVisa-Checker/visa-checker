@@ -1369,3 +1369,4 @@ body[data-step]:not([data-step="0"]) .vc-more{display:none}
 @media (min-width:760px){.vc-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}}
 @media (min-width:900px){body[data-step="0"] .vc-more{grid-column:1/-1;grid-row:3;margin-top:40px}}
 
+.aff-note{margin:10px 2px 0;font-size:12px;line-height:1.45;color:#5b6472}

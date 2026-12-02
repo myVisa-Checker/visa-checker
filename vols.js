@@ -95,7 +95,8 @@
   };
 
   var L = "fr";
-  try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; } catch (e) { /* ignore */ }
+  var PREF = "";  /* espagnol / portugais : affichés en anglais en attendant la traduction, le choix reste mémorisé */
+  try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (/^(es|pt|zh)$/.test(sl)) { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
   var t = T[L];
   document.documentElement.lang = L;
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
@@ -436,7 +437,7 @@
     /* Certains Chrome Android n'ouvrent pas le calendrier au toucher : on l'ouvre explicitement (sans effet s'il est déjà ouvert). */
     inp.addEventListener("click", function () { try { if (typeof inp.showPicker === "function") inp.showPicker(); } catch (e) { /* déjà ouvert ou refusé */ } });
   });
-  var lg = $("vl-lang"); lg.value = L;
+  var lg = $("vl-lang"); lg.value = PREF || L;
   lg.addEventListener("change", function () { try { localStorage.setItem("vc_lang", lg.value); } catch (e) { /* ignore */ } location.reload(); });
   $("vl-from").value = "Tunis (TUN)";
   setupAc("from"); setupAc("to");

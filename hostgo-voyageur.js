@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "pt") lang = "en"; /* provisoire : anglais tant que le portugais de Host & Go n’est pas rédigé */
+  if (/^(pt|zh)$/.test(lang)) lang = "en"; /* provisoire : anglais tant que le portugais et le chinois de Host & Go ne sont pas rédigés */
   if (["fr", "en", "es", "ar"].indexOf(lang) < 0) lang = "fr";
   var ENDPOINT = "https://visa-chat.rabehfly.workers.dev/contact", TO = "hostandgo@checkmyvisa.org", SUBJECT = "Partenariat / Autre demande";
   var PRICES = { solo: 100, couple: 180 }; /* dinars par an : exemples, à confirmer */
@@ -174,12 +174,12 @@
 
   /* Profil invité (Guest Preview) : objectif, langues, durée, habitudes utiles à la compatibilité avec les règles de la maison, présentation. */
   function opts(sel, list) { list.forEach(function (t, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = t; sel.appendChild(o); }); }
-  opts($("purpose"), T.purposes); $("purpose").options[0].value = ""; opts($("dur"), T.durs); opts($("dest"), T.dests);
+  opts($("purpose"), T.purposes); $("purpose").options[0].value = ""; opts($("dur"), T.durs); window.HGCountries.searchable($("dest"), lang, { placeholder: T.dests[0] });
   function checks(box, list, cls) { list.forEach(function (t, i) { var l = document.createElement("label"); if (cls) l.className = cls; var c = document.createElement("input"); c.type = "checkbox"; c.value = String(i); var sp = document.createElement("span"); sp.textContent = t; l.appendChild(c); l.appendChild(sp); box.appendChild(l); }); }
   checks($("langs"), T.langsList, "hgv-chip"); checks($("facts"), T.factsList);
   $("about").placeholder = T.aboutPh;
   function picked(box) { return [].slice.call(box.querySelectorAll("input:checked")).map(function (c) { return +c.value; }); }
-  function profile() { return { purpose: $("purpose").value === "" ? -1 : +$("purpose").value, langs: picked($("langs")), dur: +$("dur").value, dest: +$("dest").value || 0, facts: picked($("facts")), about: $("about").value.trim().slice(0, 400) }; }
+  function profile() { return { purpose: $("purpose").value === "" ? -1 : +$("purpose").value, langs: picked($("langs")), dur: +$("dur").value, dest: window.HGCountries.valid($("dest").value) ? $("dest").value : "", facts: picked($("facts")), about: $("about").value.trim().slice(0, 400) }; }
   function checkProfile() {
     var p = profile(), e = $("error-pr");
     if (p.purpose < 1) { e.textContent = T.ePurpose; $("purpose").focus(); return false; }
@@ -191,7 +191,7 @@
     var p = profile(), dl = $("gp-dl"); dl.textContent = "";
     $("gp-av").textContent = (name || "?").charAt(0).toUpperCase(); $("gp-name").textContent = name; $("gp-where").textContent = country;
     function row(k, v) { var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; dl.appendChild(dt); dl.appendChild(dd); }
-    if (p.dest) row(T.gpDest, T.dests[p.dest]);
+    if (p.dest) row(T.gpDest, window.HGCountries.name(p.dest, lang));
     row(T.gpPurpose, T.purposes[p.purpose] || "—");
     row(T.gpLangs, p.langs.map(function (i) { return T.langsList[i]; }).join(", "));
     row(T.gpDur, T.durs[p.dur] || T.durs[0]);
@@ -201,8 +201,8 @@
   }
   /* Le texte envoyé à l'équipe reste en français (même langue que le reste de la demande). */
   var FR = { purposes: ["", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"], langs: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Autre"], durs: ["Pas encore décidé", "Moins d’une semaine", "1 à 2 semaines", "2 à 4 semaines", "1 à 3 mois", "Plus de 3 mois"], facts: ["Fume", "Voyage avec un animal", "Travaille à distance", "Voyage avec des enfants"], dests: ["", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"] };
-  function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Langues : " + p.langs.map(function (i) { return FR.langs[i]; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—"), "Pays souhaité : " + (p.dest ? FR.dests[p.dest] : "peu importe"), "Code matching : " + matchCode(p)]; }
-  function matchCode(p) { return "hm1.p" + Math.max(0, p.purpose) + ".l" + p.langs.join(",") + ".d" + p.dur + ".f" + p.facts.join(",") + ".c-" + (p.dest ? ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie"][p.dest - 1] : ""); }
+  function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Langues : " + p.langs.map(function (i) { return FR.langs[i]; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—"), "Pays souhaité : " + (p.dest ? window.HGCountries.name(p.dest, "fr") : "peu importe"), "Code matching : " + matchCode(p)]; }
+  function matchCode(p) { return "hm1.p" + Math.max(0, p.purpose) + ".l" + p.langs.join(",") + ".d" + p.dur + ".f" + p.facts.join(",") + ".c-" + (p.dest || ""); }
 
   /* Étapes à venir (aperçu du tableau de bord) */
   var dash = $("dash");

@@ -274,6 +274,7 @@
   function pick() {
     var m = /[?&]lang=(de|en|es|fr|ar)\b/.exec(location.search || "");
     if (m) return m[1];
+    if (w.SI && (/^(pt|zh)$/.test(w.SI.lang))) return "en";  /* espagnol / portugais : anglais en attendant la traduction */
     return (w.SI && LANGS.indexOf(w.SI.lang) >= 0) ? w.SI.lang : "fr";
   }
   var lang = pick();

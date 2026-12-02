@@ -163,7 +163,7 @@ const swSrc = read("sw.js");
 const pre = [...(swSrc.match(/const PRECACHE = \[([\s\S]*?)\];/) || ["", ""])[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 ok("liste de précache lue", pre.length > 10, String(pre.length));
 for (const u of pre) ok("précache : " + u, u === "./" ? existsSync("index.html") : existsSync(u));
-for (const f of ["visa-app.js", "visa-pwa.js", "avatar3d.js", "redact.js"]) ok("précache contient " + f, pre.includes(f));
+for (const f of ["visa-app.min.js", "visa-pwa.js", "avatar3d.js", "redact.js"]) ok("précache contient " + f, pre.includes(f));
 
 console.log("Pages : CSP, 404, fichiers hérités");
 for (const f of ["index.html", "joury.html", "aicha.html", "partenaires.html", "a-propos.html", "guide-visa.html", "faq.html", "contact.html", "conditions.html", "confidentialite.html"]) {
@@ -290,6 +290,7 @@ try {
   ok("ausbildung : fichiers du module dans le cache hors ligne", ["ausbildung/", "ausbildung/ausbildung.css", "ausbildung/career-matcher.js", "ausbildung/app.js", "ausbildung/i18n.js", "ausbildung/fiche.js", "ausbildung/data/occupations.json"].every((f) => swa.includes('"' + f + '"')));
   ok("service worker : catalogue Ausbildung servi hors ligne (règle JSON dédiée)", /isAusbildungData/.test(swa) && /ausbildung\\\/data/.test(swa));
   ok("ausbildung : passerelle vers le dossier visa et impression du résultat", /id="toVisa" href="\.\.\/\?accueil=1"/.test(ah) && /id="print"/.test(ah) && /window\.print\(\)/.test(aa) && /@media print/.test(read("ausbildung/ausbildung.css")));
+  ok("guide CultureBridge « S'installer en Allemagne » : page, traductions, carte dans Guide, lien Host & Go, précache, sitemap, CSP", (() => { const g = read("guide-arrivee-allemagne.html"), t = read("i18n/guide-arrivee-allemagne.js"); return /script-src 'self'/.test(g) && g.includes("i18n/guide-arrivee-allemagne.js") && /Anmeldung/.test(g) && /18,36/.test(g) && /gesetze-im-internet\.de\/bmg\/__17\.html/.test(g) && (t.match(/^ "/gm) || []).length >= 70 && /guide-arrivee-allemagne\.html/.test(read("guide-visa.html")) && /guide-arrivee-allemagne\.html/.test(read("hostgo.html")) && /"guide-arrivee-allemagne\.html"/.test(swa) && /"i18n\/guide-arrivee-allemagne\.js"/.test(swa) && /guide-arrivee-allemagne\.html/.test(read("sitemap.xml")); })());
   ok("guide Ausbildung : page, carte dans Guide, précache, sitemap, CSP", existsSync("guide-ausbildung.html") && /guide-ausbildung\.html/.test(read("guide-visa.html")) && /"guide-ausbildung\.html"/.test(swa) && /guide-ausbildung\.html/.test(read("sitemap.xml")) && /script-src 'self'/.test(read("guide-ausbildung.html")));
   ok("ausbildung : page dans le sitemap", /checkmyvisa\.org\/ausbildung\//.test(read("sitemap.xml")));
   // Page d'accueil Ausbildung (deux vignettes + présentation, 4 langues)
@@ -321,7 +322,7 @@ try {
 
 {
   const oh = read("hostgo-offres.html"), oj = read("hostgo-offres.js");
-  ok("Host & Go offres : page sans script en ligne, noindex tant que l'API n'est pas déployée, CSP limitée au Worker visa-hostgo", !/<script(?![^>]*\bsrc=)/.test(oh) && /name="robots" content="noindex"/.test(oh) && /connect-src 'self' https:\/\/visa-hostgo\.rabehfly\.workers\.dev/.test(oh) && !/unsafe-eval/.test(oh));
+  ok("Host & Go offres : page sans script en ligne, noindex tant que l'API n'est pas déployée, CSP limitée au Worker hostgo", !/<script(?![^>]*\bsrc=)/.test(oh) && /name="robots" content="noindex"/.test(oh) && /connect-src 'self' https:\/\/hostgo\.rabehfly\.workers\.dev/.test(oh) && !/unsafe-eval/.test(oh));
   ok("Host & Go offres : textes d'offres insérés en textContent (pas d'innerHTML ni eval)", !/innerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(oj));
   ok("Host & Go offres : adresse de l'API identique au Worker et aux routes testées", /workers\.dev\/hg"/.test(oj) && ["/offers", "/session", "/unlock", "/report", "/contact"].every((x) => oj.includes(x)));
   ok("Host & Go offres : disponible hors ligne (cache) mais absent du sitemap tant qu'il n'est pas ouvert", read("sw.js").includes('"hostgo-offres.js"') && !read("sitemap.xml").includes("hostgo-offres"));
@@ -355,18 +356,21 @@ try {
 }
 {
   const hh = read("hostgo-hote.html"), hj = read("hostgo-hote.js");
+  ok("Host & Go : tous les pays du monde (codes ISO, recherche, noms FR/EN/AR) dans le formulaire hôte, les filtres, le voyageur, l'admin et le Worker", (() => { const c = read("hostgo-countries.js"), w = read("worker/hostgo-worker.js"), codes = (c.match(/var CODES = \(([\s\S]*?)\)\.split/) || [, ""])[1].match(/"([^"]*)"/g).map((x) => x.slice(1, -1)).join(" ").split(/\s+/).filter(Boolean); return codes.length >= 240 && codes.includes("br") && w.includes(codes.join(" ")) && ["hostgo-hote.html", "hostgo-offres.html", "hostgo-voyageur.html", "hostgo-admin.html"].every((f) => { const h = read(f); return h.includes("hostgo-countries.js") && h.indexOf("hostgo-countries.js") < h.indexOf(f.replace(".html", ".js")); }) && read("sw.js").includes('"hostgo-countries.js"') && /HC\.searchable\(country/.test(read("hostgo-hote.js")); })());
   try { execFileSync(process.execPath, ["tests/hostgo-match.test.mjs"], { stdio: "inherit" }); ok("HostMatch v1 : code voyageur, règles bloquantes, score, classement", true); } catch (e) { ok("HostMatch v1 : code voyageur, règles bloquantes, score, classement", false, String(e.stderr || e.message).split("\n")[0]); }
   ok("HostMatch : le voyageur envoie un code matching, l'admin le classe sans réseau supplémentaire, encarts « Bientôt » HostMatch et Messagerie", (() => { const v = read("hostgo-voyageur.js"), ah = read("hostgo-admin.html"), h = read("hostgo.html"); return /Code matching : /.test(v) && /id="dest"/.test(read("hostgo-voyageur.html")) && ah.indexOf("hostgo-match.js") > 0 && ah.indexOf("hostgo-match.js") < ah.indexOf("hostgo-admin.js") && /id="m-in"/.test(ah) && /id="hostmatch"/.test(h) && /id="messagerie"/.test(h) && read("sw.js").includes('"hostgo-match.js"'); })());
   try { execFileSync(process.execPath, ["tests/hostgo-map.test.mjs"], { stdio: "inherit" }); ok("hostgo-map : projection, recherche, position, traductions", true); } catch (e) { ok("hostgo-map : projection, recherche, position, traductions", false, String(e.stderr || e.message).split("\n")[0]); }
   ok("Host & Go hôte : carte OpenStreetMap à l'étape Adresse (CSP limitée aux tuiles et à Nominatim, script chargé avant le formulaire, précaché, attribution, mentionnée dans la politique de confidentialité)", (() => { const csp = (hh.match(/Content-Security-Policy" content="([^"]+)"/) || [])[1] || "", m = read("hostgo-map.js"); return /img-src [^;]*https:\/\/tile\.openstreetmap\.org/.test(csp) && /connect-src [^;]*https:\/\/nominatim\.openstreetmap\.org/.test(csp) && /id="ad-map"/.test(hh) && hh.indexOf("hostgo-map.js") > 0 && hh.indexOf("hostgo-map.js") < hh.indexOf("hostgo-hote.js") && read("sw.js").includes('"hostgo-map.js"') && /openstreetmap\.org\/copyright/.test(m) && !/innerHTML\s*=\s*(?!['"])\S/.test(m) && /OpenStreetMap/.test(read("confidentialite.html")) && /"geo"/.test(read("hostgo-draft.js")); })());
   ok("Host & Go hôte : module de brouillon chargé avant le formulaire, en script externe, et mis en cache hors ligne", hh.indexOf("hostgo-draft.js") > 0 && hh.indexOf("hostgo-draft.js") < hh.indexOf("hostgo-hote.js") && read("sw.js").includes('"hostgo-draft.js"'));
-  ok("Host & Go hôte : API derrière un drapeau éteint par défaut, configuration chargée avant le formulaire, CSP et cache à jour", /apiEnabled:\s*false/.test(read("hostgo-config.js")) && hh.indexOf("hostgo-config.js") > 0 && hh.indexOf("hostgo-config.js") < hh.indexOf("hostgo-hote.js") && /connect-src[^"]*visa-hostgo\.rabehfly\.workers\.dev/.test(hh) && read("sw.js").includes('"hostgo-config.js"') && /noindex/.test(read("hostgo-offres.html")));
+  ok("Host & Go hôte : API activée (Worker hostgo déployé), configuration chargée avant le formulaire, CSP et cache à jour", /apiEnabled:\s*true, api: "https:\/\/hostgo\.rabehfly\.workers\.dev\/hg"/.test(read("hostgo-config.js")) && hh.indexOf("hostgo-config.js") > 0 && hh.indexOf("hostgo-config.js") < hh.indexOf("hostgo-hote.js") && /connect-src[^"]*hostgo\.rabehfly\.workers\.dev/.test(hh) && read("sw.js").includes('"hostgo-config.js"') && /noindex/.test(read("hostgo-offres.html")));
+  ok("Host & Go hôte : toutes les étapes revérifiées avant l'envoi (brouillon repris sans adresse) et champ refusé par le serveur -> retour à l'étape concernée", (() => { const j = read("hostgo-hote.js"); return /for \(var vi = 0; vi < LAST; vi\+\+\) \{ var vf = validators\[IDS\[vi\]\]; if \(vf && !vf\(\)\) \{ show\(vi\)/.test(j) && /bad_address: "ad"/.test(j); })());
+  ok("Host & Go hôte : alerte e-mail à l'équipe pour chaque nouvelle offre API (pas pour un renvoi), sans adresse ni textes, sans bloquer", (() => { const j = read("hostgo-hote.js"), f = j.slice(j.indexOf("function notifyNew"), j.indexOf("function apiSubmit")); return /if \(!x\.body\.duplicate\) notifyNew\(/.test(j) && /hostgo-admin\.html/.test(f) && !/addr|ta-|texts/.test(f) && /\.catch\(/.test(f) && /keepalive: true/.test(f); })());
   ok("Host & Go hôte : envoi API avec identifiant de demande, délai, jeton hors localStorage, photos vérifiées par signature", /CFG\.apiEnabled/.test(hj) && /sid: sid/.test(hj) && /TIMEOUT = 15000/.test(hj) && /AbortController/.test(hj) && /sniff\(/.test(hj) && /PH_TOTAL/.test(hj) && !/localStorage\.setItem\("hg_manage"/.test(hj));
   const HGF = ["hostgo.html", "hostgo.js", "hostgo-hote.html", "hostgo-hote.js", "hostgo-voyageur.html", "hostgo-voyageur.js", "hostgo-offres.html", "hostgo-offres.js", "hostgo-admin.html", "hostgo-admin.js", "hostgo-config.js", "worker/hostgo-worker.js"];
   ok("Host & Go : adresse officielle hostandgo@checkmyvisa.org, aucune adresse d'un autre projet dans les fichiers Host & Go", read("hostgo-hote.js").includes("hostandgo@checkmyvisa.org") && read("hostgo-voyageur.js").includes("hostandgo@checkmyvisa.org") && HGF.every((f) => !/(contact|partnership|support)@checkmyvisa\.org/.test(read(f))));
   const ad = read("hostgo-admin.html"), aj = read("hostgo-admin.js");
   ok("Host & Go modération : page noindex, CSP stricte, clé jamais stockée, contenu affiché en texte, pas de formulaire", /name="robots" content="noindex, nofollow"/.test(ad) && /script-src 'self';/.test(ad) && !/unsafe-eval/.test(ad) && !/localStorage|sessionStorage|document\.cookie/.test(aj) && !/innerHTML|insertAdjacentHTML|outerHTML/.test(aj) && !read("sw.js").includes("hostgo-admin"));
-  ok("Host & Go consultation : photos publiques servies par le Worker, CSP img-src limitée, alternative textuelle", /img-src 'self' data: https:\/\/visa-hostgo\.rabehfly\.workers\.dev;/.test(read("hostgo-offres.html")) && /\.alt = alt/.test(read("hostgo-offres.js")));
+  ok("Host & Go consultation : photos publiques servies par le Worker, CSP img-src limitée, alternative textuelle", /img-src 'self' data: https:\/\/hostgo\.rabehfly\.workers\.dev;/.test(read("hostgo-offres.html")) && /\.alt = alt/.test(read("hostgo-offres.js")));
   ok("Host & Go hôte : bandeau de reprise et état de sauvegarde présents", /id="draft-banner"/.test(hh) && /id="draft-status"[^>]*aria-live="polite"/.test(hh) && /id="draft-resume"/.test(hh) && /id="draft-restart"/.test(hh));
   ok("Host & Go hôte : textes du brouillon en FR, EN et AR", ["fr", "en", "ar"].every((l) => new RegExp("\\b" + l + ": \\{ title:").test(hj)));
   ok("Host & Go hôte : envoi sans doublon (verrou, identifiant de demande, parties déjà envoyées ignorées)", /if \(sending\) return/.test(hj) && /Réf\. demande/.test(hj) && /planParts/.test(hj) && /rememberSent/.test(hj));
@@ -401,6 +405,28 @@ try {
     ok("traductions " + file + " (" + dict + ") : mêmes clés en FR/EN/AR", miss.length === 0, miss.slice(0, 8).join(", "));
   };
   check("hostgo-hote.js", "T"); check("hostgo-hote.js", "X"); check("hostgo-voyageur.js", "T");
+}
+
+/* Version minifiée de l'accueil : jamais périmée par rapport à visa-app.js, et réellement chargée par la page et le cache hors ligne */
+{
+  const min = readFileSync("visa-app.min.js", "utf8"), sum = createHash("sha256").update(readFileSync("visa-app.js")).digest("hex").slice(0, 16);
+  ok("visa-app.min.js à jour (relancer node tools/build-min.mjs si ce test échoue)", min.startsWith("/* visa-app.js sha256:" + sum + " */"));
+  ok("visa-app.min.js : syntaxe valide et plus légère que la source", (() => { try { new vm.Script(min); return min.length < readFileSync("visa-app.js", "utf8").length; } catch (e) { return false; } })());
+  ok("accueil : charge visa-app.min.js (jamais la source) ; lang-menu.js en defer", /src="visa-app\.min\.js" defer/.test(read("index.html")) && !/src="visa-app\.js"/.test(read("index.html")) && /src="lang-menu\.js" defer/.test(read("index.html")));
+}
+
+/* Données structurées (JSON-LD) : valides, présentes sur l'accueil, la FAQ et chaque guide ; sitemap complet */
+{
+  const ld = (f) => { const m = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(read(f)); try { return m ? JSON.parse(m[1])["@graph"] : null; } catch (e) { return null; } };
+  const home = ld("index.html"), faq = ld("faq.html");
+  ok("JSON-LD accueil : Organization + WebSite", !!home && home.some((x) => x["@type"] === "Organization") && home.some((x) => x["@type"] === "WebSite"));
+  ok("JSON-LD FAQ : FAQPage avec au moins 5 questions", !!faq && faq.some((x) => x["@type"] === "FAQPage" && x.mainEntity.length >= 5));
+  const guides = readdirSync(".").filter((f) => /^guide-.*\.html$/.test(f)), bad = guides.filter((f) => { const g = ld(f); return !g || !g.some((x) => x["@type"] === "Article" && x.headline) || !g.some((x) => x["@type"] === "BreadcrumbList"); });
+  ok("JSON-LD guides : Article + fil d'Ariane sur chacun des " + guides.length, guides.length >= 20 && !bad.length, bad.join(", "));
+  const sm = read("sitemap.xml");
+  ok("sitemap : accueil Ausbildung (/ausbildung/) présent", sm.includes("https://checkmyvisa.org/ausbildung/<"));
+  ok("pages Ausbildung indexables : balises de partage (Open Graph)", ["ausbildung-candidat", "ausbildung-entreprise", "ausbildung-offres", "ausbildung-radar"].every((f) => /property="og:title"/.test(read(f + ".html"))));
+  ok("liens partenaires (identifiant d'affilié) : mention visible « aff-note »", /var AFFN=/.test(read("visa-app.js")) && /aff-note/.test(read("vc.css")));
 }
 
 console.log("\n" + pass + " réussis, " + fail + " échoués");

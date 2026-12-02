@@ -455,3 +455,7 @@ SI.add({
   "العقد واللغة وإجراءات الإقامة والأخطاء الواجب تفاديها، مع المصادر الرسمية التي ينبغي الرجوع إليها."
  ]
 });
+SI.add({
+ "Déclaration de domicile, titre de séjour, banque, assurance et codes culturels du quotidien.": ["Address registration, residence permit, bank, insurance and everyday cultural customs.", "تسجيل السكن وبطاقة الإقامة والبنك والتأمين وعادات الحياة اليومية."],
+ "S'installer en Allemagne : les premières semaines et les codes du quotidien": ["Settling in Germany: the first weeks and everyday customs", "الاستقرار في ألمانيا: الأسابيع الأولى وعادات الحياة اليومية"]
+});

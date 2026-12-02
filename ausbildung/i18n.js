@@ -815,7 +815,7 @@
   }
 
   function make(lang) {
-    const l = DICT[lang] ? lang : "fr", d = DICT[l];
+    const l = DICT[lang] ? lang : (/^(es|pt|zh)$/.test(lang)) && DICT.en ? "en" : "fr", d = DICT[l];
     function t(key, vars) {
       let s = Object.prototype.hasOwnProperty.call(d, key) ? d[key] : fr[key];
       if (s === undefined) return key;

@@ -107,7 +107,8 @@
   };
 
   var L = "fr";
-  try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; } catch (e) { /* ignore */ }
+  var PREF = "";  /* espagnol / portugais : affichés en anglais en attendant la traduction, le choix reste mémorisé */
+  try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (/^(es|pt|zh)$/.test(sl)) { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
   var t = T[L];
   document.documentElement.lang = L;
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
@@ -372,7 +373,7 @@
     inp.addEventListener("click", function () { try { if (typeof inp.showPicker === "function") inp.showPicker(); } catch (e) { /* déjà ouvert ou refusé */ } });
   });
   $("vl-d1").addEventListener("change", function () { var a = $("vl-d1").value, b = $("vl-d2"); if (a && (!b.value || b.value <= a)) { var d = new Date(a + "T12:00:00"); d.setDate(d.getDate() + 6); b.value = ymd(d); b.dispatchEvent(new Event("change")); } });
-  var lg = $("vl-lang"); lg.value = L;
+  var lg = $("vl-lang"); lg.value = PREF || L;
   lg.addEventListener("change", function () { try { localStorage.setItem("vc_lang", lg.value); } catch (e) { /* ignore */ } location.reload(); });
   setupAc();
 })();

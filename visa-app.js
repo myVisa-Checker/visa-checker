@@ -415,10 +415,13 @@ function loadState(){
   }catch(err){}
   return null;
 }
-(function(){var o=loadState();if(o){for(var k in o)S[k]=o[k]}else{try{var v=localStorage.getItem("vc_lang");if(v&&UI[v])S.lang=v}catch(e){}}})();
+(function(){var o=loadState();if(o){for(var k in o)S[k]=o[k]}})();
+/* Langue choisie (menu 🌐) : FR / EN / AR traduits ici ; ES et PT s'affichent en anglais tant que l'application n'est pas traduite, sans perdre le choix. */
+var PREF=window.CMVLang?CMVLang.pick():S.lang;
+if(UI[PREF])S.lang=PREF;else if(/^(pt|zh)$/.test(PREF))S.lang="en";
 if(!UI[S.lang])S.lang="fr";
 (function(){try{var q=new URLSearchParams(location.search);if(q.has("accueil")){S.step=0;S.back=0;save();q.delete("accueil");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}catch(e){}})();
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:SCHEMA_V,t:Date.now(),d:S}));localStorage.setItem("vc_lang",S.lang)}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:SCHEMA_V,t:Date.now(),d:S}));localStorage.setItem("vc_lang",(/^(pt|zh)$/.test(PREF))&&!UI[PREF]?PREF:S.lang)}catch(e){}}
 save(); /* écrit tout de suite l'état migré (l'ancienne clé a été supprimée) */
 /* Effacement complet des données locales (bouton « tout effacer » à brancher si besoin). */
 function wipeLocalData(){try{localStorage.removeItem(KEY);localStorage.removeItem(CORRUPT_KEY);LEGACY_KEYS.forEach(function(k){localStorage.removeItem(k)})}catch(e){}S=sanitizeState(null)}
@@ -1220,7 +1223,9 @@ function tileHtml(x){
   if(x.u)return '<a class="tile" href="'+x.u+'" target="_blank" rel="noopener noreferrer'+(/[?&](a_aid|ref|Allianceid)=/.test(x.u)?' sponsored':'')+'" aria-label="'+x.n+'">'+inner+'</a>';
   return '<span class="tile tile-static" role="group" aria-label="'+x.n+'">'+inner+'</span>';
 }
-function tilesHtml(list){return '<div class="tiles">'+list.map(tileHtml).join("")+'</div>'}
+/* Transparence : un lien avec identifiant d'affilié est signalé (commission possible pour CheckMyVisa, sans surcoût pour l'utilisateur). */
+var AFFN={fr:"Certains liens sont des liens partenaires : si vous réservez via l'un d'eux, CheckMyVisa peut percevoir une commission, sans surcoût pour vous.",en:"Some links are partner links: if you book through one of them, CheckMyVisa may earn a commission at no extra cost to you.",ar:"بعض الروابط روابط شراكة: إذا حجزت عبر أحدها فقد تحصل CheckMyVisa على عمولة دون أي تكلفة إضافية عليك."};
+function tilesHtml(list){return '<div class="tiles">'+list.map(tileHtml).join("")+'</div>'+(list.some(function(x){return /Allianceid=|[?&]aff(iliate)?[_=]/i.test(x.u||"")})?'<p class="aff-note">'+(AFFN[S.lang]||AFFN.en)+'</p>':'')}
 var SPT={
  local:{fr:"Partenaires locaux",en:"Local partners",es:"Socios locales",ar:"شركاء محليون"},
  sAg:{fr:"Agences de voyages",en:"Travel agencies",es:"Agencias de viajes",ar:"وكالات السفر"},sIns:{fr:"Assurance voyage",en:"Travel insurance",es:"Seguro de viaje",ar:"تأمين السفر"},sCar:{fr:"Location de voiture",en:"Car rental",es:"Alquiler de coche",ar:"تأجير السيارات"},pick:{fr:"Touchez une catégorie pour voir la liste",en:"Tap a category to see the list",es:"Toque una categoría para ver la lista",ar:"اختر فئة لعرض القائمة"},soon:{fr:"Bientôt disponible",en:"Coming soon",es:"Disponible próximamente",ar:"قريبًا"},
@@ -2475,7 +2480,7 @@ function render(){
   if(st===0){$("h1").innerHTML=t.sloganA+'<span class="acc">'+t.sloganB+'</span>'}else{$("h1").textContent=[0,t.modeTitle,t.destTitle,t.pTitle,t.dTitle,S.mode==="appeal"?t.apTitle:t.hTitle,EVT[S.lang].listTitle,evTitle(),rq(8),"","",TLS[S.lang].t11,TLS[S.lang].t12,TLS[S.lang].t13][st]}
   $("sub").textContent=st===0?t.homeSub2:[0,t.modeSub,t.destSub,t.pSub,t.dSub,S.mode==="appeal"?t.apSub:t.hSub,EVT[S.lang].listSub,EVT[S.lang].detailSub,rqs(8),"","",TLS[S.lang].s11,TLS[S.lang].s12,TLS[S.lang].s13][st];document.body.dataset.step=st;
   $("disc").textContent=(st===0||st>=6)?GENDISC[S.lang]:t.disc;renderLegal();renderBpn();renderTrans();$("homeBtn").hidden=st===0;$("homeBtn").setAttribute("aria-label",HOMEL[S.lang]);$("homeBtn").title=HOMEL[S.lang];$("reset").textContent=t.reset;$("reset").hidden=st!==4;
-  ["fr","en","es","ar"].forEach(function(l){$("l-"+l).setAttribute("aria-pressed",S.lang===l)});
+  renderLang();
   $("links").innerHTML=(!ready||st<4||st>5||S.mode==="appeal")?"":'<a href="'+oriLink(cur)+'" target="_blank" rel="noopener noreferrer">'+t.linkFV+'</a>';
   var showSt=st>=4&&st<=5&&!(st===5&&S.mode==="appeal");$("stepper").hidden=!showSt;
   if(showSt){$("stepper").innerHTML='<div class="st-row"><span class="st-num">'+STX[S.lang].step(st-2)+' · '+t.stepNames[st-2]+'</span><span class="pill"><span class="flag">'+flag(cur.id)+'</span>'+nm(cur)+(S.motive==="medical"?' · '+t.motive.medical:'')+'</span></div>'+stepper(st-2,[t.stepNames[0],t.stepNames[2],t.stepNames[3]])}
@@ -2752,7 +2757,7 @@ document.addEventListener("keydown",function(e){
     }
   }
 });
-["fr","en","es","ar"].forEach(function(l){$("l-"+l).onclick=function(){S.lang=l;save();render()}});
+function renderLang(){var b=$("langBox");if(!b||!window.CMVLang)return;var cur=(/^(pt|zh)$/.test(PREF))&&!UI[PREF]?PREF:S.lang;if(b.getAttribute("data-cur")===cur)return;b.setAttribute("data-cur",cur);b.innerHTML="";b.appendChild(CMVLang.build(cur,function(l){PREF=l;S.lang=UI[l]?l:"en";save();render();var m=b.querySelector(".cmv-lbtn");if(m)m.focus()}))}
 $("reset").onclick=function(){S.done={};save();render()};
 loadDeals();
 loadVisaEligibilityRules();

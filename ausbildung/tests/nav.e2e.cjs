@@ -19,7 +19,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.click("#next");
     await p.check("input[name=german][value=A2]");
     // bascule EN depuis l'étape allemand
-    await p.click('.sn-lang button[data-l="en"]'); await p.waitForSelector("#answers input[name=german]");
+    await p.click('.sn-lang .cmv-lbtn'); await p.click('.sn-lang .cmv-lmenu li[data-l="en"]'); await p.waitForSelector("#answers input[name=german]");
     assert.equal(await p.evaluate(() => document.documentElement.lang), "en");
     assert.equal(await p.isChecked("input[name=german][value=A2]"), true, "réponse allemand conservée après EN");
     await p.click("#back"); await p.waitForSelector("input[name=experience]");
@@ -33,7 +33,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await p.click("#pickNext"); await p.waitForSelector("#answers input");
     for (let i = 0; i < 6; i++) await p.click("#next");
     await p.waitForSelector("#results:not([hidden])");
-    await p.click('.sn-lang button[data-l="ar"]'); await p.waitForSelector("#results:not([hidden])");
+    await p.click('.sn-lang .cmv-lbtn'); await p.click('.sn-lang .cmv-lmenu li[data-l="ar"]'); await p.waitForSelector("#results:not([hidden])");
     assert.equal(await p.evaluate(() => document.getElementById("aus").dir), "rtl");
     assert.ok(await p.locator("#chosenList .result-card").count() >= 1, "métier choisi dans les résultats après AR");
     // « Modifier mes réponses »

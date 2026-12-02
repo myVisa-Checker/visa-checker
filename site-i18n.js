@@ -1,10 +1,11 @@
 /* Traduction des pages de contenu (À propos, Guide, FAQ, Contact, Conditions, Confidentialité, 404).
    Langue : ?lang=, sinon celle choisie dans le site (enregistrée dans le navigateur), sinon celle du navigateur.
    Le français est la langue source : le texte français d'un bloc sert de clé. Les dictionnaires sont dans /i18n/*.js
-   et s'enregistrent avec SI.add({ "texte français": ["English", "العربية"] }). Un texte sans traduction reste en français. */
+   et s'enregistrent avec SI.add({ "texte français": ["English", "العربية", "Español", "Português"] }).
+   Un texte sans traduction reste en français ; en espagnol ou en portugais, un texte pas encore traduit s'affiche en anglais. */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "ar", "es", "pt"], OFFER = ["fr", "en", "es", "ar"], APPKEY = "dossier-schengen-v2";
+  var LANGS = ["fr", "en", "es", "pt", "ar", "zh"], OFFER = ["fr", "en", "es", "ar"], APPKEY = "dossier-schengen-v2";
   var d = document, w = window;
 
   function ls(k, v) {
@@ -12,27 +13,28 @@
     return null;
   }
   function pick() {
-    var m = /[?&]lang=(fr|en|ar|es|pt)\b/.exec(location.search || "");
+    var m = /[?&]lang=(fr|en|es|pt|ar|zh)\b/.exec(location.search || "");
     if (m) return m[1];
     var s = ls("vc_lang");
-    if (s && OFFER.indexOf(s) >= 0) return s;
+    if (s && LANGS.indexOf(s) >= 0) return s;
     try {
       var raw = ls(APPKEY), o = raw ? JSON.parse(raw) : null;
-      if (o && o.d && OFFER.indexOf(o.d.lang) >= 0) return o.d.lang;
+      if (o && o.d && LANGS.indexOf(o.d.lang) >= 0) return o.d.lang;
     } catch (e) { /* ignore */ }
     var n = String((navigator.languages && navigator.languages[0]) || navigator.language || "").slice(0, 2).toLowerCase();
-    return OFFER.indexOf(n) >= 0 ? n : "fr";
+    return LANGS.indexOf(n) >= 0 ? n : "fr";
   }
   /* Mémorise la langue pour toutes les pages (application, pages de contenu, espaces IA). */
   function remember(l) {
     ls("vc_lang", l);
     try {
       var raw = ls(APPKEY), o = raw ? JSON.parse(raw) : null;
-      if (o && o.d) { o.d.lang = l; ls(APPKEY, JSON.stringify(o)); }
+      if (o && o.d) { o.d.lang = (/^(pt|zh)$/.test(l)) ? "en" : l; ls(APPKEY, JSON.stringify(o)); }
     } catch (e) { /* ignore */ }
   }
 
-  var lang = pick(), IDX = lang === "en" ? 0 : lang === "ar" ? 1 : -1, DICT = {}, DX = { es: {}, pt: {} }, EXT = lang === "es" || lang === "pt";
+  /* Dictionnaires : [anglais, arabe] ; espagnol, portugais, chinois via SI.addLang (le français est la clé). */
+  var lang = pick(), IDX = lang === "en" ? 0 : lang === "ar" ? 1 : -1, DICT = {}, DX = { es: {}, pt: {}, zh: {} }, EXT = lang === "es" || lang === "pt" || lang === "zh";
   function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
   function add(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; }
   /* Langues ajoutées (espagnol, portugais) : SI.addLang("es", { "texte français": "texto" }). Un texte sans traduction s'affiche en anglais, puis en français. */
@@ -133,23 +135,13 @@
     h.setAttribute("lang", lang);
     h.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
   }
-  /* Sélecteur FR / EN / عربي en haut de la page. Changer de langue recharge la page dans la nouvelle langue. */
+  /* Menu des langues « 🌐 FR ▾ » en haut de la page (lang-menu.js). Changer de langue recharge la page dans la nouvelle langue. */
   function switcher() {
     var host = d.querySelector("main");
-    if (!host || host.hasAttribute("data-no-switcher") || host.querySelector(".sn-lang")) return;  /* data-no-switcher : page sans sélecteur de lettres (première page Ausbildung) */
+    if (!host || host.hasAttribute("data-no-switcher") || host.querySelector(".sn-lang") || !w.CMVLang) return;  /* data-no-switcher : page sans sélecteur (première page Ausbildung) */
     var box = d.createElement("div");
-    box.className = "sn-lang"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Langue / Language / اللغة");
-    [["fr", "FR"], ["en", "EN"], ["es", "ES"], ["pt", "PT"], ["ar", "عربي"]].filter(function (p) { return OFFER.indexOf(p[0]) >= 0 || p[0] === lang; }).forEach(function (p) {
-      var b = d.createElement("button");
-      b.type = "button"; b.textContent = p[1]; b.setAttribute("data-l", p[0]); b.setAttribute("aria-pressed", String(p[0] === lang));
-      b.addEventListener("click", function () {
-        if (p[0] === lang) return;
-        remember(p[0]);
-        var u = location.search.replace(/([?&])lang=(fr|en|ar|es|pt)&?/, "$1").replace(/[?&]$/, "");
-        location.replace(location.pathname + u + location.hash);
-      });
-      box.appendChild(b);
-    });
+    box.className = "sn-lang";
+    box.appendChild(w.CMVLang.build(lang, function (l) { remember(l); w.CMVLang.reload(l); }));
     host.insertBefore(box, host.firstChild);
   }
   /* Bannière de tête des pages de contenu, aux couleurs de la section (guides : bleu ; Ausbildung : bleu nuit et orange ; autres : bleu foncé).
@@ -165,7 +157,7 @@
     for (var n = h1.nextElementSibling, k = 0; n && k < 2 && n.tagName === "P" && /(^|\s)(lead|csub|meta)(\s|$)/.test(n.className); n = n.nextElementSibling, k++) nodes.push(n);
     var box = d.createElement("header"), inner = d.createElement("div");
     box.className = "pg-hero"; box.setAttribute("data-sec", sec); inner.className = "pg-in";
-    var tag = { guide: { fr: "Guide visa", en: "Visa guide", ar: "دليل التأشيرة", es: "Guía de visados", pt: "Guia de vistos" }, aus: { fr: "Ausbildung", en: "Ausbildung", ar: "Ausbildung" } }[sec];
+    var tag = { guide: { fr: "Guide visa", en: "Visa guide", es: "Guía de visado", pt: "Guia de visto", ar: "دليل التأشيرة" }, aus: { fr: "Ausbildung" } }[sec];
     main.insertBefore(box, nodes[0]); box.appendChild(inner);
     if (tag) { var t = d.createElement("span"); t.className = "pg-tag"; t.setAttribute("aria-hidden", "true"); t.textContent = tag[lang] || tag.fr; inner.appendChild(t); }
     nodes.forEach(function (x) { inner.appendChild(x); });

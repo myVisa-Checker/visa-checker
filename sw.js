@@ -1,6 +1,6 @@
 /* CheckMyVisa – cache limité au shell et aux assets statiques.
    Aucune API, donnée utilisateur ou requête POST n'est mise en cache. */
-const VERSION = "2026.12.02.0230"; /*@version*/
+const VERSION = "2026.12.02.1330"; /*@version*/
 const SHELL = "vc-shell-" + VERSION;
 const PRECACHE = [
   "./",
@@ -26,7 +26,7 @@ const PRECACHE = [
   "i18n/es/view-joury.js",
   "i18n/es/view-entretien.js",
   "vc.css",
-  "visa-app.js",
+  "visa-app.min.js",
   "flight-hold.js",
   "turnstile.js",
   "flight-hold.css",
@@ -57,6 +57,7 @@ const PRECACHE = [
   "flags/pt.png",
   "flags/tn.png",
   "hostgo-teaser.css",
+  "lang-menu.js",
   "site-i18n.js",
   "lang-first.js",
   "lang-first.css",
@@ -94,6 +95,7 @@ const PRECACHE = [
   "guide-justificatifs-professionnels.html",
   "guide-visa-etudiant.html",
   "guide-ausbildung.html",
+  "guide-arrivee-allemagne.html",
   "guide-visite-familiale.html",
   "guide-visa-affaires.html",
   "guide-traduction-legalisation.html",
@@ -116,6 +118,7 @@ const PRECACHE = [
   "hostgo-draft.js",
   "hostgo-map.js",
   "hostgo-match.js",
+  "hostgo-countries.js",
   "hostgo-voyageur.html",
   "hostgo-offres.html",
   "hostgo-offres.css",
@@ -150,6 +153,7 @@ const PRECACHE = [
   "ausbildung/fiche.js",
   "ausbildung/sw-register.js",
   "i18n/guide-ausbildung.js",
+  "i18n/guide-arrivee-allemagne.js",
   "confidentialite.html",
   "partner-form.css",
   "partner-form.js",
@@ -212,7 +216,7 @@ const LAZY = [
 
 /* Fichiers sans lesquels l'application ne démarre pas : si l'un manque, l'installation échoue
    et l'ancienne version reste en place (au lieu d'installer un cache incomplet). */
-const CRITICAL = ["index.html", "vc.css", "visa-app.js", "visa-pwa.js", "vc-shared.js", "manifest.json"];
+const CRITICAL = ["index.html", "vc.css", "visa-app.min.js", "visa-pwa.js", "vc-shared.js", "manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {

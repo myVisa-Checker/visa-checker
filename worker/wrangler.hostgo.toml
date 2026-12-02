@@ -1,11 +1,11 @@
-name = "visa-hostgo"
+name = "hostgo"
 main = "hostgo-worker.js"
 compatibility_date = "2026-11-11"
 
 [vars]
 ALLOWED_ORIGIN = "https://checkmyvisa.org,https://www.checkmyvisa.org"
 
-# NON DÉPLOYÉ. Worker des offres Host & Go (publication, consultation, signalement, modération, accès).
+# DÉPLOYÉ le 30/11/2026 sous le nom « hostgo » (hostgo.rabehfly.workers.dev ; KV « HOSTGO » lié sous le nom KV, secrets SECRET et ADMIN_KEY, cron 17 3 * * *). Worker des offres Host & Go (publication, consultation, signalement, modération, accès).
 # Avant tout déploiement : créer un espace KV dédié et le lier sous le nom « KV » ; définir les secrets SECRET et ADMIN_KEY.
 # Le formulaire Hôte, le formulaire Voyageur et les pages offres/modération ne l'appellent que si window.HG_CONFIG.apiEnabled est vrai (hostgo-config.js : faux par défaut). Ne pas utiliser « wrangler deploy » sans avoir déclaré la liaison KV.
 
