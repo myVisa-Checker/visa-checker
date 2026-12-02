@@ -112,5 +112,7 @@ SI.addLang("es", {
  "Voyager avec des enfants : visa, autorisation parentale et documents": "Viajar con niños: visado, autorización parental y documentos",
  "Passeport de l'enfant, acte de naissance, autorisation des parents, voyage avec un seul parent ou un tiers : les documents à prévoir pour déposer et voyager sereinement.": "Pasaporte del niño, partida de nacimiento, autorización de los padres, viaje con un solo progenitor o con un tercero: los documentos que hay que prever para presentar la solicitud y viajar con tranquilidad.",
  "Ausbildung en Allemagne : comprendre la formation en alternance avant de partir": "Ausbildung en Alemania: entender la formación dual antes de viajar",
- "Contrat, langue, démarches de séjour et erreurs à éviter, avec les sources officielles à consulter.": "Contrato, idioma, trámites de residencia y errores que evitar, con las fuentes oficiales que consultar."
+ "Contrat, langue, démarches de séjour et erreurs à éviter, avec les sources officielles à consulter.": "Contrato, idioma, trámites de residencia y errores que evitar, con las fuentes oficiales que consultar.",
+ "Déclaration de domicile, titre de séjour, banque, assurance et codes culturels du quotidien.": "Empadronamiento, permiso de residencia, banco, seguro y costumbres culturales de la vida cotidiana.",
+ "S'installer en Allemagne : les premières semaines et les codes du quotidien": "Instalarse en Alemania: las primeras semanas y las costumbres de la vida cotidiana."
 });
