@@ -1,199 +1,248 @@
-/* Traductions EN / AR — le texte français est la clé. */
+/* Traductions EN / AR / ES / PT — le texte français est la clé. */
 SI.add({
  "Quand déposer sa demande de visa : délais, calendrier et anticipation | CheckMyVisa": [
   "When to apply for a visa: deadlines, timeline and planning ahead | CheckMyVisa",
-  "متى تقدّم طلب التأشيرة: الآجال والجدول الزمني والتخطيط المسبق | CheckMyVisa"
+  "متى تقدّم طلب التأشيرة: الآجال والجدول الزمني والتخطيط المسبق | CheckMyVisa",
+  "Cuándo presentar la solicitud de visado: plazos, calendario y anticipación | CheckMyVisa"
  ],
  "Délai d'ouverture, rendez-vous, traitement, validité du passeport : comment construire un calendrier à rebours pour déposer à temps sans acheter trop tôt.": [
   "Opening window, appointment, processing, passport validity: how to build a backwards timeline so you apply on time without booking too early.",
-  "نافذة التقديم والموعد والمعالجة وصلاحية الجواز: كيف تبني جدولًا زمنيًا عكسيًا لتقدّم في الوقت المناسب دون حجز مبكر."
+  "نافذة التقديم والموعد والمعالجة وصلاحية الجواز: كيف تبني جدولًا زمنيًا عكسيًا لتقدّم في الوقت المناسب دون حجز مبكر.",
+  "Plazo de apertura, cita, tramitación, validez del pasaporte: cómo construir un calendario hacia atrás para presentar a tiempo sin comprar demasiado pronto."
  ],
  "Quand déposer sa demande de visa : délais, calendrier et anticipation": [
   "When to apply for a visa: deadlines, timeline and planning ahead",
-  "متى تقدّم طلب التأشيرة: الآجال والجدول الزمني والتخطيط المسبق"
+  "متى تقدّم طلب التأشيرة: الآجال والجدول الزمني والتخطيط المسبق",
+  "Cuándo presentar la solicitud de visado: plazos, calendario y anticipación"
  ],
  "Déposer trop tard est l'une des causes les plus courantes de voyage manqué ou retardé, et déposer trop tôt peut faire perdre des réservations. Tout se joue dans le calendrier : il faut connaître les délais, puis les empiler à rebours à partir de la date de départ.": [
   "Applying too late is one of the most common causes of a missed or delayed trip, and applying too early can lose you bookings. Everything comes down to the timeline: you need to know the deadlines, then stack them backwards from the departure date.",
-  "التقديم المتأخر من أكثر أسباب فوات السفر أو تأخره شيوعًا، والتقديم المبكر جدًا قد يضيّع الحجوزات. كل شيء يتوقف على الجدول الزمني: عليك أن تعرف الآجال ثم ترتبها عكسيًا انطلاقًا من تاريخ المغادرة."
+  "التقديم المتأخر من أكثر أسباب فوات السفر أو تأخره شيوعًا، والتقديم المبكر جدًا قد يضيّع الحجوزات. كل شيء يتوقف على الجدول الزمني: عليك أن تعرف الآجال ثم ترتبها عكسيًا انطلاقًا من تاريخ المغادرة.",
+  "Presentar la solicitud demasiado tarde es una de las causas más comunes de viaje perdido o retrasado, y presentarla demasiado pronto puede hacer perder reservas. Todo depende del calendario: hay que conocer los plazos y luego apilarlos hacia atrás a partir de la fecha de salida."
  ],
  "Les délais dépendent de la destination, du type de visa et de la période de l'année. Les repères ci-dessous prennent l'espace Schengen comme exemple ; pour toute autre destination, la source de référence reste la page officielle du consulat ou du prestataire agréé.": [
   "Deadlines depend on the destination, the type of visa and the time of year. The benchmarks below use the Schengen area as an example; for any other destination, the reference remains the official page of the consulate or the approved service provider.",
-  "تعتمد الآجال على الوجهة ونوع التأشيرة وفترة السنة. تتخذ المعايير أدناه فضاء شنغن مثالًا؛ أما بالنسبة لأي وجهة أخرى فالمرجع يبقى الصفحة الرسمية للقنصلية أو مزود الخدمة المعتمد."
+  "تعتمد الآجال على الوجهة ونوع التأشيرة وفترة السنة. تتخذ المعايير أدناه فضاء شنغن مثالًا؛ أما بالنسبة لأي وجهة أخرى فالمرجع يبقى الصفحة الرسمية للقنصلية أو مزود الخدمة المعتمد.",
+  "Los plazos dependen del destino, del tipo de visado y de la época del año. Las referencias siguientes toman el espacio Schengen como ejemplo; para cualquier otro destino, la fuente de referencia sigue siendo la página oficial del consulado o del proveedor autorizado."
  ],
  "Sources officielles à consulter : le Code des visas de l'Union européenne et la page officielle du consulat ou du prestataire agréé pour votre destination. Cet article a été rédigé en novembre 2026 et les délais peuvent évoluer.": [
   "Official sources to check: the European Union Visa Code and the official page of the consulate or approved provider for your destination. This article was written in November 2026 and the deadlines may change.",
-  "مصادر رسمية يجب الرجوع إليها: مدونة التأشيرات للاتحاد الأوروبي والصفحة الرسمية للقنصلية أو المزود المعتمد لوجهتك. كُتب هذا المقال في نوفمبر 2026 وقد تتغير الآجال."
+  "مصادر رسمية يجب الرجوع إليها: مدونة التأشيرات للاتحاد الأوروبي والصفحة الرسمية للقنصلية أو المزود المعتمد لوجهتك. كُتب هذا المقال في نوفمبر 2026 وقد تتغير الآجال.",
+  "Fuentes oficiales que consultar: el Código de visados de la Unión Europea y la página oficial del consulado o del proveedor autorizado para su destino. Este artículo fue redactado en noviembre de 2026 y los plazos pueden cambiar."
  ],
  "Sommaire": [
   "Contents",
-  "المحتويات"
+  "المحتويات",
+  "Índice"
  ],
  "À lire aussi": [
   "Related reading",
-  "اقرأ أيضًا"
+  "اقرأ أيضًا",
+  "Lea también"
  ],
  "Vérifiez votre dossier avant le dépôt": [
   "Check your application before submitting",
-  "تحقق من ملفك قبل الإيداع"
+  "تحقق من ملفك قبل الإيداع",
+  "Verifique su expediente antes de presentarlo"
  ],
  "Renseignez votre profil et obtenez une liste de documents personnalisée, avec un contrôle de cohérence de vos justificatifs.": [
   "Fill in your profile and get a personalized document list, with a consistency check of your supporting documents.",
-  "املأ ملفك الشخصي واحصل على قائمة مستندات مخصصة، مع فحص لاتساق مستنداتك الداعمة."
+  "املأ ملفك الشخصي واحصل على قائمة مستندات مخصصة، مع فحص لاتساق مستنداتك الداعمة.",
+  "Complete su perfil y obtenga una lista de documentos personalizada, con un control de coherencia de sus justificantes."
  ],
  "Lancer la vérification": [
   "Start the check",
-  "ابدأ الفحص"
+  "ابدأ الفحص",
+  "Iniciar la verificación"
  ],
  "Avertissement : ce guide est fourni à titre informatif et pédagogique par CheckMyVisa. Les exigences consulaires variant selon chaque pays et évoluant régulièrement, veillez toujours à vérifier la liste officielle publiée par l'ambassade, le consulat ou le portail gouvernemental de votre destination avant de déposer votre demande.": [
   "Disclaimer: this guide is provided for informational and educational purposes by CheckMyVisa. Because consular requirements vary by country and change regularly, always check the official list published by the embassy, consulate or government portal of your destination before submitting your application.",
-  "تنبيه: يُقدَّم هذا الدليل لأغراض إعلامية وتعليمية من CheckMyVisa. ولأن المتطلبات القنصلية تختلف من بلد إلى آخر وتتغير باستمرار، احرص دائماً على التحقق من القائمة الرسمية التي تنشرها السفارة أو القنصلية أو البوابة الحكومية لوجهتك قبل إيداع طلبك."
+  "تنبيه: يُقدَّم هذا الدليل لأغراض إعلامية وتعليمية من CheckMyVisa. ولأن المتطلبات القنصلية تختلف من بلد إلى آخر وتتغير باستمرار، احرص دائماً على التحقق من القائمة الرسمية التي تنشرها السفارة أو القنصلية أو البوابة الحكومية لوجهتك قبل إيداع طلبك.",
+  "Aviso: esta guía es proporcionada con fines informativos y pedagógicos por CheckMyVisa. Como los requisitos consulares varían según cada país y evolucionan con regularidad, verifique siempre la lista oficial publicada por la embajada, el consulado o el portal gubernamental de su destino antes de presentar su solicitud."
  ],
  "Accueil › Guide › Quand déposer sa demande": [
   "<a href=\"./?accueil=1\">Home</a> › <a href=\"./guide-visa.html\">Guide</a> › When to apply",
-  "<a href=\"./?accueil=1\">الرئيسية</a> ‹ <a href=\"./guide-visa.html\">الدليل</a> ‹ متى تقدّم الطلب"
+  "<a href=\"./?accueil=1\">الرئيسية</a> ‹ <a href=\"./guide-visa.html\">الدليل</a> ‹ متى تقدّم الطلب",
+  "Inicio › Guía › Cuándo presentar la solicitud"
  ],
  "Les délais à connaître": [
   "The deadlines to know",
-  "الآجال التي ينبغي معرفتها"
+  "الآجال التي ينبغي معرفتها",
+  "Los plazos que hay que conocer"
  ],
  "Construire son calendrier à rebours": [
   "Building your timeline backwards",
-  "بناء جدولك الزمني عكسيًا"
+  "بناء جدولك الزمني عكسيًا",
+  "Construir el calendario hacia atrás"
  ],
  "Les erreurs de calendrier fréquentes": [
   "Common timing mistakes",
-  "أخطاء التوقيت الشائعة"
+  "أخطاء التوقيت الشائعة",
+  "Los errores de calendario frecuentes"
  ],
  "Tableau récapitulatif": [
   "Summary table",
-  "جدول ملخص"
+  "جدول ملخص",
+  "Cuadro resumen"
  ],
  "Le délai d'ouverture : la date la plus précoce à laquelle vous pouvez déposer. Pour l'espace Schengen, une demande peut généralement être déposée jusqu'à six mois avant le voyage, et il est recommandé de la déposer au moins quinze jours avant.": [
   "<strong>The opening window:</strong> the earliest date at which you can apply. For the Schengen area, an application can generally be submitted up to six months before the trip, and it is recommended to submit it at least fifteen days beforehand.",
-  "<strong>نافذة التقديم:</strong> أبكر تاريخ يمكنك فيه التقديم. بالنسبة لفضاء شنغن يمكن عمومًا إيداع الطلب قبل السفر بما يصل إلى ستة أشهر، وينصح بإيداعه قبل خمسة عشر يومًا على الأقل."
+  "<strong>نافذة التقديم:</strong> أبكر تاريخ يمكنك فيه التقديم. بالنسبة لفضاء شنغن يمكن عمومًا إيداع الطلب قبل السفر بما يصل إلى ستة أشهر، وينصح بإيداعه قبل خمسة عشر يومًا على الأقل.",
+  "El plazo de apertura: la fecha más temprana en la que puede presentar la solicitud. Para el espacio Schengen, una solicitud puede presentarse generalmente hasta seis meses antes del viaje, y se recomienda presentarla al menos quince días antes."
  ],
  "L'attente du rendez-vous : elle varie beaucoup selon le centre, la ville et la saison. Elle peut aller de quelques jours à plusieurs semaines. Seul le site officiel du consulat ou du prestataire donne les vraies disponibilités.": [
   "<strong>The wait for an appointment:</strong> it varies greatly depending on the centre, the city and the season. It can range from a few days to several weeks. Only the official website of the consulate or the provider shows real availability.",
-  "<strong>انتظار الموعد:</strong> يتفاوت كثيرًا بحسب المركز والمدينة والموسم، وقد يمتد من بضعة أيام إلى عدة أسابيع. والموقع الرسمي للقنصلية أو المزود وحده يعرض التوفر الحقيقي."
+  "<strong>انتظار الموعد:</strong> يتفاوت كثيرًا بحسب المركز والمدينة والموسم، وقد يمتد من بضعة أيام إلى عدة أسابيع. والموقع الرسمي للقنصلية أو المزود وحده يعرض التوفر الحقيقي.",
+  "La espera de la cita: varía mucho según el centro, la ciudad y la temporada. Puede ir de unos pocos días a varias semanas. Solo el sitio oficial del consulado o del proveedor indica la disponibilidad real."
  ],
  "Le délai de traitement : pour Schengen, la décision est en principe rendue dans les quinze jours calendaires, un délai qui peut être allongé dans certains cas, jusqu'à quarante-cinq jours. Prévoyez une marge.": [
   "<strong>The processing time:</strong> for Schengen, the decision is in principle issued within fifteen calendar days, a period that can be extended in some cases, up to forty-five days. Allow a margin.",
-  "<strong>مدة المعالجة:</strong> بالنسبة لشنغن يُصدر القرار من حيث المبدأ خلال خمسة عشر يومًا تقويميًا، وقد تمتد المدة في بعض الحالات حتى خمسة وأربعين يومًا. اترك هامشًا."
+  "<strong>مدة المعالجة:</strong> بالنسبة لشنغن يُصدر القرار من حيث المبدأ خلال خمسة عشر يومًا تقويميًا، وقد تمتد المدة في بعض الحالات حتى خمسة وأربعين يومًا. اترك هامشًا.",
+  "El plazo de tramitación: para Schengen, la decisión se emite en principio en un plazo de quince días naturales, plazo que puede ampliarse en algunos casos hasta cuarenta y cinco días. Prevea un margen."
  ],
  "La validité du passeport : pour Schengen, il doit en général être valable au moins trois mois après la date de départ prévue de l'espace Schengen et avoir été délivré depuis moins de dix ans. Vérifiez la règle de votre destination.": [
   "<strong>Passport validity:</strong> for Schengen, it generally must be valid for at least three months after the planned departure date from the Schengen area and have been issued within the last ten years. Check your destination's rule.",
-  "<strong>صلاحية الجواز:</strong> بالنسبة لشنغن يجب عمومًا أن يكون ساريًا ثلاثة أشهر على الأقل بعد تاريخ المغادرة المقرر من فضاء شنغن وأن يكون قد صدر منذ أقل من عشر سنوات. تحقق من قاعدة وجهتك."
+  "<strong>صلاحية الجواز:</strong> بالنسبة لشنغن يجب عمومًا أن يكون ساريًا ثلاثة أشهر على الأقل بعد تاريخ المغادرة المقرر من فضاء شنغن وأن يكون قد صدر منذ أقل من عشر سنوات. تحقق من قاعدة وجهتك.",
+  "La validez del pasaporte: para Schengen, en general debe ser válido al menos tres meses después de la fecha de salida prevista del espacio Schengen y haber sido expedido hace menos de diez años. Verifique la regla de su destino."
  ],
  "Partez de la date de départ : c'est la date que vous ne pouvez pas déplacer. Tout le reste s'organise avant elle.": [
   "<strong>Start from the departure date:</strong> it is the date you cannot move. Everything else is arranged before it.",
-  "<strong>انطلق من تاريخ المغادرة:</strong> إنه التاريخ الذي لا يمكنك تحريكه. وكل ما عداه يُرتب قبله."
+  "<strong>انطلق من تاريخ المغادرة:</strong> إنه التاريخ الذي لا يمكنك تحريكه. وكل ما عداه يُرتب قبله.",
+  "Parta de la fecha de salida: es la fecha que no puede mover. Todo lo demás se organiza antes de ella."
  ],
  "Retirez le délai de traitement, puis une marge de sécurité : comptez au minimum trois semaines, davantage en haute saison.": [
   "<strong>Subtract the processing time, then a safety margin:</strong> allow at least three weeks, more in high season.",
-  "<strong>اطرح مدة المعالجة ثم هامش أمان:</strong> احسب ثلاثة أسابيع على الأقل، وأكثر في موسم الذروة."
+  "<strong>اطرح مدة المعالجة ثم هامش أمان:</strong> احسب ثلاثة أسابيع على الأقل، وأكثر في موسم الذروة.",
+  "Reste el plazo de tramitación y luego un margen de seguridad: cuente como mínimo tres semanas, más en temporada alta."
  ],
  "Retirez l'attente du rendez-vous : consultez les disponibilités du centre dès que vous connaissez vos dates, car les créneaux peuvent manquer.": [
   "<strong>Subtract the wait for an appointment:</strong> check the centre's availability as soon as you know your dates, because slots can run out.",
-  "<strong>اطرح انتظار الموعد:</strong> اطلع على مواعيد المركز المتاحة بمجرد أن تعرف تواريخك، فقد تنفد المواعيد."
+  "<strong>اطرح انتظار الموعد:</strong> اطلع على مواعيد المركز المتاحة بمجرد أن تعرف تواريخك، فقد تنفد المواعيد.",
+  "Reste la espera de la cita: consulte la disponibilidad del centro en cuanto conozca sus fechas, porque pueden faltar horarios."
  ],
  "Laissez du temps pour réunir les documents : relevés bancaires, attestations de travail, assurance, traductions assermentées ou documents d'état civil demandent souvent plusieurs jours.": [
   "<strong>Leave time to gather the documents:</strong> bank statements, employment certificates, insurance, sworn translations or civil-status documents often take several days.",
-  "<strong>اترك وقتًا لجمع المستندات:</strong> كشوف الحساب وشهادات العمل والتأمين والترجمات المحلفة أو وثائق الحالة المدنية تتطلب غالبًا عدة أيام."
+  "<strong>اترك وقتًا لجمع المستندات:</strong> كشوف الحساب وشهادات العمل والتأمين والترجمات المحلفة أو وثائق الحالة المدنية تتطلب غالبًا عدة أيام.",
+  "Deje tiempo para reunir los documentos: extractos bancarios, certificados laborales, seguro, traducciones juradas o documentos de estado civil suelen requerir varios días."
  ],
  "Contrôlez le passeport en premier : s'il doit être renouvelé, ce délai s'ajoute à tous les autres et passe avant tout le reste.": [
   "<strong>Check your passport first:</strong> if it has to be renewed, that delay is added to all the others and comes before everything else.",
-  "<strong>تحقق من الجواز أولًا:</strong> إذا كان يلزم تجديده فإن هذه المدة تضاف إلى كل الآجال الأخرى وتأتي قبل أي شيء آخر."
+  "<strong>تحقق من الجواز أولًا:</strong> إذا كان يلزم تجديده فإن هذه المدة تضاف إلى كل الآجال الأخرى وتأتي قبل أي شيء آخر.",
+  "Controle primero el pasaporte: si debe renovarse, ese plazo se suma a todos los demás y tiene prioridad sobre todo lo demás."
  ],
  "Acheter un billet non remboursable avant la décision : si le visa est refusé ou retardé, la dépense est perdue. Privilégiez les réservations modifiables.": [
   "<strong>Buying a non-refundable ticket before the decision:</strong> if the visa is refused or delayed, the money is lost. Favour changeable bookings.",
-  "<strong>شراء تذكرة غير قابلة للاسترداد قبل القرار:</strong> إذا رُفضت التأشيرة أو تأخرت ضاع المبلغ. فضّل الحجوزات القابلة للتعديل."
+  "<strong>شراء تذكرة غير قابلة للاسترداد قبل القرار:</strong> إذا رُفضت التأشيرة أو تأخرت ضاع المبلغ. فضّل الحجوزات القابلة للتعديل.",
+  "Comprar un billete no reembolsable antes de la decisión: si el visado se deniega o se retrasa, el gasto se pierde. Prefiera las reservas modificables."
  ],
  "Attendre les vacances ou la haute saison : l'été et les périodes de fêtes concentrent les demandes. Déposer plus tôt réduit le risque de manquer de créneaux.": [
   "<strong>Waiting for the holidays or high season:</strong> summer and festive periods concentrate applications. Applying earlier reduces the risk of running out of slots.",
-  "<strong>انتظار العطل أو موسم الذروة:</strong> يتركز الطلب في الصيف وفترات الأعياد. والتقديم المبكر يقلل خطر نفاد المواعيد."
+  "<strong>انتظار العطل أو موسم الذروة:</strong> يتركز الطلب في الصيف وفترات الأعياد. والتقديم المبكر يقلل خطر نفاد المواعيد.",
+  "Esperar a las vacaciones o a la temporada alta: el verano y las épocas de fiestas concentran las solicitudes. Presentar antes reduce el riesgo de quedarse sin horarios."
  ],
  "Ignorer l'expiration du passeport ou d'une pièce : un document qui expire entre le dépôt et le retour peut bloquer le dossier. Vérifiez chaque date.": [
   "<strong>Ignoring the expiry of the passport or a document:</strong> a document that expires between submission and return can block the file. Check every date.",
-  "<strong>تجاهل انتهاء صلاحية الجواز أو وثيقة:</strong> قد تعطل وثيقة تنتهي صلاحيتها بين الإيداع والعودة الملف. تحقق من كل تاريخ."
+  "<strong>تجاهل انتهاء صلاحية الجواز أو وثيقة:</strong> قد تعطل وثيقة تنتهي صلاحيتها بين الإيداع والعودة الملف. تحقق من كل تاريخ.",
+  "Ignorar el vencimiento del pasaporte o de un documento: un documento que caduca entre la presentación y el regreso puede bloquear el expediente. Verifique cada fecha."
  ],
  "Payer pour un rendez-vous « garanti » : les rendez-vous ne se vendent pas par des intermédiaires non officiels. Si un site promet un créneau garanti contre un paiement, méfiez-vous.": [
   "<strong>Paying for a “guaranteed” appointment:</strong> appointments are not sold through unofficial intermediaries. If a site promises a guaranteed slot in return for payment, be wary.",
-  "<strong>الدفع مقابل موعد «مضمون»:</strong> المواعيد لا تُباع عبر وسطاء غير رسميين. وإذا وعدك موقع بموعد مضمون مقابل مبلغ فكن حذرًا."
+  "<strong>الدفع مقابل موعد «مضمون»:</strong> المواعيد لا تُباع عبر وسطاء غير رسميين. وإذا وعدك موقع بموعد مضمون مقابل مبلغ فكن حذرًا.",
+  "Pagar por una cita «garantizada»: las citas no las venden intermediarios no oficiales. Si un sitio promete un horario garantizado a cambio de un pago, desconfíe."
  ],
  "Étape": [
   "Step",
-  "المرحلة"
+  "المرحلة",
+  "Etapa"
  ],
  "Délai indicatif": [
   "Indicative timing",
-  "المدة التقريبية"
+  "المدة التقريبية",
+  "Plazo indicativo"
  ],
  "Point d'attention": [
   "Point to watch",
-  "نقطة الانتباه"
+  "نقطة الانتباه",
+  "Punto de atención"
  ],
  "Passeport": [
   "Passport",
-  "جواز السفر"
+  "جواز السفر",
+  "Pasaporte"
  ],
  "Avant tout le reste": [
   "Before everything else",
-  "قبل كل شيء آخر"
+  "قبل كل شيء آخر",
+  "Antes que todo lo demás"
  ],
  "Validité insuffisante après le retour": [
   "Insufficient validity after return",
-  "صلاحية غير كافية بعد العودة"
+  "صلاحية غير كافية بعد العودة",
+  "Validez insuficiente después del regreso"
  ],
  "Documents": [
   "Documents",
-  "المستندات"
+  "المستندات",
+  "Documentos"
  ],
  "Plusieurs jours à quelques semaines": [
   "A few days to a few weeks",
-  "من عدة أيام إلى بضعة أسابيع"
+  "من عدة أيام إلى بضعة أسابيع",
+  "De varios días a unas semanas"
  ],
  "Pièces expirées ou non traduites": [
   "Expired or untranslated documents",
-  "مستندات منتهية أو غير مترجمة"
+  "مستندات منتهية أو غير مترجمة",
+  "Documentos caducados o sin traducir"
  ],
  "Rendez-vous": [
   "Appointment",
-  "الموعد"
+  "الموعد",
+  "Cita"
  ],
  "De quelques jours à plusieurs semaines": [
   "A few days to several weeks",
-  "من بضعة أيام إلى عدة أسابيع"
+  "من بضعة أيام إلى عدة أسابيع",
+  "De unos días a varias semanas"
  ],
  "Vérifier uniquement le site officiel": [
   "Only check the official website",
-  "التحقق من الموقع الرسمي فقط"
+  "التحقق من الموقع الرسمي فقط",
+  "Verificar únicamente el sitio oficial"
  ],
  "Traitement": [
   "Processing",
-  "المعالجة"
+  "المعالجة",
+  "Tramitación"
  ],
  "Environ 15 jours pour Schengen, parfois plus": [
   "About 15 days for Schengen, sometimes longer",
-  "نحو 15 يومًا لشنغن وأحيانًا أكثر"
+  "نحو 15 يومًا لشنغن وأحيانًا أكثر",
+  "Unos 15 días para Schengen, a veces más"
  ],
  "Aucune marge de sécurité": [
   "No safety margin",
-  "عدم ترك هامش أمان"
+  "عدم ترك هامش أمان",
+  "Ningún margen de seguridad"
  ],
  "Ai-je besoin d'un visa ? Vérifier les conditions d'entrée": [
   "Do I need a visa? Checking entry requirements",
-  "هل أحتاج إلى تأشيرة؟ التحقق من شروط الدخول"
+  "هل أحتاج إلى تأشيرة؟ التحقق من شروط الدخول",
+  "¿Necesito un visado? Verificar las condiciones de entrada"
  ],
  "La méthode pas à pas pour savoir quelle démarche s'applique à votre nationalité, votre destination et votre motif de voyage.": [
   "A step-by-step method to find out which procedure applies to your nationality, destination and purpose of travel.",
-  "طريقة خطوة بخطوة لمعرفة الإجراء المناسب لجنسيتك ووجهتك وغرض سفرك."
+  "طريقة خطوة بخطوة لمعرفة الإجراء المناسب لجنسيتك ووجهتك وغرض سفرك.",
+  "El método paso a paso para saber qué trámite se aplica a su nacionalidad, su destino y el motivo de su viaje."
  ],
  "Entretien consulaire : se préparer et éviter les erreurs": [
   "Consular interview: how to prepare and avoid mistakes",
-  "المقابلة القنصلية: كيف تستعد وتتجنب الأخطاء"
+  "المقابلة القنصلية: كيف تستعد وتتجنب الأخطاء",
+  "Entrevista consular: prepararse y evitar errores"
  ],
  "Les questions fréquentes, la bonne façon d'y répondre et les erreurs à éviter.": [
   "Common questions, how to answer them well and the mistakes to avoid.",
-  "الأسئلة الشائعة وطريقة الإجابة عنها جيدًا والأخطاء الواجب تفاديها."
+  "الأسئلة الشائعة وطريقة الإجابة عنها جيدًا والأخطاء الواجب تفاديها.",
+  "Las preguntas frecuentes, la forma correcta de responderlas y los errores que hay que evitar."
  ]
 });

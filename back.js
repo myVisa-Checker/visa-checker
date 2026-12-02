@@ -7,7 +7,7 @@
     var main = d.querySelector("main");
     if (!main || d.querySelector(".back, .vc-back-auto, #pickBack, [data-no-back]")) return;
     var home = "/?accueil=1";
-    var L = {fr: "← Retour", en: "← Back", ar: "رجوع →", de: "← Zurück", es: "← Volver", pt: "← Voltar"};
+    var L = {fr: "← Retour", en: "← Back", es: "← Volver", pt: "← Voltar", zh: "← 返回", ar: "رجوع →", de: "← Zurück"};
     var p = d.createElement("p"); p.className = "vc-back-auto";
     p.style.cssText = "margin:10px 0 6px;font-size:15px;max-width:1040px;padding-inline:16px;box-sizing:border-box";
     var a = d.createElement("a"); a.href = home;

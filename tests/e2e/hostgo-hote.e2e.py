@@ -4,6 +4,7 @@ Optionnel (hors tests/run.mjs, aucune dépendance Node) : python3 tests/e2e/host
 Nécessite : pip install playwright && playwright install chromium. Sert le dépôt sur un port local ; le Worker /contact est simulé."""
 import json, sys, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import _guard  # garde-fou : jamais le vrai Worker
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -21,7 +22,7 @@ def step(p):
     return p.evaluate("() => { const s=[...document.querySelectorAll('.hgh-step')].findIndex(x=>!x.hidden); return s }")
 def fill_to_step(p, target):
     """Remplit réellement le parcours jusqu'à l'étape (index) demandée."""
-    p.select_option("#country", "Tunisie")
+    p.select_option("#country", "tn")
     for c in p.locator(".required-check").all(): c.check()
     p.click("#continue1")                                   # 0 -> 1
     for sid in ["st2", "ac"]:
@@ -59,11 +60,11 @@ with sync_playwright() as pw:
     ctx.route("**/visa-chat.rabehfly.workers.dev/**", route)
     page.goto(URL); page.wait_for_selector("#st1")
     ok("première visite : aucun bandeau de reprise", page.locator("#draft-banner").is_hidden())
-    page.select_option("#country", "Tunisie"); page.wait_for_timeout(700)
+    page.select_option("#country", "tn"); page.wait_for_timeout(700)
     ok("pays seul : rien n'est stocké", page.evaluate("localStorage.getItem('hg_host_draft_v1')") is None)
 
     # étapes 1 à 6 (index 0..5) puis la suite
-    page.select_option("#country", "Tunisie")
+    page.select_option("#country", "tn")
     for c in page.locator(".required-check").all(): c.check()
     page.click("#continue1")
     page.fill("#ta-st2", TXT + " lieu"); next_(page)
@@ -147,7 +148,7 @@ with sync_playwright() as pw:
     # ---------- Scénario 2 : fermeture complète du navigateur (nouveau contexte = sessionStorage vide)
     ls_state = None
     c1 = b.new_context(locale="fr-FR"); p1 = c1.new_page(); p1.goto(URL); p1.wait_for_selector("#st1")
-    p1.select_option("#country", "Maroc")
+    p1.select_option("#country", "ma")
     for c in p1.locator(".required-check").all(): c.check()
     p1.click("#continue1"); p1.fill("#ta-st2", TXT + " maroc"); next_(p1); p1.wait_for_timeout(700)
     state = c1.storage_state()  # localStorage seul (sessionStorage non inclus)
@@ -155,12 +156,12 @@ with sync_playwright() as pw:
     c2 = b.new_context(storage_state=state, locale="fr-FR"); p2 = c2.new_page(); p2.goto(URL); p2.wait_for_selector("#st1")
     ok("fermeture/réouverture : reprise proposée (étape 3)", p2.locator("#draft-banner").is_visible() and "étape 3 sur 15" in p2.inner_text("#draft-text"), p2.inner_text("#draft-text") if p2.locator("#draft-banner").is_visible() else "pas de bandeau")
     p2.click("#draft-resume"); p2.wait_for_timeout(300)
-    ok("réouverture : réponses restituées", step(p2) == 2 and p2.input_value("#country") == "Maroc" and p2.input_value("#ta-st2").endswith("maroc"), step(p2))
+    ok("réouverture : réponses restituées", step(p2) == 2 and p2.input_value("#country") == "ma" and p2.input_value("#ta-st2").endswith("maroc"), step(p2))
     # Recommencer
     p2.goto(URL); p2.wait_for_selector("#draft-banner:not([hidden])"); p2.click("#draft-restart")
     ok("« Recommencer » : brouillon effacé, formulaire vierge", p2.evaluate("localStorage.getItem('hg_host_draft_v1')") is None and p2.input_value("#country") == "")
     # Effacer
-    p2.select_option("#country", "Tunisie"); [c.check() for c in p2.locator(".required-check").all()]; p2.click("#continue1"); p2.fill("#ta-st2", TXT + " x"); next_(p2); p2.wait_for_timeout(700)
+    p2.select_option("#country", "tn"); [c.check() for c in p2.locator(".required-check").all()]; p2.click("#continue1"); p2.fill("#ta-st2", TXT + " x"); next_(p2); p2.wait_for_timeout(700)
     p2.click("#draft-status button"); p2.wait_for_selector("#st1:not([hidden])"); p2.wait_for_timeout(300)
     ok("« Effacer mon brouillon » : plus rien de stocké après rechargement", p2.evaluate("localStorage.getItem('hg_host_draft_v1')") is None and p2.locator("#draft-banner").is_hidden())
     c2.close()
@@ -168,7 +169,7 @@ with sync_playwright() as pw:
     # ---------- Scénario 3 : stockage indisponible
     c3 = b.new_context(locale="fr-FR"); c3.add_init_script("Storage.prototype.setItem=function(){throw new DOMException('Quota','QuotaExceededError')}")
     p3 = c3.new_page(); e3 = []; p3.on("pageerror", lambda e: e3.append(str(e))); p3.goto(URL); p3.wait_for_selector("#st1")
-    p3.select_option("#country", "Tunisie")
+    p3.select_option("#country", "tn")
     for c in p3.locator(".required-check").all(): c.check()
     p3.click("#continue1"); p3.fill("#ta-st2", TXT + " q"); next_(p3); p3.wait_for_timeout(700)
     ok("stockage plein : avertissement affiché, parcours non bloqué, aucune erreur", "impossible" in p3.inner_text("#draft-status") and step(p3) == 2 and not e3, (p3.inner_text("#draft-status"), e3))
@@ -177,7 +178,7 @@ with sync_playwright() as pw:
     # ---------- Scénario 4 : EN et AR
     for lg, word, dirn in [("en", "Resume", "ltr"), ("ar", "استئناف", "rtl")]:
         c = b.new_context(locale="fr-FR"); p = c.new_page(); p.goto(URL + f"?lang={lg}"); p.wait_for_selector("#st1")
-        p.select_option("#country", "Tunisie")
+        p.select_option("#country", "tn")
         for ch in p.locator(".required-check").all(): ch.check()
         p.click("#continue1"); p.fill("#ta-st2", TXT + " lang"); next_(p); p.wait_for_timeout(700)
         p.goto(URL + f"?lang={lg}"); p.wait_for_selector("#st1")

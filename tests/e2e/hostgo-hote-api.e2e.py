@@ -3,6 +3,7 @@
 Optionnel : python3 tests/e2e/hostgo-hote-api.e2e.py (playwright + chromium + node)."""
 import atexit, json, os, subprocess, sys, threading, http.server, socketserver, functools, urllib.request, urllib.error, time
 from playwright.sync_api import sync_playwright
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); import _guard  # garde-fou : jamais le vrai Worker
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -56,7 +57,7 @@ def next_(p): p.locator("section:not([hidden]) [data-go=next]").click()
 def step(p): return p.evaluate("() => [...document.querySelectorAll('.hgh-step')].findIndex(x=>!x.hidden)")
 def to_last(p, email, photos=None):
     p.goto(URL); p.wait_for_selector("#st1")
-    p.select_option("#country", "Tunisie")
+    p.select_option("#country", "tn")
     for c in p.locator(".required-check").all(): c.check()
     p.click("#continue1")
     p.fill("#ta-st2", TXT + " lieu"); next_(p); p.fill("#ta-ac", TXT + " hebergement"); next_(p)
@@ -72,8 +73,8 @@ def to_last(p, email, photos=None):
     next_(p)
     p.fill("#firstName", "Sami"); p.fill("#email", email); p.fill("#city", "Béja"); p.check("#terms")
 def ctx_for(b, net, lang="fr-FR"):
-    c = b.new_context(locale=lang); c.add_init_script("window.HG_CONFIG={apiEnabled:true,api:'https://visa-hostgo.rabehfly.workers.dev/hg'}")
-    c.route("**/visa-hostgo.rabehfly.workers.dev/**", net)
+    c = b.new_context(locale=lang); c.add_init_script("window.HG_CONFIG={apiEnabled:true,api:'https://hostgo.rabehfly.workers.dev/hg'}")
+    c.route("**/hostgo.rabehfly.workers.dev/**", net)
     c.route("**/visa-chat.rabehfly.workers.dev/**", lambda r: r.fulfill(status=500, body="{}"))
     return c
 def settle(p, ms=250):
@@ -141,7 +142,7 @@ with sync_playwright() as pw:
     nq = len(queue()); p.click("#finish"); p.wait_for_selector("#done:not([hidden])", timeout=8000)
     ok("reprise : seule la photo manquante est envoyée, pas de nouvelle offre", net.photos == 2 and len(queue()) == nq, (net.photos, nq, len(queue()))); c.close()
     # 10. Drapeau éteint (défaut) : ancien envoi e-mail, aucun appel à l'API
-    c = b.new_context(locale="fr-FR"); calls = []; c.route("**/visa-hostgo.rabehfly.workers.dev/**", lambda r: (calls.append(1), r.abort())); c.route("**/visa-chat.rabehfly.workers.dev/**", lambda r: r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body='{"ok":true}'))
+    c = b.new_context(locale="fr-FR"); calls = []; c.route("**/hostgo.rabehfly.workers.dev/**", lambda r: (calls.append(1), r.abort())); c.route("**/visa-chat.rabehfly.workers.dev/**", lambda r: r.fulfill(status=200, content_type="application/json", headers={"Access-Control-Allow-Origin": "*"}, body='{"ok":true}'))
     p = c.new_page(); to_last(p, "ancien@example.com"); p.click("#finish"); p.wait_for_selector("#done:not([hidden])", timeout=8000)
     ok("apiEnabled=false : parcours inchangé, aucun appel Host & Go", not calls and "enregistrée" in p.inner_text("#doneMsg"), p.inner_text("#doneMsg")); c.close()
     # 11. Anglais et arabe
