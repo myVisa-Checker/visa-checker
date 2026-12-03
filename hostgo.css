@@ -200,3 +200,13 @@
 .hg-how-ways b{display:block;color:var(--hg-ink)}
 .hg-how-ways span{color:var(--hg-muted);line-height:1.45}
 @media(min-width:760px){.hg-how-steps{grid-template-columns:repeat(3,1fr)}.hg-how-ways{grid-template-columns:repeat(3,1fr)}.hg-how-ways li{flex-direction:column}}
+
+.hg-how-faq{display:grid;gap:0;border-top:1px solid #dce5f1}
+.hg-how-faq details{border-bottom:1px solid #dce5f1}
+.hg-how-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:12px 4px;font-weight:700;color:var(--hg-ink)}
+.hg-how-faq summary::-webkit-details-marker{display:none}
+.hg-how-faq summary::after{content:"+";font-size:22px;color:var(--hg-blue);line-height:1}
+.hg-how-faq details[open] summary::after{content:"–"}
+.hg-how-faq summary:focus-visible{outline:3px solid var(--hg-yellow);outline-offset:2px}
+.hg-how-faq p{margin:0;padding:0 4px 14px;color:var(--hg-muted);line-height:1.55}
+@media(min-width:760px){.hg-how-ways:has(li:nth-child(4)){grid-template-columns:repeat(2,1fr)}.hg-how-ways:has(li:nth-child(4)) li{flex-direction:row}}

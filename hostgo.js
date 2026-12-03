@@ -92,6 +92,25 @@
         [["Échangez avec les hôtes", "Talk with hosts", "تواصل مع المضيفين", "Habla con los anfitriones", "Fale com os anfitriões"], ["Contactez un hôte, parlez du séjour et de ce que chacun attend de l’autre.", "Contact a host and talk about the stay and what each side expects.", "تواصل مع مضيف وتحدّثا عن الإقامة وما يتوقعه كل طرف.", "Contacta con un anfitrión y habla de la estancia y de lo que espera cada parte.", "Contacte um anfitrião e fale da estadia e do que cada um espera."]],
         [["Vivez comme un local", "Live like a local", "عِش كأهل البلد", "Vive como un local", "Viva como um local"], ["Découvrez une culture, des personnes et des savoir-faire.", "Discover a culture, people and skills.", "اكتشف ثقافة وأشخاصاً ومهارات.", "Descubre una cultura, personas y saberes.", "Descubra uma cultura, pessoas e saberes."]]
       ],
+      stepsH: [
+        [["Créez votre profil", "Create your profile", "أنشئ ملفك", "Crea tu perfil", "Crie o seu perfil"], ["Décrivez votre logement, votre quotidien et l’aide dont vous avez besoin.", "Describe your home, your daily life and the help you need.", "صِف بيتك وحياتك اليومية والمساعدة التي تحتاجها.", "Describe tu hogar, tu día a día y la ayuda que necesitas.", "Descreva a sua casa, o seu dia a dia e a ajuda de que precisa."]],
+        [["Échangez avec les voyageurs", "Talk with travellers", "تواصل مع المسافرين", "Habla con los viajeros", "Fale com os viajantes"], ["Recevez des demandes ou contactez un voyageur dont le profil vous correspond.", "Receive requests or contact a traveller whose profile suits you.", "استقبل الطلبات أو تواصل مع مسافر يناسبك ملفه.", "Recibe solicitudes o contacta con un viajero cuyo perfil te encaje.", "Receba pedidos ou contacte um viajante cujo perfil lhe convenha."]],
+        [["Ouvrez votre porte au monde", "Open your door to the world", "افتح بابك للعالم", "Abre tu puerta al mundo", "Abra a sua porta ao mundo"], ["Accueillez de nouveaux amis, recevez de l’aide et apprenez les uns des autres.", "Welcome new friends, get help and learn from each other.", "استقبل أصدقاء جدداً، وتلقَّ المساعدة، وتعلّموا من بعضكم.", "Acoge a nuevos amigos, recibe ayuda y aprended unos de otros.", "Acolha novos amigos, receba ajuda e aprendam uns com os outros."]]
+      ],
+      whyT: ["Pourquoi accueillir ?", "Why host?", "لماذا الاستضافة؟", "Por qué acoger?", "Porquê acolher?"],
+      why: [
+        [["Simple à créer", "Easy to set up", "سهل الإنشاء", "Sencillo de crear", "Simples de criar"], ["Un profil clair pour présenter votre maison et ce que vous proposez.", "A clear profile to present your home and what you offer.", "ملف واضح لتقديم بيتك وما تعرضه.", "Un perfil claro para presentar tu casa y lo que ofreces.", "Um perfil claro para apresentar a sua casa e o que oferece."], "home"],
+        [["Décidez en confiance", "Decide with confidence", "قرّر بثقة", "Decide con confianza", "Decida com confiança"], ["Lisez le profil du voyageur avant d’accepter ; vos coordonnées restent masquées jusque-là.", "Read the traveller’s profile before accepting; your contact details stay hidden until then.", "اقرأ ملف المسافر قبل القبول؛ تبقى بيانات اتصالك مخفية حتى ذلك الحين.", "Lee el perfil del viajero antes de aceptar; tus datos de contacto siguen ocultos hasta entonces.", "Leia o perfil do viajante antes de aceitar; os seus contactos ficam ocultos até lá."], "chat"],
+        [["Trouvez de l’aide", "Find help", "ابحث عن مساعدة", "Encuentra ayuda", "Encontre ajuda"], ["Des voyageurs motivés pour le jardin, la ferme, la maison ou l’échange de langues.", "Motivated travellers for the garden, farm, house or language exchange.", "مسافرون متحمسون للحديقة أو المزرعة أو البيت أو تبادل اللغات.", "Viajeros motivados para el jardín, la granja, la casa o el intercambio de idiomas.", "Viajantes motivados para o jardim, a quinta, a casa ou a troca de línguas."], "sprout"],
+        [["Ouvrez-vous au monde", "Open up to the world", "انفتح على العالم", "Ábrete al mundo", "Abra-se ao mundo"], ["Découvrez d’autres cultures, pratiquez une langue, échangez des idées.", "Discover other cultures, practise a language, swap ideas.", "اكتشف ثقافات أخرى، ومارس لغة، وتبادل الأفكار.", "Descubre otras culturas, practica un idioma, intercambia ideas.", "Descubra outras culturas, pratique uma língua, troque ideias."], "plane"]
+      ],
+      faqT: ["Questions des hôtes", "Host questions", "أسئلة المضيفين", "Preguntas de los anfitriones", "Perguntas dos anfitriões"],
+      faq: [
+        [["Que doit offrir l’hôte ?", "What does a host provide?", "ماذا يقدّم المضيف؟", "Qué debe ofrecer el anfitrión?", "O que deve oferecer o anfitrião?"], ["En général un hébergement et, selon l’accord, des repas partagés. Les règles précises seront publiées avant l’ouverture.", "Usually accommodation and, as agreed, shared meals. Precise rules will be published before opening.", "عادةً سكن ووجبات مشتركة حسب الاتفاق. ستُنشر القواعد الدقيقة قبل الافتتاح.", "Por lo general alojamiento y, según el acuerdo, comidas compartidas. Las normas precisas se publicarán antes de la apertura.", "Em geral alojamento e, conforme o acordo, refeições partilhadas. As regras precisas serão publicadas antes da abertura."]],
+        [["Qui peut devenir hôte ?", "Who can become a host?", "من يمكنه أن يصبح مضيفاً؟", "Quién puede ser anfitrión?", "Quem pode ser anfitrião?"], ["Familles, particuliers, fermes, maisons d’hôtes : toute personne qui peut accueillir dans de bonnes conditions. Des vérifications sont prévues.", "Families, individuals, farms, guesthouses: anyone who can welcome guests in good conditions. Checks are planned.", "عائلات وأفراد ومزارع وبيوت ضيافة: كل من يستطيع الاستضافة بظروف جيدة. التحقق مُخطَّط له.", "Familias, particulares, granjas, casas de huéspedes: cualquier persona que pueda acoger en buenas condiciones. Hay verificaciones previstas.", "Famílias, particulares, quintas, casas de hóspedes: qualquer pessoa que possa acolher em boas condições. Estão previstas verificações."]],
+        [["Combien cela coûte-t-il ?", "How much does it cost?", "كم تبلغ التكلفة؟", "Cuánto cuesta?", "Quanto custa?"], ["Rien n’est demandé aujourd’hui : le réseau est en construction. Les conditions seront annoncées avant l’ouverture.", "Nothing is asked today: the network is under construction. Conditions will be announced before opening.", "لا يُطلب شيء اليوم: الشبكة قيد الإنشاء. ستُعلن الشروط قبل الافتتاح.", "Hoy no se pide nada: la red está en construcción. Las condiciones se anunciarán antes de la apertura.", "Hoje não é pedido nada: a rede está em construção. As condições serão anunciadas antes da abertura."]],
+        [["Mes coordonnées sont-elles visibles ?", "Are my contact details visible?", "هل بيانات اتصالي ظاهرة؟", "Mis datos de contacto son visibles?", "Os meus contactos são visíveis?"], ["Non : elles restent masquées jusqu’à l’acceptation, et chaque conversation peut être signalée ou bloquée.", "No: they stay hidden until acceptance, and every conversation can be reported or blocked.", "لا: تبقى مخفية حتى القبول، ويمكن الإبلاغ عن كل محادثة أو حظرها.", "No: permanecen ocultos hasta la aceptación, y cada conversación puede denunciarse o bloquearse.", "Não: ficam ocultos até à aceitação, e cada conversa pode ser denunciada ou bloqueada."]]
+      ],
       howT: ["Comment voyagez-vous ?", "How are you travelling?", "كيف تسافر؟", "Cómo viajas?", "Como viaja?"],
       ways: [
         [["Seul(e)", "Solo", "بمفردك", "Solo/a", "Sozinho/a"], ["Un profil individuel : vous contactez les hôtes pour vous-même.", "A single profile: you contact hosts for yourself.", "ملف فردي: تتواصل مع المضيفين لنفسك.", "Un perfil individual: contactas con los anfitriones por ti mismo.", "Um perfil individual: contacta os anfitriões por si."], "user"],
@@ -99,30 +118,31 @@
         [["En duo", "As a pair", "كثنائي", "En pareja o dúo", "Em dupla"], ["Amis ou couple : un profil à deux, pour candidater ensemble.", "Friends or couple: one shared profile to apply together.", "أصدقاء أو زوجان: ملف مشترك للتقدّم معاً.", "Amigos o pareja: un perfil compartido para presentarse juntos.", "Amigos ou casal: um perfil partilhado para se candidatarem juntos."], "chat"]
       ]
     };
-    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = lang === "fr" ? String(txt).replace(/ ([:?!;])/g, "\u00a0$1") : txt; return e; }
     var sec = el("section", "hg-how"); sec.id = "how"; sec.setAttribute("aria-labelledby", "hg-how-t");
     var h = el("h2", "", t(H.title)); h.id = "hg-how-t"; sec.appendChild(h);
     var tabs = el("div", "hg-how-tabs"); tabs.setAttribute("role", "tablist");
     var panel = el("div", "hg-how-def"); panel.setAttribute("role", "tabpanel");
     var p = el("p"), cta = el("a", "hg-how-cta");
     panel.appendChild(p); panel.appendChild(cta);
-    var tb = [["tabT", "defT", "ctaT", "./hostgo-voyageur.html"], ["tabH", "defH", "ctaH", "./hostgo-hote.html"]].map(function (k, i) {
+    var K = [["tabT", "defT", "ctaT", "./hostgo-voyageur.html"], ["tabH", "defH", "ctaH", "./hostgo-hote.html"]];
+    var tb = K.map(function (k, i) {
       var b = el("button", "hg-how-tab", t(H[k[0]])); b.type = "button"; b.setAttribute("role", "tab");
       b.addEventListener("click", function () { pick(i); }); tabs.appendChild(b); return b;
     });
+    var dyn = el("div", "hg-how-dyn");
+    function steps(list) { var ol = el("ol", "hg-how-steps"); list.forEach(function (s) { var li = el("li"); li.appendChild(el("b", "", t(s[0]))); li.appendChild(el("span", "", t(s[1]))); ol.appendChild(li); }); return ol; }
+    function cards(list) { var ul = el("ul", "hg-how-ways"); list.forEach(function (w) { var li = el("li"); var ic = el("span", "hg-how-ico"); ic.innerHTML = svg(w[2]); li.appendChild(ic); var d = el("div"); d.appendChild(el("b", "", t(w[0]))); d.appendChild(el("span", "", t(w[1]))); li.appendChild(d); ul.appendChild(li); }); return ul; }
+    function faq(list) { var box = el("div", "hg-how-faq"); list.forEach(function (q) { var d = el("details"); d.appendChild(el("summary", "", t(q[0]))); d.appendChild(el("p", "", t(q[1]))); box.appendChild(d); }); return box; }
     function pick(i) {
-      var k = [["tabT", "defT", "ctaT", "./hostgo-voyageur.html"], ["tabH", "defH", "ctaH", "./hostgo-hote.html"]][i];
+      var k = K[i];
       tb.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
       p.textContent = t(H[k[1]]); cta.textContent = t(H[k[2]]); cta.href = k[3];
+      dyn.textContent = "";
+      if (i === 0) { dyn.appendChild(steps(H.steps)); dyn.appendChild(el("h3", "", t(H.howT))); dyn.appendChild(cards(H.ways)); }
+      else { dyn.appendChild(steps(H.stepsH)); dyn.appendChild(el("h3", "", t(H.whyT))); dyn.appendChild(cards(H.why)); dyn.appendChild(el("h3", "", t(H.faqT))); dyn.appendChild(faq(H.faq)); }
     }
-    sec.appendChild(tabs); sec.appendChild(panel); pick(0);
-    var ol = el("ol", "hg-how-steps");
-    H.steps.forEach(function (s) { var li = el("li"); li.appendChild(el("b", "", t(s[0]))); li.appendChild(el("span", "", t(s[1]))); ol.appendChild(li); });
-    sec.appendChild(ol);
-    var h3 = el("h3", "", t(H.howT)); sec.appendChild(h3);
-    var ul = el("ul", "hg-how-ways");
-    H.ways.forEach(function (w) { var li = el("li"); var ic = el("span", "hg-how-ico"); ic.innerHTML = svg(w[2]); li.appendChild(ic); var d = el("div"); d.appendChild(el("b", "", t(w[0]))); d.appendChild(el("span", "", t(w[1]))); li.appendChild(d); ul.appendChild(li); });
-    sec.appendChild(ul);
+    sec.appendChild(tabs); sec.appendChild(panel); sec.appendChild(dyn); pick(0);
     trust.parentNode.insertBefore(sec, trust.nextSibling);
   })();
 
