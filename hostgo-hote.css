@@ -156,3 +156,5 @@ a.hgh-btn.ghost{color:var(--ink)}
 .hgm-priv{color:var(--muted);font-size:13px;line-height:1.4;flex:1 1 220px}
 .hgm-rm{padding:8px 12px;border:0;background:none;color:#b42318;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
 @media(max-width:480px){.hgm-map{height:240px}}
+.hgh-decl-list{margin:0 0 14px;padding:0 0 0 20px;display:grid;gap:8px;color:#26364f;font-size:15px;line-height:1.45}
+.hgh-checks .hgh-decl-all{padding:12px 14px;border:2px solid #0b2c59;border-radius:12px;background:#f4f7fc;font-weight:700}

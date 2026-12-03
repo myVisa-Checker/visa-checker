@@ -11,7 +11,7 @@
       backHome: "Retour à Host & Go", eyebrow: "DEVENEZ HÔTE HOST & GO", h1a: "Ouvrez votre porte.", h1b: "Partagez votre monde.",
       lead: "Accueillez des voyageurs, partagez votre culture et créez des rencontres enrichissantes.",
       countryQ: "Dans quel pays souhaitez-vous accueillir ?", pickCountry: "Choisissez votre pays", before: "AVANT DE CONTINUER", verify: "Vérifiez vos informations",
-      accType: "Type de compte", accHost: "Hôte", yourCountry: "Votre pays", none: "Non sélectionné", confirm: "Je confirme que :",
+      accType: "Type de compte", accHost: "Hôte", yourCountry: "Votre pays", none: "Non sélectionné", allAgree: "Je confirme avoir lu et j’accepte tous les points ci-dessus.", confirm: "Je confirme que :",
       noAccount: "Les comptes ne sont pas encore ouverts : votre demande rejoint la liste d’attente et nous vous écrivons dès l’ouverture.",
       back: "← Retour", next: "Continuer →", eyebrow2: "VOS COORDONNÉES", h2: "Vos coordonnées",
       privacyLead: "Seul votre prénom pourra être affiché sur votre futur profil public. Vos coordonnées ne seront jamais affichées.",
@@ -23,7 +23,7 @@
       doneFb: "L’envoi direct n’est pas disponible : votre messagerie s’ouvre avec le message prêt, mais rien n’est envoyé tant que vous ne cliquez pas sur « Envoyer ». Sans messagerie, écrivez-nous à ",
       roleNotice: "Cet e-mail est déjà enregistré ici comme compte Voyageur. Un compte Voyageur ne peut pas servir de compte Hôte : utilisez une autre adresse e-mail pour ce rôle. Votre demande a tout de même été envoyée.",
       progress: "Étape {n} sur {t}",
-      eCountry: "Veuillez choisir votre pays.", eChecks: "Veuillez confirmer chaque déclaration pour continuer.",
+      eCountry: "Veuillez choisir votre pays.", eChecks: "Veuillez cocher la case de confirmation pour continuer.",
       eFields: "Merci de renseigner votre prénom, une adresse e-mail valide et votre ville.", eTerms: "Vous devez accepter les conditions et la politique de confidentialité.",
       tipsT: "Quelques conseils :", min: "Écrivez au moins 20 caractères pour que les voyageurs puissent vous connaître.", chars: "caractères",
       eb_st2: "VOTRE LIEU", h_st2: "Décrivez votre lieu d’accueil", eb_st3: "L’AIDE SOUHAITÉE", h_st3: "Décrivez l’aide que vous souhaitez", eb_st4: "VOUS", h_st4: "Présentez-vous",
@@ -40,7 +40,7 @@
       backHome: "Back to Host & Go", eyebrow: "BECOME A HOST & GO HOST", h1a: "Open your door.", h1b: "Share your world.",
       lead: "Welcome travellers, share your culture and create meaningful encounters.",
       countryQ: "In which country would you like to host?", pickCountry: "Choose your country", before: "BEFORE YOU CONTINUE", verify: "Check your details",
-      accType: "Account type", accHost: "Host", yourCountry: "Your country", none: "Not selected", confirm: "I confirm that:",
+      accType: "Account type", accHost: "Host", yourCountry: "Your country", none: "Not selected", allAgree: "I confirm that I have read and accept all the points above.", confirm: "I confirm that:",
       noAccount: "Accounts are not open yet: your request joins the waiting list and we will write to you as soon as it opens.",
       back: "← Back", next: "Continue →", eyebrow2: "YOUR DETAILS", h2: "Your contact details",
       privacyLead: "Only your first name may be shown on your future public profile. Your contact details will never be displayed.",
@@ -52,7 +52,7 @@
       doneFb: "Direct sending is not available: your e-mail app opens with the message ready, but nothing is sent until you press “Send”. Without an e-mail app, write to us at ",
       roleNotice: "This e-mail is already registered here as a Traveller account. A Traveller account cannot be used as a Host account: please use another e-mail address for this role. Your request has still been sent.",
       progress: "Step {n} of {t}",
-      eCountry: "Please choose your country.", eChecks: "Please confirm every statement to continue.",
+      eCountry: "Please choose your country.", eChecks: "Please tick the confirmation box to continue.",
       eFields: "Please enter your first name, a valid e-mail address and your city.", eTerms: "You must accept the terms and the privacy policy.",
       tipsT: "Some tips:", min: "Please write at least 20 characters so travellers can get to know you.", chars: "characters",
       eb_st2: "YOUR PLACE", h_st2: "Describe your place", eb_st3: "THE HELP YOU’D LIKE", h_st3: "Describe the kind of help you’d like", eb_st4: "YOU", h_st4: "Introduce yourself",
@@ -69,7 +69,7 @@
       backHome: "Volver a Host & Go", eyebrow: "CONVIÉRTASE EN ANFITRIÓN DE HOST & GO", h1a: "Abra su puerta.", h1b: "Comparta su mundo.",
       lead: "Acoja a viajeros, comparta su cultura y cree encuentros que importan.",
       countryQ: "En qué país le gustaría acoger?", pickCountry: "Elija su país", before: "ANTES DE CONTINUAR", verify: "Compruebe sus datos",
-      accType: "Tipo de cuenta", accHost: "Anfitrión", yourCountry: "Su país", none: "Sin seleccionar", confirm: "Confirmo que:",
+      accType: "Tipo de cuenta", accHost: "Anfitrión", yourCountry: "Su país", none: "Sin seleccionar", allAgree: "Confirmo que he leído y acepto todos los puntos anteriores.", confirm: "Confirmo que:",
       noAccount: "Las cuentas todavía no están abiertas: su solicitud entra en la lista de espera y le escribiremos en cuanto se abran.",
       back: "← Volver", next: "Continuar →", eyebrow2: "SUS DATOS", h2: "Sus datos de contacto",
       privacyLead: "Solo su nombre podrá mostrarse en su futuro perfil público. Sus datos de contacto no se mostrarán nunca.",
@@ -81,7 +81,7 @@
       doneFb: "El envío directo no está disponible: se abre su aplicación de correo con el mensaje preparado, pero no se envía nada hasta que pulse «Enviar». Sin aplicación de correo, escríbanos a ",
       roleNotice: "Este correo ya está registrado aquí como cuenta de viajero. Una cuenta de viajero no puede usarse como cuenta de anfitrión: utilice otra dirección de correo para este papel. Su solicitud se ha enviado de todos modos.",
       progress: "Paso {n} de {t}",
-      eCountry: "Elija su país.", eChecks: "Confirme todas las afirmaciones para continuar.",
+      eCountry: "Elija su país.", eChecks: "Marque la casilla de confirmación para continuar.",
       eFields: "Introduzca su nombre, una dirección de correo válida y su ciudad.", eTerms: "Debe aceptar las condiciones y la política de privacidad.",
       tipsT: "Algunos consejos:", min: "Escriba al menos 20 caracteres para que los viajeros puedan conocerle.", chars: "caracteres",
       eb_st2: "SU LUGAR", h_st2: "Describa su lugar", eb_st3: "LA AYUDA QUE LE GUSTARÍA", h_st3: "Describa el tipo de ayuda que le gustaría", eb_st4: "USTED", h_st4: "Preséntese",
@@ -99,7 +99,7 @@
       backHome: "Voltar ao Host & Go", eyebrow: "TORNE-SE ANFITRIÃO HOST & GO", h1a: "Abra a sua porta.", h1b: "Partilhe o seu mundo.",
       lead: "Receba viajantes, partilhe a sua cultura e crie encontros enriquecedores.",
       countryQ: "Em que país gostaria de receber viajantes?", pickCountry: "Escolha o seu país", before: "ANTES DE CONTINUAR", verify: "Verifique os seus dados",
-      accType: "Tipo de conta", accHost: "Anfitrião", yourCountry: "O seu país", none: "Não selecionado", confirm: "Confirmo que:",
+      accType: "Tipo de conta", accHost: "Anfitrião", yourCountry: "O seu país", none: "Não selecionado", allAgree: "Confirmo que li e aceito todos os pontos acima.", confirm: "Confirmo que:",
       noAccount: "As contas ainda não estão abertas: o seu pedido será incluído na lista de espera e entraremos em contacto consigo quando abrirem.",
       back: "← Voltar", next: "Continuar →", eyebrow2: "OS SEUS CONTACTOS", h2: "Os seus contactos",
       privacyLead: "Apenas o seu primeiro nome poderá aparecer no seu futuro perfil público. Os seus dados de contacto nunca serão apresentados.",
@@ -111,7 +111,7 @@
       doneFb: "O envio direto não está disponível: a sua aplicação de e-mail abre com a mensagem preparada, mas nada é enviado até carregar em «Enviar». Se não tiver uma aplicação de e-mail, escreva-nos para ",
       roleNotice: "Este e-mail já está registado como conta de Viajante. Uma conta de Viajante não pode ser utilizada como conta de Anfitrião: use outro endereço de e-mail para este perfil. Ainda assim, o seu pedido foi enviado.",
       progress: "Etapa {n} de {t}",
-      eCountry: "Selecione o seu país.", eChecks: "Confirme todas as declarações para continuar.",
+      eCountry: "Selecione o seu país.", eChecks: "Assinale a caixa de confirmação para continuar.",
       eFields: "Indique o seu primeiro nome, um endereço de e-mail válido e a sua cidade.", eTerms: "Tem de aceitar os termos e a política de privacidade.",
       tipsT: "Algumas sugestões:", min: "Escreva pelo menos 20 caracteres para que os viajantes o possam conhecer.", chars: "caracteres",
       eb_st2: "O SEU ESPAÇO", h_st2: "Descreva o espaço que disponibiliza", eb_st3: "A AJUDA PRETENDIDA", h_st3: "Descreva a ajuda de que necessita", eb_st4: "SOBRE SI", h_st4: "Apresente-se",
@@ -129,7 +129,7 @@
       backHome: "العودة إلى Host & Go", eyebrow: "كن مضيفاً في Host & Go", h1a: "افتح بابك.", h1b: "شارك عالمك.",
       lead: "استقبل المسافرين وشاركهم ثقافتك وابنِ لقاءات غنية بالمعنى.",
       countryQ: "في أي بلد تودّ الاستضافة؟", pickCountry: "اختر بلدك", before: "قبل المتابعة", verify: "راجع معلوماتك",
-      accType: "نوع الحساب", accHost: "مضيف", yourCountry: "بلدك", none: "لم يتم الاختيار", confirm: "أؤكد أنّ:",
+      accType: "نوع الحساب", accHost: "مضيف", yourCountry: "بلدك", none: "لم يتم الاختيار", allAgree: "أؤكد أنني قرأت جميع النقاط أعلاه وأوافق عليها.", confirm: "أؤكد أنّ:",
       noAccount: "الحسابات لم تُفتح بعد: يُضاف طلبك إلى قائمة الانتظار وسنكتب إليك فور الافتتاح.",
       back: "رجوع →", next: "متابعة ←", eyebrow2: "بيانات التواصل", h2: "بيانات التواصل",
       privacyLead: "يمكن عرض اسمك الأول فقط في ملفك العام مستقبلاً. لن تُعرض بيانات التواصل أبداً.",
@@ -141,7 +141,7 @@
       doneFb: "الإرسال المباشر غير متاح: سيُفتح تطبيق البريد والرسالة جاهزة، لكن لن يُرسل شيء حتى تضغط «إرسال». إن لم يتوفر تطبيق بريد فاكتب إلينا على ",
       roleNotice: "هذا البريد مسجّل هنا كحساب مسافر. لا يمكن استخدام حساب المسافر كحساب مضيف: استخدم بريداً آخر لهذا الدور. وقد أُرسل طلبك مع ذلك.",
       progress: "الخطوة {n} من {t}",
-      eCountry: "يرجى اختيار بلدك.", eChecks: "يرجى تأكيد كل إقرار للمتابعة.",
+      eCountry: "يرجى اختيار بلدك.", eChecks: "يرجى تحديد خانة التأكيد للمتابعة.",
       eFields: "يرجى إدخال اسمك الأول وبريد إلكتروني صالح ومدينتك.", eTerms: "يجب قبول الشروط وسياسة الخصوصية.",
       tipsT: "بعض النصائح:", min: "اكتب 20 حرفاً على الأقل ليتعرّف عليك المسافرون.", chars: "حرفاً",
       eb_st2: "مكانك", h_st2: "صِف مكان الاستضافة", eb_st3: "المساعدة المطلوبة", h_st3: "صِف المساعدة التي تريدها", eb_st4: "أنت", h_st4: "قدّم نفسك",
@@ -266,10 +266,14 @@
   HC.searchable(country, lang, { placeholder: T.pickCountry, legacy: true });
   function legacyCountry(v) { var i = COUNTRIES_FR.indexOf(v); return i >= 0 ? ["tn", "ma", "dz", "fr", "de", "it", "es", "pt", "be", "nl", "ie", "other"][i] : v; }   /* anciens brouillons : nom français -> code */
   var decls = $("decls");
-  T.decls.forEach(function (txt) {
+  /* Les déclarations sont lues en liste, puis confirmées d'un seul clic (une seule case, pas six). */
+  var dl = document.createElement("ul"); dl.className = "hgh-decl-list";
+  T.decls.forEach(function (txt) { var li = document.createElement("li"); li.textContent = txt; dl.appendChild(li); });
+  decls.appendChild(dl);
+  (function () {
     var l = document.createElement("label"), c = document.createElement("input"), s = document.createElement("span");
-    c.type = "checkbox"; c.className = "required-check"; s.textContent = txt; l.appendChild(c); l.appendChild(s); decls.appendChild(l);
-  });
+    l.className = "hgh-decl-all"; c.type = "checkbox"; c.className = "required-check"; s.textContent = T.allAgree; l.appendChild(c); l.appendChild(s); decls.appendChild(l);
+  })();
   var typesBox = $("types");
   T.types.forEach(function (txt, i) {
     var l = document.createElement("label"), c = document.createElement("input"), s = document.createElement("span");
@@ -453,7 +457,7 @@
     var dc = legacyCountry(d.country); if (dc === "other" && ![].some.call(country.options, function (o) { return o.value === "other"; })) { var xo = document.createElement("option"); xo.value = "other"; xo.textContent = HC.name("other", lang); country.appendChild(xo); }
     if (dc && [].slice.call(country.options).some(function (o) { return o.value === dc; })) country.value = dc;
     sum();
-    if (d.decls) [].slice.call(document.querySelectorAll(".required-check")).forEach(function (c, i) { c.checked = d.decls[i] === true; });
+    if (d.decls) [].slice.call(document.querySelectorAll(".required-check")).forEach(function (c) { c.checked = d.decls.length > 0 && d.decls.every(function (v) { return v === true; }); });
     if (d.types) setChecks(typesBox, d.types);
     setSel($("pl-hours"), d.hours); setSel($("pl-days"), d.days); setSel($("pl-stay"), d.stay);
     if (d.cal) { cal = {}; [Y0, Y0 + 1].forEach(function (y) { if (d.cal[y]) cal[y] = d.cal[y]; }); drawCal(); }
