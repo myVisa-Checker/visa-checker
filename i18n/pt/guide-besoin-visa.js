@@ -33,8 +33,7 @@ SI.addLang("pt", {
  "Situation": "Situação",
  "Point d'attention": "Aspeto a ter em atenção",
  "Article": "Artigo",
- "Lire l'article →": "Ler o artigo →"
-
+ "Lire l'article →": "Ler o artigo →",
  "Une fois ces trois éléments identifiés, vous vous trouvez dans l'un des cas suivants :": "Depois de identificar estes três elementos, estará numa das seguintes situações:",
  "Visa à demander avant le départ : la demande se fait auprès du consulat, d'un centre de dépôt agréé ou d'un portail officiel, avec un dossier de pièces justificatives et un délai de traitement.": "<strong>Visto a solicitar antes da partida:</strong> o pedido é apresentado no consulado, num centro de atendimento autorizado ou num portal oficial, com os documentos comprovativos exigidos e sujeito a um prazo de processamento.",
  "Exemption de visa pour un court séjour : vous pouvez voyager sans visa, pour une durée maximale fixée par le pays. L'exemption n'est pas un droit d'entrée automatique : à la frontière, l'agent peut vous demander un billet de retour, une adresse d'hébergement ou la preuve de vos moyens financiers.": "<strong>Isenção de visto para uma estadia de curta duração:</strong> pode viajar sem visto durante o período máximo definido pelo país. A isenção não garante automaticamente a entrada: na fronteira, o agente pode pedir-lhe um bilhete de regresso, uma morada de alojamento ou comprovativos dos seus meios financeiros.",
@@ -50,7 +49,7 @@ SI.addLang("pt", {
  "Confondre exemption et absence de contrôle : sans visa, vous restez soumis au contrôle à la frontière et aux conditions de séjour.": "<strong>Confundir isenção com ausência de controlo:</strong> mesmo sem visto, continua sujeito ao controlo fronteiriço e às condições de permanência.",
  "Oublier le transit : l'absence d'un visa de transit est une cause connue d'embarquement refusé, y compris pour un simple changement d'avion.": "<strong>Esquecer o trânsito:</strong> a falta de um visto de trânsito é um motivo conhecido para a recusa de embarque, mesmo quando se trata apenas de mudar de avião.",
  "Découvrir trop tard les délais : les délais de rendez-vous et de traitement varient beaucoup selon le pays, la saison et le centre de dépôt. Ne vous fiez pas à une durée « moyenne » lue ailleurs et prévoyez une marge importante avant le départ.": "<strong>Descobrir os prazos demasiado tarde:</strong> os prazos para marcação e processamento variam bastante consoante o país, a época do ano e o centro de atendimento. Não confie num prazo «médio» encontrado noutra fonte e deixe uma margem de segurança significativa antes da partida.",
- "Payer un intermédiaire pour une information gratuite : les conditions d'entrée sont publiées gratuitement par les autorités. Lisez aussi notre article sur les arnaques au visa.": "<strong>Pagar a um intermediário por uma informação gratuita:</strong> as condições de entrada são publicadas gratuitamente pelas autoridades. Leia também o nosso artigo sobre fraudes relacionadas com vistos.",
+ "Payer un intermédiaire pour une information gratuite : les conditions d'entrée sont publiées gratuitement par les autorités. Lisez aussi notre article sur les arnaques au visa.": "<strong>Pagar a um intermediário por uma informação gratuita:</strong> as condições de entrada são publicadas gratuitamente pelas autoridades. Leia também <a href=\"./guide-arnaques-visa.html\">o nosso artigo sobre fraudes relacionadas com vistos</a>.",
  "Ce qu'il faut faire": "O que deve fazer",
  "Visa obligatoire": "Visto obrigatório",
  "Déposer une demande complète avant le départ": "Apresentar um pedido completo antes da partida",
