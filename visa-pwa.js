@@ -7,6 +7,12 @@
     en:{it:"Install CheckMyVisa",id:"Quick access from your home screen, even offline.",ig:"Install",x:"Later",
         ios:"On iPhone: tap Share, then “Add to Home Screen”.",ios1:"Tap the Share button",ios2:"Choose “Add to Home Screen”",ios3:"Tap Add",ok:"Got it",
         ut:"New version available",ud:"Reload to get the latest updates.",ug:"Update"},
+    es:{it:"Instalar CheckMyVisa",id:"Acceso rápido desde la pantalla de inicio, incluso sin conexión.",ig:"Instalar",x:"Más tarde",
+        ios:"En iPhone: toca Compartir y luego «Añadir a pantalla de inicio».",ios1:"Toca el botón Compartir",ios2:"Elige «Añadir a pantalla de inicio»",ios3:"Toca Añadir",ok:"Entendido",
+        ut:"Nueva versión disponible",ud:"Recarga para obtener las últimas actualizaciones.",ug:"Actualizar"},
+    pt:{it:"Instalar o CheckMyVisa",id:"Acesso rápido a partir do ecrã inicial, mesmo sem ligação.",ig:"Instalar",x:"Mais tarde",
+        ios:"No iPhone: toque em Partilhar e depois em «Adicionar ao ecrã principal».",ios1:"Toque no botão Partilhar",ios2:"Escolha «Adicionar ao ecrã principal»",ios3:"Toque em Adicionar",ok:"Percebi",
+        ut:"Nova versão disponível",ud:"Recarregue para obter as últimas atualizações.",ug:"Atualizar"},
     ar:{it:"ثبّت CheckMyVisa",id:"وصول سريع من الشاشة الرئيسية، حتى دون اتصال.",ig:"تثبيت",x:"لاحقًا",
         ios:"على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",ios1:"اضغط على زر المشاركة",ios2:"اختر «إضافة إلى الشاشة الرئيسية»",ios3:"اضغط إضافة",ok:"حسنًا",
         ut:"إصدار جديد متاح",ud:"أعد التحميل للحصول على آخر التحديثات.",ug:"تحديث"}
