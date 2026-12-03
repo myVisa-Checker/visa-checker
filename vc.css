@@ -1345,6 +1345,8 @@ body{--wrap:1160px;--padx:32px}
 .vc-intro-note{font-size:.9rem;opacity:.8;margin-top:14px}
 .vc-intro>div[lang]{display:none}
 html[lang="fr"] .vc-intro>div[lang="fr"],html[lang="en"] .vc-intro>div[lang="en"],html[lang="ar"] .vc-intro>div[lang="ar"]{display:block}
+html[lang="es"] .vc-intro>div[lang="es"],html[data-pt] .vc-intro>div[lang="pt"]{display:block}
+html[data-pt] .vc-intro>div[lang="en"]{display:none}
 body[data-step]:not([data-step="0"]) .vc-intro{display:none}
 body[data-step="0"] .vc-intro{grid-column:1/-1}
 
