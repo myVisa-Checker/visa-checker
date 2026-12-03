@@ -984,3 +984,7 @@ window.VA_PT={"Travellers of all nationalities":"Viajantes de todas as nacionali
 "Saudi Arabia":"Arábia Saudita",
 "New Zealand":"Nova Zelândia",
 "China":"China"};
+Object.assign(window.VA_PT,{
+"Step {n} of {n}":"Passo {n} de {n}","Step {n} of 3":"Passo {n} de 3","Step {n} of 2":"Passo {n} de 2",
+"All cities ({n})":"Todas as cidades ({n})","Near me":"Perto de mim","📍 Near me":"📍 Perto de mim"
+});

@@ -423,9 +423,11 @@ if(!UI[S.lang])S.lang="fr";
 /* Portugais : l'application s'affiche en anglais puis chaque texte exact est remplacé par sa version portugaise (i18n/pt/visa-app.js). */
 (function(){if(PREF!=="pt"||UI.pt)return;var D=null,busy=false,A=["placeholder","title","aria-label","alt"];
 function nk(x){return String(x).replace(/\s+/g," ").trim()}
+function lk1(x){if(D[x])return D[x];var ns=[],g=x.replace(/\d+/g,function(m){ns.push(m);return"{n}"});if(!ns.length||!D[g])return null;var i=0;return D[g].replace(/\{n\}/g,function(){return ns[i++]})}
+function lk(x){var v=lk1(x);if(v)return v;if(x.indexOf(" · ")<0)return null;var ok=false,o=x.split(" · ").map(function(q){var r=lk1(q);if(r)ok=true;return r||q});return ok?o.join(" · "):null}
 function pass(r){if(!D||!r)return;busy=true;try{var w=document.createTreeWalker(r,4,null),n,l=[];while((n=w.nextNode())){var p=n.parentNode;if(p&&!/^(SCRIPT|STYLE)$/.test(p.nodeName)&&/\S/.test(n.nodeValue))l.push(n)}
-l.forEach(function(t){var v=D[nk(t.nodeValue)];if(v)t.nodeValue=t.nodeValue.replace(/\S[\s\S]*\S|\S/,v)});
-if(r.querySelectorAll){[].slice.call(r.querySelectorAll("*")).concat(r.nodeType===1?[r]:[]).forEach(function(e){A.forEach(function(a){var x=e.getAttribute&&e.getAttribute(a);if(x){var v=D[nk(x)];if(v)e.setAttribute(a,v)}})})}}catch(e){}busy=false}
+l.forEach(function(t){var v=lk(nk(t.nodeValue));if(v)t.nodeValue=t.nodeValue.replace(/\S[\s\S]*\S|\S/,v)});
+if(r.querySelectorAll){[].slice.call(r.querySelectorAll("*")).concat(r.nodeType===1?[r]:[]).forEach(function(e){A.forEach(function(a){var x=e.getAttribute&&e.getAttribute(a);if(x){var v=lk(nk(x));if(v)e.setAttribute(a,v)}})})}}catch(e){}busy=false}
 function go(){var R=window.VA_PT;if(!R)return;D={};for(var k in R)D[nk(k)]=R[k];document.documentElement.setAttribute("data-pt","1");pass(document.body);new MutationObserver(function(m){if(busy)return;m.forEach(function(x){[].forEach.call(x.addedNodes,function(n){pass(n.nodeType===1?n:n.parentNode)});if(x.type==="characterData")pass(x.target.parentNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 var sc=document.createElement("script");sc.src="./i18n/pt/visa-app.js";sc.onload=go;document.head.appendChild(sc)})();
 (function(){try{var q=new URLSearchParams(location.search);if(q.has("accueil")){S.step=0;S.back=0;save();q.delete("accueil");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}catch(e){}})();
@@ -636,6 +638,8 @@ var STX={
  en:{ok:"Ready",warn:"Watch out",todo:"To do",rec:"Advised",legend:"Legend",att:function(n){return n+(n>1?" points to watch":" point to watch")},step:function(n){return "Step "+n+" of 3"},missingTitle:"Missing required documents",allDone:"All required documents are checked"},es:{ok:"Listo",warn:"Punto de atención",todo:"Por hacer",rec:"Recomendado",legend:"Leyenda",att:function(n){return n+(n>1?" puntos de atención":" punto de atención")},step:function(n){return "Paso "+n+" de 3"},missingTitle:"Faltan documentos obligatorios",allDone:"Todos los documentos obligatorios están marcados"},
  ar:{ok:"جاهز",warn:"انتبه",todo:"للإنجاز",rec:"مُستحسن",legend:"دليل الألوان",att:function(n){return n+" نقاط للانتباه"},step:function(n){return "الخطوة "+n+" من 3"},missingTitle:"الوثائق الإلزامية الناقصة",allDone:"تم تحديد جميع الوثائق الإلزامية"}
 };
+/* Barre d'étapes (1 à 3) : étapes passées cochées, étape courante mise en avant. */
+function stepper(n,names){return '<ol class="stp">'+names.map(function(x,i){var c=i+1<n?"dn":i+1===n?"on":"";return '<li class="'+c+'"'+(i+1===n?' aria-current="step"':'')+'><i>'+(i+1<n?"✓":i+1)+'</i>'+x+'</li>'}).join("")+'</ol>'}
 /* Avertissement général (accueil, e-Visa, billets/hôtels) : ne cite aucun site propre à la France. */
 var GENDISC={
   fr:"Les conditions d'entrée peuvent évoluer. Confirmez toujours les informations sur le site officiel du pays concerné. Cet outil aide à préparer le dossier et ne garantit pas l'obtention du visa. Il n'est lié à aucune ambassade. Passez uniquement par le portail officiel et méfiez-vous des intermédiaires qui promettent des facilités.",
