@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "zh") lang = "en";
+  if (lang === "zh" || lang === "de") lang = "en";
   if (["fr", "en", "es", "ar", "pt"].indexOf(lang) < 0) lang = "fr";
   var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
   var CATS = ["family", "farm", "garden", "guesthouse", "exchange", "pets"];

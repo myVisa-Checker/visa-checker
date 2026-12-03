@@ -5,7 +5,7 @@
    Un texte sans traduction reste en français ; en espagnol ou en portugais, un texte pas encore traduit s'affiche en anglais. */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "es", "pt", "ar", "zh"], OFFER = ["fr", "en", "es", "ar"], APPKEY = "dossier-schengen-v2";
+  var LANGS = ["fr", "en", "es", "pt", "de", "ar", "zh"], OFFER = ["fr", "en", "es", "ar"], APPKEY = "dossier-schengen-v2";
   var d = document, w = window;
 
   function ls(k, v) {
@@ -13,7 +13,7 @@
     return null;
   }
   function pick() {
-    var m = /[?&]lang=(fr|en|es|pt|ar|zh)\b/.exec(location.search || "");
+    var m = /[?&]lang=(fr|en|es|pt|de|ar|zh)\b/.exec(location.search || "");
     if (m) return m[1];
     var s = ls("vc_lang");
     if (s && LANGS.indexOf(s) >= 0) return s;
@@ -29,12 +29,12 @@
     ls("vc_lang", l);
     try {
       var raw = ls(APPKEY), o = raw ? JSON.parse(raw) : null;
-      if (o && o.d) { o.d.lang = (/^(pt|zh)$/.test(l)) ? "en" : l; ls(APPKEY, JSON.stringify(o)); }
+      if (o && o.d) { o.d.lang = (/^(pt|zh|de)$/.test(l)) ? "en" : l; ls(APPKEY, JSON.stringify(o)); }
     } catch (e) { /* ignore */ }
   }
 
   /* Dictionnaires : [anglais, arabe] ; espagnol, portugais, chinois via SI.addLang (le français est la clé). */
-  var lang = pick(), IDX = lang === "en" ? 0 : lang === "ar" ? 1 : -1, DICT = {}, DX = { es: {}, pt: {}, zh: {} }, EXT = lang === "es" || lang === "pt" || lang === "zh";
+  var lang = pick(), IDX = lang === "en" ? 0 : lang === "ar" ? 1 : -1, DICT = {}, DX = { es: {}, pt: {}, de: {}, zh: {} }, EXT = lang === "es" || lang === "pt" || lang === "de" || lang === "zh";
   function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
   function add(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; }
   /* Langues ajoutées (espagnol, portugais) : SI.addLang("es", { "texte français": "texto" }). Un texte sans traduction s'affiche en anglais, puis en français. */

@@ -418,7 +418,7 @@ function loadState(){
 (function(){var o=loadState();if(o){for(var k in o)S[k]=o[k]}})();
 /* Langue choisie (menu 🌐) : FR / EN / AR traduits ici ; ES et PT s'affichent en anglais tant que l'application n'est pas traduite, sans perdre le choix. */
 var PREF=window.CMVLang?CMVLang.pick():S.lang;
-if(UI[PREF])S.lang=PREF;else if(/^(pt|zh)$/.test(PREF))S.lang="en";
+if(UI[PREF])S.lang=PREF;else if(/^(pt|zh|de)$/.test(PREF))S.lang="en";
 if(!UI[S.lang])S.lang="fr";
 /* Portugais : l'application s'affiche en anglais puis chaque texte exact est remplacé par sa version portugaise (i18n/pt/visa-app.js). */
 (function(){if(PREF!=="pt"||UI.pt)return;var D=null,busy=false,A=["placeholder","title","aria-label","alt"];
@@ -431,7 +431,7 @@ if(r.querySelectorAll){[].slice.call(r.querySelectorAll("*")).concat(r.nodeType=
 function go(){var R=window.VA_PT;if(!R)return;D={};for(var k in R)D[nk(k)]=R[k];document.documentElement.setAttribute("data-pt","1");pass(document.body);new MutationObserver(function(m){if(busy)return;m.forEach(function(x){[].forEach.call(x.addedNodes,function(n){pass(n.nodeType===1?n:n.parentNode)});if(x.type==="characterData")pass(x.target.parentNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 var sc=document.createElement("script");sc.src="./i18n/pt/visa-app.js";sc.onload=go;document.head.appendChild(sc)})();
 (function(){try{var q=new URLSearchParams(location.search);if(q.has("accueil")){S.step=0;S.back=0;save();q.delete("accueil");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}catch(e){}})();
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:SCHEMA_V,t:Date.now(),d:S}));localStorage.setItem("vc_lang",(/^(pt|zh)$/.test(PREF))&&!UI[PREF]?PREF:S.lang)}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:SCHEMA_V,t:Date.now(),d:S}));localStorage.setItem("vc_lang",(/^(pt|zh|de)$/.test(PREF))&&!UI[PREF]?PREF:S.lang)}catch(e){}}
 save(); /* écrit tout de suite l'état migré (l'ancienne clé a été supprimée) */
 /* Effacement complet des données locales (bouton « tout effacer » à brancher si besoin). */
 function wipeLocalData(){try{localStorage.removeItem(KEY);localStorage.removeItem(CORRUPT_KEY);LEGACY_KEYS.forEach(function(k){localStorage.removeItem(k)})}catch(e){}S=sanitizeState(null)}
@@ -2773,7 +2773,7 @@ document.addEventListener("keydown",function(e){
     }
   }
 });
-function renderLang(){var b=$("langBox");if(!b||!window.CMVLang)return;var cur=(/^(pt|zh)$/.test(PREF))&&!UI[PREF]?PREF:S.lang;if(b.getAttribute("data-cur")===cur)return;b.setAttribute("data-cur",cur);b.innerHTML="";b.appendChild(CMVLang.build(cur,function(l){PREF=l;S.lang=UI[l]?l:"en";save();render();var m=b.querySelector(".cmv-lbtn");if(m)m.focus()}))}
+function renderLang(){var b=$("langBox");if(!b||!window.CMVLang)return;var cur=(/^(pt|zh|de)$/.test(PREF))&&!UI[PREF]?PREF:S.lang;if(b.getAttribute("data-cur")===cur)return;b.setAttribute("data-cur",cur);b.innerHTML="";b.appendChild(CMVLang.build(cur,function(l){PREF=l;S.lang=UI[l]?l:"en";save();render();var m=b.querySelector(".cmv-lbtn");if(m)m.focus()}))}
 $("reset").onclick=function(){S.done={};save();render()};
 loadDeals();
 loadVisaEligibilityRules();

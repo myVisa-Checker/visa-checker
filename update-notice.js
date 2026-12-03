@@ -11,7 +11,7 @@
     pt: ["Nova versão disponível", "Recarregue para obter as últimas atualizações.", "Atualizar"],
     ar: ["إصدار جديد متاح", "أعد التحميل للحصول على آخر التحديثات.", "تحديث"]
   };
-  function lang() { var l = (window.SI && window.SI.lang) || document.documentElement.lang || "fr"; return T[l] ? l : (l === "zh" ? "en" : "fr"); }
+  function lang() { var l = (window.SI && window.SI.lang) || document.documentElement.lang || "fr"; return T[l] ? l : (l === "zh" || l === "de" ? "en" : "fr"); }
   var waiting = null, box = null;
   function show() {
     if (box) return;

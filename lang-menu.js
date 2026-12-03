@@ -3,7 +3,7 @@
    Langues : FR, EN, ES, PT, AR (l'arabe s'écrit de droite à gauche). Les textes pas encore traduits en ES / PT s'affichent en anglais. */
 (function (w) {
   "use strict";
-  var LIST = [["fr", "FR", "Français"], ["en", "EN", "English"], ["es", "ES", "Español"], ["pt", "PT", "Português"], ["ar", "AR", "العربية"], ["zh", "ZH", "中文"]];
+  var LIST = [["fr", "FR", "Français"], ["en", "EN", "English"], ["es", "ES", "Español"], ["pt", "PT", "Português"], ["de", "DE", "Deutsch"], ["ar", "AR", "العربية"], ["zh", "ZH", "中文"]];
   var CODES = LIST.map(function (x) { return x[0]; });
   var uid = 0;
   function build(cur, onPick, doc) {
@@ -54,7 +54,7 @@
   }
   /* Langue choisie : ?lang=, sinon celle enregistrée, sinon celle du navigateur, sinon le français. */
   function pick() {
-    var m = /[?&]lang=(fr|en|es|pt|ar|zh)\b/.exec(w.location.search || "");
+    var m = /[?&]lang=(fr|en|es|pt|de|ar|zh)\b/.exec(w.location.search || "");
     if (m) return m[1];
     var s = null; try { s = w.localStorage.getItem("vc_lang"); } catch (e) { /* ignore */ }
     if (s && CODES.indexOf(s) >= 0) return s;
@@ -65,13 +65,13 @@
     try {
       w.localStorage.setItem("vc_lang", l);
       var raw = w.localStorage.getItem("dossier-schengen-v2"), o = raw ? JSON.parse(raw) : null;
-      if (o && o.d) { o.d.lang = (/^(pt|zh)$/.test(l)) ? "en" : l; w.localStorage.setItem("dossier-schengen-v2", JSON.stringify(o)); }
+      if (o && o.d) { o.d.lang = (/^(pt|zh|de)$/.test(l)) ? "en" : l; w.localStorage.setItem("dossier-schengen-v2", JSON.stringify(o)); }
     } catch (e) { /* ignore */ }
   }
   /* Recharge la page dans la langue choisie (retire ?lang= de l'adresse). */
   function reload(l) {
     remember(l);
-    var u = w.location.search.replace(/([?&])lang=(fr|en|es|pt|ar|zh)&?/, "$1").replace(/[?&]$/, "");
+    var u = w.location.search.replace(/([?&])lang=(fr|en|es|pt|de|ar|zh)&?/, "$1").replace(/[?&]$/, "");
     w.location.replace(w.location.pathname + u + w.location.hash);
   }
   w.CMVLang = { LIST: LIST, CODES: CODES, build: build, pick: pick, remember: remember, reload: reload };
