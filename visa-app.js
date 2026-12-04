@@ -416,20 +416,20 @@ function loadState(){
   return null;
 }
 (function(){var o=loadState();if(o){for(var k in o)S[k]=o[k]}})();
-/* Langue choisie (menu 🌐) : FR / EN / AR traduits ici ; ES et PT s'affichent en anglais tant que l'application n'est pas traduite, sans perdre le choix. */
+/* Langue choisie (menu 🌐) : FR / EN / AR traduits ici ; PT et DE s'affichent en anglais puis sont remplacés ci-dessous ; ZH reste en anglais, sans perdre le choix. */
 var PREF=window.CMVLang?CMVLang.pick():S.lang;
 if(UI[PREF])S.lang=PREF;else if(/^(pt|zh|de)$/.test(PREF))S.lang="en";
 if(!UI[S.lang])S.lang="fr";
-/* Portugais : l'application s'affiche en anglais puis chaque texte exact est remplacé par sa version portugaise (i18n/pt/visa-app.js). */
-(function(){if(PREF!=="pt"||UI.pt)return;var D=null,busy=false,A=["placeholder","title","aria-label","alt"];
+/* Portugais et allemand : l'application s'affiche en anglais puis chaque texte exact est remplacé par sa traduction (i18n/pt|de/visa-app.js). */
+(function(){if((PREF!=="pt"&&PREF!=="de")||UI[PREF])return;var D=null,busy=false,A=["placeholder","title","aria-label","alt"];
 function nk(x){return String(x).replace(/\s+/g," ").trim()}
 function lk1(x){if(D[x])return D[x];var ns=[],g=x.replace(/\d+/g,function(m){ns.push(m);return"{n}"});if(!ns.length||!D[g])return null;var i=0;return D[g].replace(/\{n\}/g,function(){return ns[i++]})}
 function lk(x){var v=lk1(x);if(v)return v;if(x.indexOf(" · ")<0)return null;var ok=false,o=x.split(" · ").map(function(q){var r=lk1(q);if(r)ok=true;return r||q});return ok?o.join(" · "):null}
 function pass(r){if(!D||!r)return;busy=true;try{var w=document.createTreeWalker(r,4,null),n,l=[];while((n=w.nextNode())){var p=n.parentNode;if(p&&!/^(SCRIPT|STYLE)$/.test(p.nodeName)&&/\S/.test(n.nodeValue))l.push(n)}
-l.forEach(function(t){var v=lk(nk(t.nodeValue));if(v)t.nodeValue=t.nodeValue.replace(/\S[\s\S]*\S|\S/,v)});
-if(r.querySelectorAll){[].slice.call(r.querySelectorAll("*")).concat(r.nodeType===1?[r]:[]).forEach(function(e){A.forEach(function(a){var x=e.getAttribute&&e.getAttribute(a);if(x){var v=lk(nk(x));if(v)e.setAttribute(a,v)}})})}}catch(e){}busy=false}
-function go(){var R=window.VA_PT;if(!R)return;D={};for(var k in R)D[nk(k)]=R[k];document.documentElement.setAttribute("data-pt","1");pass(document.body);new MutationObserver(function(m){if(busy)return;m.forEach(function(x){[].forEach.call(x.addedNodes,function(n){pass(n.nodeType===1?n:n.parentNode)});if(x.type==="characterData")pass(x.target.parentNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
-var sc=document.createElement("script");sc.src="./i18n/pt/visa-app.js";sc.onload=go;document.head.appendChild(sc)})();
+l.forEach(function(t){var v=lk(nk(t.nodeValue));if(v){var nv=t.nodeValue.replace(/\S[\s\S]*\S|\S/,v);if(nv!==t.nodeValue)t.nodeValue=nv}});
+if(r.querySelectorAll){[].slice.call(r.querySelectorAll("*")).concat(r.nodeType===1?[r]:[]).forEach(function(e){A.forEach(function(a){var x=e.getAttribute&&e.getAttribute(a);if(x){var v=lk(nk(x));if(v&&v!==x)e.setAttribute(a,v)}})})}}catch(e){}busy=false}
+function go(){var R=window["VA_"+PREF.toUpperCase()];if(!R)return;D={};for(var k in R)D[nk(k)]=R[k];document.documentElement.setAttribute("data-"+PREF,"1");pass(document.body);new MutationObserver(function(m){if(busy)return;m.forEach(function(x){[].forEach.call(x.addedNodes,function(n){pass(n.nodeType===1?n:n.parentNode)});if(x.type==="characterData")pass(x.target.parentNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+var sc=document.createElement("script");sc.src="./i18n/"+PREF+"/visa-app.js";sc.onload=go;document.head.appendChild(sc)})();
 (function(){try{var q=new URLSearchParams(location.search);if(q.has("accueil")){S.step=0;S.back=0;save();q.delete("accueil");var qs=q.toString();history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash)}}catch(e){}})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify({v:SCHEMA_V,t:Date.now(),d:S}));localStorage.setItem("vc_lang",(/^(pt|zh|de)$/.test(PREF))&&!UI[PREF]?PREF:S.lang)}catch(e){}}
 save(); /* écrit tout de suite l'état migré (l'ancienne clé a été supprimée) */
