@@ -88,7 +88,8 @@
    },
    "title_en": "Nursing professional",
    "title_es": "Profesional de enfermería",
-   "title_ar": "ممرّض/ة مؤهَّل/ة"
+   "title_ar": "ممرّض/ة مؤهَّل/ة",
+   "title_pt": "Profissional de enfermagem"
   },
   {
    "id": "medizinische_fachangestellte",
@@ -97,6 +98,7 @@
    "title_en": "Medical assistant",
    "title_es": "Asistente médico/a",
    "title_ar": "مساعد / مساعدة طبّية (في العيادة)",
+   "title_pt": "Assistente médico/a",
    "category": "health",
    "training_type": "dual",
    "duration_months": 36,
@@ -232,7 +234,8 @@
    },
    "title_en": "IT specialist",
    "title_es": "Especialista en informática",
-   "title_ar": "أخصائي/ة في تكنولوجيا المعلومات"
+   "title_ar": "أخصائي/ة في تكنولوجيا المعلومات",
+   "title_pt": "Especialista em informática"
   },
   {
    "id": "kfz_mechatroniker",
@@ -322,7 +325,8 @@
    },
    "title_en": "Automotive mechatronics technician",
    "title_es": "Mecatrónico/a de automoción",
-   "title_ar": "فنّي/ة ميكاترونيك السيارات"
+   "title_ar": "فنّي/ة ميكاترونيك السيارات",
+   "title_pt": "Mecatrónico/a automóvel"
   },
   {
    "id": "elektroniker_betrieb",
@@ -402,7 +406,8 @@
    },
    "title_en": "Electronics technician for industrial systems",
    "title_es": "Electrónico/a de sistemas industriales",
-   "title_ar": "فنّي/ة إلكترونيات للأنظمة الصناعية"
+   "title_ar": "فنّي/ة إلكترونيات للأنظمة الصناعية",
+   "title_pt": "Técnico/a de eletrónica de sistemas industriais"
   },
   {
    "id": "elektroniker_energie_gebaeude",
@@ -411,6 +416,7 @@
    "title_en": "Electronics technician – energy and building technology",
    "title_es": "Electrónico/a – energía y técnica de edificios",
    "title_ar": "فني كهرباء – الطاقة وتقنيات المباني",
+   "title_pt": "Técnico/a de eletrónica — energia e instalações de edifícios",
    "category": "electrical_building",
    "training_type": "dual",
    "duration_months": 42,
@@ -559,7 +565,8 @@
    },
    "title_en": "Industrial mechanic",
    "title_es": "Mecánico/a industrial",
-   "title_ar": "ميكانيكي/ة صناعي/ة"
+   "title_ar": "ميكانيكي/ة صناعي/ة",
+   "title_pt": "Mecânico/a industrial"
   },
   {
    "id": "anlagenmechaniker_shk",
@@ -636,7 +643,8 @@
    },
    "title_en": "Plumbing, heating and air-conditioning technician",
    "title_es": "Instalador/a de fontanería, calefacción y climatización",
-   "title_ar": "فنّي/ة تركيبات الصحي والتدفئة والتكييف"
+   "title_ar": "فنّي/ة تركيبات الصحي والتدفئة والتكييف",
+   "title_pt": "Instalador/a de canalizações, aquecimento e ar condicionado"
   },
   {
    "id": "lagerlogistik",
@@ -713,7 +721,8 @@
    },
    "title_en": "Warehouse logistics specialist",
    "title_es": "Especialista en logística de almacén",
-   "title_ar": "أخصائي/ة لوجستيك المستودعات"
+   "title_ar": "أخصائي/ة لوجستيك المستودعات",
+   "title_pt": "Especialista em logística de armazém"
   },
   {
    "id": "berufskraftfahrer",
@@ -722,6 +731,7 @@
    "title_en": "Professional driver",
    "title_es": "Conductor/a profesional",
    "title_ar": "سائق محترف",
+   "title_pt": "Motorista profissional",
    "category": "logistics",
    "training_type": "dual",
    "duration_months": 36,
@@ -866,7 +876,8 @@
    },
    "title_en": "Hotel specialist",
    "title_es": "Empleado/a polivalente de hotel",
-   "title_ar": "مختص/ة في العمل الفندقي"
+   "title_ar": "مختص/ة في العمل الفندقي",
+   "title_pt": "Empregado/a polivalente de hotel"
   },
   {
    "id": "koch",
@@ -945,7 +956,8 @@
    },
    "title_en": "Cook",
    "title_es": "Cocinero/a",
-   "title_ar": "طبّاخ/ة"
+   "title_ar": "طبّاخ/ة",
+   "title_pt": "Cozinheiro/a"
   },
   {
    "id": "baecker",
@@ -954,6 +966,7 @@
    "title_en": "Baker",
    "title_es": "Panadero/a",
    "title_ar": "خبّاز / خبّازة",
+   "title_pt": "Padeiro/a",
    "category": "gastronomy",
    "training_type": "dual",
    "duration_months": 36,
@@ -1081,7 +1094,8 @@
    },
    "title_en": "Sales assistant",
    "title_es": "Vendedor/a",
-   "title_ar": "بائع/ة"
+   "title_ar": "بائع/ة",
+   "title_pt": "Vendedor/a"
   }
  ],
  "verified_on": "2026-11-27",

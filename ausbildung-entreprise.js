@@ -3,7 +3,7 @@
   "use strict";
   var CFG = window.EMP_CONFIG || {}, API = CFG.api || "", ON = !!CFG.apiEnabled;
   var T = function (s) { var v = window.SI && window.SI.tr && window.SI.tr(s); if (!v) return s; return (/^\s/.test(s) ? " " : "") + v.replace(/<[^>]*>/g, "") + (/\s$/.test(s) ? " " : ""); };
-  var LG = (window.SI && window.SI.lang) || "fr", OT = function (o) { return (LG === "es" && o.title_es) || o.title_fr; };
+  var LG = (window.SI && window.SI.lang) || "fr", OT = function (o) { return (LG === "es" && o.title_es) || (LG === "pt" && o.title_pt) || (LG === "de" && o.title_de) || o.title_fr; };
   var $ = function (id) { return document.getElementById(id); };
   var LS = "emp_key", key = "", editing = false, occ = [];
   var LEGAL = {gmbh: "GmbH", ug: "UG (haftungsbeschränkt)", ag: "AG", ek: "e.K.", gbr: "GbR", kg: "KG", ohg: "OHG", gmbh_co_kg: "GmbH & Co. KG", eg: "eG", public: "Organisme public", other: "Autre"};
@@ -42,7 +42,7 @@
       var l = document.createElement("label"); l.className = "ck";
       var i = document.createElement("input"); i.type = "checkbox"; i.name = "occupations"; i.value = o.id; i.checked = !!(selected && selected.indexOf(o.id) >= 0);
       l.appendChild(i); l.appendChild(document.createTextNode(" " + OT(o) + " "));
-      var s = document.createElement("small"); s.textContent = "(" + o.title_de + ")"; l.appendChild(s); box.appendChild(l);
+      var s = document.createElement("small"); if (OT(o) !== o.title_de) { s.textContent = "(" + o.title_de + ")"; l.appendChild(s); } box.appendChild(l);
     });
   }
   fetch("./ausbildung/data/occupations.json").then(function (r) { return r.json(); }).then(function (d) { occ = d.occupations || []; renderOcc([]); })
@@ -136,7 +136,7 @@
   function offersInit(c) {
     var ok = c.status === "approved"; $("oLocked").hidden = ok; $("oTools").hidden = !ok; $("fOffer").hidden = true; $("bNewOffer").hidden = false;
     var sel = $("oOcc"); sel.textContent = "";
-    (c.occupations || []).forEach(function (id) { var o = occOf(id), op = document.createElement("option"); op.value = id; op.textContent = OT(o) + (o.title_de ? " (" + o.title_de + ")" : ""); sel.appendChild(op); });
+    (c.occupations || []).forEach(function (id) { var o = occOf(id), op = document.createElement("option"); op.value = id; op.textContent = OT(o) + (o.title_de && OT(o) !== o.title_de ? " (" + o.title_de + ")" : ""); sel.appendChild(op); });
     loadOffers(); loadApps();
   }
   function loadOffers() {
