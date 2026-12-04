@@ -174,12 +174,12 @@
   function loadExt(cb) {
     var src = [], n;
     Array.prototype.forEach.call(d.querySelectorAll('script[src*="i18n/"]'), function (x) {
-      var m = /i18n\/([\w-]+)\.js/.exec(x.getAttribute("src") || ""); if (m) src.push(m[1]);
+      var raw = x.getAttribute("src") || "", m = /^(.*?)i18n\/([\w-]+)\.js/.exec(raw); if (m) src.push({ name: m[2], base: m[1] || "./" });
     });
-    var ext = d.querySelector("[data-i18n-ext]"); if (ext && ext.getAttribute("data-i18n-ext")) src.push(ext.getAttribute("data-i18n-ext"));
+    var ext = d.querySelector("[data-i18n-ext]"); if (ext && ext.getAttribute("data-i18n-ext")) src.push({ name: ext.getAttribute("data-i18n-ext"), base: "./" });
     n = src.length; if (!n) { cb(); return; }
-    src.forEach(function (name) {
-      var sc = d.createElement("script"); sc.src = "./i18n/" + lang + "/" + name + ".js";
+    src.forEach(function (it) {
+      var sc = d.createElement("script"); sc.src = it.base + "i18n/" + lang + "/" + it.name + ".js";
       sc.onload = sc.onerror = function () { if (--n === 0) cb(); };
       d.head.appendChild(sc);
     });
