@@ -54,10 +54,9 @@ html[dir="rtl"] :where(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,td,th,blockquote,figca
 
 /* ===== 4. Application (index.html, vols, hôtels) ===== */
 /* Textes d'introduction longs : centrés sur grand écran (1 à 2 lignes), alignés au début de ligne sur mobile (4 à 5 lignes). */
-.sp-join,.bpn-sub,.bpn-note,.bpn-hint{line-height:1.55}
-.bpn-sub{margin-inline:auto}
+.sp-join{line-height:1.55}
 @media (max-width:599px){
-  .sp-join.c,.bpn-sub,.bpn-note,.bpn-hint{text-align:start}
+  .sp-join.c{text-align:start}
 }
 /* Carte e-Visa : sur mobile, l'icône, le texte et la flèche se partageaient 240 px ; le texte tenait sur 90 px. */
 @media (max-width:480px){

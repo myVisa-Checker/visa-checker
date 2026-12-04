@@ -759,7 +759,7 @@ function trResults(){
 }
 function renderTrans(){
   var el=$("trans");if(!el)return;
-  var on=S.step===0;el.hidden=!on;if(!on)return;
+  var on=S.step===1;el.hidden=!on;if(!on)return;
   if(TRS.org!==S.origin){TRS.org=S.origin;TRS.city="";TRS.q="";TRS.every=false;TRS.pos=null;TRS.posErr=false;trSig=""}
   var D=trSet(),sig=S.origin+"|"+S.lang+"|"+(TRS.pos?1:0)+"|"+TRS.city+"|"+(TRS.every?1:0)+"|by-country-v1";
   if(sig===trSig&&el.firstChild){var rs=$("trd-res");if(rs)rs.innerHTML=trResults();return}
@@ -784,78 +784,21 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   if(!navigator.geolocation){TRS.posErr=true;trSig="";renderTrans();return}
   navigator.geolocation.getCurrentPosition(function(p){TRS.pos=[p.coords.latitude,p.coords.longitude];TRS.posErr=false;trSig="";renderTrans()},function(){TRS.posErr=true;trSig="";renderTrans()},{timeout:8000,maximumAge:600000})});
 
-/* Bons plans : les offres viennent uniquement de deals.json (accords réels). Une offre expirée disparaît toute seule. */
-var DEALS=[],BPN={cat:"",open:false},bpnSig="";
-var BPT={
- fr:{t:"Bons plans et réductions partenaires",sub:"Des avantages négociés pour les utilisateurs de CheckMyVisa : agences de voyages locales, hôtels partenaires, transferts d'argent et cartes pour voyager.",all:"Tout",cat:{agence:"Agences de voyages",hotel:"Hôtels",transfert:"Transferts d'argent",carte:"Cartes et eSIM"},tag:{agence:"Agence",hotel:"Hôtel",transfert:"Transfert",carte:"Carte"},none:"Les premiers bons plans arrivent bientôt. Revenez nous voir !",noneCat:"Aucune offre dans cette catégorie pour le moment.",code:"Code promo",copy:"Copier",copied:"Copié ✓",go:"Profiter de l'offre",until:"Valable jusqu'au ",aff:"Lien partenaire : CheckMyVisa peut recevoir une commission, sans frais pour vous.",join:"Vous êtes une agence, un hôtel ou un service pour voyageurs ? Devenez partenaire.",joinBtn:"Devenir partenaire",disc:"Découvrir les bons plans",ptop:"Vous êtes une agence, un hôtel, un service ? ",jsub:"CheckMyVisa - Devenir partenaire",jbody:"Nom de l'établissement : \nVille / pays : \nType (agence, hôtel, transfert d'argent, carte) : \nOffre proposée aux utilisateurs : \nContact : "},
- en:{t:"Partner deals and discounts",sub:"Benefits negotiated for CheckMyVisa users: local travel agencies, partner hotels, money transfers and travel cards.",all:"All",cat:{agence:"Travel agencies",hotel:"Hotels",transfert:"Money transfers",carte:"Cards and eSIM"},tag:{agence:"Agency",hotel:"Hotel",transfert:"Transfer",carte:"Card"},none:"The first deals are coming soon. Check back!",noneCat:"No offers in this category for now.",code:"Promo code",copy:"Copy",copied:"Copied ✓",go:"Get the offer",until:"Valid until ",aff:"Partner link: CheckMyVisa may earn a commission, at no cost to you.",join:"Are you an agency, a hotel or a service for travellers? Become a partner.",joinBtn:"Become a partner",disc:"Discover the deals",ptop:"Agency, hotel or service? ",jsub:"CheckMyVisa - Become a partner",jbody:"Business name: \nCity / country: \nType (agency, hotel, money transfer, card): \nOffer for users: \nContact: "},es:{t:"Chollos y descuentos de socios",sub:"Ventajas negociadas para los usuarios de CheckMyVisa: agencias de viajes locales, hoteles asociados, transferencias de dinero y tarjetas para viajar.",all:"Todo",cat:{agence:"Agencias de viajes",hotel:"Hoteles",transfert:"Transferencias de dinero",carte:"Tarjetas y eSIM"},tag:{agence:"Agencia",hotel:"Hotel",transfert:"Transferencia",carte:"Tarjeta"},none:"Los primeros chollos llegan pronto. ¡Vuelva a vernos!",noneCat:"Por ahora no hay ninguna oferta en esta categoría.",code:"Código promocional",copy:"Copiar",copied:"Copiado ✓",go:"Aprovechar la oferta",until:"Válido hasta el ",aff:"Enlace de socio: CheckMyVisa puede recibir una comisión, sin coste para usted.",join:"Es usted una agencia, un hotel o un servicio para viajeros? Hágase socio.",joinBtn:"Ser socio",disc:"Descubrir los chollos",ptop:"Es usted una agencia, un hotel, un servicio? ",jsub:"CheckMyVisa - Ser socio",jbody:"Nombre del establecimiento: \nCiudad / país: \nTipo (agencia, hotel, transferencia de dinero, tarjeta): \nOferta propuesta a los usuarios: \nContacto: "},
- ar:{t:"عروض وتخفيضات الشركاء",sub:"مزايا متفاوض عليها لمستخدمي CheckMyVisa: وكالات سفر محلية، فنادق شريكة، تحويل الأموال وبطاقات السفر.",all:"الكل",cat:{agence:"وكالات السفر",hotel:"الفنادق",transfert:"تحويل الأموال",carte:"البطاقات وeSIM"},tag:{agence:"وكالة",hotel:"فندق",transfert:"تحويل",carte:"بطاقة"},none:"أولى العروض قادمة قريبًا. عُد لزيارتنا!",noneCat:"لا توجد عروض في هذه الفئة حاليًا.",code:"رمز الخصم",copy:"نسخ",copied:"تم النسخ ✓",go:"استفد من العرض",until:"صالح حتى ",aff:"رابط شريك: قد يتلقى CheckMyVisa عمولة دون أي كلفة عليك.",join:"هل أنت وكالة أو فندق أو خدمة للمسافرين؟ كن شريكًا.",joinBtn:"كن شريكًا",disc:"اكتشف العروض",ptop:"وكالة أو فندق أو خدمة؟ ",jsub:"CheckMyVisa - كن شريكًا",jbody:"اسم المؤسسة: \nالمدينة / البلد: \nالنوع (وكالة، فندق، تحويل أموال، بطاقة): \nالعرض المقدَّم للمستخدمين: \nجهة الاتصال: "}
+/* Bandeau « Devenir partenaire » en haut de l’accueil */
+var PTOP={
+ fr:{ptop:"Vous êtes une agence, un hôtel, un service ? ",joinBtn:"Devenir partenaire"},
+ en:{ptop:"Agency, hotel or service? ",joinBtn:"Become a partner"},
+ es:{ptop:"Es usted una agencia, un hotel, un servicio? ",joinBtn:"Ser socio"},
+ ar:{ptop:"وكالة أو فندق أو خدمة؟ ",joinBtn:"كن شريكًا"}
 };
-function cleanDeals(j){
-  if(!j||!Array.isArray(j.deals))return [];
-  var out=[],cats={agence:1,hotel:1,transfert:1,carte:1},now=new Date();now.setHours(0,0,0,0);
-  function tri(v,m){var o={};if(typeof v==="string")v={fr:v,en:v,es:v,ar:v};v=v&&typeof v==="object"?v:{};["fr","en","ar"].forEach(function(l){o[l]=typeof v[l]==="string"?cleanTxt(v[l]).slice(0,m):""});return o}
-  j.deals.slice(0,20).forEach(function(d,i){
-    if(!d||typeof d!=="object"||!cats[d.category])return;
-    var pn=typeof d.partner==="string"?cleanTxt(d.partner).slice(0,60):"",t=tri(d.title,90),ds=tri(d.desc,260),url=typeof d.url==="string"&&/^https:\/\/[^\s"'<>]+$/.test(d.url)?d.url:"";
-    if(!pn||!(t.fr||t.en||t.ar))return;
-    var code=typeof d.code==="string"&&/^[A-Za-z0-9_.\-]{2,30}$/.test(d.code)?d.code:"";
-    var until="";if(typeof d.valid_until==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.valid_until)){var e=new Date(d.valid_until+"T23:59:59");if(isNaN(e)||e<now)return;until=d.valid_until}
-    out.push({id:"d"+i,cat:d.category,partner:pn,t:t,desc:ds,code:code,url:url,until:until,aff:!!d.affiliate,cond:tri(d.conditions,160)});
-  });
-  return out;
-}
-function bpnDate(s,L){var p=s.split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);try{return d.toLocaleDateString(L==="ar"?"ar-TN":L==="en"?"en-GB":L==="es"?"es-ES":"fr-FR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return s}}
-var BPX={fr:{pick:"Choisissez une catégorie pour découvrir le bon plan"},en:{pick:"Pick a category to discover the deal"},es:{pick:"Elija una categoría para descubrir el chollo"},ar:{pick:"اختر فئة لتكتشف العرض"}};
-var BPI={agence:'<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',hotel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V6M3 16h18v4M21 16v-3a3 3 0 0 0-3-3h-7v6"/></svg>',transfert:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>',carte:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>'};
-function bpnCards(){
-  var R=BPT[S.lang]||BPT.fr,X=BPX[S.lang]||BPX.fr,L=S.lang;
-  if(!BPN.cat)return '<p class="bpn-hint"><i aria-hidden="true">👆</i>'+X.pick+'</p>';
-  var list=DEALS.filter(function(d){return d.cat===BPN.cat});
-  if(!list.length)return '<p class="bpn-note">'+R.noneCat+'</p>';
-  return list.map(function(d){
-    return '<article class="bpn-card" data-c="'+d.cat+'"><div class="bpn-top"><span class="bpn-tag">'+R.tag[d.cat]+'</span><b>'+esc(d.partner)+'</b></div><h3 class="bpn-t">'+esc(d.t[L]||d.t.fr||d.t.en||d.t.ar)+'</h3>'+((d.desc[L]||d.desc.fr)?'<p>'+esc(d.desc[L]||d.desc.fr||d.desc.en)+'</p>':'')+
-      (d.code?'<div class="bpn-code"><span>'+R.code+'</span><code dir="ltr">'+esc(d.code)+'</code><button type="button" class="reset" data-bcopy="'+escA(d.code)+'">'+R.copy+'</button></div>':'')+
-      ((d.cond[L]||d.cond.fr)?'<p class="bpn-note">'+esc(d.cond[L]||d.cond.fr)+'</p>':'')+
-      (d.aff?'<p class="bpn-note">'+R.aff+'</p>':'')+
-      '<div class="bpn-foot"><span>'+(d.until?R.until+bpnDate(d.until,L):'')+'</span>'+(d.url?'<a class="pay" href="'+escA(d.url)+'" target="_blank" rel="noopener sponsored">'+R.go+'</a>':'')+'</div></article>'}).join("");
-}
-function renderBpn(){
-  renderPtop();
-  var el=$("bpn");if(!el)return;
-  var on=S.step===0;el.hidden=!on;if(!on)return;
-  var sig=S.lang+"|"+DEALS.length+"|"+BPN.open;if(sig===bpnSig&&el.firstChild){var r0=$("bpn-res");if(r0)r0.innerHTML=bpnCards();return}bpnSig=sig;
-  var R=BPT[S.lang]||BPT.fr;
-  var join="";
-  var h='<h2>'+R.t+'</h2><p class="bpn-sub">'+R.sub+'</p>';
-  if(!DEALS.length){el.innerHTML=h+'<p class="bpn-note">'+R.none+'</p>'+join;return}
-  if(!BPN.open){el.innerHTML=h+'<button type="button" class="pay bpn-cta bpn-disc" data-bpn-open="1">'+R.disc+'</button>';return}
-  var cats=["agence","hotel","transfert","carte"].filter(function(c){return DEALS.some(function(d){return d.cat===c})});
-  if(cats.indexOf(BPN.cat)<0)BPN.cat="";
-  h+='<div class="bpn-tiles" role="group" aria-label="'+R.t+'">'+cats.map(function(c){return '<button type="button" class="bpn-tile" data-c="'+c+'" data-bpn="'+c+'" aria-pressed="'+(BPN.cat===c)+'"><span class="bpn-ic">'+BPI[c]+'</span>'+R.cat[c]+'</button>'}).join("")+'</div>';
-  h+='<div class="bpn-res" id="bpn-res" aria-live="polite">'+bpnCards()+'</div>'+join;
-  el.innerHTML=h;
-}
 function renderPtop(){
   var el=$("ptop");if(!el)return;
   var on=S.step===0&&SITE.email;el.hidden=!on;if(!on)return;
-  var R=BPT[S.lang]||BPT.fr,sig=S.lang;if(el.dataset.sig===sig&&el.firstChild)return;el.dataset.sig=sig;
+  var R=PTOP[S.lang]||PTOP.fr,sig=S.lang;if(el.dataset.sig===sig&&el.firstChild)return;el.dataset.sig=sig;
   el.innerHTML='<span class="ptop-t">'+R.ptop+'</span><a class="ptop-b" href="partenaires.html#choisir">'+R.joinBtn+'</a>';
 }
-function bpnSync(){document.querySelectorAll(".bpn-tile").forEach(function(t){t.setAttribute("aria-pressed",String(t.dataset.bpn===BPN.cat))});var rs=$("bpn-res");if(rs)rs.innerHTML=bpnCards()}
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&BPN.cat){BPN.cat="";bpnSync()}});
-function loadDeals(){
-  try{var c=new AbortController(),tm=setTimeout(function(){c.abort()},6000);
-    fetch("deals.json",{signal:c.signal,cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(tm);DEALS=cleanDeals(j);bpnSig="";renderBpn()}).catch(function(){})}catch(e){}
-}
 document.addEventListener("click",function(e){
-  var sc=e.target.closest&&e.target.closest("[data-spc]");if(sc){var q=sc.dataset.spc.split(":");SPSEL[q[0]]=SPSEL[q[0]]===q[1]?"":q[1];spSync();return}
-  var po=e.target.closest&&e.target.closest("[data-bpn-open]");if(po){BPN.open=true;bpnSig="";renderBpn();var tl=document.querySelector(".bpn-tiles");if(tl&&tl.scrollIntoView)tl.scrollIntoView({block:"center",behavior:"smooth"});return}
-  var f=e.target.closest&&e.target.closest("[data-bpn]");if(f){BPN.cat=(BPN.cat===f.dataset.bpn)?"":f.dataset.bpn;bpnSync();return}
-  if(BPN.cat&&!(e.target.closest&&e.target.closest(".bpn-card"))){BPN.cat="";bpnSync();return}
-  var b=e.target.closest&&e.target.closest("[data-bcopy]");if(!b)return;
-  var R=BPT[S.lang]||BPT.fr,v=b.dataset.bcopy,ok=function(){b.textContent=R.copied;setTimeout(function(){b.textContent=R.copy},1800)};
-  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(ok,function(){})}else{var t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);ok()}}catch(x){}
+  var sc=e.target.closest&&e.target.closest("[data-spc]");if(sc){var q=sc.dataset.spc.split(":");SPSEL[q[0]]=SPSEL[q[0]]===q[1]?"":q[1];spSync()}
 });
 function nm(o){return o.n[S.lang]}
 function curC(){return COUNTRIES.filter(function(c){return c.id===S.country})[0]||COUNTRIES[0]}
@@ -2495,7 +2438,7 @@ function render(){
   setLogo(st===8?(S.need==="flight"?"plane":S.need==="hotel"?"bed":"check"):"check");$("stamp").hidden=true;
   if(st===0){$("h1").innerHTML=t.sloganA+'<span class="acc">'+t.sloganB+'</span>'}else{$("h1").textContent=[0,t.modeTitle,t.destTitle,t.pTitle,t.dTitle,S.mode==="appeal"?t.apTitle:t.hTitle,EVT[S.lang].listTitle,evTitle(),rq(8),"","",TLS[S.lang].t11,TLS[S.lang].t12,TLS[S.lang].t13][st]}
   $("sub").textContent=st===0?t.homeSub2:[0,t.modeSub,t.destSub,t.pSub,t.dSub,S.mode==="appeal"?t.apSub:t.hSub,EVT[S.lang].listSub,EVT[S.lang].detailSub,rqs(8),"","",TLS[S.lang].s11,TLS[S.lang].s12,TLS[S.lang].s13][st];document.body.dataset.step=st;
-  $("disc").textContent=(st===0||st>=6)?GENDISC[S.lang]:t.disc;renderLegal();renderBpn();renderTrans();$("homeBtn").hidden=st===0;$("homeBtn").setAttribute("aria-label",HOMEL[S.lang]);$("homeBtn").title=HOMEL[S.lang];$("reset").textContent=t.reset;$("reset").hidden=st!==4;
+  $("disc").textContent=(st===0||st>=6)?GENDISC[S.lang]:t.disc;renderLegal();renderPtop();renderTrans();$("homeBtn").hidden=st===0;$("homeBtn").setAttribute("aria-label",HOMEL[S.lang]);$("homeBtn").title=HOMEL[S.lang];$("reset").textContent=t.reset;$("reset").hidden=st!==4;
   renderLang();
   $("links").innerHTML=(!ready||st<4||st>5||S.mode==="appeal")?"":'<a href="'+oriLink(cur)+'" target="_blank" rel="noopener noreferrer">'+t.linkFV+'</a>';
   var showSt=st>=4&&st<=5&&!(st===5&&S.mode==="appeal");$("stepper").hidden=!showSt;
@@ -2544,7 +2487,7 @@ function render(){
   if(st>0){$("nav").innerHTML='<button type="button" class="reset" data-go="-1">'+t.back+'</button>'+(st===4&&cur.id!=="us"?'<button type="button" class="pay" data-go="1">'+t.next+'</button>':'')}
   if(typeof prevStep==="number"&&prevStep!==S.step)focusStepHeading();
   prevStep=S.step;
-  if(S.origin!=="tn"){["bpn","sponsors"].forEach(function(id){var x=$(id);if(x)x.hidden=true})}
+  if(S.origin!=="tn"){var sx=$("sponsors");if(sx)sx.hidden=true}
 }
 function go(n){if(S.step>=11){S.step=0;save();render();window.scrollTo(0,0);try{$("h1").focus({preventScroll:true})}catch(x){}return}if(S.step>=8){S.step=S.back||0;save();render();window.scrollTo(0,0);try{$("h1").focus({preventScroll:true})}catch(x){}return}if(S.step>=6){S.step=S.step===7?6:0;save();render();window.scrollTo(0,0);try{$("h1").focus({preventScroll:true})}catch(x){}return}if(n<0&&S.mode==="appeal"&&S.step===5)n=-4;if(n<0&&S.mode!=="appeal"&&S.step===4)n=-3;S.step=Math.max(0,Math.min(5,S.step+n));save();render();window.scrollTo(0,0);try{$("h1").focus({preventScroll:true})}catch(x){}}
 document.addEventListener("click",function(e){
@@ -2657,16 +2600,16 @@ ar:{m:"الإشعار القانوني",c:"الخصوصية",x:"إغلاق",d:"�
 var HOMEL={fr:"Accueil",en:"Home",es:"Inicio",ar:"الرئيسية"};
 /* Barre du haut, pied de page et libellés fixes de index.html : suivent la langue choisie. */
 var CHROME={
- fr:{nav:"Navigation principale",top:"Haut de page",bpn:"Bons plans",trans:"Traducteurs assermentés",l:{"./?accueil=1":"Accueil","./partenaires.html":"Partenaires","./guide-visa.html":"Guide","./ausbildung-allemagne.html":"Ausbildung","./a-propos.html":"À propos","./faq.html":"FAQ","./contact.html":"Contact","./confidentialite.html":"Confidentialité","./conditions.html":"Conditions d'utilisation","./mentions-legales.html":"Mentions légales","./cookies.html":"Cookies"}},
- en:{nav:"Main navigation",top:"Back to top",bpn:"Deals",trans:"Sworn translators",l:{"./?accueil=1":"Home","./partenaires.html":"Partners","./guide-visa.html":"Guide","./ausbildung-allemagne.html":"Ausbildung","./a-propos.html":"About","./faq.html":"FAQ","./contact.html":"Contact","./confidentialite.html":"Privacy","./conditions.html":"Terms of use","./mentions-legales.html":"Legal notice","./cookies.html":"Cookies"}},es:{nav:"Navegación principal",top:"Inicio de la página",bpn:"Chollos",trans:"Traductores jurados",l:{"./?accueil=1":"Inicio","./partenaires.html":"Socios","./guide-visa.html":"Guía","./ausbildung-allemagne.html":"Ausbildung","./a-propos.html":"Acerca de","./faq.html":"Preguntas frecuentes","./contact.html":"Contacto","./confidentialite.html":"Privacidad","./conditions.html":"Condiciones de uso","./mentions-legales.html":"Aviso legal","./cookies.html":"Cookies"}},
- ar:{nav:"التنقل الرئيسي",top:"أعلى الصفحة",bpn:"عروض وتخفيضات",trans:"المترجمون المحلّفون",l:{"./?accueil=1":"الرئيسية","./partenaires.html":"الشركاء","./guide-visa.html":"الدليل","./ausbildung-allemagne.html":"Ausbildung","./a-propos.html":"من نحن","./faq.html":"الأسئلة الشائعة","./contact.html":"اتصل بنا","./confidentialite.html":"الخصوصية","./conditions.html":"شروط الاستخدام","./mentions-legales.html":"إشعار قانوني","./cookies.html":"ملفات تعريف الارتباط"}}
+ fr:{nav:"Navigation principale",top:"Haut de page",trans:"Traducteurs assermentés",l:{"./?accueil=1":"Accueil","./partenaires.html":"Partenaires","./guide-visa.html":"Guide","./ausbildung-allemagne.html":"Ausbildung","./a-propos.html":"À propos","./faq.html":"FAQ","./contact.html":"Contact","./confidentialite.html":"Confidentialité","./conditions.html":"Conditions d'utilisation","./mentions-legales.html":"Mentions légales","./cookies.html":"Cookies"}},
+ en:{nav:"Main navigation",top:"Back to top",trans:"Sworn translators",l:{"./?accueil=1":"Home","./partenaires.html":"Partners","./guide-visa.html":"Guide","./ausbildung-allemagne.html":"Ausbildung","./a-propos.html":"About","./faq.html":"FAQ","./contact.html":"Contact","./confidentialite.html":"Privacy","./conditions.html":"Terms of use","./mentions-legales.html":"Legal notice","./cookies.html":"Cookies"}},es:{nav:"Navegación principal",top:"Inicio de la página",bpn:"Chollos",trans:"Traductores jurados",l:{"./?accueil=1":"Inicio","./partenaires.html":"Socios","./guide-visa.html":"Guía","./ausbildung-allemagne.html":"Ausbildung","./a-propos.html":"Acerca de","./faq.html":"Preguntas frecuentes","./contact.html":"Contacto","./confidentialite.html":"Privacidad","./conditions.html":"Condiciones de uso","./mentions-legales.html":"Aviso legal","./cookies.html":"Cookies"}},
+ ar:{nav:"التنقل الرئيسي",top:"أعلى الصفحة",trans:"المترجمون المحلّفون",l:{"./?accueil=1":"الرئيسية","./partenaires.html":"الشركاء","./guide-visa.html":"الدليل","./ausbildung-allemagne.html":"Ausbildung","./a-propos.html":"من نحن","./faq.html":"الأسئلة الشائعة","./contact.html":"اتصل بنا","./confidentialite.html":"الخصوصية","./conditions.html":"شروط الاستخدام","./mentions-legales.html":"إشعار قانوني","./cookies.html":"ملفات تعريف الارتباط"}}
 };
 function renderChrome(){
   var c=CHROME[S.lang]||CHROME.fr;
   var sn=document.querySelector(".sitenav");if(sn)sn.setAttribute("aria-label",c.nav);
   Array.prototype.forEach.call(document.querySelectorAll(".sitenav li a, footer .links a[href]"),function(a){var t=c.l[a.getAttribute("href")];if(t)a.textContent=t});
   var tt=$("totop");if(tt){tt.setAttribute("aria-label",c.top);tt.title=c.top}
-  if($("bpn"))$("bpn").setAttribute("aria-label",c.bpn);if($("trans"))$("trans").setAttribute("aria-label",c.trans);
+  if($("trans"))$("trans").setAttribute("aria-label",c.trans);
 }
 document.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest("#homeBtn, .sitenav a.sn-logo, .sitenav a[href=\"./\"], .sitenav a[href=\"./?accueil=1\"]");if(h){if(h.tagName==="A")e.preventDefault();var ov=$("ordv");if(ov&&ov.parentNode)ordClose();S.step=0;S.back=0;save();render();window.scrollTo(0,0);try{$("h1").focus({preventScroll:true})}catch(x){}}});
 function L(a){return a.filter(Boolean).join("<br>")}
@@ -2775,7 +2718,6 @@ document.addEventListener("keydown",function(e){
 });
 function renderLang(){var b=$("langBox");if(!b||!window.CMVLang)return;var cur=(/^(pt|zh|de)$/.test(PREF))&&!UI[PREF]?PREF:S.lang;if(b.getAttribute("data-cur")===cur)return;b.setAttribute("data-cur",cur);b.innerHTML="";b.appendChild(CMVLang.build(cur,function(l){PREF=l;S.lang=UI[l]?l:"en";save();render();var m=b.querySelector(".cmv-lbtn");if(m)m.focus()}))}
 $("reset").onclick=function(){S.done={};save();render()};
-loadDeals();
 loadVisaEligibilityRules();
 (function(){var b=document.getElementById("totop");if(!b)return;
   function chk(){b.classList.toggle("on",(window.pageYOffset||document.documentElement.scrollTop)>400)}
