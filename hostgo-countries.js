@@ -14,15 +14,15 @@
     en: ["Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland"],
     ar: ["تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا"],
     es: ["Túnez", "Marruecos", "Argelia", "Francia", "Alemania", "Italia", "España", "Portugal", "Bélgica", "Países Bajos", "Irlanda"],
-    pt: ["Tunísia", "Marrocos", "Argélia", "França", "Alemanha", "Itália", "Espanha", "Portugal", "Bélgica", "Países Baixos", "Irlanda"]
+    pt: ["Tunísia", "Marrocos", "Argélia", "França", "Alemanha", "Itália", "Espanha", "Portugal", "Bélgica", "Países Baixos", "Irlanda"], de: ["Tunesien", "Marokko", "Algerien", "Frankreich", "Deutschland", "Italien", "Spanien", "Portugal", "Belgien", "Niederlande", "Irland"]
   };
-  var OTHER = { fr: "Autre pays", en: "Other country", ar: "بلد آخر", es: "Otro país", pt: "Outro país" };
+  var OTHER = { fr: "Autre pays", en: "Other country", ar: "بلد آخر", es: "Otro país", pt: "Outro país", de: "Anderes Land" };
   var LBL = {
     fr: { top: "Les plus demandés", all: "Tous les pays", search: "Rechercher un pays…", searchL: "Rechercher un pays" },
     en: { top: "Most requested", all: "All countries", search: "Search for a country…", searchL: "Search for a country" },
     ar: { top: "الأكثر طلباً", all: "كل البلدان", search: "ابحث عن بلد…", searchL: "ابحث عن بلد" },
     es: { top: "Los más solicitados", all: "Todos los países", search: "Buscar un país…", searchL: "Buscar un país" },
-    pt: { top: "Os mais procurados", all: "Todos os países", search: "Procurar um país…", searchL: "Procurar um país" }
+    pt: { top: "Os mais procurados", all: "Todos os países", search: "Procurar um país…", searchL: "Procurar um país" }, de: { top: "Am häufigsten gesucht", all: "Alle Länder", search: "Land suchen…", searchL: "Land suchen" }
   };
   var cache = {};
   function valid(c) { return CODES.indexOf(String(c || "").toLowerCase()) >= 0; }
@@ -38,7 +38,7 @@
   }
   function fold(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   /* « t » garde les pays dont le nom commence par t, dans n'importe quelle langue du site (Tunisie, Tunisia, Túnez, تونس…) ; un mot du nom suffit (« unis » ne convient pas, « états » oui). */
-  var LANGS5 = ["fr", "en", "es", "pt", "ar"];
+  var LANGS5 = ["fr", "en", "es", "pt", "ar", "de"];
   function starts(code, q) {
     return LANGS5.some(function (l) {
       return fold(name(code, l)).split(/[\s\-'’()]+/).some(function (w) { return w.indexOf(q) === 0; });

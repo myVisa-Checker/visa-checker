@@ -63,6 +63,18 @@
       warn: function (d) { return "تنبيه: ينتهي هذا الحجز قبل موعد القنصلية (" + d + "). أعد الحجز قرب الموعد."; },
       legal: "هذا حجز مؤقت (معلّق)، غير مُصدر وصالح لمدة محدودة، مخصص لإجراءات التأشيرة. يُلغى تلقائيًا في الموعد الذي تحدده الشركة إذا لم يُؤكَّد. ننصحك بطلبه قرب موعد القنصلية. هذه الوثيقة ليست تذكرة طيران. تحقق لدى القنصلية من قبول الحجز المعلّق ضمن ملفك.",
       doc: "حجز مؤقت، يُلغى تلقائيًا عند انتهاء المهلة. هذه الوثيقة ليست تذكرة."
+    }, de: {
+      untilT: "Gültig bis zum", leftT: "Verbleibende Zeit", stHold: "Ausstehend — Ticket nicht ausgestellt", stExpired: "Abgelaufen — automatisch von der Fluggesellschaft storniert", stIssued: "Bezahlt — Ticket von der Fluggesellschaft ausgestellt", refresh: "Status aktualisieren",
+      expiredNote: "Die Frist ist abgelaufen: Die Fluggesellschaft storniert eine nicht ausgestellte Reservierung automatisch. Sie ist für einen Visumantrag nicht mehr gültig.", noDeadline: "Die Fluggesellschaft hat keine Frist mitgeteilt. Überprüfen Sie diese direkt bei der Fluggesellschaft anhand des PNR-Codes.",
+      cardT: "Überprüfbare Reservierung (PNR-Code)", cardS: "Echte Reservierung mit einem PNR-Code, den Sie bei der Fluggesellschaft überprüfen können. Ticket nicht ausgestellt.", cardB: "Meinen PNR-Code erhalten",
+      title: "Vorläufige Flugreservierung", close: "Schließen", pax: "Passagier (wie im Reisepass angegeben)", given: "Vorname(n)", family: "Nachname", gender: "Geschlecht", m: "Männlich", f: "Weiblich", born: "Geburtsdatum", mail: "E-Mail", phone: "Telefon (mit Ländervorwahl, z. B. +21620123456)",
+      trip: "Reise", from: "Abflughafen (Code, z. B. TUN)", to: "Zielflughafen (Code, z. B. CDG)", d1: "Hinflugdatum", d2: "Rückflugdatum (optional)", rdv: "Datum des Konsulatstermins (optional)",
+      search: "Flüge suchen", searching: "Suche läuft…", booking: "Buchung läuft…", found: function (n) { return n + " reservierbare(r) Flug/Flüge"; }, expires: "Gültig bis zum", book: "Diesen Flug reservieren (Wartestatus)",
+      none: "Für diese Daten ist kein Flug reservierbar. Versuchen Sie es mit anderen Daten oder einem nahegelegenen Flughafen.", fill: "Bitte füllen Sie alle Pflichtfelder aus.", net: "Verbindung nicht möglich. Bitte versuchen Sie es gleich noch einmal.",
+      badge: "Vorläufige Reservierung — Ticket nicht ausgestellt", pnr: "Buchungsreferenz (PNR)", passenger: "Passagier", price: "Preis bei Bestätigung", print: "Als PDF herunterladen / Drucken", again: "Neue Suche",
+      warn: function (d) { return "Achtung: Diese Reservierung läuft vor Ihrem Konsulatstermin ab (" + d + "). Nehmen Sie die Reservierung näher am Termin erneut vor."; },
+      legal: "Es handelt sich um eine vorläufige Reservierung (Wartestatus), bei der kein Ticket ausgestellt wurde und die nur begrenzt gültig ist. Sie ist für Visumformalitäten vorgesehen und wird zum von der Fluggesellschaft festgelegten Stichtag automatisch storniert, wenn sie nicht bezahlt wird. Wir empfehlen Ihnen, diese Reservierung erst kurz vor Ihrem Konsulatstermin vorzunehmen. Dieses Dokument ist kein Flugticket. Prüfen Sie beim Konsulat, ob eine Reservierung im Wartestatus für Ihren Antrag akzeptiert wird.",
+      doc: "Vorläufige Reservierung, die bei Ablauf automatisch storniert wird. Dieses Dokument ist kein Flugticket."
     }
   };
 
@@ -70,7 +82,7 @@
 
   function lang() { var l = document.documentElement.lang; return T[l] ? l : "fr"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function fmt(iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(lang() === "ar" ? "ar-TN" : lang() === "en" ? "en-GB" : lang() === "es" ? "es-ES" : "fr-FR", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } }
+  function fmt(iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(lang() === "ar" ? "ar-TN" : lang() === "en" ? "en-GB" : lang() === "es" ? "es-ES" : lang() === "de" ? "de-DE" : "fr-FR", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } }
   function owner() {
     var q = location.search;
     try {
@@ -168,7 +180,7 @@
   }
 
   function left(ms) {
-    var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), u = { fr: ["j", "h", "min"], en: ["d", "h", "min"], es: ["d", "h", "min"], ar: ["ي", "س", "د"] }[lang()];
+    var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), u = { fr: ["j", "h", "min"], en: ["d", "h", "min"], es: ["d", "h", "min"], ar: ["ي", "س", "د"], de: ["T", "Std.", "Min."] }[lang()];
     return (d ? d + " " + u[0] + " " : "") + (d || h ? h + " " + u[1] + " " : "") + (m % 60) + " " + u[2];
   }
 

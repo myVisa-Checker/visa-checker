@@ -18,10 +18,11 @@
     en: { dir: 'ltr', label: 'English' },
     es: { dir: 'ltr', label: 'Español' },
     pt: { dir: 'ltr', label: 'Português' },
-    ar: { dir: 'rtl', label: 'العربية' }
+    ar: { dir: 'rtl', label: 'العربية' },
+    de: { dir: 'ltr', label: 'Deutsch' }
   };
   /* Le chinois reste temporairement servi en anglais ; le portugais est traduit dans ces vues. */
-  var CHOICES = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['ar', 'العربية'], ['zh', '中文']];
+  var CHOICES = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch'], ['ar', 'العربية'], ['zh', '中文']];
   function soon(l) { return l === 'zh'; }
 
   var BASE = {
@@ -48,6 +49,12 @@
       theme_toggle: 'Alterar o tema', lang_label: 'Idioma', preview: 'Pré-visualização',
       privacy: 'Os ficheiros só são enviados para o serviço de IA quando inicia explicitamente a análise.',
       disclaimer: 'Ferramenta de apoio meramente indicativa: não substitui o consulado nem o aconselhamento jurídico. Consulte sempre os requisitos oficiais.'
+    },
+    de: {
+      hub: 'Zurück zur Startseite', nav_dossier: 'Aïcha', nav_recours: 'Widerspruch', nav_entretien: 'Consulat Saden', nav_joury: 'Joury',
+      theme_toggle: 'Design wechseln', lang_label: 'Sprache', preview: 'Vorschau',
+      privacy: 'Dateien werden erst dann an den KI-Dienst gesendet, wenn Sie die Analyse ausdrücklich starten.',
+      disclaimer: 'Unverbindliche Orientierungshilfe: Sie ersetzt weder das Konsulat noch eine Rechtsberatung. Prüfen Sie immer die offiziellen Anforderungen.'
     },
     ar: {
       hub: 'العودة إلى الرئيسية', nav_dossier: 'عائشة', nav_recours: 'الطعن', nav_entretien: 'القنصل سادن', nav_joury: 'جوري',
@@ -132,12 +139,14 @@
     var k = norm(key), e = DICT[k];
     if (VC.lang === 'es') return ES[k] || (e && e[0]) || null;
     if (VC.lang === 'pt') return PT[k] || (e && e[0]) || null;
+    if (VC.lang === 'de') return DE[k] || (e && e[0]) || null;
     return e && e[VC.lang === 'en' ? 0 : 1] ? e[VC.lang === 'en' ? 0 : 1] : null;
   }
   /* Espagnol : VC.addEs({ "texte français": "texto en español" }) (fichiers i18n/es/view-*.js) ; repli sur l'anglais, puis le français. */
-  var ES = {}, PT = {};
+  var ES = {}, PT = {}, DE = {};
   VC.addEs = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ES[norm(k)] = o[k]; };
   VC.addPt = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) PT[norm(k)] = o[k]; };
+  VC.addDe = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DE[norm(k)] = o[k]; };
   VC.add = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; };
   VC.tx = function (fr, vars) {
     var s = lookup(fr); if (s == null) s = fr;
@@ -241,10 +250,10 @@
   };
   VC.badge = function (kind, text) { return VC.el('span', 'vc-badge vc-badge-' + kind, text); };
   VC.fmtSize = function (b) {
-    var u = VC.lang === 'en' || VC.lang === 'es' ? ['B', 'KB', 'MB'] : VC.lang === 'ar' ? ['بايت', 'ك.ب', 'م.ب'] : VC.lang === 'pt' ? ['B', 'KB', 'MB'] : ['o', 'Ko', 'Mo'];
+    var u = VC.lang === 'en' || VC.lang === 'es' ? ['B', 'KB', 'MB'] : VC.lang === 'ar' ? ['بايت', 'ك.ب', 'م.ب'] : VC.lang === 'pt' || VC.lang === 'de' ? ['B', 'KB', 'MB'] : ['o', 'Ko', 'Mo'];
     if (b < 1024) return b + ' ' + u[0];
     if (b < 1048576) return Math.round(b / 1024) + ' ' + u[1];
-    return (b / 1048576).toFixed(1).replace('.', VC.lang === 'fr' || VC.lang === 'es' || VC.lang === 'pt' ? ',' : '.') + ' ' + u[2];
+    return (b / 1048576).toFixed(1).replace('.', VC.lang === 'fr' || VC.lang === 'es' || VC.lang === 'pt' || VC.lang === 'de' ? ',' : '.') + ' ' + u[2];
   };
   VC.toast = function (msg) {
     var t = VC.el('div', 'vc-toast', msg);
@@ -288,6 +297,12 @@
     if (!VC.api.base) return Promise.reject(new Error('no-backend'));
     var files;
     try { files = VC.api.validateFiles(fileList || []); } catch (e) { return Promise.reject(e); }
+    /* Le service IA ne répond pas encore en allemand : on lui demande l’anglais plutôt que de recevoir du français. */
+    if (body && (body.lang === 'de' || body.language === 'de')) {
+      body = Object.assign({}, body);
+      if (body.lang === 'de') body.lang = 'en';
+      if (body.language === 'de') body.language = 'en';
+    }
     var options = { method: 'POST', cache: 'no-store', credentials: 'omit', redirect: 'error' };
     if (files.length) {
       var form = new FormData();
@@ -379,7 +394,7 @@
         it = NAV[i];
         tabs += '<a class="vc-tab' + (VC.active === it[0] ? ' is-active' : '') + '" href="' + it[1] + '"' +
           (VC.active === it[0] ? ' aria-current="page"' : '') + '>' + icon(it[2], 18) +
-          '<span>' + (it[0] === 'recours' ? '' : '<i class="vc-ia">IA</i> ') + VC.t('nav_' + it[0]) + '</span></a>';
+          '<span>' + (it[0] === 'recours' ? '' : '<i class="vc-ia">' + (VC.lang === 'de' ? 'KI' : 'IA') + '</i> ') + VC.t('nav_' + it[0]) + '</span></a>';
       }
       var cur = VC.pref || VC.lang;
       CHOICES.forEach(function (c) { opts += '<option value="' + c[0] + '"' + (c[0] === cur ? ' selected' : '') + '>🌐 ' + c[1] + '</option>'; });
@@ -405,7 +420,7 @@
       var b = '';
       for (var j = 0; j < NAV.length; j++) {
         b += '<a href="' + NAV[j][1] + '"' + (VC.active === NAV[j][0] ? ' class="is-active" aria-current="page"' : '') + '>' +
-          icon(NAV[j][2], 22) + '<span><i class="vc-ia">IA</i> ' + VC.t('nav_' + NAV[j][0]) + '</span></a>';
+          icon(NAV[j][2], 22) + '<span><i class="vc-ia">' + (VC.lang === 'de' ? 'KI' : 'IA') + '</i> ' + VC.t('nav_' + NAV[j][0]) + '</span></a>';
       }
       bot.innerHTML = '<nav class="vc-bottom" aria-label="Navigation">' + b + '</nav>';
     }

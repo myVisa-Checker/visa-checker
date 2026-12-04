@@ -127,6 +127,29 @@
       joT: "جوري، مساعدتك للسفر", joP: "تحتاج حجز فندق لطلب التأشيرة؟ أساعدك على الاختيار.", joL: ["شروط واضحة", "تأكيد جاهز للتنزيل", "إلغاء مجاني مُتحقَّق منه"], joB: "تحدّث مع جوري",
       jb: ["مرحبًا!", "أنا جوري، أساعدك في رحلتك."], footT: "تُحجز الفنادق عبر شركاء الحجز. إلغاء مجاني حتى التاريخ المذكور على كل غرفة.",
       legal: "هذا حجز حقيقي لدى الفندق، قابل للإلغاء مجانًا حتى التاريخ المذكور. بعده قد تُطبَّق رسوم. لا ضمان لقبول تأشيرتك: القرار للقنصلية."
+    }, de: {
+      h1: ["Buchen Sie Ihr Hotel", "für einen reibungslosen Visumantrag"], sub: "Erhalten Sie eine kostenlos stornierbare Hotelreservierung für Ihren Visumantrag.",
+      trust: ["Sofortige Bestätigung", "Bestätigung als PDF", "Kostenlose Stornierung"], tab: "Visumfreundliche Hotels", nav: ["Visum-Leitfaden", "Über uns", "Kontakt"],
+      upd: ["Neue Version verfügbar", "Aktualisieren"], to: "Zielland", ph: "Stadt", d1: "Ankunft", d2: "Abreise", pax: "Reisende", search: "Suchen", searching: "Suche läuft…",
+      pick: "Wählen Sie eine Stadt aus der Liste aus.", dates: "Geben Sie ein Anreisedatum und ein späteres Abreisedatum an.", net: "Verbindung nicht möglich. Bitte versuchen Sie es gleich noch einmal.",
+      adult: "Erwachsener", adults: "Erwachsene", child: "Kind", children: "Kinder", lAdult: "Erwachsene", lChild: "Kinder (0–17 Jahre)", age: "Alter des Kindes", yrs: "Jahr(e)",
+      found: function (n) { return n + " Hotel(s) gefunden"; }, none: "Für diese Daten ist kein Hotel verfügbar. Versuchen Sie es mit anderen Daten oder einer anderen Stadt.", nights: function (n) { return "für " + n + " Nacht" + (n > 1 ? "s" : ""); },
+      kmC: function (k) { return k + " km vom Stadtzentrum"; }, rev: function (s, n) { return s + "/10" + (n ? " · " + n + " Bewertungen" : ""); },
+      ck: ["Sofortige Bestätigung", "Bestätigung als PDF", "Es werden ausschließlich Zimmer mit kostenloser Stornierung angeboten"], select: "Auswählen", loading: "Wird geladen…",
+      back: "← Zurück zu den Hotels", rooms: "Zimmer mit kostenloser Stornierung", noRooms: "Für dieses Hotel sind zu diesen Daten keine Zimmer mit kostenloser Stornierung verfügbar. Wählen Sie ein anderes Hotel.",
+      free: function (d) { return "Kostenlose Stornierung bis zum " + d; }, due: "Im Hotel zu bezahlen", reserve: "Dieses Zimmer buchen", vf: "Visumfreundlich", checkin: "Anreise ab", checkout: "Abreise vor",
+      boards: { room_only: "Nur Übernachtung", breakfast: "Frühstück inklusive", half_board: "Halbpension", full_board: "Vollpension", all_inclusive: "All-inclusive" },
+      beds: { single: "Einzelbett", double: "Doppelbett", queen: "Queensize-Bett", king: "Kingsize-Bett", twin: "Einzelbetten", sofa_bed: "Schlafsofa", bunk: "Etagenbetten" },
+      guests: "Reisende (wie im Reisepass angegeben)", given: "Vorname(n)", family: "Nachname", born: "Geburtsdatum", mail: "E-Mail (die Bestätigung wird an diese Adresse gesendet)", phone: "Telefon (mit Ländervorwahl, z. B. +216…)",
+      confirm: "Buchung bestätigen", booking: "Buchung läuft…", fill: "Bitte füllen Sie alle Pflichtfelder aus.",
+      soon: "Die Hotelbuchung wird in Kürze freigeschaltet. Ihre Suche wurde gespeichert: Bitte schauen Sie in einigen Tagen wieder vorbei.",
+      badge: "Hotelbuchung bestätigt", ref: "Buchungsreferenz", hotel: "Hotel", stay: "Aufenthalt", who: "Reisende", total: "Gesamtbetrag", cancelUntil: "Kostenlose Stornierung bis zum",
+      print: "Als PDF herunterladen / Drucken", again: "Neue Suche",
+      doc: "Bestätigung der Hotelbuchung. Legen Sie dem Hotel die Referenz vor. Stornieren Sie vor dem angegebenen Datum, wenn Sie die Buchung nicht mehr benötigen.",
+      whyT: "Warum CheckMyVisa wählen?", why: [["Überprüfbare Buchung", "mit Hotelreferenz"], ["Sofortige Bestätigung", "als PDF zum Herunterladen"], ["KI-Assistentin Joury", "Sie beantwortet Ihre Fragen"], ["Reisen Sie unbeschwert", "Kostenlose Stornierung bestätigt"]],
+      joT: "Joury, Ihre Reiseassistentin", joP: "Benötigen Sie eine Hotelreservierung für Ihren Visumantrag? Ich helfe Ihnen bei der Auswahl.", joL: ["Klare Bedingungen", "Bestätigung zum Herunterladen bereit", "Kostenlose Stornierung bestätigt"], joB: "Mit Joury sprechen",
+      jb: ["Hallo!", "Ich bin Joury und helfe Ihnen bei Ihrer Reise."], footT: "Hotels werden über Buchungspartner reserviert. Kostenlose Stornierung bis zu dem für jedes Zimmer angegebenen Datum.",
+      legal: "Es handelt sich um eine echte Hotelreservierung, die bis zum angegebenen Datum kostenlos storniert werden kann. Danach können Gebühren anfallen. Eine Visumerteilung wird nicht garantiert: Die Entscheidung liegt beim Konsulat."
     }
   };
 
@@ -134,12 +157,12 @@
   var PREF = "";  /* chinois : affiché en anglais en attendant la traduction, le choix reste mémorisé */
   try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (/^(es|zh)$/.test(sl)) { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
   var t = T[L];
-  document.documentElement.lang = L; if (L === "es") document.title = "Reservar un hotel | CheckMyVisa"; else if (L === "pt") document.title = "Reservar hotel | CheckMyVisa";
+  document.documentElement.lang = L; if (L === "es") document.title = "Reservar un hotel | CheckMyVisa"; else if (L === "pt") document.title = "Reservar hotel | CheckMyVisa"; else if (L === "de") document.title = "Hotel buchen | CheckMyVisa";
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : L === "pt" ? "pt-PT" : "fr-FR";
+  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : L === "pt" ? "pt-PT" : L === "de" ? "de-DE" : "fr-FR";
   var dtf = function (iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } };
   var dmy = function (iso) { try { return new Date(String(iso).slice(0, 10) + "T12:00:00").toLocaleDateString(locale, { dateStyle: "medium" }); } catch (e) { return ""; } };
   var money = function (a, c) { try { return new Intl.NumberFormat(locale, { style: "currency", currency: c, maximumFractionDigits: 2 }).format(parseFloat(a)); } catch (e) { return a + " " + c; } };
@@ -387,7 +410,7 @@
 
   paintStatic();
   $("vl-d1").value = plus(30); $("vl-d2").value = plus(36);
-  var phTxt = { fr: "jj/mm/aaaa", en: "dd/mm/yyyy", es: "dd/mm/aaaa", ar: "يوم/شهر/سنة" }[L];
+  var phTxt = { fr: "jj/mm/aaaa", en: "dd/mm/yyyy", es: "dd/mm/aaaa", ar: "يوم/شهر/سنة", de: "TT/MM/JJJJ" }[L];
   ["vl-d1", "vl-d2"].forEach(function (id) {
     var inp = $(id), ph = document.createElement("span");
     ph.className = "vl-ph"; ph.textContent = phTxt; ph.setAttribute("aria-hidden", "true");

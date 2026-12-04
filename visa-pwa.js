@@ -15,7 +15,9 @@
         ut:"Nova versão disponível",ud:"Recarregue para obter as últimas atualizações.",ug:"Atualizar"},
     ar:{it:"ثبّت CheckMyVisa",id:"وصول سريع من الشاشة الرئيسية، حتى دون اتصال.",ig:"تثبيت",x:"لاحقًا",
         ios:"على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",ios1:"اضغط على زر المشاركة",ios2:"اختر «إضافة إلى الشاشة الرئيسية»",ios3:"اضغط إضافة",ok:"حسنًا",
-        ut:"إصدار جديد متاح",ud:"أعد التحميل للحصول على آخر التحديثات.",ug:"تحديث"}
+        ut:"إصدار جديد متاح",ud:"أعد التحميل للحصول على آخر التحديثات.",ug:"تحديث"}, de: {it:"CheckMyVisa installieren",id:"Schneller Zugriff über den Startbildschirm, auch ohne Internetverbindung.",ig:"Installieren",x:"Später",
+        ios:"Auf dem iPhone: Tippen Sie auf „Teilen“ und anschließend auf „Zum Home-Bildschirm“.",ios1:"Tippen Sie auf die Schaltfläche „Teilen“",ios2:"Wählen Sie „Zum Home-Bildschirm“",ios3:"Tippen Sie auf „Hinzufügen“",ok:"Verstanden",
+        ut:"Neue Version verfügbar",ud:"Laden Sie die Seite neu, um die neuesten Aktualisierungen zu nutzen.",ug:"Aktualisieren"}
   };
   var SNOOZE="vc-pwa-snooze",DAYS=14,box=document.getElementById("pwa"),
       el=function(i){return document.getElementById(i)},mode=null,deferred=null,waiting=null;

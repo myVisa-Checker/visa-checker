@@ -23,7 +23,10 @@
     ar: { btn: "إخفاء مناطق", title: "إخفاء البيانات غير اللازمة",
       help: "مرّر إصبعك (أو الفأرة) على الصورة لتغطية رقم جواز السفر وسطور الأرقام في أسفل الصفحة. أبقِ الاسم والتواريخ ظاهرة.",
       undo: "تراجع عن الأخير", apply: "تأكيد", cancel: "إغلاق", done: "مناطق مخفية",
-      pdf: "PDF: أخفِ الرقم قبل استيراده، أو أرسل صورة بدلاً منه.", err: "الصورة غير مقروءة. اختر ملفاً آخر.", none: "ارسم منطقة واحدة على الأقل، أو أغلق." }
+      pdf: "PDF: أخفِ الرقم قبل استيراده، أو أرسل صورة بدلاً منه.", err: "الصورة غير مقروءة. اختر ملفاً آخر.", none: "ارسم منطقة واحدة على الأقل، أو أغلق." }, de: { btn: "Bereiche ausblenden", title: "Unnötige Angaben ausblenden",
+      help: "Streichen Sie mit dem Finger (oder der Maus) über das Bild, um die Reisepassnummer und die Zahlenzeilen am unteren Seitenrand zu verdecken. Lassen Sie den Namen und die Daten sichtbar.",
+      undo: "Letzte Aktion rückgängig machen", apply: "Bestätigen", cancel: "Schließen", done: "ausgeblendete(r) Bereich(e)",
+      pdf: "PDF: Verdecken Sie die Nummer vor dem Hochladen oder senden Sie stattdessen ein Foto.", err: "Bild nicht lesbar. Bitte wählen Sie eine andere Datei.", none: "Zeichnen Sie mindestens einen Bereich ein oder schließen Sie das Fenster." }
   };
   function t(lang, k) { return (T[lang] || T.fr)[k] || T.fr[k] || ""; }
   var MAX = 2000;

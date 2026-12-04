@@ -3,8 +3,8 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "zh" || lang === "de") lang = "en";
-  if (["fr", "en", "es", "ar", "pt"].indexOf(lang) < 0) lang = "fr";
+  if (lang === "zh") lang = "en";
+  if (["fr", "en", "es", "ar", "pt", "de"].indexOf(lang) < 0) lang = "fr";
   var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
   var CATS = ["family", "farm", "garden", "guesthouse", "exchange", "pets"];
   var REASONS = ["spam", "fake", "unsafe", "inappropriate", "scam", "other"];
@@ -83,11 +83,25 @@
       stays: ["بلا حد أدنى", "أسبوع أو أقل", "أسبوع على الأقل", "أسبوعان على الأقل", "3 أسابيع على الأقل", "شهر على الأقل"], stayF: ["أي مدة", "إقامة أسبوع كحد أقصى", "إقامة أسبوعان كحد أقصى", "إقامة 3 أسابيع كحد أقصى"],
       langs: ["العربية", "الفرنسية", "الإنجليزية", "الألمانية", "الإيطالية", "الإسبانية", "البرتغالية", "التركية", "الروسية", "أخرى"], travs: ["الرحّالة الرقميون", "العائلات", "المخيّمون / المنازل المتنقلة", "مسافرون مع حيواناتهم"],
       months: ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"], states: ["", "المسافرون مطلوبون", "توفر جزئي", "لا يوجد توفر"]
+    }, de: {
+      backHome: "Zurück zu Host & Go", fPriv: "Datenschutz", fTerms: "Bedingungen", eyebrow: "UNTERKUNFTSANGEBOTE", title: "Ein Unterkunftsangebot finden", lead: "Angezeigt werden nur Angebote, die von unserem Team geprüft wurden.",
+      any: "Alle", reset: "Filter zurücksetzen", more: "Weitere Angebote anzeigen", back: "← Zurück zu den Angeboten", country: "Land", cat: "Kategorie", stay: "Aufenthalt", lang: "Sprache", trav: "Reisende", filters: "Filter",
+      loading: "Wird geladen…", none: "Kein Angebot entspricht diesen Filtern.", count: "{n} Angebot(e)", closed: "Die Angebote sind noch nicht freigeschaltet. Schauen Sie bald wieder vorbei: Derzeit ist noch kein Angebot veröffentlicht.", err: "Laden nicht möglich. Bitte versuchen Sie es gleich noch einmal.",
+      photoAlt: "Foto der Unterkunft", view: "Angebot ansehen", contact: "Kontaktdaten anzeigen", report: "Dieses Angebot melden", from: "Angeboten von {n}", notFound: "Dieses Angebot ist nicht mehr verfügbar.",
+      sec: { place: "Der Ort", stay: "Die Unterkunft", help: "Erwartete Mithilfe", culture: "Kultur und Austausch", intro: "Vorstellung", info: "Weitere Informationen" }, cal: "Verfügbarkeiten",
+      free: "Sie haben noch {n} kostenlose Kontaktaufnahme(n).", contactIs: "Kontaktaufnahme mit {n}:", unlockText: "Sie haben Ihre kostenlosen Kontaktaufnahmen aufgebraucht. Wenn Ihnen das Host & Go-Team einen Zugangscode mitgeteilt hat, geben Sie ihn hier ein.", unlockLabel: "Zugangscode", unlockGo: "Freischalten",
+      badCode: "Ungültiger oder bereits verwendeter Code.", unlocked: "Unbegrenzter Zugang aktiviert bis zum {d}.", reasonL: "Grund der Meldung", noteL: "Weitere Angaben (optional)", reportGo: "Meldung senden", reported: "Vielen Dank. Ihre Meldung wurde an unser Team übermittelt.", rate: "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",
+      reasons: { spam: "Werbung oder Spam", fake: "Gefälschtes Angebot", unsafe: "Gefahr oder Unsicherheit", inappropriate: "Unangemessener Inhalt", scam: "Betrug oder Geldforderung", other: "Andere" },
+      cats: { family: "Leben in einer Gastfamilie", farm: "Landwirtschaft und Bauernhöfe", garden: "Gartenarbeit", guesthouse: "Gästehäuser", exchange: "Kultureller Austausch", pets: "Tiere und Haussitting" },
+      countries: ["Tunesien", "Marokko", "Algerien", "Frankreich", "Deutschland", "Italien", "Spanien", "Portugal", "Belgien", "Niederlande", "Irland", "Andere"],
+      stays: ["Keine Mindestdauer", "1 Woche oder weniger", "Mindestens 1 Woche", "Mindestens 2 Wochen", "Mindestens 3 Wochen", "Mindestens 1 Monat"], stayF: ["Alle Aufenthalte", "Aufenthalt von maximal 1 Woche", "Aufenthalt von maximal 2 Wochen", "Aufenthalt von maximal 3 Wochen"],
+      langs: ["Arabisch", "Französisch", "Englisch", "Deutsch", "Italienisch", "Spanisch", "Portugiesisch", "Türkisch", "Russisch", "Andere"], travs: ["Digitale Nomaden", "Familien", "Camper / Wohnmobile", "Reisende mit Haustieren"],
+      months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Jul.", "August", "Sep.", "Okt.", "Nov.", "Dez."], states: ["", "Reisende gesucht", "Teilweise verfügbar", "Nicht verfügbar"]
     }
   }[lang];
   var $ = function (id) { return document.getElementById(id); };
   var page = 0, total = 0, current = null, busy = false, filters = {};
-  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; document.title = "Host & Go — " + ({ fr: "Offres d’accueil", en: "Hosting offers", es: "Ofertas de alojamiento", pt: "Ofertas de acolhimento", ar: "عروض الاستضافة" }[lang]);
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; document.title = "Host & Go — " + ({ fr: "Offres d’accueil", en: "Hosting offers", es: "Ofertas de alojamiento", pt: "Ofertas de acolhimento", ar: "عروض الاستضافة", de: "Unterkunftsangebote" }[lang]);
   [].forEach.call(document.querySelectorAll("[data-i]"), function (e) { var v = L[e.getAttribute("data-i")]; if (typeof v === "string") e.textContent = v; });
   function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }

@@ -3,8 +3,8 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "zh" || lang === "de") lang = "en";
-  if (["fr", "en", "es", "ar", "pt"].indexOf(lang) < 0) lang = "fr";
+  if (lang === "zh") lang = "en";
+  if (["fr", "en", "es", "ar", "pt", "de"].indexOf(lang) < 0) lang = "fr";
   var ENDPOINT = "https://visa-chat.rabehfly.workers.dev/contact", TO = "hostandgo@checkmyvisa.org", SUBJECT = "Partenariat / Autre demande";
   var PRICES = { solo: 100, couple: 180 }; /* dinars par an : exemples, à confirmer */
   var SHOW_PRICES = false; /* Lancement gratuit : aucun prix ni paiement affiché. Passer à true pour les réafficher. */
@@ -158,13 +158,42 @@
       dashH: "ما ينتظرك", dashLead: "معاينة لمساحة الأعضاء المستقبلية: لا شيء مفعّل بعد. هذه هي الخطوات الخمس المخططة لتصبح عضواً موثّقاً.", dashDone: "1 / 5 خطوات", soon: "قريباً",
       dash: [["أنشئ حسابك", "تم إرسال طلبك إلى فريقنا بالبريد."], ["اختر ملفك", "حدّد هل تسافر وحدك أو برفقة شخص، للتواصل مع المضيفين."], ["أكمل ملفك الشخصي", "قدّم نفسك: قصتك وصورك ومهاراتك وخطط سفرك."], ["تحقق من بريدك", "أكّد عنوانك لتتلقى الرسائل وتنبيهات الأمان."], ["وثّق ملفك", "يراجع فريقنا كل ملف للحفاظ على مجتمع آمن وموثوق."]],
       progress: "الخطوة {n} من {t}"
+    }, de: {
+      visaH:"Bevor Sie beginnen: Ihr Visum", visaP:"In vielen Ländern gilt das Erbringen von Dienstleistungen im Austausch gegen Unterkunft oder Mahlzeiten auch ohne Gehalt als Arbeit. Mit einem Touristenvisum oder ohne Arbeitserlaubnis kann dies verboten sein und zu einer Ausweisung oder einem Einreiseverbot führen.", visaChk:"Ich verpflichte mich, vor jedem Austausch zu prüfen, ob mein Visum oder mein Aufenthaltstitel mir diese Tätigkeit im Gastland erlaubt. Ich bin allein dafür verantwortlich, diese Vorschriften einzuhalten.", visaLink:"Prüfen, ob ich ein Visum benötige →", eVisa:"Bestätigen Sie die Verpflichtung bezüglich des Visums, um fortzufahren.",
+      next: "Weiter →", eb_pr: "IHR GÄSTEPROFIL", h_pr: "Stellen Sie sich den Gastgebern vor", lead_pr: "Bevor der Gastgeber Ihre Anfrage annimmt, sieht er diese Vorstellung. Sie hilft ihm einzuschätzen, ob Ihr Aufenthalt zu ihm passt.",
+      destL: "Land, in dem Sie eine Unterkunft suchen", dests: ["Egal", "Tunesien", "Marokko", "Algerien", "Frankreich", "Deutschland", "Italien", "Spanien", "Portugal", "Belgien", "Niederlande", "Irland"], gpDest: "Zielland", purposeL: "Zweck Ihrer Reise", purposes: ["Auswählen…", "Kulturelle Entdeckungsreise", "Eine Sprache lernen oder üben", "Austausch von Dienstleistungen (Mithilfe gegen Unterkunft)", "Familienurlaub", "Studium oder Ausbildung", "Andere"],
+      langsL: "Sprachen, die Sie sprechen (mindestens eine)", langsList: ["Arabisch", "Französisch", "Englisch", "Deutsch", "Italienisch", "Spanisch", "Andere"],
+      durL: "Gewünschte Aufenthaltsdauer", durs: ["Noch nicht entschieden", "Weniger als eine Woche", "1 bis 2 Wochen", "2 bis 4 Wochen", "1 bis 3 Monate", "Mehr als 3 Monate"],
+      factsL: "Zur Prüfung der Vereinbarkeit mit den Hausregeln", factsList: ["Ich rauche", "Ich reise mit einem Haustier", "Ich arbeite aus der Ferne (digitaler Nomade)", "Ich reise mit Kindern"],
+      aboutL: "Ein paar Worte über Sie (optional)", aboutPh: "Was Sie gerne tun, was Sie entdecken möchten, was Sie teilen können…",
+      prPriv: "Ihr Profil ist nur für Gastgeber sichtbar, an die Sie eine Anfrage senden. Sie können es jederzeit bearbeiten.",
+      ePurpose: "Wählen Sie den Zweck Ihrer Reise aus.", eLangs: "Geben Sie mindestens eine Sprache an.",
+      gpSoon: "Demnächst", gpK: "GÄSTEPROFIL – VORSCHAU", gpH: "Das sieht der Gastgeber vor der Annahme", gpNew: "Neues Mitglied · Identität wird bei der Freischaltung bestätigt",
+      gpPurpose: "Zweck", gpLangs: "Sprachen", gpDur: "Gewünschte Dauer", gpRules: "Hausregeln", gpNone: "Keine besonderen Einschränkungen", gpPlan: "Tarif",
+      gpPriv: "Demnächst: Sobald die Konten freigeschaltet sind, wird dieses Profil jeder Ihrer Anfragen beigefügt. Der Gastgeber kann die Anfrage annehmen, ablehnen oder um weitere Informationen bitten. Bewertungen früherer Aufenthalte werden nach Ihren ersten Aufenthalten hinzugefügt.",
+      backHome: "Zurück zu Host & Go", back: "← Zurück", join: "Mitmachen →", send: "Meine Anfrage senden", fPriv: "Datenschutz", fTerms: "Bedingungen",
+      eb_pl: "REISENDER / WORKER", h_pl: "Wählen Sie Ihren Tarif", lead_pl: "Werden Sie Teil der Host & Go-Community und tauschen Sie sich mit Gastgebern aus aller Welt aus.", solo: "Alleinreisende", couple: "Paar / Freunde",
+      soloName: "Alleinreisender", coupleName: "Paar / Freunde", soloFor: "Wenn Sie allein reisen.", coupleFor: "Wenn Sie zu zweit reisen.", perYear: "DT pro Jahr", featH: "Für den Start vorgesehen (noch nicht verfügbar)",
+      feats: ["Kontaktaufnahme mit Gastgebern und Unterkunftsprojekten", "Austausch mit Gastgebern und Reisenden", "Gastgeberprofile werden vor der Veröffentlichung von unserem Team geprüft", "Mit anderen Mitgliedern eine neue Sprache üben", "E-Mail-Support"],
+      payLater: "Host & Go ist zum Start kostenlos.",
+      eb_ac: "IHR KONTO ERSTELLEN", h_ac: "Erstellen Sie Ihr Reisendenkonto", lead_ac: "Die Konten sind noch nicht freigeschaltet: Ihr Platz auf der Warteliste ist reserviert.", chosen: "Gewählter Tarif: {p} — {n} DT pro Jahr (Richtwert)", chosenFree: "Gewähltes Profil: {p}",
+      firstName: "Ihr Vorname", email: "Ihre E-Mail-Adresse", country: "Ihr Land", city: "Ihre Stadt",
+      termsPre: "Ich habe die folgenden Dokumente gelesen und akzeptiere sie:", termsLink: "Allgemeine Geschäftsbedingungen", termsMid: "und die", privLink: "Datenschutzerklärung",
+      noAccount: "Derzeit ist kein Passwort erforderlich. Wir schreiben Ihnen, sobald die Anmeldung möglich ist.",
+      oneRole: "Ein Gastgeberkonto und ein Reisendenkonto sind getrennte Konten: Verwenden Sie für jede Rolle eine andere E-Mail-Adresse.",
+      eFields: "Bitte geben Sie Ihren Vornamen, eine gültige E-Mail-Adresse, Ihr Land und Ihre Stadt an.", eTerms: "Sie müssen die Allgemeinen Geschäftsbedingungen und die Datenschutzrichtlinie akzeptieren.",
+      roleNotice: "Diese E-Mail-Adresse ist hier bereits als Gastgeberkonto registriert. Ein Gastgeberkonto kann nicht als Reisendenkonto verwendet werden: Verwenden Sie für diese Rolle eine andere E-Mail-Adresse. Ihre Anfrage wurde dennoch gesendet.",
+      doneH: "Vielen Dank!", doneOk: "Ihre Anfrage wurde registriert. Wir schreiben Ihnen, sobald die Anmeldung möglich ist.", doneFb: "Der direkte Versand ist nicht verfügbar: Ihr E-Mail-Programm wird mit der vorbereiteten Nachricht geöffnet, aber es wird nichts gesendet, bevor Sie auf „Senden“ klicken. Falls Sie kein E-Mail-Programm haben, schreiben Sie uns an ",
+      dashH: "Das erwartet Sie", dashLead: "Vorschau auf den zukünftigen Mitgliederbereich: Noch ist nichts aktiv. Hier sehen Sie die 5 geplanten Schritte, um verifiziertes Mitglied zu werden.", dashDone: "1 / 5 Schritte", soon: "Demnächst",
+      dash: [["Konto erstellen", "Ihre Anfrage wird per E-Mail an unser Team gesendet."], ["Profil auswählen", "Geben Sie an, ob Sie allein oder zu zweit reisen, um Gastgeber zu kontaktieren."], ["Profil vervollständigen", "Stellen Sie sich vor: Ihre Geschichte, Ihre Fotos, Ihre Fähigkeiten und Ihre Reisepläne."], ["E-Mail-Adresse bestätigen", "Bestätigen Sie Ihre Adresse, um Nachrichten und Sicherheitsbenachrichtigungen zu erhalten."], ["Profil überprüfen lassen", "Unser Team prüft jedes Profil, damit die Community sicher und vertrauenswürdig bleibt."]],
+      progress: "Schritt {n} von {t}"
     }
   }[lang];
   function $(id) { return document.getElementById(id); }
   var IDS = ["pl", "pr", "ac"], cur = 0, plan = "solo", done = $("done");
   if (!done) return;
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", es: "Viajero / trabajador", pt: "Viajante / trabalhador", ar: "مسافر / عامل" }[lang]);
+  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", es: "Viajero / trabajador", pt: "Viajante / trabalhador", ar: "مسافر / عامل", de: "Reisender / Worker" }[lang]);
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (T[k] != null) el.textContent = T[k]; });
   var EBL = { pl: T.eb_pl, pr: T.eb_pr, ac: T.eb_ac };
   IDS.forEach(function (id) { var e = $(id).querySelector(".hgh-eyebrow"); e.textContent = T.progress.replace("{n}", IDS.indexOf(id) + 1).replace("{t}", IDS.length).toUpperCase() + " · " + EBL[id]; });
@@ -259,7 +288,7 @@
   var AM = { fr: { wait: "Vérification…", role: "Cette adresse e-mail est déjà utilisée comme compte Hôte. Utilisez une autre adresse pour le rôle Voyageur.", rate: "Trop de demandes. Patientez un peu.", net: "Connexion impossible. Réessayez.", srv: "Service momentanément indisponible. Réessayez plus tard." },
     en: { wait: "Checking…", role: "This e-mail address is already used as a Host account. Please use another address for the Traveller role.", rate: "Too many requests. Please wait a little.", net: "Connection failed. Please try again.", srv: "Service temporarily unavailable. Please try again later." },
     es: { wait: "Comprobando…", role: "Esta dirección de correo ya se utiliza como cuenta de anfitrión. Utilice otra dirección para el papel de viajero.", rate: "Demasiadas solicitudes. Espere un poco.", net: "No se ha podido conectar. Inténtelo de nuevo.", srv: "Servicio no disponible momentáneamente. Inténtelo más tarde." },
-    ar: { wait: "جارٍ التحقق…", role: "هذا البريد مستخدم كحساب مضيف. استخدم بريداً آخر لدور المسافر.", rate: "طلبات كثيرة. انتظر قليلاً.", net: "تعذّر الاتصال. أعد المحاولة.", srv: "الخدمة غير متاحة مؤقتاً. حاول لاحقاً." } }[lang] || {};
+    ar: { wait: "جارٍ التحقق…", role: "هذا البريد مستخدم كحساب مضيف. استخدم بريداً آخر لدور المسافر.", rate: "طلبات كثيرة. انتظر قليلاً.", net: "تعذّر الاتصال. أعد المحاولة.", srv: "الخدمة غير متاحة مؤقتاً. حاول لاحقاً." }, de: { wait: "Überprüfung…", role: "Diese E-Mail-Adresse wird bereits für ein Gastgeberkonto verwendet. Verwenden Sie für die Rolle als Reisender eine andere Adresse.", rate: "Zu viele Anfragen. Bitte warten Sie einen Moment.", net: "Verbindung nicht möglich. Bitte versuchen Sie es erneut.", srv: "Dienst vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut." } }[lang] || {};
   $("finish").addEventListener("click", function () {
     var name = $("firstName").value.trim(), mail = $("email").value.trim(), country = $("country").value.trim(), city = $("city").value.trim();
     if (!name || !country || !city || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return err(T.eFields, !name ? $("firstName") : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? $("email") : !country ? $("country") : $("city"));
