@@ -424,7 +424,7 @@ if(!UI[S.lang])S.lang="fr";
 (function(){if((PREF!=="pt"&&PREF!=="de")||UI[PREF])return;var D=null,busy=false,A=["placeholder","title","aria-label","alt"];
 function nk(x){return String(x).replace(/\s+/g," ").trim()}
 function lk1(x){if(D[x])return D[x];var ns=[],g=x.replace(/\d+/g,function(m){ns.push(m);return"{n}"});if(!ns.length||!D[g])return null;var i=0;return D[g].replace(/\{n\}/g,function(){return ns[i++]})}
-function lk(x){var v=lk1(x);if(v)return v;if(x.indexOf(" · ")<0)return null;var ok=false,o=x.split(" · ").map(function(q){var r=lk1(q);if(r)ok=true;return r||q});return ok?o.join(" · "):null}
+function lk(x){var v=lk1(x);if(v)return v;var m=x.match(/^(⚠ )?([\s\S]*?)( ↗)?$/);if(m&&(m[1]||m[3])){v=lk1(m[2]);if(v)return(m[1]||"")+v+(m[3]||"")}var rx=window["VA_"+PREF.toUpperCase()+"_RX"];if(rx){v=rx(x,function(q){return lk1(q)||q});if(v)return v}if(x.indexOf(" · ")<0)return null;var ok=false,o=x.split(" · ").map(function(q){var r=lk1(q);if(r)ok=true;return r||q});return ok?o.join(" · "):null}
 function pass(r){if(!D||!r)return;busy=true;try{var w=document.createTreeWalker(r,4,null),n,l=[];while((n=w.nextNode())){var p=n.parentNode;if(p&&!/^(SCRIPT|STYLE)$/.test(p.nodeName)&&/\S/.test(n.nodeValue))l.push(n)}
 l.forEach(function(t){var v=lk(nk(t.nodeValue));if(v){var nv=t.nodeValue.replace(/\S[\s\S]*\S|\S/,v);if(nv!==t.nodeValue)t.nodeValue=nv}});
 if(r.querySelectorAll){[].slice.call(r.querySelectorAll("*")).concat(r.nodeType===1?[r]:[]).forEach(function(e){A.forEach(function(a){var x=e.getAttribute&&e.getAttribute(a);if(x){var v=lk(nk(x));if(v&&v!==x)e.setAttribute(a,v)}})})}}catch(e){}busy=false}
@@ -561,7 +561,8 @@ function copyLetter(btn){
   function ok(){btn.textContent=t.copied;setTimeout(function(){btn.textContent=t.copy},1800)}
   try{navigator.clipboard.writeText(pre.textContent).then(ok,pick)}catch(e){pick()}
 }
-function C(id,fr,en,ar,ready){return {id:id,ready:!!ready,n:{fr:fr,en:en,es:en,ar:ar}}}
+function C(id,fr,en,ar,ready){var es=en;try{es=new Intl.DisplayNames(["es"],{type:"region"}).of(id==="uk"?"GB":id.toUpperCase())||en}catch(e){}if(es===id.toUpperCase())es=en;
+  return {id:id,ready:!!ready,n:{fr:fr,en:en,es:es,ar:ar}}}
 var COUNTRIES=[
  C("fr","France","France","فرنسا",true),
  C("de","Allemagne","Germany","ألمانيا",true),C("it","Italie","Italy","إيطاليا",true),C("es","Espagne","Spain","إسبانيا",true),
@@ -821,9 +822,9 @@ function setLogo(g){var b=$("brand");if(!b)return;if(!b.querySelector(".logo")){
 function photoHtml(){
   var tx={fr:{head:"CHOISISSEZ VOTRE ASSISTANT IA",a:"Je prépare mon dossier",j:"J’ai été refusé",s:"J’ai un entretien",go:"Accéder à l’assistant"},en:{head:"CHOOSE YOUR AI ASSISTANT",a:"I’m preparing my application",j:"I was refused",s:"I have an interview",go:"Open assistant"},es:{head:"ELIJA SU ASISTENTE DE IA",a:"Preparo mi expediente",j:"Me han denegado el visado",s:"Tengo una entrevista",go:"Acceder al asistente"},ar:{head:"اختر مساعدك الذكي",a:"أحضّر ملفي",j:"تم رفض طلبي",s:"لدي مقابلة",go:"فتح المساعد"}}[S.lang]||{head:"CHOISISSEZ VOTRE ASSISTANT IA",a:"Je prépare mon dossier",j:"J’ai été refusé",s:"J’ai un entretien",go:"Accéder à l’assistant"};
   return '<div class="vc-hero-assistants"><div class="vc-hero-assistants-head">'+tx.head+'</div><div class="vc-hero-assistants-grid">'+
-    '<a class="vc-hero-assistant vc-hero-aicha" href="./view-dossier.html"><img src="./images/aicha-avatar.webp" data-a3d="aicha" width="112" height="112" alt="Aicha" loading="lazy" decoding="async"><span class="vc-hero-assistant-copy"><b><i class="vc-ia">IA</i> Aïcha</b><small>'+tx.a+'</small><em>'+tx.go+' ↗</em></span></a>'+
-    '<a class="vc-hero-assistant vc-hero-joury" href="./view-joury.html"><img src="./images/joury-avatar.webp" data-a3d="joury" width="112" height="112" alt="Joury" loading="lazy" decoding="async"><span class="vc-hero-assistant-copy"><b><i class="vc-ia">IA</i> Joury</b><small>'+tx.j+'</small><em>'+tx.go+' ↗</em></span></a>'+
-    '<a class="vc-hero-assistant vc-hero-saden" href="./view-entretien.html"><img src="./images/saden-avatar.webp" data-a3d="saden" width="112" height="112" alt="Consulat Saden" loading="lazy" decoding="async"><span class="vc-hero-assistant-copy"><b><i class="vc-ia">IA</i> Consulat Saden</b><small>'+tx.s+'</small><em>'+tx.go+' ↗</em></span></a>'+
+    '<a class="vc-hero-assistant vc-hero-aicha" href="./view-dossier.html"><img src="./images/aicha-avatar.webp" data-a3d="aicha" width="112" height="112" alt="Aicha" loading="lazy" decoding="async"><span class="vc-hero-assistant-copy"><b><i class="vc-ia">'+(PREF==="de"?"KI":"IA")+'</i> Aïcha</b><small>'+tx.a+'</small><em>'+tx.go+' ↗</em></span></a>'+
+    '<a class="vc-hero-assistant vc-hero-joury" href="./view-joury.html"><img src="./images/joury-avatar.webp" data-a3d="joury" width="112" height="112" alt="Joury" loading="lazy" decoding="async"><span class="vc-hero-assistant-copy"><b><i class="vc-ia">'+(PREF==="de"?"KI":"IA")+'</i> Joury</b><small>'+tx.j+'</small><em>'+tx.go+' ↗</em></span></a>'+
+    '<a class="vc-hero-assistant vc-hero-saden" href="./view-entretien.html"><img src="./images/saden-avatar.webp" data-a3d="saden" width="112" height="112" alt="Consulat Saden" loading="lazy" decoding="async"><span class="vc-hero-assistant-copy"><b><i class="vc-ia">'+(PREF==="de"?"KI":"IA")+'</i> Consulat Saden</b><small>'+tx.s+'</small><em>'+tx.go+' ↗</em></span></a>'+
     '</div></div>';
 }
 /* ===== Pays du passeport (Tunisie, Maroc, Algérie) =====
@@ -1183,7 +1184,7 @@ function tileHtml(x){
   return '<span class="tile tile-static" role="group" aria-label="'+x.n+'">'+inner+'</span>';
 }
 /* Transparence : un lien avec identifiant d'affilié est signalé (commission possible pour CheckMyVisa, sans surcoût pour l'utilisateur). */
-var AFFN={fr:"Certains liens sont des liens partenaires : si vous réservez via l'un d'eux, CheckMyVisa peut percevoir une commission, sans surcoût pour vous.",en:"Some links are partner links: if you book through one of them, CheckMyVisa may earn a commission at no extra cost to you.",ar:"بعض الروابط روابط شراكة: إذا حجزت عبر أحدها فقد تحصل CheckMyVisa على عمولة دون أي تكلفة إضافية عليك."};
+var AFFN={fr:"Certains liens sont des liens partenaires : si vous réservez via l'un d'eux, CheckMyVisa peut percevoir une commission, sans surcoût pour vous.",en:"Some links are partner links: if you book through one of them, CheckMyVisa may earn a commission at no extra cost to you.",ar:"بعض الروابط روابط شراكة: إذا حجزت عبر أحدها فقد تحصل CheckMyVisa على عمولة دون أي تكلفة إضافية عليك.",es:"Algunos enlaces son enlaces de socios: si reserva a través de uno de ellos, CheckMyVisa puede recibir una comisión sin coste adicional para usted."};
 function tilesHtml(list){return '<div class="tiles">'+list.map(tileHtml).join("")+'</div>'+(list.some(function(x){return /Allianceid=|[?&]aff(iliate)?[_=]/i.test(x.u||"")})?'<p class="aff-note">'+(AFFN[S.lang]||AFFN.en)+'</p>':'')}
 var SPT={
  local:{fr:"Partenaires locaux",en:"Local partners",es:"Socios locales",ar:"شركاء محليون"},
@@ -1281,7 +1282,7 @@ var JOURYGO={
  ar:{t:"حلّل قرار الرفض مع جوري",d:"ارفع قرار الرفض: تستخرج جوري الأسباب وتشرح الأدلة التي يجب إضافتها وتجهّز رسالة الطعن.",go:"افتح جوري"}};
 function assistGoHtml(who){
  var j=who==="joury",X=(j?JOURYGO:AICHAGO)[S.lang]||(j?JOURYGO:AICHAGO).fr;
- return '<a class="vc-aicha-go" href="./'+(j?'view-joury.html':'view-dossier.html')+'"><img src="./images/'+(j?'joury':'aicha')+'-avatar.webp" data-a3d="'+(j?'joury':'aicha')+'" width="72" height="72" alt="" decoding="async"><span class="vc-aicha-go-copy"><strong><i class="vc-ia">IA</i> '+X.t+'</strong><small>'+X.d+'</small></span><span class="vc-aicha-go-cta">'+X.go+' ↗</span></a>';
+ return '<a class="vc-aicha-go" href="./'+(j?'view-joury.html':'view-dossier.html')+'"><img src="./images/'+(j?'joury':'aicha')+'-avatar.webp" data-a3d="'+(j?'joury':'aicha')+'" width="72" height="72" alt="" decoding="async"><span class="vc-aicha-go-copy"><strong><i class="vc-ia">'+(PREF==="de"?"KI":"IA")+'</i> '+X.t+'</strong><small>'+X.d+'</small></span><span class="vc-aicha-go-cta">'+X.go+' ↗</span></a>';
 }
 function aichaGoHtml(){return assistGoHtml("aicha")}
 var SPSEL={all:""};
@@ -1839,6 +1840,7 @@ var SCH={trips:[],plan:"",loaded:false},PLN={trav:"",c:"",rdv:null,rdvTried:fals
 var SCH_KEY="sch-trips-v1";
 function schLoad(){if(SCH.loaded)return;SCH.loaded=true;try{var a=JSON.parse(localStorage.getItem(SCH_KEY)||"[]");if(Array.isArray(a))SCH.trips=a.filter(function(x){return x&&typeof x.a==="string"&&typeof x.b==="string"}).slice(0,40).map(function(x){return{a:isoOk(x.a)?x.a:"",b:isoOk(x.b)?x.b:""}})}catch(e){}if(!SCH.trips.length)SCH.trips=[{a:"",b:""}];SCH.plan=today()}
 function schSave(){try{localStorage.setItem(SCH_KEY,JSON.stringify(SCH.trips))}catch(e){}}
+function isoOk(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v||""))return false;var d=new Date(v+"T00:00:00Z");return !isNaN(d.getTime())&&d.toISOString().slice(0,10)===v}
 function dnum(v){return Math.round(Date.parse(v+"T00:00:00Z")/864e5)}
 function dstr(n){return new Date(n*864e5).toISOString().slice(0,10)}
 function tFill(s,o){return s.replace(/\{(\w+)\}/g,function(m,k){return o[k]!=null?o[k]:m})}
@@ -1884,7 +1886,7 @@ function faqHtml(L){
   h+='</select>';
   var p=id==="fr"?{prov:"France-Visas / TLScontact",site:"https://france-visas.gouv.fr/tunisie"}:(PROF[id]||null);
   var items=G.slice();
-  if(p){var q={fr:["Où et comment déposer pour ce pays ?","Via "+p.prov+". Consultez toujours le site officiel pour la liste à jour des pièces et des tarifs."],en:["Where and how do I apply for this country?","Through "+p.prov+". Always check the official website for the current document list and fees."],es:["Dónde y cómo presentar la solicitud para este país?","Through "+p.prov+". Always check the official website for the current document list and fees."],ar:["أين وكيف أقدّم لهذا البلد؟","عبر "+p.prov+". راجع دائماً الموقع الرسمي للقائمة والرسوم المحدّثة."]}[S.lang];items.unshift(q)}
+  if(p){var q={fr:["Où et comment déposer pour ce pays ?","Via "+p.prov+". Consultez toujours le site officiel pour la liste à jour des pièces et des tarifs."],en:["Where and how do I apply for this country?","Through "+p.prov+". Always check the official website for the current document list and fees."],es:["¿Dónde y cómo presentar la solicitud para este país?","A través de "+p.prov+". Consulte siempre en el sitio oficial la lista actualizada de documentos y tasas."],ar:["أين وكيف أقدّم لهذا البلد؟","عبر "+p.prov+". راجع دائماً الموقع الرسمي للقائمة والرسوم المحدّثة."]}[S.lang];items.unshift(q)}
   h+='<div class="faq">';
   items.forEach(function(x,i){h+='<details class="lt"><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'});
   h+='</div>';
@@ -2204,7 +2206,7 @@ function evX(){
 function evStay(code){
   if(!code)return null;
   var n=parseInt(code,10),m=/m$/.test(code);
-  return {fr:m?(n+" mois"):(n+" jours"),en:m?(n+(n>1?" months":" month")):(n+" days"),es:m?(n+(n>1?" months":" month")):(n+" days"),ar:m?(n===1?"شهر واحد":n+" أشهر"):(n<=10?n+" أيام":n+" يومًا")};
+  return {fr:m?(n+" mois"):(n+" jours"),en:m?(n+(n>1?" months":" month")):(n+" days"),es:m?(n+(n>1?" meses":" mes")):(n+" días"),ar:m?(n===1?"شهر واحد":n+" أشهر"):(n<=10?n+" أيام":n+" يومًا")};
 }
 function evIntro(c){
   var o=evOri();
@@ -2217,7 +2219,7 @@ function evIntro(c){
    cond:{fr:"démarche en ligne possible sous conditions pour les passeports "+a.fr,en:"online procedure possible under conditions for "+a.en+" passports",es:"trámite en línea posible con condiciones para los pasaportes "+a.es,ar:"إجراء إلكتروني ممكن بشروط لجواز السفر "+a.ar},
    check:{fr:"statut à confirmer pour les passeports "+a.fr,en:"status to confirm for "+a.en+" passports",es:"estado por confirmar para los pasaportes "+a.es,ar:"الوضع يحتاج إلى تأكيد لجواز السفر "+a.ar}
   }[t];
-  return {fr:n.fr+" : "+T.fr+" (Wikipedia, novembre 2026).",en:n.en+": "+T.en+" (Wikipedia, November 2026).",es:n.en+": "+T.en+" (Wikipedia, November 2026).",ar:n.ar+": "+T.ar+" (ويكيبيديا، نوفمبر 2026)."};
+  return {fr:n.fr+" : "+T.fr+" (Wikipedia, novembre 2026).",en:n.en+": "+T.en+" (Wikipedia, November 2026).",es:(n.es||n.en)+": "+T.es+" (Wikipedia, noviembre de 2026).",ar:n.ar+": "+T.ar+" (ويكيبيديا، نوفمبر 2026)."};
 }
 function evNotes(c){
   var o=evOri();
@@ -2226,17 +2228,18 @@ function evNotes(c){
   if(c.notes&&c.notes.fr){
     c.notes.fr.forEach(function(s,i){
       if(/tunisi|^S[ée]jour|^Stay/i.test(s))return;
-      r.fr.push(s);r.en.push(c.notes.en[i]);r.ar.push(c.notes.ar[i]);
+      r.fr.push(s);r.en.push(c.notes.en[i]);r.es.push((c.notes.es||c.notes.en)[i]);r.ar.push(c.notes.ar[i]);
     });
   }
   if(st){
     r.fr.unshift("Séjour indiqué par notre source : "+st.fr+" (indicatif).");
     r.en.unshift("Stay shown by our source: "+st.en+" (indicative).");
+    r.es.unshift("Estancia indicada por nuestra fuente: "+st.es+" (orientativo).");
     r.ar.unshift("مدة الإقامة حسب مصدرنا: "+st.ar+" (للاسترشاد).");
   }
-  if(ex){r.fr=ex.fr.concat(r.fr);r.en=ex.en.concat(r.en);r.ar=ex.ar.concat(r.ar)}
-  var g={fr:"Ces conditions concernent un passeport "+a.fr.replace(/s$/,"")+". Confirmez les règles et les frais sur le portail officiel avant de payer.",en:"These conditions are for "+(/^[AEIOU]/.test(a.en)?"an ":"a ")+a.en+" passport. Confirm the rules and fees on the official portal before paying.",es:"Estas condiciones se refieren a un pasaporte "+a.es.replace(/s$/,"")+". Confirme las normas y las tasas en el portal oficial antes de pagar.",ar:"هذه الشروط خاصة بجواز السفر "+a.ar+". تأكد من القواعد والرسوم على البوابة الرسمية قبل الدفع."};
-  r.fr.push(g.fr);r.en.push(g.en);r.ar.push(g.ar);
+  if(ex){r.fr=ex.fr.concat(r.fr);r.en=ex.en.concat(r.en);r.es=(ex.es||ex.en).concat(r.es);r.ar=ex.ar.concat(r.ar)}
+  var g={fr:"Ces conditions concernent un passeport "+a.fr.replace(/s$/,"")+". Confirmez les règles et les frais sur le portail officiel avant de payer.",en:"These conditions are for "+(/^[AEIOU]/.test(a.en)?"an ":"a ")+a.en+" passport. Confirm the rules and fees on the official portal before paying.",es:"Estas condiciones se refieren a un pasaporte "+a.es.replace(/íes$/,"í").replace(/s$/,"")+". Confirme las normas y las tasas en el portal oficial antes de pagar.",ar:"هذه الشروط خاصة بجواز السفر "+a.ar+". تأكد من القواعد والرسوم على البوابة الرسمية قبل الدفع."};
+  r.fr.push(g.fr);r.en.push(g.en);r.es.push(g.es);r.ar.push(g.ar);
   return r;
 }
 function evListHtml(){
