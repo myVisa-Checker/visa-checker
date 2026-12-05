@@ -3,8 +3,7 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "zh") lang = "en";
-  if (["fr", "en", "es", "ar", "pt", "de"].indexOf(lang) < 0) lang = "fr";
+  if (["fr", "en", "es", "ar", "pt", "de", "zh"].indexOf(lang) < 0) lang = "fr";
   var API = String((window.HG_CONFIG && window.HG_CONFIG.api) || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
   var CATS = ["family", "farm", "garden", "guesthouse", "exchange", "pets"];
   var REASONS = ["spam", "fake", "unsafe", "inappropriate", "scam", "other"];
@@ -97,11 +96,25 @@
       stays: ["Keine Mindestdauer", "1 Woche oder weniger", "Mindestens 1 Woche", "Mindestens 2 Wochen", "Mindestens 3 Wochen", "Mindestens 1 Monat"], stayF: ["Alle Aufenthalte", "Aufenthalt von maximal 1 Woche", "Aufenthalt von maximal 2 Wochen", "Aufenthalt von maximal 3 Wochen"],
       langs: ["Arabisch", "Französisch", "Englisch", "Deutsch", "Italienisch", "Spanisch", "Portugiesisch", "Türkisch", "Russisch", "Andere"], travs: ["Digitale Nomaden", "Familien", "Camper / Wohnmobile", "Reisende mit Haustieren"],
       months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Jul.", "August", "Sep.", "Okt.", "Nov.", "Dez."], states: ["", "Reisende gesucht", "Teilweise verfügbar", "Nicht verfügbar"]
+    }, zh: {
+      backHome: "返回 Host & Go", fPriv: "隐私政策", fTerms: "条款", eyebrow: "接待提议", title: "查找接待机会", lead: "仅显示经过我们团队审核的接待提议。",
+      any: "全部", reset: "重置筛选条件", more: "显示更多接待提议", back: "← 返回接待提议", country: "国家", cat: "类别", stay: "住宿时间", lang: "语言", trav: "旅行者", filters: "筛选条件",
+      loading: "正在加载…", none: "没有符合这些筛选条件的接待提议。", count: "{n} 个接待提议", closed: "接待提议尚未开放。请稍后再来：目前还没有发布任何提议。", err: "加载失败。请稍后重试。",
+      photoAlt: "接待住所的照片", view: "查看接待提议", contact: "显示联系方式", report: "举报此接待提议", from: "由 {n} 提供", notFound: "此接待提议已不再有效。",
+      sec: { place: "住所", stay: "住宿条件", help: "所需帮助", culture: "文化与交流", intro: "自我介绍", info: "其他信息" }, cal: "可接待时间",
+      free: "你还剩余 {n} 次免费联系机会。", contactIs: "联系 {n}：", unlockText: "你的免费联系次数已用完。如果 Host & Go 团队向你提供了访问代码，请在此输入。", unlockLabel: "访问代码", unlockGo: "解锁",
+      badCode: "代码无效或已被使用。", unlocked: "已启用无限访问权限，有效期至 {d}。", reasonL: "举报原因", noteL: "详细说明（选填）", reportGo: "发送举报", reported: "谢谢。你的举报已发送给团队。", rate: "请求过于频繁。请稍后重试。",
+      reasons: { spam: "广告或垃圾信息", fake: "虚假信息", unsafe: "危险或安全问题", inappropriate: "不当内容", scam: "诈骗或索要钱财", other: "其他" },
+      cats: { family: "家庭生活", farm: "农场与农业", garden: "园艺", guesthouse: "家庭旅馆", exchange: "文化交流", pets: "宠物照料与房屋看护" },
+      countries: ["突尼斯", "摩洛哥", "阿尔及利亚", "法国", "德国", "意大利", "西班牙", "葡萄牙", "比利时", "荷兰", "爱尔兰", "其他"],
+      stays: ["无最低要求", "不超过 1 周", "至少 1 周", "至少 2 周", "至少 3 周", "至少 1 个月"], stayF: ["任何住宿时间", "最多住宿 1 周", "最多住宿 2 周", "最多住宿 3 周"],
+      langs: ["阿拉伯语", "法语", "英语", "德语", "意大利语", "西班牙语", "葡萄牙语", "土耳其语", "俄语", "其他"], travs: ["数字游民", "家庭", "露营者/房车旅行者", "携带宠物旅行的人"],
+      months: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"], states: ["", "需要旅行者", "部分时间可接待", "暂不接待"]
     }
   }[lang];
   var $ = function (id) { return document.getElementById(id); };
   var page = 0, total = 0, current = null, busy = false, filters = {};
-  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; document.title = "Host & Go — " + ({ fr: "Offres d’accueil", en: "Hosting offers", es: "Ofertas de alojamiento", pt: "Ofertas de acolhimento", ar: "عروض الاستضافة", de: "Unterkunftsangebote" }[lang]);
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; document.title = "Host & Go — " + ({ fr: "Offres d’accueil", en: "Hosting offers", es: "Ofertas de alojamiento", pt: "Ofertas de acolhimento", ar: "عروض الاستضافة", de: "Unterkunftsangebote", zh: "接待提议" }[lang]);
   [].forEach.call(document.querySelectorAll("[data-i]"), function (e) { var v = L[e.getAttribute("data-i")]; if (typeof v === "string") e.textContent = v; });
   function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }

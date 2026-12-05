@@ -19,11 +19,11 @@
     es: { dir: 'ltr', label: 'Español' },
     pt: { dir: 'ltr', label: 'Português' },
     ar: { dir: 'rtl', label: 'العربية' },
-    de: { dir: 'ltr', label: 'Deutsch' }
+    de: { dir: 'ltr', label: 'Deutsch' }, zh: { dir: 'ltr', label: '中文' }
   };
-  /* Le chinois reste temporairement servi en anglais ; le portugais est traduit dans ces vues. */
+  /* soon() : langues annoncées mais pas encore traduites (aucune actuellement). */
   var CHOICES = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['de', 'Deutsch'], ['ar', 'العربية'], ['zh', '中文']];
-  function soon(l) { return l === 'zh'; }
+  function soon() { return false; }
 
   var BASE = {
     fr: {
@@ -55,6 +55,11 @@
       theme_toggle: 'Design wechseln', lang_label: 'Sprache', preview: 'Vorschau',
       privacy: 'Dateien werden erst dann an den KI-Dienst gesendet, wenn Sie die Analyse ausdrücklich starten.',
       disclaimer: 'Unverbindliche Orientierungshilfe: Sie ersetzt weder das Konsulat noch eine Rechtsberatung. Prüfen Sie immer die offiziellen Anforderungen.'
+    }, zh: {
+      hub: "返回功能中心", nav_dossier: 'Aïcha', nav_recours: "申诉", nav_entretien: 'Consulat Saden', nav_joury: 'Joury',
+      theme_toggle: "切换主题", lang_label: "语言", preview: "预览",
+      privacy: "只有在你明确启动分析时，文件才会发送至 AI 服务。",
+      disclaimer: "辅助参考工具：不能取代领事馆或法律建议。请务必核实官方要求。"
     },
     ar: {
       hub: 'العودة إلى الرئيسية', nav_dossier: 'عائشة', nav_recours: 'الطعن', nav_entretien: 'القنصل سادن', nav_joury: 'جوري',
@@ -140,13 +145,15 @@
     if (VC.lang === 'es') return ES[k] || (e && e[0]) || null;
     if (VC.lang === 'pt') return PT[k] || (e && e[0]) || null;
     if (VC.lang === 'de') return DE[k] || (e && e[0]) || null;
+    if (VC.lang === 'zh') return ZH[k] || (e && e[0]) || null;
     return e && e[VC.lang === 'en' ? 0 : 1] ? e[VC.lang === 'en' ? 0 : 1] : null;
   }
   /* Espagnol : VC.addEs({ "texte français": "texto en español" }) (fichiers i18n/es/view-*.js) ; repli sur l'anglais, puis le français. */
-  var ES = {}, PT = {}, DE = {};
+  var ES = {}, PT = {}, DE = {}, ZH = {};
   VC.addEs = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ES[norm(k)] = o[k]; };
   VC.addPt = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) PT[norm(k)] = o[k]; };
   VC.addDe = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DE[norm(k)] = o[k]; };
+  VC.addZh = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ZH[norm(k)] = o[k]; };
   VC.add = function (o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; };
   VC.tx = function (fr, vars) {
     var s = lookup(fr); if (s == null) s = fr;
@@ -250,7 +257,7 @@
   };
   VC.badge = function (kind, text) { return VC.el('span', 'vc-badge vc-badge-' + kind, text); };
   VC.fmtSize = function (b) {
-    var u = VC.lang === 'en' || VC.lang === 'es' ? ['B', 'KB', 'MB'] : VC.lang === 'ar' ? ['بايت', 'ك.ب', 'م.ب'] : VC.lang === 'pt' || VC.lang === 'de' ? ['B', 'KB', 'MB'] : ['o', 'Ko', 'Mo'];
+    var u = VC.lang === 'en' || VC.lang === 'es' ? ['B', 'KB', 'MB'] : VC.lang === 'ar' ? ['بايت', 'ك.ب', 'م.ب'] : VC.lang === 'pt' || VC.lang === 'de' || VC.lang === 'zh' ? ['B', 'KB', 'MB'] : ['o', 'Ko', 'Mo'];
     if (b < 1024) return b + ' ' + u[0];
     if (b < 1048576) return Math.round(b / 1024) + ' ' + u[1];
     return (b / 1048576).toFixed(1).replace('.', VC.lang === 'fr' || VC.lang === 'es' || VC.lang === 'pt' || VC.lang === 'de' ? ',' : '.') + ' ' + u[2];
@@ -297,11 +304,11 @@
     if (!VC.api.base) return Promise.reject(new Error('no-backend'));
     var files;
     try { files = VC.api.validateFiles(fileList || []); } catch (e) { return Promise.reject(e); }
-    /* Le service IA ne répond pas encore en allemand : on lui demande l’anglais plutôt que de recevoir du français. */
-    if (body && (body.lang === 'de' || body.language === 'de')) {
+    /* Le service IA ne répond pas encore en allemand ni en chinois : on lui demande l’anglais plutôt que de recevoir du français. */
+    if (body && (/^(de|zh)$/.test(body.lang) || /^(de|zh)$/.test(body.language))) {
       body = Object.assign({}, body);
-      if (body.lang === 'de') body.lang = 'en';
-      if (body.language === 'de') body.language = 'en';
+      if (/^(de|zh)$/.test(body.lang)) body.lang = 'en';
+      if (/^(de|zh)$/.test(body.language)) body.language = 'en';
     }
     var options = { method: 'POST', cache: 'no-store', credentials: 'omit', redirect: 'error' };
     if (files.length) {
@@ -394,7 +401,7 @@
         it = NAV[i];
         tabs += '<a class="vc-tab' + (VC.active === it[0] ? ' is-active' : '') + '" href="' + it[1] + '"' +
           (VC.active === it[0] ? ' aria-current="page"' : '') + '>' + icon(it[2], 18) +
-          '<span>' + (it[0] === 'recours' ? '' : '<i class="vc-ia">' + (VC.lang === 'de' ? 'KI' : 'IA') + '</i> ') + VC.t('nav_' + it[0]) + '</span></a>';
+          '<span>' + (it[0] === 'recours' ? '' : '<i class="vc-ia">' + (VC.lang === 'de' ? 'KI' : VC.lang === 'zh' ? 'AI' : 'IA') + '</i> ') + VC.t('nav_' + it[0]) + '</span></a>';
       }
       var cur = VC.pref || VC.lang;
       CHOICES.forEach(function (c) { opts += '<option value="' + c[0] + '"' + (c[0] === cur ? ' selected' : '') + '>🌐 ' + c[1] + '</option>'; });
@@ -420,7 +427,7 @@
       var b = '';
       for (var j = 0; j < NAV.length; j++) {
         b += '<a href="' + NAV[j][1] + '"' + (VC.active === NAV[j][0] ? ' class="is-active" aria-current="page"' : '') + '>' +
-          icon(NAV[j][2], 22) + '<span><i class="vc-ia">' + (VC.lang === 'de' ? 'KI' : 'IA') + '</i> ' + VC.t('nav_' + NAV[j][0]) + '</span></a>';
+          icon(NAV[j][2], 22) + '<span><i class="vc-ia">' + (VC.lang === 'de' ? 'KI' : VC.lang === 'zh' ? 'AI' : 'IA') + '</i> ' + VC.t('nav_' + NAV[j][0]) + '</span></a>';
       }
       bot.innerHTML = '<nav class="vc-bottom" aria-label="Navigation">' + b + '</nav>';
     }

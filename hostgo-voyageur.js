@@ -3,8 +3,7 @@
 (function () {
   "use strict";
   var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr";
-  if (lang === "zh") lang = "en";
-  if (["fr", "en", "es", "ar", "pt", "de"].indexOf(lang) < 0) lang = "fr";
+  if (["fr", "en", "es", "ar", "pt", "de", "zh"].indexOf(lang) < 0) lang = "fr";
   var ENDPOINT = "https://visa-chat.rabehfly.workers.dev/contact", TO = "hostandgo@checkmyvisa.org", SUBJECT = "Partenariat / Autre demande";
   var PRICES = { solo: 100, couple: 180 }; /* dinars par an : exemples, à confirmer */
   var SHOW_PRICES = false; /* Lancement gratuit : aucun prix ni paiement affiché. Passer à true pour les réafficher. */
@@ -187,13 +186,42 @@
       dashH: "Das erwartet Sie", dashLead: "Vorschau auf den zukünftigen Mitgliederbereich: Noch ist nichts aktiv. Hier sehen Sie die 5 geplanten Schritte, um verifiziertes Mitglied zu werden.", dashDone: "1 / 5 Schritte", soon: "Demnächst",
       dash: [["Konto erstellen", "Ihre Anfrage wird per E-Mail an unser Team gesendet."], ["Profil auswählen", "Geben Sie an, ob Sie allein oder zu zweit reisen, um Gastgeber zu kontaktieren."], ["Profil vervollständigen", "Stellen Sie sich vor: Ihre Geschichte, Ihre Fotos, Ihre Fähigkeiten und Ihre Reisepläne."], ["E-Mail-Adresse bestätigen", "Bestätigen Sie Ihre Adresse, um Nachrichten und Sicherheitsbenachrichtigungen zu erhalten."], ["Profil überprüfen lassen", "Unser Team prüft jedes Profil, damit die Community sicher und vertrauenswürdig bleibt."]],
       progress: "Schritt {n} von {t}"
+    }, zh: {
+      visaH:"开始之前：你的签证", visaP:"在许多国家，即使没有报酬，以住宿或餐食作为交换提供帮助，也可能被视为工作。持旅游签证或没有工作许可时，这种行为可能被禁止，并导致被驱逐出境或被禁止再次入境。", visaChk:"我承诺，在每次交换开始之前，确认我的签证或居留许可允许我在接待国进行相关活动。我将独自承担遵守这些规定的全部责任。", visaLink:"检查我是否需要签证 →", eVisa:"请勾选签证承诺，以便继续。",
+      next: "继续 →", eb_pr: "你的旅行者资料", h_pr: "向房东介绍自己", lead_pr: "在接受你的申请之前，房东会看到这段介绍。这有助于他们判断你的住宿安排是否适合自己。",
+      destL: "你希望入住的国家", dests: ["任何国家", "突尼斯", "摩洛哥", "阿尔及利亚", "法国", "德国", "意大利", "西班牙", "葡萄牙", "比利时", "荷兰", "爱尔兰"], gpDest: "目的地", purposeL: "旅行目的", purposes: ["请选择…", "文化探索", "学习或练习语言", "工作交换（以劳动换取住宿）", "家庭度假", "学习或培训", "其他"],
+      langsL: "你会说的语言（至少一种）", langsList: ["阿拉伯语", "法语", "英语", "德语", "意大利语", "西班牙语", "其他"],
+      durL: "希望的住宿时长", durs: ["尚未决定", "不到一周", "1 至 2 周", "2 至 4 周", "1 至 3 个月", "超过 3 个月"],
+      factsL: "用于确认与你的家庭规则是否兼容", factsList: ["我吸烟", "我携带宠物旅行", "我远程工作（数字游民）", "我带孩子旅行"],
+      aboutL: "简单介绍一下你自己（选填）", aboutPh: "你的兴趣、想探索的事物，以及你可以分享的内容……",
+      prPriv: "你的个人资料只会对你发送申请的房东可见。你可以之后修改。",
+      ePurpose: "请选择旅行目的。", eLangs: "请至少选择一种语言。",
+      gpSoon: "即将推出", gpK: "旅行者预览", gpH: "房东在接受申请前会看到的内容", gpNew: "新成员 · 身份将在平台正式开放时确认",
+      gpPurpose: "目的", gpLangs: "语言", gpDur: "希望的住宿时间", gpRules: "家庭规则", gpNone: "没有特别限制", gpPlan: "方案",
+      gpPriv: "即将推出：账户开放后，这份资料将随每一份申请一起发送给房东。房东可以接受、拒绝，或要求你提供更多信息。你完成首次住宿后，将可以添加以往住宿的评价。",
+      backHome: "返回 Host & Go", back: "← 返回", join: "加入 →", send: "发送我的请求", fPriv: "隐私政策", fTerms: "条款",
+      eb_pl: "旅行者 / 交换参与者", h_pl: "选择你的方案", lead_pl: "加入 Host & Go 社区，与世界各地的房东建立联系。", solo: "单人", couple: "情侣 / 朋友",
+      soloName: "独自旅行者", coupleName: "情侣 / 朋友", soloFor: "如果你独自旅行。", coupleFor: "如果你两人同行。", perYear: "每年 TND", featH: "计划在正式开放时推出（目前尚不可用）",
+      feats: ["联系房东和接待项目", "与房东和旅行者交流", "所有房东资料在发布前均由我们的团队审核", "与其他成员一起练习新语言", "电子邮件支持"],
+      payLater: "Host & Go 在正式开放初期免费使用。",
+      eb_ac: "创建你的账户", h_ac: "创建你的旅行者账户", lead_ac: "账户尚未开放：我们已将你的位置保留在候补名单中。", chosenFree: "已选择的资料：{p}", chosen: "已选择的方案：{p} — 每年 {n} TND（参考价格）",
+      firstName: "你的名字", email: "你的电子邮箱地址", country: "你的国家", city: "你的城市",
+      termsPre: "我已阅读并接受", termsLink: "条款与条件", termsMid: "以及", privLink: "隐私政策",
+      noAccount: "目前无需设置密码。服务开放后，我们会尽快给你发送邮件。",
+      oneRole: "房东账户和旅行者账户彼此独立：每种身份请使用不同的电子邮箱地址。",
+      eFields: "请输入你的名字、有效的电子邮箱地址、国家和城市。", eTerms: "你必须接受条款和隐私政策。",
+      roleNotice: "此电子邮箱已在此注册为房东账户。房东账户不能用作旅行者账户：请为此身份使用另一个电子邮箱地址。你的申请仍已发送。",
+      doneH: "谢谢！", doneOk: "我们已收到你的申请。开放时会与你联系。", doneFb: "暂不支持直接发送：你的电子邮件应用会打开并预先填写邮件，但必须由你按下“发送”才会真正发出。如果你没有电子邮件应用，请写信至 ",
+      dashH: "接下来会发生什么", dashLead: "未来会员专区预览：目前尚未启用任何功能。以下是成为认证会员计划中的 5 个步骤。", dashDone: "共 5 个步骤中的第 1 步", soon: "即将推出",
+      dash: [["创建你的账户", "你的申请将通过电子邮件发送给我们的团队。"], ["选择你的资料", "说明你是独自旅行还是结伴旅行，以便联系房东。"], ["完善你的资料", "介绍自己：你的故事、照片、技能和旅行计划。"], ["验证你的电子邮箱", "确认你的电子邮箱地址，以便接收消息和安全提醒。"], ["申请个人资料认证", "我们的团队会审核每一份个人资料，以维护社区的安全和可信度。"]],
+      progress: "第 {n} 步，共 {t} 步"
     }
   }[lang];
   function $(id) { return document.getElementById(id); }
   var IDS = ["pl", "pr", "ac"], cur = 0, plan = "solo", done = $("done");
   if (!done) return;
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", es: "Viajero / trabajador", pt: "Viajante / trabalhador", ar: "مسافر / عامل", de: "Reisender / Worker" }[lang]);
+  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", es: "Viajero / trabajador", pt: "Viajante / trabalhador", ar: "مسافر / عامل", de: "Reisender / Worker", zh: "旅行者 / 交换参与者" }[lang]);
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (T[k] != null) el.textContent = T[k]; });
   var EBL = { pl: T.eb_pl, pr: T.eb_pr, ac: T.eb_ac };
   IDS.forEach(function (id) { var e = $(id).querySelector(".hgh-eyebrow"); e.textContent = T.progress.replace("{n}", IDS.indexOf(id) + 1).replace("{t}", IDS.length).toUpperCase() + " · " + EBL[id]; });
@@ -288,7 +316,7 @@
   var AM = { fr: { wait: "Vérification…", role: "Cette adresse e-mail est déjà utilisée comme compte Hôte. Utilisez une autre adresse pour le rôle Voyageur.", rate: "Trop de demandes. Patientez un peu.", net: "Connexion impossible. Réessayez.", srv: "Service momentanément indisponible. Réessayez plus tard." },
     en: { wait: "Checking…", role: "This e-mail address is already used as a Host account. Please use another address for the Traveller role.", rate: "Too many requests. Please wait a little.", net: "Connection failed. Please try again.", srv: "Service temporarily unavailable. Please try again later." },
     es: { wait: "Comprobando…", role: "Esta dirección de correo ya se utiliza como cuenta de anfitrión. Utilice otra dirección para el papel de viajero.", rate: "Demasiadas solicitudes. Espere un poco.", net: "No se ha podido conectar. Inténtelo de nuevo.", srv: "Servicio no disponible momentáneamente. Inténtelo más tarde." },
-    ar: { wait: "جارٍ التحقق…", role: "هذا البريد مستخدم كحساب مضيف. استخدم بريداً آخر لدور المسافر.", rate: "طلبات كثيرة. انتظر قليلاً.", net: "تعذّر الاتصال. أعد المحاولة.", srv: "الخدمة غير متاحة مؤقتاً. حاول لاحقاً." }, de: { wait: "Überprüfung…", role: "Diese E-Mail-Adresse wird bereits für ein Gastgeberkonto verwendet. Verwenden Sie für die Rolle als Reisender eine andere Adresse.", rate: "Zu viele Anfragen. Bitte warten Sie einen Moment.", net: "Verbindung nicht möglich. Bitte versuchen Sie es erneut.", srv: "Dienst vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut." } }[lang] || {};
+    ar: { wait: "جارٍ التحقق…", role: "هذا البريد مستخدم كحساب مضيف. استخدم بريداً آخر لدور المسافر.", rate: "طلبات كثيرة. انتظر قليلاً.", net: "تعذّر الاتصال. أعد المحاولة.", srv: "الخدمة غير متاحة مؤقتاً. حاول لاحقاً." }, de: { wait: "Überprüfung…", role: "Diese E-Mail-Adresse wird bereits für ein Gastgeberkonto verwendet. Verwenden Sie für die Rolle als Reisender eine andere Adresse.", rate: "Zu viele Anfragen. Bitte warten Sie einen Moment.", net: "Verbindung nicht möglich. Bitte versuchen Sie es erneut.", srv: "Dienst vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut." }, zh: { wait: "正在核查……", role: "此电子邮箱地址已用于房东账户。请为旅行者身份使用其他地址。", rate: "请求过于频繁。请稍等片刻。", net: "连接失败。请重试。", srv: "服务暂时不可用。请稍后重试。" } }[lang] || {};
   $("finish").addEventListener("click", function () {
     var name = $("firstName").value.trim(), mail = $("email").value.trim(), country = $("country").value.trim(), city = $("city").value.trim();
     if (!name || !country || !city || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return err(T.eFields, !name ? $("firstName") : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? $("email") : !country ? $("country") : $("city"));

@@ -4,18 +4,18 @@
    restent en français : seuls les textes affichés sont traduits. */
 (function () {
   "use strict";
-  var LANGS = ["fr", "en", "es", "ar", "pt", "de"];
+  var LANGS = ["fr", "en", "es", "ar", "pt", "de", "zh"];
 
   function pick() {
     var l = "";
     try {
-      var m = /[?&]lang=(fr|en|es|ar|pt|de)\b/.exec(location.search || "");
+      var m = /[?&]lang=(fr|en|es|ar|pt|de|zh)\b/.exec(location.search || "");
       if (m) l = m[1];
     } catch (e) {}
     if (!l) {
       try {
         var saved = localStorage.getItem("vc_lang");
-        if (["fr", "en", "es", "ar", "pt", "de"].indexOf(saved) >= 0) l = saved;
+        if (["fr", "en", "es", "ar", "pt", "de", "zh"].indexOf(saved) >= 0) l = saved;
       } catch (e) {}
     }
     if (!l) {
@@ -192,6 +192,70 @@
       "WhatsApp Business ou Telegram": "WhatsApp Business oder Telegram",
       "+216 ... ou @compte": "+216 ... oder @Benutzername",
       "Autre lien (YouTube, X, Google Maps...)": "Anderer Link (YouTube, X, Google Maps ...)"
+    }, zh: {
+      "Partenaires | CheckMyVisa": "合作伙伴 | CheckMyVisa",
+      "Devenez partenaire de CheckMyVisa : agences de voyages, hôtels, transport, assurance et services utiles aux voyageurs. Remplissez votre demande en quelques minutes.": "成为 CheckMyVisa 合作伙伴：旅行社、酒店、交通、保险以及对旅行者有用的服务。只需几分钟即可填写申请。",
+      "Navigation principale": "主导航", "Accueil": "首页", "Partenaires": "合作伙伴", "Contact": "联系我们", "Confidentialité": "隐私政策", "À propos": "关于我们", "Conditions d'utilisation": "使用条款",
+      "Réseau professionnel": "专业合作网络",
+      "Construisons un meilleur parcours voyageur.": "共同打造更好的旅行体验。",
+      "Nous développons un réseau de professionnels fiables pour aider les voyageurs à préparer leur séjour : agences de voyages, hôtels, transporteurs, assurances et services numériques.": "我们正在建立一个可靠的专业人士网络，帮助旅行者做好出行准备：旅行社、酒店、航空公司、保险机构和数字服务商。",
+      "Devenir partenaire": "成为合作伙伴",
+      "Vous représentez une entreprise utile aux voyageurs ? Choisissez votre profil, puis remplissez votre demande : elle nous parvient par e-mail et chaque proposition est examinée avant toute publication. Aucun partenariat ni avantage commercial n'est présumé.": "你是否代表一家对旅行者有帮助的企业？请选择你的类别，然后填写申请：申请将通过电子邮件发送给我们，每项合作提议都会在发布前经过审核。不代表任何合作关系或商业优惠必然成立。",
+      "Les étapes": "办理步骤", "Choisissez votre profil": "选择你的资料", "Remplissez la demande": "填写申请", "Nous vous répondons par e-mail": "我们将通过电子邮件回复",
+      "Agence de voyages": "旅行社", "Billets, réservations et accompagnement voyage.": "机票、预订和旅行支持。",
+      "Hôtel et hébergement": "酒店与住宿", "Hôtels, résidences, maisons d'hôtes et riads.": "酒店、公寓式酒店、家庭旅馆和里亚德。",
+      "Transport et mobilité": "交通与出行", "Transferts aéroport, location de véhicules, chauffeurs.": "机场接送、车辆租赁、司机服务。",
+      "Assurance et services digitaux": "保险与数字服务", "Assurance voyage, eSIM, transfert d'argent, cartes.": "旅行保险、eSIM、汇款、银行卡。",
+      "Autre activité": "其他业务", "Un autre service utile aux voyageurs ? Présentez-le-nous.": "还有其他对旅行者有用的服务？请告诉我们。",
+      "Continuer": "继续",
+      "Mentions légales": "法律声明",
+      "Avertissement : CheckMyVisa est une plateforme privée et indépendante d'aide à la préparation administrative. Nous ne sommes affiliés à aucun gouvernement, ambassade, consulat, ni à aucun prestataire externe officiel (TLScontact, VFS Global, BLS International, etc.).": "免责声明：CheckMyVisa 是一个私营、独立的平台，旨在帮助用户进行行政手续准备。我们与任何政府、使馆或领事馆均无关联，也不隶属于任何官方外部服务提供商（TLScontact、VFS Global、BLS International 等）。",
+      "Les partenaires restent responsables de leurs prestations, tarifs et conditions.": "合作伙伴须对其服务、价格和条件自行负责。",
+      "CheckMyVisa est un service d'information indépendant. Les partenaires restent responsables de leurs prestations, tarifs et conditions.": "CheckMyVisa 是一项独立的信息服务。合作伙伴须对其服务、价格和条件自行负责。",
+      "Demande de partenariat": "合作申请", "Fermer la fenêtre": "关闭窗口", "Annuler": "取消", "Envoyer ma demande": "发送我的请求",
+      "Tunisie": "突尼斯", "Maroc": "摩洛哥", "Algérie": "阿尔及利亚", "France": "法国", "Autre pays": "其他国家",
+      "Référencement gratuit sur le site": "网站免费展示", "Bon plan ou réduction pour les voyageurs": "为旅行者提供优惠或折扣", "Lien partenaire avec commission": "附带佣金的合作链接", "Autre, à discuter": "其他，另行商议",
+      "Licence ou numéro d'enregistrement": "许可证或注册编号", "Registre du commerce, licence d'agence de voyages ou IATA.": "商业登记、旅行社许可证或 IATA 编号。",
+      "Services proposés": "提供的服务", "Billets d'avion": "机票", "Réservations d'hôtel": "酒店预订", "Assurance voyage": "旅行保险", "Accompagnement du dossier de voyage": "旅行文件协助", "Voyages organisés": "组织旅游", "Transferts et location de voiture": "接送服务和汽车租赁",
+      "Réservations annulables pour un dossier de visa ?": "是否提供可取消的签证申请预订？", "Villes ou pays où vous intervenez": "你开展业务的城市或国家",
+      "Type d'établissement": "经营场所类型", "Hôtel": "酒店", "Résidence ou appart-hôtel": "公寓或公寓式酒店", "Maison d'hôtes ou riad": "家庭旅馆或里亚德", "Auberge": "青年旅舍", "Autre": "其他",
+      "Classement": "星级", "Non classé": "未评级", "1 étoile": "1 星", "2 étoiles": "2 星", "3 étoiles": "3 星", "4 étoiles": "4 星", "5 étoiles": "5 星",
+      "Adresse de l'établissement": "经营场所地址", "Lien Google Maps ou Booking": "Google 地图或 Booking 链接",
+      "Annulation gratuite possible (réservation pour visa) ?": "是否可以免费取消（用于签证申请的预订）？", "Tarif à partir de (par nuit)": "起价（每晚）", "Ex. 120 DT": "例如：120 TND",
+      "Type de service": "服务类型", "Transferts aéroport": "机场接送", "Location de voitures": "汽车租赁", "Chauffeur privé": "私人司机", "Transport interurbain": "城际交通",
+      "Villes ou aéroports desservis": "服务覆盖的城市或机场", "Taille de la flotte": "车队规模", "Ex. 12 véhicules": "例如：12 辆车",
+      "eSIM ou internet voyage": "eSIM 或旅行互联网服务", "Transfert d'argent": "汇款", "Carte bancaire ou paiement voyage": "银行卡或旅行支付",
+      "Agrément ou licence": "批准或许可证", "Assureur, banque, opérateur ou établissement de paiement agréé.": "获授权的保险公司、银行、运营商或支付机构。", "Pays couverts": "服务覆盖的国家",
+      "Votre type d'activité": "你的业务类型",
+      "facebook.com/votrepage": "facebook.com/yourpage", "@votrecompte ou lien": "@你的账号或链接", "WhatsApp Business ou Telegram": "WhatsApp Business 或 Telegram", "+216 ... ou @compte": "+216 ... 或 @账号", "Autre lien (YouTube, X, Google Maps...)": "其他链接（YouTube、X、Google 地图……）",
+      "Nom de l'entreprise": "公司名称", "Pays": "国家", "Ville": "城市", "Site web": "网站", "https://www.votre-site.com": "https://www.your-site.com", "Si vous en avez un.": "如果有的话。",
+      "Présentez votre activité": "介绍你的企业", "Ce que vous proposez, depuis quand, pour quels voyageurs (20 caractères minimum).": "你提供什么服务、经营多久，以及服务哪些旅行者（至少 20 个字符）。",
+      "Avantage proposé aux voyageurs": "为旅行者提供的优惠", "Ex. -10 % avec un code, tarif négocié, service offert": "例如：使用优惠码享受 10% 折扣、协商价格、免费服务", "Facultatif.": "选填。",
+      "Type de collaboration souhaité": "首选合作方式",
+      "Nom et prénom": "姓名", "Fonction": "职位", "E-mail": "电子邮箱", "Téléphone ou WhatsApp": "电话或 WhatsApp",
+      "Votre entreprise": "你的公司", "Présence en ligne": "线上信息", "Ajoutez ceux que vous avez : cela accélère la vérification de votre entreprise.": "添加你已有的信息：这有助于加快企业核验。",
+      "Votre logo": "你的标志", "Retirer": "移除", "Aperçu du logo": "标志预览",
+      "PNG, JPG ou WebP, fond transparent de préférence, 5 Mo maximum : le logo est réduit automatiquement (512 px). Le SVG n'est pas accepté ; exportez-le en PNG.": "PNG、JPG 或 WebP 格式，建议使用透明背景，最大 5 MB：系统会自动调整标志尺寸（512 px）。不接受 SVG；请将其导出为 PNG。",
+      "Votre activité": "你的企业", "Votre proposition": "你的合作提议", "Votre contact": "你的联系方式",
+      "J'accepte que CheckMyVisa me contacte au sujet de cette demande et, après validation et accord écrit, publie le nom et le logo de mon entreprise.": "我同意 CheckMyVisa 就此申请与我联系，并在审核通过且取得书面同意后，公布我公司的名称和标志。",
+      "Ne pas remplir": "请勿填写",
+      "Champ obligatoire.": "必填项。", "Adresse de site invalide (ex. https://www.exemple.com).": "网站地址无效（例如：https://www.example.com）。", "Lien ou identifiant invalide.": "链接或用户名无效。",
+      "Choisissez au moins une option.": "请至少选择一个选项。", "Adresse invalide.": "地址无效。", "Décrivez votre activité en 20 caractères au moins.": "请用至少 20 个字符介绍你的企业。",
+      "Adresse e-mail invalide.": "电子邮箱地址无效。", "Numéro invalide (ex. +216 20 000 000).": "号码无效（例如：+216 20 000 000）。", "Votre accord est nécessaire pour envoyer la demande.": "发送申请前必须同意相关条款。",
+      "Le logo n'est pas prêt, choisissez-le à nouveau.": "标志尚未准备好，请重新选择。", "Format non accepté. Utilisez un fichier PNG, JPG ou WebP.": "不接受此格式。请使用 PNG、JPG 或 WebP 文件。",
+      "Fichier trop lourd (5 Mo maximum).": "文件过大（最大 5 MB）。", "Image illisible. Essayez un autre fichier.": "无法读取图片。请尝试其他文件。", "Image illisible.": "无法读取图片。",
+      "Logo trop lourd même après réduction. Choisissez une image plus simple.": "调整尺寸后，标志仍然过大。请选择更简单的图片。",
+      "Un champ est à corriger.": "有一个字段需要修改。", "{0} champs sont à corriger.": "有 {0} 个字段需要修改。",
+      "Envoi en cours…": "正在发送……", "Choisir…": "请选择…", "Oui": "是", "Non": "否",
+      "Demande envoyée": "请求已发送",
+      "Merci {0} ! Nous examinons chaque demande et vous répondons à {1}. Aucun partenariat n'est présumé tant que vous n'avez pas reçu notre confirmation écrite.": "谢谢你，{0}！我们会审核每一份申请，并回复至 {1}。在你收到我们的书面确认之前，不代表合作关系已经成立。",
+      "Fermer": "关闭", "Trop de demandes": "请求次数过多",
+      "Veuillez réessayer dans une heure, ou écrivez-nous à {0}.": "请一小时后重试，或发送邮件至 {0}。",
+      "Dernière étape : envoyez par e-mail": "最后一步：通过电子邮件发送",
+      "L'envoi automatique n'est pas disponible pour le moment. Votre demande est prête : ouvrez votre messagerie puis envoyez-la à {0}.": "目前无法自动发送。你的申请已准备好：请打开邮件应用并发送至 {0}。",
+      "L'envoi automatique n'est pas disponible pour le moment. Votre demande est prête : ouvrez votre messagerie, <b>joignez votre logo</b> puis envoyez-la à {0}.": "目前无法自动发送。你的申请已准备好：请打开邮件应用，<b>附上你的标志</b>，然后发送至 {0}。",
+      "Ouvrir ma messagerie": "打开我的邮件应用", "Copier la demande": "复制申请内容", "Texte de la demande": "申请文本", "Modifier ma demande": "编辑我的申请",
+      "Demande copiée. Collez-la dans votre e-mail.": "申请内容已复制。请将其粘贴到电子邮件中。", "Copie impossible : sélectionnez le texte ci-dessous.": "复制失败：请选中下方文本。"
     },
     es: {
       "Partenaires | CheckMyVisa": "Socios | CheckMyVisa",

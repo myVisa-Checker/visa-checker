@@ -17,7 +17,9 @@
         ios:"على الآيفون: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",ios1:"اضغط على زر المشاركة",ios2:"اختر «إضافة إلى الشاشة الرئيسية»",ios3:"اضغط إضافة",ok:"حسنًا",
         ut:"إصدار جديد متاح",ud:"أعد التحميل للحصول على آخر التحديثات.",ug:"تحديث"}, de: {it:"CheckMyVisa installieren",id:"Schneller Zugriff über den Startbildschirm, auch ohne Internetverbindung.",ig:"Installieren",x:"Später",
         ios:"Auf dem iPhone: Tippen Sie auf „Teilen“ und anschließend auf „Zum Home-Bildschirm“.",ios1:"Tippen Sie auf die Schaltfläche „Teilen“",ios2:"Wählen Sie „Zum Home-Bildschirm“",ios3:"Tippen Sie auf „Hinzufügen“",ok:"Verstanden",
-        ut:"Neue Version verfügbar",ud:"Laden Sie die Seite neu, um die neuesten Aktualisierungen zu nutzen.",ug:"Aktualisieren"}
+        ut:"Neue Version verfügbar",ud:"Laden Sie die Seite neu, um die neuesten Aktualisierungen zu nutzen.",ug:"Aktualisieren"}, zh: {it:"安装 CheckMyVisa",id:"将快捷方式添加到主屏幕，即使离线也能快速访问。",ig:"安装",x:"稍后",
+        ios:"在 iPhone 上：点击“分享”，然后选择“添加到主屏幕”。",ios1:"点击“分享”按钮",ios2:"选择“添加到主屏幕”",ios3:"点击“添加”",ok:"知道了",
+        ut:"发现新版本",ud:"重新加载以获取最新更新。",ug:"更新"}
   };
   var SNOOZE="vc-pwa-snooze",DAYS=14,box=document.getElementById("pwa"),
       el=function(i){return document.getElementById(i)},mode=null,deferred=null,waiting=null;

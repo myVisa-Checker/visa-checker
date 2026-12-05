@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var w = window, d = document, KEY = "vc_lang", APPKEY = "dossier-schengen-v2";
-  var L = [["fr", "Français", "Continuer en français"], ["en", "English", "Continue in English"], ["es", "Español", "Continuar en español"], ["pt", "Português", "Continuar em português"], ["de", "Deutsch", "Weiter auf Deutsch"], ["ar", "العربية", "المتابعة بالعربية"]];
+  var L = [["fr", "Français", "Continuer en français"], ["en", "English", "Continue in English"], ["es", "Español", "Continuar en español"], ["pt", "Português", "Continuar em português"], ["de", "Deutsch", "Weiter auf Deutsch"], ["ar", "العربية", "المتابعة بالعربية"], ["zh", "中文", "使用中文继续"]];
   function get(k) { try { return w.localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { w.localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   if (/[?&]lang=/.test(location.search || "") || get(KEY)) return;
@@ -11,14 +11,14 @@
   var nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").slice(0, 2).toLowerCase();
   function choose(l) {
     set(KEY, l);
-    try { var raw2 = get(APPKEY), o2 = raw2 ? JSON.parse(raw2) : null; if (o2 && o2.d) { o2.d.lang = /^(pt|de)$/.test(l) ? "en" : l; set(APPKEY, JSON.stringify(o2)); } } catch (e) { /* ignore */ }
+    try { var raw2 = get(APPKEY), o2 = raw2 ? JSON.parse(raw2) : null; if (o2 && o2.d) { o2.d.lang = /^(pt|de|zh)$/.test(l) ? "en" : l; set(APPKEY, JSON.stringify(o2)); } } catch (e) { /* ignore */ }
     location.reload();
   }
   function build() {
     var ov = d.createElement("div"); ov.className = "lf-ov";
     var box = d.createElement("div"); box.className = "lf-box"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "lf-t");
-    var h = d.createElement("h2"); h.id = "lf-t"; h.textContent = "Langue · Language · Idioma · Sprache · اللغة";
-    var p = d.createElement("p"); p.textContent = "Choisissez votre langue — Choose your language — Elija su idioma — Escolha o seu idioma — Wählen Sie Ihre Sprache — اختر لغتك";
+    var h = d.createElement("h2"); h.id = "lf-t"; h.textContent = "Langue · Language · Idioma · Sprache · اللغة · 语言";
+    var p = d.createElement("p"); p.textContent = "Choisissez votre langue — Choose your language — Elija su idioma — Escolha o seu idioma — Wählen Sie Ihre Sprache — اختر لغتك — 请选择语言";
     box.appendChild(h); box.appendChild(p);
     var first = null;
     L.forEach(function (x) {

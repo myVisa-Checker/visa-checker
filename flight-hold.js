@@ -75,6 +75,18 @@
       warn: function (d) { return "Achtung: Diese Reservierung läuft vor Ihrem Konsulatstermin ab (" + d + "). Nehmen Sie die Reservierung näher am Termin erneut vor."; },
       legal: "Es handelt sich um eine vorläufige Reservierung (Wartestatus), bei der kein Ticket ausgestellt wurde und die nur begrenzt gültig ist. Sie ist für Visumformalitäten vorgesehen und wird zum von der Fluggesellschaft festgelegten Stichtag automatisch storniert, wenn sie nicht bezahlt wird. Wir empfehlen Ihnen, diese Reservierung erst kurz vor Ihrem Konsulatstermin vorzunehmen. Dieses Dokument ist kein Flugticket. Prüfen Sie beim Konsulat, ob eine Reservierung im Wartestatus für Ihren Antrag akzeptiert wird.",
       doc: "Vorläufige Reservierung, die bei Ablauf automatisch storniert wird. Dieses Dokument ist kein Flugticket."
+    }, zh: {
+      untilT: "有效期至", leftT: "剩余时间", stHold: "暂时保留 — 尚未出票", stExpired: "已过期 — 航空公司已自动取消", stIssued: "已付款 — 航空公司已出票", refresh: "刷新状态",
+      expiredNote: "截止时间已过：航空公司会自动取消尚未出票的预订。该预订已不能用于签证申请材料。", noDeadline: "航空公司尚未提供截止时间。请使用 PNR 预订编号向航空公司查询。",
+      cardT: "可核实的预订（PNR 预订编号）", cardS: "真实的临时预订，附有可向航空公司核实的 PNR 预订编号。尚未出票。", cardB: "获取我的 PNR 预订编号",
+      title: "临时机票预订", close: "关闭", pax: "乘客（与护照一致）", given: "名字", family: "姓氏", gender: "性别", m: "男", f: "女", born: "出生日期", mail: "电子邮箱", phone: "电话（含国家区号，例如 +21620123456）",
+      trip: "行程", from: "出发机场（代码，例如 TUN）", to: "抵达机场（代码，例如 CDG）", d1: "出发日期", d2: "返程日期（可选）", rdv: "领事预约日期（可选）",
+      search: "搜索航班", searching: "正在搜索……", booking: "正在预订……", found: function (n) { return n + " 个可预订航班"; }, expires: "有效期至", book: "保留此航班",
+      none: "这些日期没有可保留的航班。请尝试其他日期或附近的机场。", fill: "请填写所有必填字段。", net: "连接失败。请稍后重试。",
+      badge: "临时预订 — 尚未出票", pnr: "预订编号（PNR）", passenger: "乘客", price: "确认预订时的价格", print: "下载为 PDF / 打印", again: "重新搜索",
+      warn: function (d) { return "警告：此预订将在您的领事预约日期之前到期（" + d + "）。请在临近预约日期时重新预订。"; },
+      legal: "这是一项临时保留预订，尚未出票，有效期有限，专供签证申请使用。如果未在航空公司规定的截止时间前付款，预订将自动取消。建议您在领事预约日期临近时再下单。本文件不是机票。请向领事馆确认，您的申请是否接受尚未出票的保留预订。",
+      doc: "临时预订，将在截止时间自动取消。本文件不是机票。"
     }
   };
 
@@ -82,7 +94,7 @@
 
   function lang() { var l = document.documentElement.lang; return T[l] ? l : "fr"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function fmt(iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(lang() === "ar" ? "ar-TN" : lang() === "en" ? "en-GB" : lang() === "es" ? "es-ES" : lang() === "de" ? "de-DE" : "fr-FR", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } }
+  function fmt(iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(lang() === "ar" ? "ar-TN" : lang() === "en" ? "en-GB" : lang() === "es" ? "es-ES" : lang() === "de" ? "de-DE" : lang() === "zh" ? "zh-CN" : "fr-FR", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } }
   function owner() {
     var q = location.search;
     try {
@@ -180,7 +192,7 @@
   }
 
   function left(ms) {
-    var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), u = { fr: ["j", "h", "min"], en: ["d", "h", "min"], es: ["d", "h", "min"], ar: ["ي", "س", "د"], de: ["T", "Std.", "Min."] }[lang()];
+    var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), u = { fr: ["j", "h", "min"], en: ["d", "h", "min"], es: ["d", "h", "min"], ar: ["ي", "س", "د"], de: ["T", "Std.", "Min."], zh: ["天", "小时", "分钟"] }[lang()];
     return (d ? d + " " + u[0] + " " : "") + (d || h ? h + " " + u[1] + " " : "") + (m % 60) + " " + u[2];
   }
 

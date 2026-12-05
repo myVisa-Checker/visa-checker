@@ -3,7 +3,7 @@
   "use strict";
   var CFG = window.EMP_CONFIG || {}, API = CFG.api || "", ON = !!CFG.apiEnabled;
   var T = function (s) { var v = window.SI && window.SI.tr && window.SI.tr(s); if (!v) return s; return (/^\s/.test(s) ? " " : "") + v.replace(/<[^>]*>/g, "") + (/\s$/.test(s) ? " " : ""); };
-  var LG = (window.SI && window.SI.lang) || "fr", OT = function (o) { return (LG === "es" && o.title_es) || (LG === "pt" && o.title_pt) || (LG === "de" && o.title_de) || o.title_fr; };
+  var LG = (window.SI && window.SI.lang) || "fr", OT = function (o) { return (LG === "es" && o.title_es) || (LG === "pt" && o.title_pt) || (LG === "de" && o.title_de) || (LG === "zh" && o.title_zh) || o.title_fr; };
   var $ = function (id) { return document.getElementById(id); };
   var LS = "emp_key", key = "", editing = false, occ = [];
   var LEGAL = {gmbh: "GmbH", ug: "UG (haftungsbeschränkt)", ag: "AG", ek: "e.K.", gbr: "GbR", kg: "KG", ohg: "OHG", gmbh_co_kg: "GmbH & Co. KG", eg: "eG", public: "Organisme public", other: "Autre"};

@@ -150,6 +150,29 @@
       joT: "Joury, Ihre Reiseassistentin", joP: "Benötigen Sie eine Hotelreservierung für Ihren Visumantrag? Ich helfe Ihnen bei der Auswahl.", joL: ["Klare Bedingungen", "Bestätigung zum Herunterladen bereit", "Kostenlose Stornierung bestätigt"], joB: "Mit Joury sprechen",
       jb: ["Hallo!", "Ich bin Joury und helfe Ihnen bei Ihrer Reise."], footT: "Hotels werden über Buchungspartner reserviert. Kostenlose Stornierung bis zu dem für jedes Zimmer angegebenen Datum.",
       legal: "Es handelt sich um eine echte Hotelreservierung, die bis zum angegebenen Datum kostenlos storniert werden kann. Danach können Gebühren anfallen. Eine Visumerteilung wird nicht garantiert: Die Entscheidung liegt beim Konsulat."
+    }, zh: {
+      h1: ["预订酒店", "让签证申请更安心"], sub: "获取可免费取消的酒店预订，用于你的签证申请。",
+      trust: ["即时确认", "PDF 确认文件", "免费取消"], tab: "适合签证申请的酒店", nav: ["签证指南", "关于我们", "联系我们"],
+      upd: ["发现新版本", "更新"], to: "目的地", ph: "城市", d1: "入住日期", d2: "退房日期", pax: "旅行者", search: "搜索", searching: "正在搜索……",
+      pick: "请从列表中选择一个城市。", dates: "请输入入住日期和一个晚于入住日期的退房日期。", net: "连接失败。请稍后重试。",
+      adult: "成人", adults: "成人", child: "儿童", children: "儿童", lAdult: "成人", lChild: "儿童（0–17 岁）", age: "儿童年龄", yrs: "岁",
+      found: function (n) { return n + " 家酒店"; }, none: "这些日期没有可预订的酒店。请尝试其他日期或城市。", nights: function (n) { return "共 " + n + " 晚" + (n > 1 ? "" : ""); },
+      kmC: function (k) { return "距离市中心 " + k + " 公里"; }, rev: function (s, n) { return s + "/10" + (n ? " · " + n + " 条评价" : ""); },
+      ck: ["即时确认", "PDF 确认文件", "仅显示可免费取消的客房"], select: "选择", loading: "正在加载…",
+      back: "← 返回酒店列表", rooms: "可免费取消的客房", noRooms: "这家酒店在所选日期没有可免费取消的客房。请选择另一家酒店。",
+      free: function (d) { return "免费取消截止时间： " + d; }, due: "到店付款", reserve: "预订此客房", vf: "适合签证申请", checkin: "入住时间从", checkout: "退房时间须早于",
+      boards: { room_only: "仅住宿", breakfast: "含早餐", half_board: "半膳", full_board: "全膳", all_inclusive: "全包" },
+      beds: { single: "单人床", double: "双人床", queen: "大号双人床", king: "特大号双人床", twin: "两张单人床", sofa_bed: "沙发床", bunk: "双层床" },
+      guests: "旅行者人数（与护照信息一致）", given: "名字", family: "姓氏", born: "出生日期", mail: "电子邮箱（确认信息将发送至此地址）", phone: "电话（含国家代码，例如 +216…）",
+      confirm: "确认预订", booking: "正在预订……", fill: "请填写所有必填字段。",
+      soon: "酒店预订服务即将开放。你的搜索没有问题：请几天后再来查看。",
+      badge: "酒店预订已确认", ref: "预订编号", hotel: "酒店", stay: "住宿时间", who: "旅行者", total: "总计", cancelUntil: "免费取消截止时间",
+      print: "下载为 PDF / 打印", again: "重新搜索",
+      doc: "酒店预订确认。请在酒店出示预订编号。如果不再需要此预订，请在所示日期之前取消。",
+      whyT: "为什么选择 CheckMyVisa？", why: [["可核实的预订", "附有酒店预订编号"], ["即时确认", "可下载的 PDF 文件"], ["Joury AI 助手", "她会回答你的问题"], ["安心旅行", "已核实免费取消条件"]],
+      joT: "Joury，你的旅行助手", joP: "需要用于签证申请的酒店预订吗？我会帮你选择。", joL: ["清晰的预订条件", "确认文件已准备好，可供下载", "已核实免费取消条件"], joB: "与 Joury 对话",
+      jb: ["你好！", "我是 Joury，我会帮助你规划旅程。"], footT: "酒店通过预订合作伙伴进行预订。每间客房都可以在所示日期之前免费取消。",
+      legal: "这是一笔向酒店进行的真实预订，在所示日期之前可以免费取消。超过该日期后，可能会产生费用。签证不保证获批：决定权属于领事馆。"
     }
   };
 
@@ -157,12 +180,12 @@
   var PREF = "";  /* chinois : affiché en anglais en attendant la traduction, le choix reste mémorisé */
   try { var sl = localStorage.getItem("vc_lang"); if (sl && T[sl]) L = sl; else if (/^(es|zh)$/.test(sl)) { L = "en"; PREF = sl; } } catch (e) { /* ignore */ }
   var t = T[L];
-  document.documentElement.lang = L; if (L === "es") document.title = "Reservar un hotel | CheckMyVisa"; else if (L === "pt") document.title = "Reservar hotel | CheckMyVisa"; else if (L === "de") document.title = "Hotel buchen | CheckMyVisa";
+  document.documentElement.lang = L; if (L === "es") document.title = "Reservar un hotel | CheckMyVisa"; else if (L === "pt") document.title = "Reservar hotel | CheckMyVisa"; else if (L === "de") document.title = "Hotel buchen | CheckMyVisa"; else if (L === "zh") document.title = "预订酒店 | CheckMyVisa";
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : L === "pt" ? "pt-PT" : L === "de" ? "de-DE" : "fr-FR";
+  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : L === "pt" ? "pt-PT" : L === "de" ? "de-DE" : L === "zh" ? "zh-CN" : "fr-FR";
   var dtf = function (iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } };
   var dmy = function (iso) { try { return new Date(String(iso).slice(0, 10) + "T12:00:00").toLocaleDateString(locale, { dateStyle: "medium" }); } catch (e) { return ""; } };
   var money = function (a, c) { try { return new Intl.NumberFormat(locale, { style: "currency", currency: c, maximumFractionDigits: 2 }).format(parseFloat(a)); } catch (e) { return a + " " + c; } };
@@ -410,7 +433,7 @@
 
   paintStatic();
   $("vl-d1").value = plus(30); $("vl-d2").value = plus(36);
-  var phTxt = { fr: "jj/mm/aaaa", en: "dd/mm/yyyy", es: "dd/mm/aaaa", ar: "يوم/شهر/سنة", de: "TT/MM/JJJJ" }[L];
+  var phTxt = { fr: "jj/mm/aaaa", en: "dd/mm/yyyy", es: "dd/mm/aaaa", ar: "يوم/شهر/سنة", de: "TT/MM/JJJJ", zh: "日/月/年" }[L];
   ["vl-d1", "vl-d2"].forEach(function (id) {
     var inp = $(id), ph = document.createElement("span");
     ph.className = "vl-ph"; ph.textContent = phTxt; ph.setAttribute("aria-hidden", "true");

@@ -68,14 +68,14 @@ console.log("Réservation de vol temporaire (module flight-hold)");
   ok("Worker : contrôle d'origine et clé en secret", /origin !== allowed/.test(fw) && /env\.DUFFEL_API_KEY/.test(fw) && !/duffel_(test|live)_[A-Za-z0-9]{10,}/.test(fw));
   ok("Worker : aucune donnée passager dans les journaux", !/console\.(log|error)\([^)]*(passenger|given_name|family_name|email|phone)/.test(fw));
   ok("Worker : échéance sauvegardée en KV et statut hold/expired/issued", /holdStatus/.test(fw) && /fh:order:/.test(fw) && /\/flight\/status/.test(fw) && /"expired"/.test(fw));
-  ok("récapitulatif : échéance, compte à rebours et statut « expirée » en FR/EN/ES/AR/DE", (fh.match(/stExpired:/g) || []).length === 5 && (fh.match(/untilT:/g) || []).length === 5 && /function paint/.test(fh));
+  ok("récapitulatif : échéance, compte à rebours et statut « expirée » en FR/EN/ES/AR/DE/ZH", (fh.match(/stExpired:/g) || []).length === 6 && (fh.match(/untilT:/g) || []).length === 6 && /function paint/.test(fh));
   ok("CSP autorise le Worker visa-flight", /connect-src[^"]*visa-flight\.rabehfly\.workers\.dev/.test(html));
   ok("clic « Billet d'avion » ouvre vols.html (si le module est actif)", /data-need[\s\S]{0,40}|nd\.dataset\.need==="flight"/.test(read("visa-app.js")) && /vols\.html/.test(read("visa-app.js")));
   ok("vols.html : CSP autorise le Worker visa-flight, scripts locaux seulement", /connect-src[^"]*visa-flight\.rabehfly\.workers\.dev/.test(read("vols.html")) && !/<script(?![^>]*src=)/.test(read("vols.html")));
   ok("Worker : /flight/places et classe de cabine validée", /\/flight\/places/.test(fw) && /CABINS/.test(fw));
-  ok("vols.js : FR/EN/ES/PT/AR/DE et page inactive tant que le module est caché", (read("vols.js").match(/untilT:/g) || []).length === 6 && /FH\.enabled\(\)/.test(read("vols.js")));
+  ok("vols.js : FR/EN/ES/PT/AR/DE/ZH et page inactive tant que le module est caché", (read("vols.js").match(/untilT:/g) || []).length === 7 && /FH\.enabled\(\)/.test(read("vols.js")));
   ok("fichiers du module dans le cache hors ligne", /"flight-hold\.js"/.test(read("sw.js")) && /"flight-hold\.css"/.test(read("sw.js")));
-  ok("récapitulatif : mention « non émis » et date limite présentes en FR/EN/ES/AR/DE", (fh.match(/badge:/g) || []).length === 5 && (fh.match(/doc:/g) || []).length === 5);
+  ok("récapitulatif : mention « non émis » et date limite présentes en FR/EN/ES/AR/DE/ZH", (fh.match(/badge:/g) || []).length === 6 && (fh.match(/doc:/g) || []).length === 6);
 }
 
 console.log("Contraste des couleurs de marque (brand.css, WCAG AA = 4,5)");
@@ -270,8 +270,8 @@ try {
 {
   const hh = read("hotels.html"), hj = read("hotels.js"), swc = read("sw.js");
   ok("hotels.html : CSP autorise le Worker visa-flight, scripts locaux seulement", /connect-src[^"]*visa-flight\.rabehfly\.workers\.dev/.test(hh) && !/<script(?![^>]*src=)/.test(hh));
-  ok("hotels.js : FR/EN/ES/PT/AR/DE et page inactive tant que le module est caché", (hj.match(/confirm:/g) || []).length === 6 && (hj.match(/whyT:/g) || []).length === 6 && /FH\.enabled\(\)/.test(hj));
-  ok("hotels.js : réservation d'hôtel annoncée « bientôt » si le Worker la ferme", /booking_disabled/.test(hj) && (hj.match(/soon:/g) || []).length === 6);
+  ok("hotels.js : FR/EN/ES/PT/AR/DE/ZH et page inactive tant que le module est caché", (hj.match(/confirm:/g) || []).length === 7 && (hj.match(/whyT:/g) || []).length === 7 && /FH\.enabled\(\)/.test(hj));
+  ok("hotels.js : réservation d'hôtel annoncée « bientôt » si le Worker la ferme", /booking_disabled/.test(hj) && (hj.match(/soon:/g) || []).length === 7);
   ok("hotels : fichiers dans le cache hors ligne", ["hotels.html", "hotels.js", "hotels.css", "images/hero-hotels.jpg"].every((f) => swc.includes('"' + f + '"') && existsSync(f)));
   ok("« Réservation d'hôtel » ouvre hotels.html seulement pour le propriétaire", /need==="hotel"&&ownerFlight\(\)\)\{location\.href="\.\/hotels\.html"/.test(read("visa-app.js")));
 }
@@ -329,7 +329,7 @@ try {
 
 {
   const cat = JSON.parse(read("ausbildung/data/occupations.json")), fj = read("ausbildung/fiche.js"), ii = read("ausbildung/i18n.js");
-  ok("Ausbildung : chaque source du catalogue a une date de vérification et une date de revue postérieure ; fiche signale « à revérifier » (FR/EN/ES/PT/DE/AR)", Object.values(cat.sources).every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s.checked) && /^\d{4}-\d{2}-\d{2}$/.test(s.review_by) && s.review_by > s.checked) && /review_by/.test(fj) && (ii.match(/"f\.stale"/g) || []).length === 6);
+  ok("Ausbildung : chaque source du catalogue a une date de vérification et une date de revue postérieure ; fiche signale « à revérifier » (FR/EN/ES/PT/DE/AR/ZH)", Object.values(cat.sources).every((s) => /^\d{4}-\d{2}-\d{2}$/.test(s.checked) && /^\d{4}-\d{2}-\d{2}$/.test(s.review_by) && s.review_by > s.checked) && /review_by/.test(fj) && (ii.match(/"f\.stale"/g) || []).length === 7);
   ok("Ausbildung : durées du catalogue identiques à celles du Worker entreprises", (() => { const w = read("worker/employer-worker.js"), m = /const DURATION = \{([^}]*)\}/.exec(w)[1]; const dw = Object.fromEntries([...m.matchAll(/(\w+): (\d+)/g)].map((x) => [x[1], +x[2]])); return cat.occupations.length === Object.keys(dw).length && cat.occupations.every((o) => dw[o.id] === o.duration_months); })());
   ok("Ausbildung : rémunération minimale légale du Worker identique au catalogue officiel (BBiMindVergFBek 2026 et 2027, sources datées)", (() => { const w = read("worker/employer-worker.js"), mp = JSON.parse((/MIN_PAY = (\{[^}]*\})/.exec(w)[1]).replace(/(\d{4}):/g, '"$1":')); const lm = cat.legal_min_pay; return Object.keys(lm).length === Object.keys(mp).length && Object.keys(lm).every((y) => JSON.stringify(lm[y].years) === JSON.stringify(mp[y]) && cat.sources[lm[y].source] && /^https:\/\/www\.gesetze-im-internet\.de\//.test(cat.sources[lm[y].source].url)); })());
 }

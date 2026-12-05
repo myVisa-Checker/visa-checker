@@ -12,7 +12,7 @@
   const titleOf = (o, lang) => o["title_" + lang] || o.title_fr;
   const fmtDate = (iso, lang) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if (!m) return iso || "";
-    try { return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString(lang === "ar" ? "ar-TN-u-nu-latn" : lang === "en" ? "en-GB" : lang === "es" ? "es-ES" : lang === "pt" ? "pt-PT" : lang === "de" ? "de-DE" : "fr-FR", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}); }
+    try { return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString(lang === "ar" ? "ar-TN-u-nu-latn" : lang === "en" ? "en-GB" : lang === "es" ? "es-ES" : lang === "pt" ? "pt-PT" : lang === "de" ? "de-DE" : lang === "zh" ? "zh-CN" : "fr-FR", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}); }
     catch (e) { return iso; }
   };
   const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");

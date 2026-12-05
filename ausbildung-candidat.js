@@ -5,8 +5,8 @@
   var URL = "./ausbildung/";
   var lang = window.SI && window.SI.lang || "fr";
   var pt = lang === "pt";
-  var coming = pt ? "Informações em breve" : lang === "de" ? "Informationen in Kürze verfügbar" : coming;
-  var noCountry = pt ? "Nenhum país encontrado" : lang === "de" ? "Kein Land gefunden" : noCountry;
+  var coming = pt ? "Informações em breve" : lang === "de" ? "Informationen in Kürze verfügbar" : lang === "zh" ? "相关信息即将发布" : coming;
+  var noCountry = pt ? "Nenhum país encontrado" : lang === "de" ? "Kein Land gefunden" : lang === "zh" ? "未找到国家" : noCountry;
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function mk(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
   P.forEach(function (p) {

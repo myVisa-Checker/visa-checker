@@ -130,7 +130,7 @@
     if (!report || busy) return;
     if (window.VisaPay && VisaPay.needsPay('joury')) { VisaPay.open('joury', generate); return; }
     busyState(true);
-    var body = { authority: $('jy-authority').value, destination: $('jy-authority').value, refusalDate: $('jy-date').value, reference: $('jy-reference').value, refusalText: report, facts: $('jy-facts').value, language: VC.lang === 'ar' ? 'arabe' : VC.lang === 'en' ? 'anglais' : 'français', lang: VC.lang };
+    var body = { authority: $('jy-authority').value, destination: $('jy-authority').value, refusalDate: $('jy-date').value, reference: $('jy-reference').value, refusalText: report, facts: $('jy-facts').value, language: VC.lang === 'ar' ? 'arabe' : /^(en|de|zh)$/.test(VC.lang) ? 'anglais' : 'français', lang: VC.lang };
     VC.api.post('/api/generate-appeal', body, allFiles()).then(function (d) {
       if (!d.reply) throw new Error(d.error || 'ai_unavailable');
       letter = d.reply; $('jy-letter-output').textContent = letter; $('jy-letter-output').hidden = false; $('jy-copy-letter').disabled = false;

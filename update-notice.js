@@ -9,9 +9,9 @@
     en: ["New version available", "Reload to get the latest updates.", "Update"],
     es: ["Nueva versión disponible", "Recarga para obtener las últimas actualizaciones.", "Actualizar"],
     pt: ["Nova versão disponível", "Recarregue para obter as últimas atualizações.", "Atualizar"],
-    ar: ["إصدار جديد متاح", "أعد التحميل للحصول على آخر التحديثات.", "تحديث"], de: ["Neue Version verfügbar", "Laden Sie die Seite neu, um die neuesten Aktualisierungen zu nutzen.", "Aktualisieren"]
+    ar: ["إصدار جديد متاح", "أعد التحميل للحصول على آخر التحديثات.", "تحديث"], de: ["Neue Version verfügbar", "Laden Sie die Seite neu, um die neuesten Aktualisierungen zu nutzen.", "Aktualisieren"], zh: ["发现新版本", "重新加载以获取最新更新。", "更新"]
   };
-  function lang() { var l = (window.SI && window.SI.lang) || document.documentElement.lang || "fr"; return T[l] ? l : (l === "zh" ? "en" : "fr"); }
+  function lang() { var l = (window.SI && window.SI.lang) || document.documentElement.lang || "fr"; return T[l] ? l : "fr"; }
   var waiting = null, box = null;
   function show() {
     if (box) return;

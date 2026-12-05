@@ -5,7 +5,7 @@
  "occupations": [
   {
    "id": "pflegefachkraft",
-   "title_de": "Pflegefachfrau / Pflegefachmann",
+   "title_de": "Pflegefachfrau / Pflegefachmann", "title_zh": "护理专业人员",
    "title_fr": "Professionnel(le) infirmier(ère)",
    "category": "health",
    "training_type": "regulated_school_based",
@@ -93,7 +93,7 @@
   },
   {
    "id": "medizinische_fachangestellte",
-   "title_de": "Medizinische/r Fachangestellte/r",
+   "title_de": "Medizinische/r Fachangestellte/r", "title_zh": "医疗助理",
    "title_fr": "Assistant(e) médical(e)",
    "title_en": "Medical assistant",
    "title_es": "Asistente médico/a",
@@ -172,7 +172,7 @@
   },
   {
    "id": "fachinformatiker",
-   "title_de": "Fachinformatiker/in",
+   "title_de": "Fachinformatiker/in", "title_zh": "信息技术专员",
    "title_fr": "Spécialiste en informatique",
    "category": "it",
    "training_type": "dual",
@@ -239,7 +239,7 @@
   },
   {
    "id": "kfz_mechatroniker",
-   "title_de": "Kraftfahrzeugmechatroniker/in",
+   "title_de": "Kraftfahrzeugmechatroniker/in", "title_zh": "汽车机电一体化技师",
    "title_fr": "Mécatronicien(ne) automobile",
    "category": "automotive",
    "training_type": "dual",
@@ -330,7 +330,7 @@
   },
   {
    "id": "elektroniker_betrieb",
-   "title_de": "Elektroniker/in für Betriebstechnik",
+   "title_de": "Elektroniker/in für Betriebstechnik", "title_zh": "工业系统电子技术员",
    "title_fr": "Électronicien(ne) en systèmes industriels",
    "category": "electrical_industry",
    "training_type": "dual",
@@ -411,7 +411,7 @@
   },
   {
    "id": "elektroniker_energie_gebaeude",
-   "title_de": "Elektroniker/in – Fachrichtung Energie- und Gebäudetechnik",
+   "title_de": "Elektroniker/in – Fachrichtung Energie- und Gebäudetechnik", "title_zh": "能源与建筑技术电子技术员",
    "title_fr": "Électronicien(ne) – énergie et technique du bâtiment",
    "title_en": "Electronics technician – energy and building technology",
    "title_es": "Electrónico/a – energía y técnica de edificios",
@@ -492,7 +492,7 @@
   },
   {
    "id": "industriemechaniker",
-   "title_de": "Industriemechaniker/in",
+   "title_de": "Industriemechaniker/in", "title_zh": "工业机械师",
    "title_fr": "Mécanicien(ne) industriel(le)",
    "category": "industry",
    "training_type": "dual",
@@ -570,7 +570,7 @@
   },
   {
    "id": "anlagenmechaniker_shk",
-   "title_de": "Anlagenmechaniker/in für Sanitär-, Heizungs- und Klimatechnik",
+   "title_de": "Anlagenmechaniker/in für Sanitär-, Heizungs- und Klimatechnik", "title_zh": "管道、供暖与空调技术员",
    "title_fr": "Installateur(trice) en sanitaire, chauffage et climatisation",
    "category": "building_services",
    "training_type": "dual",
@@ -648,7 +648,7 @@
   },
   {
    "id": "lagerlogistik",
-   "title_de": "Fachkraft für Lagerlogistik",
+   "title_de": "Fachkraft für Lagerlogistik", "title_zh": "仓储物流专员",
    "title_fr": "Spécialiste en logistique d'entrepôt",
    "category": "logistics",
    "training_type": "dual",
@@ -726,7 +726,7 @@
   },
   {
    "id": "berufskraftfahrer",
-   "title_de": "Berufskraftfahrer/in",
+   "title_de": "Berufskraftfahrer/in", "title_zh": "职业驾驶员",
    "title_fr": "Chauffeur(se) professionnel(le)",
    "title_en": "Professional driver",
    "title_es": "Conductor/a profesional",
@@ -803,7 +803,7 @@
   },
   {
    "id": "hotelfach",
-   "title_de": "Hotelfachmann / Hotelfachfrau",
+   "title_de": "Hotelfachmann / Hotelfachfrau", "title_zh": "酒店管理专员",
    "title_fr": "Employé(e) polyvalent(e) d'hôtel",
    "category": "hospitality",
    "training_type": "dual",
@@ -881,7 +881,7 @@
   },
   {
    "id": "koch",
-   "title_de": "Koch / Köchin",
+   "title_de": "Koch / Köchin", "title_zh": "厨师",
    "title_fr": "Cuisinier / Cuisinière",
    "category": "gastronomy",
    "training_type": "dual",
@@ -961,7 +961,7 @@
   },
   {
    "id": "baecker",
-   "title_de": "Bäcker/in",
+   "title_de": "Bäcker/in", "title_zh": "面包师",
    "title_fr": "Boulanger(ère)",
    "title_en": "Baker",
    "title_es": "Panadero/a",
@@ -1023,7 +1023,7 @@
   },
   {
    "id": "verkaeufer",
-   "title_de": "Verkäufer / Verkäuferin",
+   "title_de": "Verkäufer / Verkäuferin", "title_zh": "销售助理",
    "title_fr": "Vendeur / Vendeuse",
    "category": "retail",
    "training_type": "dual",

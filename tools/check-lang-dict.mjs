@@ -1,7 +1,7 @@
 /* Vérifie qu'un dictionnaire i18n/<lang>/<page>.js a les mêmes clés que i18n/es/<page>.js, avec les mêmes balises HTML et variables. Usage : node tools/check-lang-dict.mjs pt [page…] */
 import fs from "node:fs";
 const lang = process.argv[2] || "pt", only = process.argv.slice(3);
-function load(f) { let d = null; globalThis.SI = { addLang: (l, o) => { d = o; } }; globalThis.VC = { add: (o) => { d = o; }, addDe: (o) => { d = o; }, addEs: (o) => { d = o; }, addPt: (o) => { d = o; } }; new Function(fs.readFileSync(f, "utf8"))(); return d; }
+function load(f) { let d = null; globalThis.SI = { addLang: (l, o) => { d = o; } }; globalThis.VC = { add: (o) => { d = o; }, addDe: (o) => { d = o; }, addZh: (o) => { d = o; }, addEs: (o) => { d = o; }, addPt: (o) => { d = o; } }; new Function(fs.readFileSync(f, "utf8"))(); return d; }
 const tags = s => (String(s).match(/<[^>]*>/g) || []).map(t => t.replace(/\s+/g, " ").replace(/make-it-in-germany\.com\/(es|pt|en|fr)\//, "make-it-in-germany.com/L/")).sort().join("");
 const nums = s => (String(s).match(/\{\w+\}|https?:\/\/[^\s"<>]+/g) || []).map(u => u.replace(/make-it-in-germany\.com\/(es|pt|en|fr)\//, "make-it-in-germany.com/L/")).sort().join("");
 let bad = 0, n = 0;

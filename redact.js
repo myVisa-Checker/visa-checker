@@ -26,7 +26,10 @@
       pdf: "PDF: أخفِ الرقم قبل استيراده، أو أرسل صورة بدلاً منه.", err: "الصورة غير مقروءة. اختر ملفاً آخر.", none: "ارسم منطقة واحدة على الأقل، أو أغلق." }, de: { btn: "Bereiche ausblenden", title: "Unnötige Angaben ausblenden",
       help: "Streichen Sie mit dem Finger (oder der Maus) über das Bild, um die Reisepassnummer und die Zahlenzeilen am unteren Seitenrand zu verdecken. Lassen Sie den Namen und die Daten sichtbar.",
       undo: "Letzte Aktion rückgängig machen", apply: "Bestätigen", cancel: "Schließen", done: "ausgeblendete(r) Bereich(e)",
-      pdf: "PDF: Verdecken Sie die Nummer vor dem Hochladen oder senden Sie stattdessen ein Foto.", err: "Bild nicht lesbar. Bitte wählen Sie eine andere Datei.", none: "Zeichnen Sie mindestens einen Bereich ein oder schließen Sie das Fenster." }
+      pdf: "PDF: Verdecken Sie die Nummer vor dem Hochladen oder senden Sie stattdessen ein Foto.", err: "Bild nicht lesbar. Bitte wählen Sie eine andere Datei.", none: "Zeichnen Sie mindestens einen Bereich ein oder schließen Sie das Fenster." }, zh: { btn: "隐藏区域", title: "隐藏不必要的数据",
+      help: "用手指（或鼠标）在图片上拖动，遮盖护照号码和页面底部的数字行。请保留姓名和日期可见。",
+      undo: "撤销上一步", apply: "应用", cancel: "关闭", done: "个区域已隐藏",
+      pdf: "PDF：导入前请先遮盖号码，或者改为发送照片。", err: "无法读取图片。请选择其他文件。", none: "请至少绘制一个遮盖区域，或关闭此窗口。" }
   };
   function t(lang, k) { return (T[lang] || T.fr)[k] || T.fr[k] || ""; }
   var MAX = 2000;

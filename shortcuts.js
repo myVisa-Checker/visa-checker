@@ -5,7 +5,7 @@
   var T = {
     fr: ["Nos services", "Formation professionnelle"], en: ["Our services", "Vocational training"],
     es: ["Nuestros servicios", "Formación profesional"], pt: ["Os nossos serviços", "Formação profissional"],
-    de: ["Unsere Angebote", "Berufsausbildung"], ar: ["خدماتنا", "التكوين المهني"]
+    de: ["Unsere Angebote", "Berufsausbildung"], zh: ["我们的服务", "职业培训"], ar: ["خدماتنا", "التكوين المهني"]
   };
   function lang() {
     var q = /[?&]lang=([a-z]{2})/.exec(location.search), l = q && q[1];

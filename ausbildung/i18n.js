@@ -1172,7 +1172,201 @@
     "f.reform": "Das BIBB weist auf eine laufende Reform dieser Ausbildung hin: Prüfen Sie die geltende Fassung."
   };
 
-  const DICT = { fr, en, es, pt, de, ar };
+  const zh = {
+    "meta.title": "德国 Ausbildung：寻找适合你的职业 | CheckMyVisa",
+    "meta.desc": "回答几个问题，探索与你的兴趣和技能相匹配的德国 Ausbildung 职业（双元制职业培训）。本指南仅供参考，免费使用，无需提供任何个人文件。",
+    "meta.ogdesc": "只需 3–4 分钟的问卷，即可探索适合你的 Ausbildung 职业。",
+
+    "aria.crumbs": "导航路径", "crumb.home": "首页", "crumb.sep": "›",
+    "hero.eyebrow": "你的计划 · 德国",
+    "hero.h1": "找到适合你的 Ausbildung。",
+    "hero.p": "回答几个问题，探索与你的兴趣、技能和工作方式相匹配的德国双元制职业培训。",
+    "trust.free": "✓ 免费", "trust.time": "✓ 3–4 分钟", "trust.nodoc": "✓ 无需个人文件",
+    "loading": "正在加载职业目录…",
+    "load.error": "职业目录暂时不可用。请检查网络连接并重试。",
+    "load.retry": "重试", "score.note": "参考评分，不代表录取概率。",
+    "aria.quiz": "问卷", "aria.progress": "进度", "aria.results": "结果",
+    "step.n": "第 {n} 步，共 {total} 步",
+    "btn.back": "返回", "btn.next": "继续", "btn.finish": "查看我的结果", "btn.start": "返回问卷首页", "btn.pick": "返回职业选择",
+    "btn.edit": "修改我的答案", "btn.restart": "重新开始", "btn.print": "打印 / 保存为 PDF",
+
+    "q.education.title": "你的教育背景", "q.education.hint": "你的最高学历是什么？",
+    "o.education.middle_school": "初中", "o.education.secondary_no_bac": "高中毕业（未取得高中毕业会考证书）", "o.education.baccalaureat": "高中毕业会考证书（Baccalauréat）",
+    "o.education.vocational": "职业培训", "o.education.bac2": "Bac +2（两年制高等教育学历）", "o.education.licence": "学士学位（Licence）", "o.education.master": "硕士或更高学历",
+    "q.experience.title": "你的经验", "q.experience.hint": "你做过哪些事情？请勾选所有符合的选项。“没有经验”不能与其他选项同时选择。",
+    "o.experience.professional": "工作经验", "o.experience.internship": "实习", "o.experience.personal_projects": "个人项目", "o.experience.training": "其他培训", "o.experience.none": "没有经验",
+    "q.german.title": "你的语言能力", "q.german.hint": "你目前的德语水平是多少？",
+    "o.german.A0": "不会德语", "o.german.A1": "A1 — 入门", "o.german.A2": "A2 — 初级", "o.german.B1": "B1 — 中级", "o.german.B2": "B2 — 中高级", "o.german.C1": "C1 或更高",
+    "q.interests.title": "你的兴趣", "q.interests.hint": "选择一个或多个领域。",
+    "o.interests.health": "医疗与人员护理", "o.interests.technology": "信息技术与科技", "o.interests.automotive": "汽车与机械",
+    "o.interests.electronics": "电气工程与电子技术", "o.interests.industry": "工业与机械设备", "o.interests.logistics": "物流与运输",
+    "o.interests.hospitality": "接待与旅游服务", "o.interests.cooking": "烹饪与餐饮", "o.interests.sales": "商业与销售",
+    "o.interests.construction": "安装与建筑施工", "o.interests.helping_people": "帮助他人", "o.interests.problem_solving": "解决问题",
+    "q.environment.title": "你理想的工作环境", "q.environment.hint": "你希望在哪里工作？",
+    "o.environment.office": "办公室与电脑", "o.environment.workshop": "车间与机器", "o.environment.hospital": "医院、诊所与护理机构",
+    "o.environment.hotel": "酒店与接待处", "o.environment.shop": "商店与客户接触", "o.environment.warehouse": "仓库、物流与运输", "o.environment.kitchen": "厨房、面包店与餐厅",
+    "o.environment.construction_site": "建筑工地与户外工作", "o.environment.factory": "工厂与生产线", "o.environment.open": "可以接受多种工作环境",
+    "q.project.title": "你的德国计划", "q.project.hint": "你希望什么时候开始？",
+    "o.project.soon": "尽快", "o.project.3_6": "3 至 6 个月内", "o.project.6_12": "6 至 12 个月内", "o.project.later": "稍后", "o.project.exploring": "我还在了解和考虑",
+
+    "sk.title": "你具备哪些技能？", "sk.hint": "你也可以选择通过自学掌握的技能。", "sk.aria": "技能",
+    "skill.logic": "逻辑思维", "skill.analytical_thinking": "分析能力", "skill.programming": "编程", "skill.troubleshooting": "诊断与故障排除",
+    "skill.mechanical_reasoning": "机械技能", "skill.manual_precision": "手工操作精度", "skill.communication": "沟通能力", "skill.organization": "组织能力",
+    "skill.teamwork": "团队合作", "skill.empathy": "倾听与共情", "skill.planning": "规划能力", "skill.creativity": "创造力",
+    "skill.numeracy": "数学能力", "skill.reliability": "可靠性", "skill.electrical_reasoning": "电气作业", "skill.service_mindset": "服务意识", "skill.attention_to_detail": "注重细节", "skill.safety_awareness": "遵守安全规则",
+    "dm.title": "你在哪些领域有经验？", "dm.hint": "实习、工作、实践培训或个人项目。", "dm.aria": "经验领域",
+    "dom.it": "信息技术 / 网络", "dom.automotive": "汽车 / 机械", "dom.electrical": "电气 / 电子", "dom.health": "医疗 / 护理",
+    "dom.logistics": "物流 / 运输", "dom.hospitality": "酒店 / 旅游", "dom.retail": "商业 / 销售 / 客户服务", "dom.cooking": "烹饪 / 餐饮",
+    "dom.construction": "建筑 / 安装", "dom.manufacturing": "工业 / 制造业", "dom.social": "社会工作 / 志愿服务",
+    "mob.title": "你是否愿意搬迁到德国？", "mob.yes": "是，我愿意", "mob.no": "不，我不愿意", "mob.consider": "我还需要考虑", "mob.hint": "这个问题是关于你是否愿意搬迁。你的行政手续情况（签证）是另一个独立问题。", "mob.visa": "我的签证正在办理中", "mob.other": "我的情况有所不同",
+
+    "res.eyebrow": "你的职业指引", "res.title": "适合你的职业",
+    "res.sub": "此排名仅供初步参考，并不保证你能获得工作。",
+    "res.none": "匹配答案不足，无法提供有参考价值的排名。请重新开始，并至少选择一个领域、一项技能或一种工作环境。",
+    "conf.label": "排名可靠性：{v}", "conf.high": "高", "conf.medium": "中", "conf.low": "低",
+    "kind.dual": "双元制培训", "kind.reg": "受监管的培训",
+    "reg.note": "此培训属于独立于标准双元制 Ausbildung 的监管框架：请向主管官方机构核实其要求。",
+    "reason.empty": "添加技能或兴趣，以进一步完善结果。",
+    "reason.skills": "你的技能与该职业所需的多项技能相匹配。",
+    "reason.interests": "该领域符合你的兴趣。",
+    "reason.environments": "该工作环境符合你的偏好。",
+    "reason.experience": "你的经验或项目与你选择的职业相关。",
+
+    "ready.title": "需要准备",
+    "ready.german.unknown": "你尚未说明自己的德语水平。",
+    "ready.german.below_b1": "请制定德语学习计划。所需水平取决于培训项目、培训机构和居留手续。",
+    "ready.german.b1_plus": "你申报的德语水平为 B1 或更高；仍需核实培训项目和居留手续的具体要求。",
+    "ready.school.with": "你申报的学历：{edu}。学校要求因职业、联邦州和企业而异；请向培训机构或雇主核实。",
+    "ready.school.without": "学校要求因职业、联邦州和企业而异。请向培训机构或雇主核实。",
+    "ready.project.with": "你申报的出发时间：{when}。", "ready.project.without": "你尚未说明计划出发的时间。",
+    "ready.mobility.yes": "你表示愿意搬迁到德国。", "ready.mobility.no": "你目前不希望搬迁。", "ready.mobility.consider": "你仍在考虑是否搬迁到德国。", "ready.mobility.visa_pending": "你的签证正在办理中：这不会改变你搬迁的意愿。", "ready.mobility.unknown": "你的搬迁计划仍需进一步讨论。", "ready.mobility.other": "你的情况有所不同，仍需进一步澄清。",
+    "ready.visa": "此排名不会核实你的签证资格，也不保证你能获得培训合同或行政审批。",
+    "disclaimer": "仅供参考的职业指引。评分衡量的是你的申报偏好与技能的匹配程度，并非获得录用或签证的概率。",
+    "edu.middle_school": "初中", "edu.secondary_no_bac": "高中毕业（未取得高中毕业会考证书）", "edu.baccalaureat": "高中毕业文凭", "edu.vocational": "职业培训",
+    "edu.bac2": "Bac +2（两年制高等教育学历）", "edu.licence": "学士学位", "edu.master": "硕士或更高学历",
+    "avail.soon": "尽快", "avail.3_6": "3 至 6 个月内", "avail.6_12": "6 至 12 个月内", "avail.later": "以后", "avail.exploring": "你仍在了解和考虑这个计划",
+
+    "next.title": "接下来做什么？",
+    "next.p": "在德国接受培训还需要准备可靠的居留申请。使用 CheckMyVisa 准备文件，然后通过官方网站核实相关规定。",
+    "next.visa": "准备我的签证申请", "next.guide": "阅读我们的 Ausbildung 指南",
+    "legal": "职业目录中的培训时长、法规和培训报酬来自官方来源（BIBB、联邦卫生部），并于 27/11/2026 重新核查；企业列表仅链接至其官方网站，相关职位并未经过核实。具体要求可能因培训项目、雇主和地点而异。结果不预测你能否获得培训合同或签证。你的任何答案都不会被发送或保存。",
+    "aria.stages": "申请步骤",
+    "stage.country": "国家",
+    "stage.germany": "德国",
+    "stage.job": "职业",
+    "stage.profile": "个人资料",
+    "stage.result": "结果",
+    "pick.title": "共有 {n} 个可选职业！",
+    "pick.intro": "选择职业以获取更准确的指引。你可以选择多个职业。",
+    "pick.h": "你的职业",
+    "pick.sub": "选择一个或多个职业，也可以不选择直接继续：问卷会帮助你进一步了解。",
+    "pick.info": "你可以选择多个职业",
+    "pick.search": "搜索职业",
+    "pick.ph": "搜索职业…",
+    "pick.none": "没有符合此搜索条件的职业。",
+    "pick.sum0": "未选择职业",
+    "pick.sum1": "已选择 1 个职业",
+    "pick.sumN": "已选择 {n} 个职业",
+    "pick.clear": "清除全部",
+    "pick.back": "← 返回",
+    "pick.next": "下一步 →",
+    "pick.fiche": "查看职业档案",
+    "pick.reg": "受监管的培训",
+    "aria.sectors": "按行业筛选",
+    "sector.all": "全部",
+    "sector.health": "医疗健康",
+    "sector.it": "信息技术",
+    "sector.tech": "技术与手工行业",
+    "sector.logistics": "物流与运输",
+    "sector.hospitality": "酒店与餐饮",
+    "sector.retail": "零售",
+    "more.h": "简要了解 Ausbildung",
+    "more.1.b": "边工作边学习",
+    "more.1.s": "双元制培训：在职业学校上课，并在企业进行实践。",
+    "more.2.b": "明确的职业方向",
+    "more.2.s": "每项培训都会对应一个获得认可的职业。培训时长由各职业的官方法规规定：请查看职业档案。",
+    "more.3.b": "循序渐进的指引",
+    "more.3.s": "详细的职业档案、可解释的排名，以及为你的计划做好准备的后续步骤。",
+    "how.1.b": "1. 选择",
+    "how.1.s": "一个或多个你感兴趣的职业。",
+    "how.2.b": "2. 回答",
+    "how.2.s": "关于你个人情况的 6 个简短问题（3 至 4 分钟）。",
+    "how.3.b": "3. 了解",
+    "how.3.s": "你的职业方向、需要准备的事项，以及后续的签证申请材料。",
+    "guide.link": "阅读我们的 Ausbildung 指南",
+    "res.noenough": "{title}：目前关于此职业的匹配答案不足。",
+    "nc": "尚未确认",
+    "f.back": "← 返回职业列表",
+    "f.choose": "添加到我的选择",
+    "f.chosen": "已在我的选择中 ✓",
+    "f.names": "职业名称",
+    "f.de": "德语（官方名称）",
+    "f.fr": "法语",
+    "f.en": "英语",
+    "f.ar": "阿拉伯语",
+    "f.secA": "A. 概览",
+    "f.secB": "B. 培训内容",
+    "f.secC": "C. 收入与费用",
+    "f.secD": "D. 发展前景",
+    "f.secE": "E. 申请", "f.offers": "查看此职业的培训机会",
+    "f.secF": "G. 德国培训制度的运作方式", "f.how": "Ausbildung 是德国的工学结合职业培训，也称为“双元制”。你在企业学习一门职业技能（签订培训合同并获得培训津贴），同时在职业学校（Berufsschule）上课。你既是企业员工，也是学校学生，最后需要参加由主管行业协会组织的结业考试。",
+    "f.secV": "F. 签证与居留",
+    "f.v.intro": "申请流程对所有人基本相同。只有入境德国的权利取决于你的国籍：",
+    "f.v.eu": "欧盟、冰岛、列支敦士登、挪威和瑞士：无需签证，也无需居留许可。",
+    "f.v.free": "澳大利亚、加拿大、韩国、以色列、日本、新西兰、英国和美国：可免签入境，然后必须在 90 天内且开始培训之前，在德国申请居留许可。",
+    "f.v.other": "其他所有国籍：必须在出发前，通过居住国的德国使馆或领事馆申请国家签证。",
+    "f.v.missions": "查找德国使馆或领事馆",
+    "f.v.trap": "注意：作为游客免签入境（在申根区停留 90 天）并不意味着可以参加 Ausbildung。例如，巴西公民仍需在出发前申请国家签证。",
+    "f.prep.h": "拿到培训合同了吗？使用 CheckMyVisa 准备签证申请",
+    "f.prep.docs": "旅行文件：你的个性化清单",
+    "f.prep.aicha": "Aïcha：文件检查",
+    "f.prep.saden": "Saden：模拟领事面谈",
+    "f.prep.joury": "Joury：签证被拒后的分析",
+    "f.tasks": "日常工作任务",
+    "f.dur": "期限",
+    "f.type": "培训类型",
+    "f.type.dual": "双元制：企业与职业学校",
+    "f.type.reg": "护理学校的受监管培训",
+    "f.body": "主管机构",
+    "f.ord": "官方法规",
+    "f.admission": "录取要求",
+    "f.german": "所需德语水平",
+    "f.skills": "技能与学科",
+    "f.diploma": "获得的资格",
+    "f.pay": "培训期间的报酬",
+    "f.pay.scope": "行业 {s}",
+    "f.pay.year": "第 {n} 年",
+    "f.pay.note": "2025 年集体协议平均水平，单位为每月税前欧元。实际报酬可能有所不同，并需缴纳社会保险费用。",
+    "f.after": "培训结束后的收入",
+    "f.costs": "培训费用",
+    "f.gross": "税前 / 税后",
+    "f.gross.t": "以上金额均为税前金额。税后金额：尚未确认。",
+    "f.career": "职业发展方向",
+    "f.sectors": "招聘行业",
+    "f.pros": "优势",
+    "f.cons": "限制",
+    "f.src": "官方来源",
+    "f.checked": "信息核查日期：{d}。",
+    "f.stale": "需要重新核实",
+    "f.g.visa_contract": "培训合同与签证",
+    "f.g.visa_language": "语言",
+    "f.g.visa_funds": "所需资金",
+    "f.g.visa_after": "停留期限",
+    "f.g.visa_search": "求职签证",
+    "f.g.diploma": "所需学历证书",
+    "f.g.recognition": "学历认证",
+    "f.g.age": "年龄",
+    "f.g.apply": "申请流程",
+    "f.g.where": "在哪里寻找机会",
+    "f.docs": "需要准备的文件",
+    "f.docs.t": "简历和求职信。其他文件（经翻译的学历证书等）取决于雇主：尚未确认。",
+    "f.warn": "切勿向承诺提供培训合同或签证的中介支付费用：没有人能够保证结果。",
+    "f.intl": "从国外申请：{x}",
+    "f.disc": "仅供参考的信息，采取任何行动前请通过官方来源核实。CheckMyVisa 不是官方机构。",
+    "f.reform": "BIBB 指出，此项培训正在进行改革：请核实当前生效的版本。"
+  };
+
+  const DICT = { fr, en, es, pt, de, ar, zh };
 
   /* Durée en mois → texte (années et mois) avec les accords de chaque langue. */
   function arCount(n, one, two, few, many) {
@@ -1199,6 +1393,10 @@
       and = " und ";
       years = y ? y + (y > 1 ? " Jahre" : " Jahr") : "";
       mon = m ? m + (m > 1 ? " Monate" : " Monat") : "";
+    } else if (lang === "zh") {
+      and = "";
+      years = y ? y + " 年" : "";
+      mon = m ? m + " 个月" : "";
     } else if (lang === "ar") {
       and = " و";
       years = y ? arCount(y, "سنة", "سنتان", "سنوات", "سنة") : "";
@@ -1211,7 +1409,7 @@
   }
 
   function make(lang) {
-    const l = DICT[lang] ? lang : (/^zh$/.test(lang)) && DICT.en ? "en" : "fr", d = DICT[l];
+    const l = DICT[lang] ? lang : "fr", d = DICT[l];
     function t(key, vars) {
       let s = Object.prototype.hasOwnProperty.call(d, key) ? d[key] : fr[key];
       if (s === undefined) return key;
@@ -1225,7 +1423,7 @@
   if (root && root.SI && typeof root.SI.add === "function") {
     const k = {};
     k[fr["meta.title"]] = [en["meta.title"], ar["meta.title"]];
-    if (root.SI.addLang) { const x = {}; x[fr["meta.title"]] = es["meta.title"]; x[fr["meta.desc"]] = es["meta.desc"]; x[fr["meta.ogdesc"]] = es["meta.ogdesc"]; root.SI.addLang("es", x); const xp = {}, xd = {}; ["meta.title", "meta.desc", "meta.ogdesc"].forEach((m) => { xp[fr[m]] = pt[m]; xd[fr[m]] = de[m]; }); root.SI.addLang("pt", xp); root.SI.addLang("de", xd); }
+    if (root.SI.addLang) { const x = {}; x[fr["meta.title"]] = es["meta.title"]; x[fr["meta.desc"]] = es["meta.desc"]; x[fr["meta.ogdesc"]] = es["meta.ogdesc"]; root.SI.addLang("es", x); const xp = {}, xd = {}; ["meta.title", "meta.desc", "meta.ogdesc"].forEach((m) => { xp[fr[m]] = pt[m]; xd[fr[m]] = de[m]; }); root.SI.addLang("pt", xp); root.SI.addLang("de", xd); const xz = {}; ["meta.title", "meta.desc", "meta.ogdesc"].forEach((m) => { xz[fr[m]] = zh[m]; }); root.SI.addLang("zh", xz); }
     k[fr["meta.desc"]] = [en["meta.desc"], ar["meta.desc"]];
     k[fr["meta.ogdesc"]] = [en["meta.ogdesc"], ar["meta.ogdesc"]];
     root.SI.add(k);

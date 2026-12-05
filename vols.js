@@ -132,6 +132,26 @@
       legal: "Es handelt sich um eine vorläufige Reservierung (Wartestatus), bei der kein Ticket ausgestellt wurde und die nur begrenzt gültig ist. Sie ist für Visumformalitäten vorgesehen und wird zum von der Fluggesellschaft festgelegten Stichtag automatisch storniert, wenn sie nicht bezahlt wird. Dies ist kein Flugticket. Prüfen Sie beim Konsulat, ob eine Reservierung im Wartestatus für Ihren Antrag akzeptiert wird.",
       doc: "Reservierung mit ausstehender Zahlung, die bei Ablauf automatisch storniert wird. Dieses Dokument ist kein Flugticket.",
       d: ["T", "Std.", "Min."]
+    }, zh: {
+      h1: ["预订机票", "安心出行"], sub: "搜索。暂时保留。获取可验证的 PNR 预订编号。",
+      allAp: "所有机场", upd: ["发现新版本", "更新"], trust: ["可验证的 PNR 预订编号", "即时预订", "无需支付机票费用"],
+      nav: ["签证指南", "关于我们", "联系我们"], destT: "热门目的地", destGo: "搜索航班",
+      stats: [["FR · EN · AR", "提供 3 种语言的界面"], ["可核实的预订", "可向航空公司核验的 PNR 预订编号"], ["航空公司", "从多个航班中选择"], ["Aïcha AI 助手", "她会检查你的申请材料"]],
+      dest: { PAR: "巴黎", DXB: "迪拜", NYC: "纽约", IST: "伊斯坦布尔", LON: "伦敦" }, footT: "航班预订暂时保留：尚未出票，并将在截止时间自动取消。",
+      one: "单程", rt: "往返", from: "出发地", to: "目的地", d1: "出发日期", d2: "返回日期", pax: "旅行者", adult: "1 位成人", cabin: "舱位等级",
+      cabins: { economy: "经济舱", premium_economy: "超级经济舱", business: "商务", first: "头等舱" }, search: "搜索", searching: "正在搜索……",
+      ph: "城市或代码", pick: "请从列表中选择机场。", dates: "请输入出发日期（往返行程还需填写返程日期）。",
+      found: function (n) { return n + " 个无需付款即可预订的航班"; }, none: "这些日期没有可以无需付款暂时保留的航班。请尝试其他日期或附近机场。",
+      net: "连接失败。请稍后重试。", expires: "有效期至", price: "确认预订时的价格", book: "保留此航班", booking: "正在预订……",
+      back: "← 修改搜索", pax2: "乘客（与护照一致）", given: "名字", family: "姓氏", gender: "性别", m: "男", f: "女", born: "出生日期", mail: "电子邮箱", phone: "电话（含国家代码，例如 +216…）",
+      rdv: "领事预约日期（可选）", confirm: "获取我的 PNR 预订编号", fill: "请填写所有必填字段。",
+      untilT: "有效期至", leftT: "剩余时间", stHold: "暂时保留 — 尚未出票", stExpired: "已过期 — 航空公司已自动取消", stIssued: "已付款 — 航空公司已出票", refresh: "刷新状态",
+      expiredNote: "截止时间已过：航空公司会自动取消尚未出票的预订。该预订已不能用于签证申请材料。", noDeadline: "航空公司尚未提供截止时间。请使用 PNR 预订编号向航空公司查询。",
+      badge: "临时预订 — 尚未出票", pnr: "预订编号（PNR）", passenger: "乘客", print: "下载为 PDF / 打印", again: "重新搜索",
+      warn: function (d) { return "警告：此预订将在您的领事预约日期之前到期（" + d + "）。请在临近预约日期时重新预订。"; },
+      legal: "这是一项临时预订（暂时保留），尚未出票，有效期有限，旨在用于签证申请。如果未在航空公司规定的期限内付款，预订将自动取消。它不是机票。请向领事馆确认，申请时是否接受暂时保留的预订。",
+      doc: "等待付款的预订，将在截止时间自动取消。此文件不是机票。",
+      d: ["天", "小时", "分钟"]
     }
   };
 
@@ -141,11 +161,11 @@
   var t = T[L];
   document.documentElement.lang = L;
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
-  if (L === "es") document.title = "Reservar un vuelo | CheckMyVisa"; else if (L === "pt") document.title = "Reservar voo | CheckMyVisa"; else if (L === "de") document.title = "Flug buchen | CheckMyVisa";
+  if (L === "es") document.title = "Reservar un vuelo | CheckMyVisa"; else if (L === "pt") document.title = "Reservar voo | CheckMyVisa"; else if (L === "de") document.title = "Flug buchen | CheckMyVisa"; else if (L === "zh") document.title = "预订机票 | CheckMyVisa";
 
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : L === "pt" ? "pt-PT" : L === "de" ? "de-DE" : "fr-FR";
+  var locale = L === "ar" ? "ar-TN" : L === "en" ? "en-GB" : L === "es" ? "es-ES" : L === "pt" ? "pt-PT" : L === "de" ? "de-DE" : L === "zh" ? "zh-CN" : "fr-FR";
   var fmt = function (iso) { if (!iso) return "—"; try { return new Date(iso).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return esc(iso); } };
   var today = function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
@@ -295,7 +315,7 @@
     en: { sel: "Select", det: "View details", direct: "Direct", stops: function (n) { return n + " stop" + (n > 1 ? "s" : ""); } },
     es: { sel: "Elegir", det: "Ver los detalles", direct: "Directo", stops: function (n) { return n + " escala" + (n > 1 ? "s" : ""); } },
     pt: { sel: "Selecionar", det: "Ver detalhes", direct: "Direto", stops: function (n) { return n + (n === 1 ? " escala" : " escalas"); } },
-    ar: { sel: "اختيار", det: "عرض التفاصيل", direct: "مباشر", stops: function (n) { return n + (n > 1 ? " توقفات" : " توقف"); } }, de: { sel: "Auswählen", det: "Details ansehen", direct: "Direktflug", stops: function (n) { return n + " Zwischenstopp" + (n > 1 ? "s" : ""); } }
+    ar: { sel: "اختيار", det: "عرض التفاصيل", direct: "مباشر", stops: function (n) { return n + (n > 1 ? " توقفات" : " توقف"); } }, de: { sel: "Auswählen", det: "Details ansehen", direct: "Direktflug", stops: function (n) { return n + " Zwischenstopp" + (n > 1 ? "s" : ""); } }, zh: { sel: "选择", det: "查看详情", direct: "直飞", stops: function (n) { return n + " 次经停" + (n > 1 ? "" : ""); } }
   }[L];
   var XP = {
     fr: { lab: ["Adulte", "Enfant (2-11 ans)", "Bébé (moins de 2 ans)"], one: ["Adulte", "Enfant", "Bébé"], sum: function (a, c, i) { return a + " Adulte" + (a > 1 ? "s" : "") + ", " + c + " Enfant" + (c > 1 ? "s" : "") + ", " + i + " Bébé" + (i > 1 ? "s" : ""); },
@@ -307,7 +327,8 @@
     pt: { lab: ["Adulto", "Criança (2-11 anos)", "Bebé (menos de 2 anos)"], one: ["Adulto", "Criança", "Bebé"], sum: function (a, c, i) { return a + " adulto(s), " + c + " criança(s), " + i + " bebé(s)"; }, babyMax: "No máximo, um bebé por adulto.", born: "Data de nascimento", email: "E-mail (a reserva será enviada para este endereço)" },
     ar: { lab: ["بالغ", "طفل (2-11 سنة)", "رضيع (أقل من سنتين)"], one: ["بالغ", "طفل", "رضيع"], sum: function (a, c, i) { return a + " بالغ، " + c + " طفل، " + i + " رضيع"; },
       babyMax: "رضيع واحد لكل بالغ كحد أقصى.", born: "تاريخ الميلاد", email: "البريد الإلكتروني (سيُرسل الحجز إليه)" }, de: { lab: ["Erwachsener", "Kind (2–11 Jahre)", "Kleinkind (unter 2 Jahren)"], one: ["Erwachsener", "Kind", "Kleinkind"], sum: function (a, c, i) { return a + " Erwachsener" + (a > 1 ? "s" : "") + ", " + c + " Kind" + (c > 1 ? "s" : "") + ", " + i + " Kleinkind" + (i > 1 ? "s" : ""); },
-      babyMax: "Maximal ein Kleinkind pro Erwachsenem.", born: "Geburtsdatum", email: "E-Mail (die Reservierung wird an diese Adresse gesendet)" }
+      babyMax: "Maximal ein Kleinkind pro Erwachsenem.", born: "Geburtsdatum", email: "E-Mail (die Reservierung wird an diese Adresse gesendet)" }, zh: { lab: ["成人", "儿童（2–11 岁）", "婴儿（未满 2 岁）"], one: ["成人", "儿童", "婴儿"], sum: function (a, c, i) { return a + " 成人" + (a > 1 ? "" : "") + ", " + c + " 儿童" + (c > 1 ? "" : "") + ", " + i + " 婴儿" + (i > 1 ? "" : ""); },
+      babyMax: "每位成人最多可携带一名婴儿。", born: "出生日期", email: "电子邮箱（预订确认将发送至此地址）" }
   }[L];
   var cnt = { a: 1, c: 0, i: 0 }, lastCnt = { a: 1, c: 0, i: 0 };
   function nPax(c) { return c.a + c.c + c.i; }
@@ -446,7 +467,7 @@
   });
   document.addEventListener("submit", function (e) { if (e.target.id === "vl-form") onSearch(e); else if (e.target.id === "vp-form") onBook(e); });
 
-  var jt = { fr: ["Bonjour !", "Je suis Aïcha, je vérifie votre dossier."], en: ["Hello!", "I am Aicha, I check your file."], es: ["¡Hola!", "Soy Aicha, reviso su expediente."], ar: ["مرحبًا!", "أنا عائشة، أتحقق من ملفك."], de: ["Hallo!", "Ich bin Aïcha und überprüfe Ihre Antragsunterlagen."] }[L];
+  var jt = { fr: ["Bonjour !", "Je suis Aïcha, je vérifie votre dossier."], en: ["Hello!", "I am Aicha, I check your file."], es: ["¡Hola!", "Soy Aicha, reviso su expediente."], ar: ["مرحبًا!", "أنا عائشة، أتحقق من ملفك."], de: ["Hallo!", "Ich bin Aïcha und überprüfe Ihre Antragsunterlagen."], zh: ["你好！", "我是 Aïcha，我会帮你检查申请材料。"] }[L];
   $("vl-joury-t").innerHTML = "<b>" + esc(jt[0]) + "</b> " + esc(jt[1]);
   /* Nouvelle version : compare la version de cette page à version.json (jamais mis en cache) ; le bouton vide le cache puis recharge. */
   function checkVersion() {
@@ -472,7 +493,7 @@
   paintStatic();
   function plus(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   $("vl-d1").value = plus(30); $("vl-d2").value = plus(37);
-  var phTxt = { fr: "jj/mm/aaaa", en: "dd/mm/yyyy", es: "dd/mm/aaaa", ar: "يوم/شهر/سنة", de: "TT/MM/JJJJ" }[L];
+  var phTxt = { fr: "jj/mm/aaaa", en: "dd/mm/yyyy", es: "dd/mm/aaaa", ar: "يوم/شهر/سنة", de: "TT/MM/JJJJ", zh: "日/月/年" }[L];
   ["vl-d1", "vl-d2"].forEach(function (id) {
     var inp = $(id), ph = document.createElement("span");
     ph.className = "vl-ph"; ph.textContent = phTxt; ph.setAttribute("aria-hidden", "true");

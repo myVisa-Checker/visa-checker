@@ -21,14 +21,14 @@
   var API = "https://visa-proxy.rabehfly.workers.dev"; // Worker : /pay/create et /pay/verify
 
   var OFFERS = {
-    joury: { price: 20, fr: "Joury : plan d'action et lettre de recours", en: "Joury: action plan and appeal letter", ar: "جوري: خطة العمل ورسالة الطعن", de: "Joury: Aktionsplan und Widerspruchsschreiben" },
-    aicha: { price: 15, fr: "Aïcha : analyse complète de vos documents", en: "Aïcha: full analysis of your documents", ar: "عائشة: تحليل كامل لوثائقك", de: "Aïcha: vollständige Analyse Ihrer Dokumente" },
-    saden: { price: 15, fr: "Consulat Saden : séance d'entretien complète", en: "Consulate Saden: full interview session", ar: "قنصلية سادن: جلسة مقابلة كاملة", de: "Consulat Saden: vollständige Gesprächssimulation" }
+    joury: { price: 20, fr: "Joury : plan d'action et lettre de recours", en: "Joury: action plan and appeal letter", ar: "جوري: خطة العمل ورسالة الطعن", de: "Joury: Aktionsplan und Widerspruchsschreiben", zh: "Joury：行动计划和申诉信" },
+    aicha: { price: 15, fr: "Aïcha : analyse complète de vos documents", en: "Aïcha: full analysis of your documents", ar: "عائشة: تحليل كامل لوثائقك", de: "Aïcha: vollständige Analyse Ihrer Dokumente", zh: "Aïcha：完整文件分析" },
+    saden: { price: 15, fr: "Consulat Saden : séance d'entretien complète", en: "Consulate Saden: full interview session", ar: "قنصلية سادن: جلسة مقابلة كاملة", de: "Consulat Saden: vollständige Gesprächssimulation", zh: "Consulat Saden：完整面谈课程" }
   };
   var TXT = {
     fr: { title: "Débloquer", choose: "Choisissez votre moyen de paiement", cancel: "Annuler", pay: "Payer", wait: "Redirection vers le paiement…", ok: "Paiement confirmé", fail: "Paiement non confirmé. Réessayez.", test: "MODE TEST : aucun vrai paiement", note: "Paiement sécurisé par Flouci ou Konnect. Aucune garantie de visa." },
     en: { title: "Unlock", choose: "Choose your payment method", cancel: "Cancel", pay: "Pay", wait: "Redirecting to payment…", ok: "Payment confirmed", fail: "Payment not confirmed. Please try again.", test: "TEST MODE: no real payment", note: "Secure payment via Flouci or Konnect. No visa guarantee." },
-    ar: { title: "فتح", choose: "اختر طريقة الدفع", cancel: "إلغاء", pay: "ادفع", wait: "جارٍ التحويل إلى الدفع…", ok: "تم تأكيد الدفع", fail: "لم يتم تأكيد الدفع. حاول مرة أخرى.", test: "وضع تجريبي: لا يوجد دفع حقيقي", note: "دفع آمن عبر Flouci أو Konnect. لا ضمان للتأشيرة." }, de: { title: "Freischalten", choose: "Wählen Sie Ihre Zahlungsmethode", cancel: "Abbrechen", pay: "Bezahlen", wait: "Weiterleitung zur Zahlung …", ok: "Zahlung bestätigt", fail: "Zahlung nicht bestätigt. Bitte versuchen Sie es erneut.", test: "TESTMODUS: keine echte Zahlung", note: "Sichere Zahlung über Flouci oder Konnect. Keine Visumgarantie." }
+    ar: { title: "فتح", choose: "اختر طريقة الدفع", cancel: "إلغاء", pay: "ادفع", wait: "جارٍ التحويل إلى الدفع…", ok: "تم تأكيد الدفع", fail: "لم يتم تأكيد الدفع. حاول مرة أخرى.", test: "وضع تجريبي: لا يوجد دفع حقيقي", note: "دفع آمن عبر Flouci أو Konnect. لا ضمان للتأشيرة." }, de: { title: "Freischalten", choose: "Wählen Sie Ihre Zahlungsmethode", cancel: "Abbrechen", pay: "Bezahlen", wait: "Weiterleitung zur Zahlung …", ok: "Zahlung bestätigt", fail: "Zahlung nicht bestätigt. Bitte versuchen Sie es erneut.", test: "TESTMODUS: keine echte Zahlung", note: "Sichere Zahlung über Flouci oder Konnect. Keine Visumgarantie." }, zh: { title: "解锁", choose: "选择付款方式", cancel: "取消", pay: "付款", wait: "正在跳转至付款页面……", ok: "付款已确认", fail: "付款未确认。请重试。", test: "测试模式：不会进行真实付款", note: "通过 Flouci 或 Konnect 安全付款。不保证签证获批。" }
   };
 
   function lang() {
