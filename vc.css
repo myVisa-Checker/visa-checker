@@ -1332,11 +1332,5 @@ body[data-step]:not([data-step="0"]) .vc-more{display:none}
 .aff-note{margin:10px 2px 0;font-size:12px;line-height:1.45;color:#5b6472}
 
 /* Puces de catégories de l'accueil : rangée qui défile horizontalement (mobile), centrée sur grand écran. */
-.home-chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:4px 0 14px;margin:0 0 6px}
-.home-chips .chip{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2,#fff);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;text-align:center;line-height:1.2;box-shadow:0 2px 8px rgba(14,26,58,.10);transition:transform .15s,box-shadow .15s}
-.home-chips .chip:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(14,26,58,.16)}
-.home-chips .chip:focus-visible{outline:3px solid var(--royal-soft,#2f5bd6);outline-offset:2px}
-.home-chips .chip-i{font-size:18px;line-height:1}
-@media (min-width:760px){.home-chips{grid-template-columns:repeat(4,auto);justify-content:center}}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
