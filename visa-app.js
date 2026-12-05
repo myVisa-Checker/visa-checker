@@ -374,7 +374,7 @@ var ORDER=["steps","core","purpose","money","activity","stay","family"];
    et ajoute une fonction dans MIGRATIONS (clé = version de départ). Données illisibles ou trop récentes :
    copie dans CORRUPT_KEY puis retour aux valeurs par défaut (jamais d'exécution de données non validées). */
 var KEY="dossier-schengen-v2",SCHEMA_V=2,LEGACY_KEYS=["dossier-schengen-v1"],CORRUPT_KEY="dossier-schengen-corrupt";
-var S_DEFAULT={lang:"fr",step:0,mode:"check",motive:"other",country:"fr",origin:"tn",gov:"",paid:false,pack:false,purpose:"tourism",status:"employee",party:"alone",stay:"hotel",pay:"self",done:{}};
+var S_DEFAULT={pp:"",pd:"",lang:"fr",step:0,mode:"check",motive:"other",country:"fr",origin:"tn",gov:"",paid:false,pack:false,purpose:"tourism",status:"employee",party:"alone",stay:"hotel",pay:"self",done:{}};
 var S=JSON.parse(JSON.stringify(S_DEFAULT));
 var MIGRATIONS={
  1:function(d){return d} /* v1 -> v2 : même contenu, nouveau conteneur versionné ; le tri se fait dans sanitizeState */
@@ -1082,10 +1082,10 @@ function oriHtml(t){
   return '<div class="field"><label class="q-label" for="orisel">'+t.s_pass+'</label><div class="orisel"><span class="flag">'+flag(S.origin)+'</span><select class="sel" id="orisel">'+ORIS.map(function(o){return '<option value="'+o.id+'"'+(S.origin===o.id?' selected':'')+'>'+o.n[S.lang]+'</option>'}).join("")+'</select></div></div>';
 }
 document.addEventListener("change",function(e){
-  var q=e.target;if(q&&q.id==="evsel"&&q.value&&evFind(q.value)){S.evc=q.value;S.step=7;save();render();window.scrollTo(0,0);return}
+  var q=e.target;if(q&&(q.id==="vm-p"||q.id==="vm-d")){vmPick(q.id,q.value);save();render();var f=$(q.id);if(f)f.focus();return}
   var b=e.target;if(!b||b.id!=="orisel")return;
   var o=b.value;if(o===S.origin||["tn","ma","dz"].indexOf(o)<0)return;
-  S.origin=o;S.country="fr";S.step=0;applyOrigin();save();render();
+  S.origin=o;S.pp="";S.country="fr";S.step=0;applyOrigin();save();render();
 });
 /* FAQ de l'accueil : pas de montants de frais, aucune promesse de visa. */
 var HFAQ={
@@ -2067,17 +2067,18 @@ function soonHtml(){
 }
 
 function evCardHtml(){var x=EVT[S.lang];return '<button type="button" class="evcard" id="evbtn"><span class="evico">'+EVICON+'</span><span class="evtxt"><b>'+x.cardTitle+'</b><span>'+x.cardSub+'</span></span>'+EVARROW+'</button>'}
-var EVCONT={md:"eu",rs:"eu",af:"as",bt:"as",id:"as",iq:"as",kh:"as",kz:"as",la:"as",np:"as",tj:"as",pg:"oc",ao:"af",bf:"af",bi:"af",bw:"af",cd:"af",cm:"af",dj:"af",et:"af",ga:"af",lr:"af",mg:"af",mz:"af",na:"af",ng:"af",rw:"af",sc:"af",sl:"af",so:"af",ss:"af",st:"af",td:"af",tg:"af",tz:"af",ug:"af",zm:"af",zw:"af",ag:"ame",ai:"ame",bo:"ame",bs:"ame",co:"ame",cu:"ame",gy:"ame",kn:"ame",ms:"ame",tt:"ame",ve:"ame",al:"eu",am:"eu",az:"eu",ge:"eu",bh:"as",kg:"as",kr:"as",lk:"as",om:"as",pk:"as",qa:"as",ae:"as",uz:"as",vn:"as"};
+var EVCONT={md:"eu",rs:"eu",af:"as",bt:"as",id:"as",iq:"as",kh:"as",kz:"as",la:"as",np:"as",tj:"as",pg:"oc",ao:"af",bf:"af",bi:"af",bw:"af",cd:"af",cm:"af",dj:"af",et:"af",ga:"af",lr:"af",mg:"af",mz:"af",na:"af",ng:"af",rw:"af",sc:"af",sl:"af",so:"af",ss:"af",st:"af",td:"af",tg:"af",tz:"af",ug:"af",zm:"af",zw:"af",ag:"na",ai:"na",bo:"sa",bs:"na",co:"sa",cu:"na",gy:"sa",kn:"na",ms:"na",tt:"na",ve:"sa",al:"eu",am:"eu",az:"eu",ge:"eu",bh:"as",kg:"as",kr:"as",lk:"as",om:"as",pk:"as",qa:"as",ae:"as",uz:"as",vn:"as"};
 var EVCN={
- fr:{eu:"Europe / Caucase",af:"Afrique",ame:"Amériques et Caraïbes",as:"Asie",oc:"Océanie"},
- en:{eu:"Europe / Caucasus",af:"Africa",ame:"Americas and Caribbean",as:"Asia",oc:"Oceania"},es:{eu:"Europa / Cáucaso",af:"África",ame:"América y Caribe",as:"Asia",oc:"Oceanía"},
- ar:{eu:"أوروبا / القوقاز",af:"أفريقيا",ame:"الأمريكتان ومنطقة الكاريبي",as:"آسيا",oc:"أوقيانوسيا"}
+ fr:{eu:"Europe / Caucase",af:"Afrique",na:"Amérique du Nord, centrale et Caraïbes",sa:"Amérique du Sud",as:"Asie",oc:"Océanie"},
+ en:{eu:"Europe / Caucasus",af:"Africa",na:"North, Central America and Caribbean",sa:"South America",as:"Asia",oc:"Oceania"},es:{eu:"Europa / Cáucaso",af:"África",na:"América del Norte, Central y Caribe",sa:"América del Sur",as:"Asia",oc:"Oceanía"},
+ ar:{eu:"أوروبا / القوقاز",af:"أفريقيا",na:"أمريكا الشمالية والوسطى والكاريبي",sa:"أمريكا الجنوبية",as:"آسيا",oc:"أوقيانوسيا"}
 };
-var evk="";var EVCK=["eu","af","ame","as","oc"];
+var evk="";var EVCK=["eu","af","na","sa","as","oc"];
 var EVO={fr:"Ces conditions sont celles d'un passeport tunisien. Pour un passeport marocain ou algérien, elles peuvent différer : vérifiez sur le portail officiel avant de payer.",en:"These conditions are for a Tunisian passport. For a Moroccan or Algerian passport they may differ: check the official portal before paying.",es:"Estas condiciones son las de un pasaporte tunecino. Para un pasaporte marroquí o argelino pueden ser distintas: compruébelo en el portal oficial antes de pagar.",ar:"هذه الشروط خاصة بجواز السفر التونسي. قد تختلف بالنسبة لجواز السفر المغربي أو الجزائري: تحقق من البوابة الرسمية قبل الدفع."};
 var EVCI={
  af:'<g transform="translate(-2.95 -1.15) scale(1.092)"><g transform="translate(1.6 1.6) scale(.205)" fill="currentColor"><path d="M30 10 48 7l15 6 10 4 6 9 3 10 10 12-3 12-9 8-5 14-9 12-8 5-8-8-4-14-5-14-9-4-10-6-4-10 4-10 8-12 12-8Z"/></g><path d="M19.5 2.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="currentColor"/></g>',
- ame:'<g transform="translate(-1.66 -1.15) scale(1.057)"><g transform="translate(.6 1.2) scale(.215)" fill="currentColor"><path d="M10 14 30 7l19 3 10 9-4 12-9 8-2 8 4 8 12 2 10 8-4 12-12 14-6 8-5-12-4-16-2-12-4-8-8-8-10-8Z"/><circle cx="70" cy="38" r="3.6"/><circle cx="79" cy="43.5" r="3.6"/><circle cx="88" cy="49" r="3.6"/></g><path d="M20.5 2.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="currentColor"/></g>',
+ na:'<g transform="scale(.235) translate(1 2)" fill="currentColor"><path d="M6 20 22 8l20 4 14-5 18 8-8 10 10 8-12 16-10 4-2 12 8 8-6 3-12-10-6-14-10-8-6-12-10 2Z"/><circle cx="68" cy="72" r="4"/><circle cx="80" cy="78" r="4"/></g><path d="M20.5 2.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="currentColor"/>',
+ sa:'<g transform="scale(.235) translate(8 2)" fill="currentColor"><path d="M24 8 42 6l14 8 18 8-4 16-12 10-2 14-14 12-6 18-8-2 2-20-4-18-14-14 4-18Z"/></g><path d="M20.5 2.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="currentColor"/>',
  eu:'<g transform="translate(-2.88 -0.40) scale(1.034)"><path fill="currentColor" fill-rule="evenodd" d="M12 1.6l.9 4.2h.9l.5 4.4h.7l1.2 3.8h.6L18.6 22.4h-3.1l-.9-3.2H9.4l-.9 3.2H5.4L8.6 14h.6l1.2-3.8h.7l.5-4.4h.9zM10.1 17.2h3.8l-.5-1.9h-2.8z"/><path d="M20.8 2.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="currentColor"/></g>',
  as:'<g transform="translate(-1.88 -0.42) scale(1.044)"><path fill="currentColor" fill-rule="evenodd" d="M12 1.8l4.6 3.6H7.4zM5.2 9.4L12 5.2l6.8 4.2zM3 15.2l9-5.4 9 5.4zM5.6 16.2h12.8V22H5.6zM10.6 22v-3.6a1.4 1.4 0 0 1 2.8 0V22z"/><path d="M21 3.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="currentColor"/></g>',
  oc:'<g transform="translate(-0.74 -0.44) scale(0.995)"><path fill="currentColor" d="M12.2 9.2c-1.9-3.2-5.8-3.6-8.2-1.6 3-.7 5.4.2 8.2 1.6zM12.2 9.2c1.9-3.2 5.8-3.6 8.2-1.6-3-.7-5.4.2-8.2 1.6zM12 9c-.9-3 0-5.8 2.8-7-.9 2-1 4.2-1.2 7zM12 9c-1.9-1.9-3.1-4.6-1.4-6.8.1 2.9.5 4.9 1.4 6.8zM11 9.6c.9 3.8.8 7.4-.2 10.4h2.2c-.6-3.2-.1-6.9.9-10.4z"/><path fill="currentColor" d="M2 20.6c2-1.4 3.6-1.4 5.5 0s3.6 1.4 5.5 0 3.6-1.4 5.5 0c1.3.9 2.6 1.2 3.5 1V23H2z"/><path d="M21 2.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="currentColor"/></g>'
@@ -2095,7 +2096,7 @@ var EVCX={
    Pour ajouter un pays à un passeport : une ligne dans EVORI.ma ou EVORI.dz. Pour un pays nouveau : un bloc dans EVNEW + son continent dans EVCONT. */
 var EVNEW=[
  {id:"au",n:{fr:"Australie",en:"Australia",es:"Australia",ar:"أستراليا"},url:"https://immi.homeaffairs.gov.au",host:"immi.homeaffairs.gov.au",c:"oc"},
- {id:"ca",n:{fr:"Canada",en:"Canada",es:"Canadá",ar:"كندا"},url:"https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",host:"canada.ca",c:"ame"},
+ {id:"ca",n:{fr:"Canada",en:"Canada",es:"Canadá",ar:"كندا"},url:"https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html",host:"canada.ca",c:"na"},
  {id:"cv",n:{fr:"Cap-Vert",en:"Cape Verde",es:"Cabo Verde",ar:"الرأس الأخضر"},url:null,host:null,c:"af"},
  {id:"gq",n:{fr:"Guinée équatoriale",en:"Equatorial Guinea",es:"Guinea Ecuatorial",ar:"غينيا الاستوائية"},url:null,host:null,c:"af"},
  {id:"fj",n:{fr:"Fidji",en:"Fiji",es:"Fiyi",ar:"فيجي"},url:null,host:null,c:"oc"},
@@ -2109,9 +2110,9 @@ var EVNEW=[
  {id:"mw",n:{fr:"Malawi",en:"Malawi",es:"Malaui",ar:"ملاوي"},url:null,host:null,c:"af"},
  {id:"mr",n:{fr:"Mauritanie",en:"Mauritania",es:"Mauritania",ar:"موريتانيا"},url:null,host:null,c:"af"},
  {id:"mm",n:{fr:"Myanmar (Birmanie)",en:"Myanmar",es:"Myanmar (Birmania)",ar:"ميانمار"},url:"https://evisa.moip.gov.mm",host:"evisa.moip.gov.mm",c:"as"},
- {id:"ni",n:{fr:"Nicaragua",en:"Nicaragua",es:"Nicaragua",ar:"نيكاراغوا"},url:null,host:null,c:"ame"},
+ {id:"ni",n:{fr:"Nicaragua",en:"Nicaragua",es:"Nicaragua",ar:"نيكاراغوا"},url:null,host:null,c:"na"},
  {id:"za",n:{fr:"Afrique du Sud",en:"South Africa",es:"Sudáfrica",ar:"جنوب أفريقيا"},url:null,host:null,c:"af"},
- {id:"sr",n:{fr:"Suriname",en:"Suriname",es:"Surinam",ar:"سورينام"},url:null,host:null,c:"ame"},
+ {id:"sr",n:{fr:"Suriname",en:"Suriname",es:"Surinam",ar:"سورينام"},url:null,host:null,c:"sa"},
  {id:"ye",n:{fr:"Yémen",en:"Yemen",es:"Yemen",ar:"اليمن"},url:null,host:null,c:"as"},
  {id:"ci",n:{fr:"Côte d'Ivoire",en:"Côte d'Ivoire",es:"Costa de Marfil",ar:"كوت ديفوار"},url:null,host:null,c:"af"},
  {id:"ls",n:{fr:"Lesotho",en:"Lesotho",es:"Lesoto",ar:"ليسوتو"},url:null,host:null,c:"af"},
@@ -2238,17 +2239,132 @@ function evNotes(c){
   r.fr.push(g.fr);r.en.push(g.en);r.es.push(g.es);r.ar.push(g.ar);
   return r;
 }
+/* ===== Moteur « Passeport ➔ Destination » =====
+   Données : visa-matrix.json (Passport Index, licence MIT), fabriqué par tools/build-matrix.mjs. Chargé seulement à l'ouverture de la section.
+   Les fiches tunisiennes, marocaines et algériennes du site (plus récentes) passent avant la matrice, et l'écart est affiché.
+   VMLINK, VMDELAY et VMCOND ne contiennent que des informations lues sur des pages officielles (5 déc. 2026) : ne rien ajouter de mémoire. */
+var VM=null,VMSTATE="";
+var VMDATE="2026-02-17",VMSRC="https://github.com/imorte/passport-index-data";
+var VMLINK={us:"https://esta.cbp.dhs.gov",gb:"https://www.gov.uk/eta",ca:"https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html",nz:"https://nzeta.immigration.govt.nz",tr:"https://www.evisa.gov.tr"};
+var VMDELAY={
+ "us:t":{fr:"prévoir 72 heures",en:"allow 72 hours",es:"prever 72 horas",ar:"احسب 72 ساعة",de:"72 Stunden einplanen",pt:"contar com 72 horas"},
+ "gb:t":{fr:"souvent quelques minutes ; prévoir 3 jours ouvrables",en:"often minutes; allow 3 working days",es:"a menudo minutos; prever 3 días hábiles",ar:"غالبًا خلال دقائق؛ احسب 3 أيام عمل",de:"oft in Minuten; 3 Werktage einplanen",pt:"muitas vezes minutos; contar com 3 dias úteis"},
+ "ca:t":{fr:"la plupart des demandes en quelques minutes",en:"most applications within minutes",es:"la mayoría en pocos minutos",ar:"معظم الطلبات خلال دقائق",de:"meist innerhalb weniger Minuten",pt:"a maioria em poucos minutos"},
+ "nz:t":{fr:"jusqu'à 72 heures",en:"up to 72 hours",es:"hasta 72 horas",ar:"حتى 72 ساعة",de:"bis zu 72 Stunden",pt:"até 72 horas"},
+ "az:e":{fr:"3 jours ouvrables (urgent : 3 heures)",en:"3 working days (urgent: 3 hours)",es:"3 días hábiles (urgente: 3 horas)",ar:"3 أيام عمل (المستعجل: 3 ساعات)",de:"3 Werktage (eilig: 3 Stunden)",pt:"3 dias úteis (urgente: 3 horas)"}
+};
+var VMCOND={
+ mx:{url:"https://consulmex.sre.gob.mx/toronto/index.php/en/servicesforeigners/visas",only:"v",t:{
+  fr:"Pas besoin de visa mexicain (tourisme, affaires, transit) avec un visa valide des États-Unis, du Canada, du Japon, du Royaume-Uni ou d'un pays Schengen.",
+  en:"No Mexican visa needed (tourism, business, transit) with a valid visa from the United States, Canada, Japan, the United Kingdom or a Schengen country.",
+  es:"No se necesita visado mexicano (turismo, negocios, tránsito) con un visado válido de Estados Unidos, Canadá, Japón, Reino Unido o un país Schengen.",
+  ar:"لا حاجة إلى تأشيرة مكسيكية (سياحة، أعمال، عبور) لمن يحمل تأشيرة سارية من الولايات المتحدة أو كندا أو اليابان أو المملكة المتحدة أو إحدى دول شنغن.",
+  de:"Kein mexikanisches Visum nötig (Tourismus, Geschäft, Transit) mit gültigem Visum der USA, Kanadas, Japans, des Vereinigten Königreichs oder eines Schengen-Staats.",
+  pt:"Não é preciso visto mexicano (turismo, negócios, trânsito) com visto válido dos Estados Unidos, Canadá, Japão, Reino Unido ou de um país Schengen."}},
+ "dz>tr":{url:"https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",t:{
+  fr:"Sans visa avant 15 ans et après 50 ans (90 jours sur 180). De 15 à 50 ans : visa requis. E-visa d'un mois, une entrée, pour les 15-18 ans et 35-50 ans avec un visa ou titre de séjour Schengen, américain, britannique ou irlandais valide.",
+  en:"Visa-free under 15 and over 50 (90 days in 180). Ages 15 to 50: visa required. One-month single-entry e-Visa for ages 15-18 and 35-50 holding a valid Schengen, US, UK or Irish visa or residence permit.",
+  es:"Sin visado antes de los 15 años y después de los 50 (90 días de 180). De 15 a 50: se exige visado. E-visado de un mes, una entrada, para 15-18 y 35-50 años con visado o permiso de residencia Schengen, estadounidense, británico o irlandés válido.",
+  ar:"بدون تأشيرة لمن هم دون 15 سنة أو فوق 50 سنة (90 يومًا خلال 180). من 15 إلى 50 سنة: التأشيرة مطلوبة. تأشيرة إلكترونية لشهر ودخول واحد للفئتين 15-18 و35-50 سنة مع تأشيرة أو إقامة سارية لشنغن أو أمريكية أو بريطانية أو أيرلندية.",
+  de:"Visumfrei unter 15 und über 50 Jahren (90 Tage in 180). Von 15 bis 50: Visum nötig. E-Visum für einen Monat, einmalige Einreise, für 15–18 und 35–50 Jahre mit gültigem Visum oder Aufenthaltstitel (Schengen, USA, Großbritannien oder Irland).",
+  pt:"Sem visto antes dos 15 e depois dos 50 anos (90 dias em 180). Dos 15 aos 50: visto obrigatório. E-visto de um mês, uma entrada, para 15-18 e 35-50 anos com visto ou título de residência Schengen, dos EUA, Reino Unido ou Irlanda válido."}}
+};
+var VMX={
+ fr:{pass:"Passeport de départ",dest:"Pays de destination",sel:"Choisir un pays",load:"Chargement des données…",err:"Impossible de charger les données. Réessayez.",retry:"Réessayer",same:"C'est le pays du passeport.",f:"Sans visa",e:"e-Visa obligatoire en ligne",t:"Autorisation électronique (eTA / ESTA)",a:"Visa à l'arrivée",v:"Visa consulaire classique",n:"Entrée refusée",m:"e-Visa ou visa à l'arrivée",q:"Statut non renseigné",stay:"Durée autorisée",days:"{n} jours",delay:"Délai moyen",nodelay:"à vérifier sur le portail officiel",df:"Aucune demande de visa avant le départ. Vérifiez la validité du passeport exigée.",de:"Demande à faire en ligne avant le départ, sur le portail du gouvernement.",dt:"Dispense de visa, mais enregistrement en ligne obligatoire avant le départ.",da:"Visa payable directement à l'aéroport d'arrivée.",dv:"Dossier papier à déposer à l'ambassade ou au centre agréé.",dn:"Ce passeport n'est pas admis, selon la source.",dm:"Démarche en ligne ou à l'arrivée, selon le cas.",cond:"Condition",portal:"Portail officiel ↗",find:"Chercher le site officiel ↗",rule:"Voir la règle officielle ↗",sheet:"Voir la fiche détaillée",diff:"Notre fiche (Wikipedia, 2026) diffère de Passport Index, qui indique : {s}. À confirmer avant tout paiement.",check:"Statut à confirmer : nos sources ne concordent pas.",src:"Source : Passport Index (données ouvertes, mise à jour du {d}). Indicatif : les règles changent, confirmez auprès des autorités du pays."},
+ en:{pass:"Departure passport",dest:"Destination country",sel:"Choose a country",load:"Loading data…",err:"Could not load the data. Try again.",retry:"Try again",same:"This is the passport country.",f:"Visa-free",e:"e-Visa required online",t:"Electronic authorisation (eTA / ESTA)",a:"Visa on arrival",v:"Consular visa",n:"No admission",m:"e-Visa or visa on arrival",q:"No status recorded",stay:"Permitted stay",days:"{n} days",delay:"Average processing time",nodelay:"check the official portal",df:"No visa application before departure. Check the passport validity required.",de:"Apply online before departure, on the government portal.",dt:"No visa needed, but online registration is required before departure.",da:"Visa paid directly at the arrival airport.",dv:"Paper file to submit at the embassy or an approved centre.",dn:"This passport is not admitted, according to the source.",dm:"Online or on arrival, depending on the case.",cond:"Condition",portal:"Official portal ↗",find:"Search for the official site ↗",rule:"Read the official rule ↗",sheet:"Open the detailed sheet",diff:"Our sheet (Wikipedia, 2026) differs from Passport Index, which shows: {s}. Confirm before paying anything.",check:"Status to confirm: our sources do not agree.",src:"Source: Passport Index (open data, updated {d}). Indicative: rules change, confirm with the country's authorities."},
+ es:{pass:"Pasaporte de salida",dest:"País de destino",sel:"Elegir un país",load:"Cargando datos…",err:"No se pudieron cargar los datos. Inténtelo de nuevo.",retry:"Reintentar",same:"Es el país del pasaporte.",f:"Sin visado",e:"E-visado obligatorio en línea",t:"Autorización electrónica (eTA / ESTA)",a:"Visado a la llegada",v:"Visado consular",n:"Entrada denegada",m:"E-visado o visado a la llegada",q:"Sin información",stay:"Estancia permitida",days:"{n} días",delay:"Plazo medio",nodelay:"consultar el portal oficial",df:"No hay que pedir visado antes de salir. Compruebe la validez exigida del pasaporte.",de:"Se solicita en línea antes de salir, en el portal del gobierno.",dt:"Exento de visado, pero con registro en línea obligatorio antes de salir.",da:"Visado pagado en el aeropuerto de llegada.",dv:"Expediente en papel en la embajada o centro autorizado.",dn:"Este pasaporte no es admitido, según la fuente.",dm:"En línea o a la llegada, según el caso.",cond:"Condición",portal:"Portal oficial ↗",find:"Buscar el sitio oficial ↗",rule:"Ver la norma oficial ↗",sheet:"Ver la ficha detallada",diff:"Nuestra ficha (Wikipedia, 2026) difiere de Passport Index, que indica: {s}. Confirme antes de pagar.",check:"Estado por confirmar: nuestras fuentes no coinciden.",src:"Fuente: Passport Index (datos abiertos, actualización del {d}). Orientativo: las normas cambian, confirme con las autoridades del país."},
+ ar:{pass:"جواز سفر المغادرة",dest:"بلد الوجهة",sel:"اختر بلدًا",load:"جارٍ تحميل البيانات…",err:"تعذر تحميل البيانات. حاول من جديد.",retry:"إعادة المحاولة",same:"هذا بلد جواز السفر.",f:"بدون تأشيرة",e:"تأشيرة إلكترونية إلزامية",t:"إذن سفر إلكتروني (eTA / ESTA)",a:"تأشيرة عند الوصول",v:"تأشيرة قنصلية",n:"الدخول مرفوض",m:"تأشيرة إلكترونية أو عند الوصول",q:"لا توجد معلومة",stay:"مدة الإقامة المسموحة",days:"{n} يومًا",delay:"متوسط المهلة",nodelay:"راجع البوابة الرسمية",df:"لا حاجة لطلب تأشيرة قبل السفر. تحقق من مدة صلاحية الجواز المطلوبة.",de:"يقدم الطلب عبر الإنترنت قبل السفر على البوابة الحكومية.",dt:"معفى من التأشيرة لكن التسجيل الإلكتروني إلزامي قبل السفر.",da:"تدفع التأشيرة مباشرة في مطار الوصول.",dv:"ملف ورقي يودع في السفارة أو المركز المعتمد.",dn:"هذا الجواز غير مقبول حسب المصدر.",dm:"عبر الإنترنت أو عند الوصول حسب الحالة.",cond:"شرط",portal:"البوابة الرسمية ↗",find:"ابحث عن الموقع الرسمي ↗",rule:"اطلع على القاعدة الرسمية ↗",sheet:"عرض البطاقة المفصلة",diff:"بطاقتنا (ويكيبيديا 2026) تختلف عن Passport Index الذي يذكر: {s}. تأكد قبل أي دفع.",check:"الوضع يحتاج إلى تأكيد: مصادرنا غير متطابقة.",src:"المصدر: Passport Index (بيانات مفتوحة، تحديث {d}). للاسترشاد: القواعد تتغير، تأكد لدى سلطات البلد."},
+ de:{pass:"Reisepass (Ausstellungsland)",dest:"Reiseziel",sel:"Land wählen",load:"Daten werden geladen…",err:"Die Daten konnten nicht geladen werden. Bitte erneut versuchen.",retry:"Erneut versuchen",same:"Das ist das Land des Reisepasses.",f:"Visumfrei",e:"E-Visum (online) erforderlich",t:"Elektronische Reisegenehmigung (eTA / ESTA)",a:"Visum bei Ankunft",v:"Reguläres Visum (Botschaft)",n:"Einreise verweigert",m:"E-Visum oder Visum bei Ankunft",q:"Keine Angabe",stay:"Erlaubter Aufenthalt",days:"{n} Tage",delay:"Durchschnittliche Dauer",nodelay:"auf dem amtlichen Portal prüfen",df:"Kein Visumantrag vor der Abreise. Prüfen Sie die verlangte Gültigkeit des Reisepasses.",de:"Vor der Abreise online auf dem Regierungsportal beantragen.",dt:"Kein Visum, aber Online-Registrierung vor der Abreise Pflicht.",da:"Visum wird direkt am Ankunftsflughafen bezahlt.",dv:"Unterlagen bei der Botschaft oder einem zugelassenen Zentrum einreichen.",dn:"Dieser Reisepass wird laut Quelle nicht zugelassen.",dm:"Online oder bei Ankunft, je nach Fall.",cond:"Bedingung",portal:"Amtliches Portal ↗",find:"Offizielle Website suchen ↗",rule:"Offizielle Regel lesen ↗",sheet:"Ausführliches Infoblatt öffnen",diff:"Unser Infoblatt (Wikipedia, 2026) weicht von Passport Index ab, dort steht: {s}. Vor jeder Zahlung bestätigen lassen.",check:"Status bitte prüfen: unsere Quellen stimmen nicht überein.",src:"Quelle: Passport Index (offene Daten, Stand {d}). Ohne Gewähr: Regeln ändern sich, bitte bei den Behörden des Landes bestätigen."},
+ pt:{pass:"Passaporte de partida",dest:"País de destino",sel:"Escolher um país",load:"A carregar os dados…",err:"Não foi possível carregar os dados. Tente novamente.",retry:"Tentar novamente",same:"É o país do passaporte.",f:"Sem visto",e:"E-visto obrigatório online",t:"Autorização eletrónica (eTA / ESTA)",a:"Visto à chegada",v:"Visto consular",n:"Entrada recusada",m:"E-visto ou visto à chegada",q:"Sem informação",stay:"Estadia permitida",days:"{n} dias",delay:"Prazo médio",nodelay:"consultar o portal oficial",df:"Sem pedido de visto antes da partida. Verifique a validade exigida do passaporte.",de:"Pedido online antes da partida, no portal do governo.",dt:"Isento de visto, mas com registo online obrigatório antes da partida.",da:"Visto pago diretamente no aeroporto de chegada.",dv:"Processo em papel a entregar na embaixada ou centro autorizado.",dn:"Este passaporte não é admitido, segundo a fonte.",dm:"Online ou à chegada, conforme o caso.",cond:"Condição",portal:"Portal oficial ↗",find:"Procurar o site oficial ↗",rule:"Ver a regra oficial ↗",sheet:"Ver a ficha detalhada",diff:"A nossa ficha (Wikipedia, 2026) difere do Passport Index, que indica: {s}. Confirme antes de pagar.",check:"Estado por confirmar: as nossas fontes não coincidem.",src:"Fonte: Passport Index (dados abertos, atualização de {d}). Indicativo: as regras mudam, confirme junto das autoridades do país."}
+};
+function vmLang(){var p=typeof PREF!=="undefined"?PREF:"";return VMX[p]?p:(VMX[S.lang]?S.lang:"en")}
+var VMNAMES={};
+function vmName(code,L){
+  try{if(!VMNAMES[L])VMNAMES[L]=new Intl.DisplayNames([L],{type:"region"});return VMNAMES[L].of(code.toUpperCase())||code.toUpperCase()}catch(e){return code.toUpperCase()}
+}
+function vmLoad(){
+  if(VM||VMSTATE==="load"||typeof fetch!=="function")return;
+  VMSTATE="load";
+  fetch("./visa-matrix.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){VM=j;VMSTATE="";render()}).catch(function(){VMSTATE="err";render()});
+}
+function vmPick(id,v){
+  v=/^[A-Z]{2}$/.test(v)?v:"";
+  if(id==="vm-d"){S.pd=v;return}
+  S.pp=v;
+  var o=v.toLowerCase();
+  if(["tn","ma","dz"].indexOf(o)>=0&&o!==S.origin){S.origin=o;S.country="fr";applyOrigin();evk=""}
+}
+function vmCell(p,d){
+  var i=VM.codes.indexOf(d);
+  return i<0||!VM.rows[p]?"?":VM.rows[p].split(",")[i];
+}
+/* Statut affiché : {k:f|e|t|a|v|n|m|q, days, other:statut de la matrice s'il diffère de notre fiche, check, sheet} */
+function vmStatus(p,d){
+  var c=vmCell(p,d),k=/^\d+$/.test(c)?"f":("etavnf".indexOf(c)>=0&&c.length===1?c:"q"),r={k:k,days:/^\d+$/.test(c)?c:""};
+  var o=p.toLowerCase(),id=d.toLowerCase();
+  if(["tn","ma","dz"].indexOf(o)<0||o!==S.origin||!evList().some(function(x){return x.id===id}))return r;
+  r.sheet=id;
+  var ty=evType(evFind(id)),want={evisa:"e",eta:"t",mixed:"m"}[ty];
+  if(ty==="check"){r.check=true;return r}
+  if(!want||want===k||(want==="m"&&(k==="e"||k==="a"))){if(want==="m")r.k="m";return r}
+  return {k:want,days:"",other:k,sheet:id};
+}
+function vmResult(p,d,L){
+  var T=VMX[L];
+  if(p===d)return '<p class="ag-sub">'+T.same+'</p>';
+  var r=vmStatus(p,d),id=d.toLowerCase(),name=vmName(d,L);
+  var h='<div class="panel evdetail vmres" role="status"><div class="evhead"><span class="flag">'+flag(id)+'</span><div class="evhd"><b class="evname">'+name+'</b><span class="vmtag" data-s="'+r.k+'">'+T[r.k]+'</span></div></div>';
+  if(T["d"+r.k])h+='<p class="evintro">'+T["d"+r.k]+'</p>';
+  h+='<dl class="vmfacts">';
+  if(r.days)h+='<div><dt>'+T.stay+'</dt><dd>'+T.days.replace("{n}",r.days)+'</dd></div>';
+  var delay=VMDELAY[id+":"+r.k];
+  if(r.k==="e"||r.k==="t"||r.k==="m")h+='<div><dt>'+T.delay+'</dt><dd>'+(delay?delay[L]:T.nodelay)+'</dd></div>';
+  h+='</dl>';
+  var cond=[],rule="",x=VMCOND[p.toLowerCase()+">"+id]||VMCOND[id];
+  if(x&&(!x.only||x.only===r.k)){cond.push(x.t[L]);rule=x.url}
+  else if(r.sheet){
+    var ex=EVEXTRA[S.origin+":"+id],N=evNotes(evFind(id)),lg=N[L]?L:"en",FR=N.fr;
+    FR.forEach(function(s,i){if(/Schengen|Royaume-Uni|États-Unis|américain|britannique/.test(s)&&N[lg][i])cond.push(N[lg][i])});
+    if(ex&&!cond.length)cond=(ex[lg]||ex.en).slice();
+  }
+  if(cond.length)h+='<div class="vmcond"><b>'+T.cond+'</b>'+cond.map(function(s){return '<p>'+s+'</p>'}).join("")+'</div>';
+  if(r.other)h+='<div class="book"><p>'+T.diff.replace("{s}",T[r.other])+'</p></div>';
+  if(r.check)h+='<div class="book"><p>'+T.check+'</p></div>';
+  if(r.k==="e"||r.k==="t"||r.k==="m"){
+    var url=VMLINK[id]||vmUrl(id);
+    var q="https://www.google.com/search?q="+encodeURIComponent("official "+(r.k==="t"?"electronic travel authorisation ":"e-visa ")+vmName(d,"en")+" government");
+    h+='<a class="pay wide" href="'+(url||q)+'" target="_blank" rel="noopener noreferrer">'+(url?T.portal:T.find)+'</a>';
+    if(url)h+='<p class="evaddr"><span class="evhost" dir="ltr">'+url.replace(/^https:\/\//,"").split("/")[0]+'</span></p>';
+  }
+  if(rule)h+='<p><a href="'+rule+'" target="_blank" rel="noopener noreferrer">'+T.rule+'</a></p>';
+  if(r.sheet)h+='<button type="button" class="evrow" data-ev="'+r.sheet+'"><span class="cn">'+T.sheet+'</span>'+EVARROW+'</button>';
+  return h+'</div>';
+}
+function vmUrl(id){var c=EV.filter(function(x){return x.id===id})[0]||evFind(id);return c&&c.url||""}
+function vmHtml(){
+  var L=vmLang(),T=VMX[L];
+  if(!VM){
+    vmLoad();
+    return '<div class="vmbox"><p class="ag-sub">'+(VMSTATE==="err"?T.err+' <button type="button" class="evrow" id="vm-retry"><span class="cn">'+T.retry+'</span></button>':T.load)+'</p></div>';
+  }
+  var p=S.pp||S.origin.toUpperCase(),d=S.pd||"";
+  var list=VM.codes.map(function(c){return [c,vmName(c,L)]}).sort(function(a,b){return a[1].localeCompare(b[1],L)});
+  var sel=function(id,label,val,empty){
+    return '<div class="field"><label class="q-label" for="'+id+'">'+label+'</label><select class="sel" id="'+id+'">'+(empty?'<option value="">'+T.sel+'</option>':'')+list.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===val?' selected':'')+'>'+c[1]+'</option>'}).join("")+'</select></div>';
+  };
+  var date=VMDATE;
+  try{date=new Date((VM.updated||VMDATE)+"T12:00:00Z").toLocaleDateString(L,{day:"numeric",month:"long",year:"numeric"})}catch(e){}
+  return '<div class="vmbox">'+sel("vm-p",T.pass,p,false)+'<div class="vmarrow" aria-hidden="true">↓</div>'+sel("vm-d",T.dest,d,true)+(d?vmResult(p,d,L):'')+'<p class="rf-sub">'+T.src.replace("{d}",'<a href="'+VMSRC+'" target="_blank" rel="noopener noreferrer">'+date+'</a>')+'</p></div>';
+}
 function evListHtml(){
   var x=evX(),L=S.lang,X=EVCX[L],EVL=evList();
   var h='<div class="evwrap"><div class="book"><p>'+x.listWarn+'</p></div>';
-  var EPL={fr:"Pays du passeport",en:"Passport country",es:"País del pasaporte",ar:"بلد جواز السفر"};
-  h+='<div class="field"><span class="q-label" id="evolab">'+EPL[L]+'</span><div class="evopick" role="group" aria-labelledby="evolab" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'+ORIS.map(function(o){var on=S.origin===o.id;return '<button type="button" class="evo-b" data-evo="'+o.id+'" aria-pressed="'+on+'" style="flex:1 1 30%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-radius:10px;cursor:pointer;font:'+(on?'700':'500')+' 15px inherit;color:var(--ink);background:var(--surface);border:'+(on?'2px solid var(--accent)':'1px solid var(--line)')+'"><span class="flag">'+flag(o.id)+'</span><span>'+o.n[L]+'</span></button>'}).join("")+'</div></div>';
-  h+='<div class="field"><label class="q-label" for="evsel">'+EVCX[L].sel+'</label><select class="sel" id="evsel"><option value="">'+EVCX[L].selp+'</option>'+EVCK.map(function(k){var cl=EVL.filter(function(c){return EVCONT[c.id]===k}).sort(function(a,b){return evKey(a,L).localeCompare(evKey(b,L),L)});return cl.length?'<optgroup label="'+EVCN[L][k]+'">'+cl.map(function(c){return '<option value="'+c.id+'">'+c.n[L]+'</option>'}).join("")+'</optgroup>':""}).join("")+'</select></div>';
+  h+=vmHtml();
   if(!evk||!EVCN[L][evk]){
-    var SH={fr:{eu:"Europe",af:"Afrique",ame:"Amériques",as:"Asie",oc:"Océanie"},en:{eu:"Europe",af:"Africa",ame:"Americas",as:"Asia",oc:"Oceania"},es:{eu:"Europa",af:"África",ame:"América",as:"Asia",oc:"Oceanía"},ar:{eu:"أوروبا",af:"أفريقيا",ame:"الأمريكتان",as:"آسيا",oc:"أوقيانوسيا"}};
+    var SH={fr:{eu:"Europe",af:"Afrique",na:"Amérique du Nord",sa:"Amérique du Sud",as:"Asie",oc:"Océanie"},en:{eu:"Europe",af:"Africa",na:"North America",sa:"South America",as:"Asia",oc:"Oceania"},es:{eu:"Europa",af:"África",na:"Norteamérica",sa:"Sudamérica",as:"Asia",oc:"Oceanía"},ar:{eu:"أوروبا",af:"أفريقيا",na:"أمريكا الشمالية",sa:"أمريكا الجنوبية",as:"آسيا",oc:"أوقيانوسيا"}};
     var tot=EVL.length;
-    h+='<p class="ag-sub c">'+X.pick+'</p><div class="cring" role="group" aria-label="'+x.cardTitle+'"><div class="chub"><b>'+x.cardTitle+'</b><small>'+tot+' '+X.n[tot>1?1:0]+'</small></div>';
-    ["eu","af","ame","as","oc"].forEach(function(k,i){
+    h+='<p class="ag-sub c">'+X.pick+'<br><b>'+vmName(S.origin,vmLang())+'</b></p><div class="cring" role="group" aria-label="'+x.cardTitle+'"><div class="chub"><b>'+x.cardTitle+'</b><small>'+tot+' '+X.n[tot>1?1:0]+'</small></div>';
+    ["eu","af","na","sa","as","oc"].forEach(function(k,i){
       var n=EVL.filter(function(c){return EVCONT[c.id]===k}).length;
       h+='<button type="button" class="cring-b" data-evk="'+k+'" data-k="'+k+'" style="--i:'+i+'" aria-label="'+EVCN[L][k]+(n?', '+n+' '+X.n[n>1?1:0]:'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+EVCI[k]+'</svg><span>'+SH[L][k]+'</span>'+(n?'<i class="cbadge">'+n+'</i>':'')+'</button>';
     });
@@ -2501,9 +2617,8 @@ document.addEventListener("click",function(e){
   var gb=e.target.closest("[data-go]");
   if(gb){go(parseInt(gb.dataset.go,10));return}
   if(e.target.closest("#start")){go(1);return}
+  if(e.target.closest("#vm-retry")){VMSTATE="";render();return}
   if(e.target.closest("#evbtn")){evk="";S.step=6;save();render();window.scrollTo(0,0);try{$("h1").focus({preventScroll:true})}catch(x){}return}
-  var eo=e.target.closest("[data-evo]");
-  if(eo){var oo=eo.dataset.evo;if(oo!==S.origin&&["tn","ma","dz"].indexOf(oo)>=0){S.origin=oo;S.country="fr";applyOrigin();evk="";save();render()}return}
   var ek=e.target.closest("[data-evk]");
   if(ek){evk=ek.dataset.evk;render();window.scrollTo(0,0);return}
   var evr=e.target.closest(".evrow");

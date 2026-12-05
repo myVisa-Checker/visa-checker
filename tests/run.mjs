@@ -103,7 +103,7 @@ const ORIS = [{ id: "tn", n: { fr: "Tunisie", en: "Tunisia", ar: "تونس" } },
 const ctx = { document: { addEventListener() {} }, window: { addEventListener() {} }, ORIS, S: { lang: "fr", origin: "tn", done: {}, evc: "" }, FLAGS: {}, flag: (c) => c, needsHtml: () => "", console };
 vm.createContext(ctx);
 let loaded = true;
-try { vm.runInContext(src.slice(a, b + 1).join("\n") + "\nthis.api={evList,evListHtml,evDetailHtml,EVORI,EV,EVCONT};", ctx); } catch (e) { loaded = false; ok("chargement du bloc e-Visa", false, e.message); }
+try { vm.runInContext(src.slice(a, b + 1).join("\n") + "\nthis.api={evList,evListHtml,evDetailHtml,EVORI,EV,EVCONT,EVCK,VMX,VMCOND,VMDELAY,vmResult,setVM:(v)=>{VM=v}};", ctx); } catch (e) { loaded = false; ok("chargement du bloc e-Visa", false, e.message); }
 if (loaded) {
   const api = ctx.api;
   for (const o of ["tn", "ma", "dz"]) for (const L of ["fr", "en", "ar"]) {
@@ -117,6 +117,20 @@ if (loaded) {
     }
     ok("e-Visa " + o + "/" + L + " (" + api.evList().length + " pays)", bad.length === 0, bad.slice(0, 5).join(", "));
   }
+  ok("e-Visa : 6 continents, Amérique du Nord et du Sud séparées", api.EVCK.join() === "eu,af,na,sa,as,oc" && api.EVCONT.bo === "sa" && api.EVCONT.cu === "na" && Object.values(api.EVCONT).every((k) => api.EVCK.includes(k)));
+  const vm_ = JSON.parse(read("visa-matrix.json"));
+  ok("moteur : matrice complète (" + vm_.codes.length + " pays)", vm_.codes.length >= 195 && vm_.codes.every((c) => { const r = (vm_.rows[c] || "").split(","); return r.length === vm_.codes.length && r.every((v) => /^([veatfn-]|\d+)$/.test(v)); }));
+  api.setVM(vm_);
+  const badVm = [];
+  for (const p of ["TN", "MA", "DZ", "FR", "IN"]) {
+    ctx.S.origin = ["TN", "MA", "DZ"].includes(p) ? p.toLowerCase() : "tn";
+    for (const L of Object.keys(api.VMX)) { ctx.S.lang = ["fr", "en", "es", "ar"].includes(L) ? L : "en"; for (const d of vm_.codes) { try { const h = api.vmResult(p, d, L); if (/undefined|NaN|\bnull\b/.test(h)) badVm.push(p + ">" + d + "/" + L); } catch (e) { badVm.push(p + ">" + d + " : " + e.message); } } }
+  }
+  ok("moteur : résultat lisible pour chaque destination (6 langues)", badVm.length === 0, badVm.slice(0, 5).join(", "));
+  ctx.S.origin = "dz"; ctx.S.lang = "fr";
+  ok("moteur : condition Algérie ➔ Turquie et lien officiel", /35-50/.test(api.vmResult("DZ", "TR", "fr")) && /mfa\.gov\.tr/.test(api.vmResult("DZ", "TR", "fr")));
+  ok("moteur : choix du passeport par boutons retiré", !/data-evo|id="evsel"/.test(api.evListHtml()));
+  api.setVM(null);
   for (const o of ["ma", "dz"]) { const miss = Object.keys(api.EVORI[o]).filter((id) => !api.EV.some((c) => c.id === id)); ok("EVORI." + o + " : tous les pays sont définis", miss.length === 0, miss.join(",")); }
 }
 
