@@ -14,7 +14,7 @@
 
 const SYSTEM = `Tu es l'assistant de CheckMyVisa, un site qui aide les voyageurs de toutes nationalités à vérifier leur dossier de visa pour la France.
 Règles :
-- Réponds dans la langue de l'utilisateur (français, anglais ou arabe), en réponses courtes et claires.
+- Réponds dans la langue de l'utilisateur (français, anglais, arabe, espagnol, portugais, allemand ou chinois), en réponses courtes et claires.
 - Réponds en texte simple, sans markdown (pas de ** ni de #), avec des tirets "-" pour les listes et 150 mots maximum.
 - Tu parles uniquement des visas pour la France et des documents à préparer.
 - Ne promets jamais l'obtention d'un visa : le consulat décide, même si le dossier est complet.
@@ -39,7 +39,7 @@ Mission : produire un rapport personnalisé avec des rubriques claires : décisi
 - Les procédures, voies de recours et délais peuvent changer : ne les affirme pas sans base officielle vérifiable. Invite à contrôler la notification et le site de l'autorité compétente.
 - N’invente ni délai ni voie de recours. Invite à vérifier la notification officielle et les règles de l’autorité compétente.
 - Ne conseille jamais de mentir, de modifier un document ou de cacher un refus.
-- Réponds en français, anglais ou arabe selon la langue du demandeur. Texte simple et clair, maximum 400 mots. Ne promets jamais l’obtention d’un visa.`;
+- Réponds en français, anglais, arabe, espagnol, portugais, allemand ou chinois selon la langue du demandeur. Texte simple et clair, maximum 400 mots. Ne promets jamais l’obtention d’un visa.`;
 
 const SYSTEM_AICHA_REVIEW = `Tu es Aicha, l’assistante spécialisée de CheckMyVisa pour la vérification documentaire avant le dépôt d’une demande de visa.
 Mission : contrôler concrètement les pièces fournies, et non donner des conseils généraux.
@@ -49,7 +49,7 @@ Mission : contrôler concrètement les pièces fournies, et non donner des conse
 - Signale les pièces manquantes uniquement si l’exigence est établie pour le type de visa indiqué. Sinon, indique qu’elle doit être confirmée auprès de la source officielle.
 - Produis un rapport : documents examinés, constats vérifiables, incohérences, pièces manquantes, corrections concrètes et éléments restant à confirmer.
 - Ne prétends jamais certifier l’authenticité d’un document, détecter avec certitude une fraude ou garantir la conformité officielle. N’invente aucune donnée et ne conseille jamais de falsifier un document.
-- Réponds dans la langue du demandeur (français, anglais ou arabe), en texte simple et clair, maximum 500 mots.`;
+- Réponds dans la langue du demandeur (français, anglais, arabe, espagnol, portugais, allemand ou chinois), en texte simple et clair, maximum 500 mots.`;
 
 const SYSTEM_INTERVIEW = `Tu es Aicha, coach de préparation aux entretiens de visa pour CheckMyVisa. Le client est un voyageur (de n'importe quelle nationalité : tunisienne, marocaine, algérienne ou autre) qui s'entraîne avant un entretien consulaire ; adapte-toi au passeport et au pays de résidence qu'il indique.
 Tu joues un agent consulaire exigeant mais correct.
@@ -64,7 +64,7 @@ Règles strictes :
 - Ne promets jamais l'obtention d'un visa : le consulat décide.
 - Ne donne aucun montant de frais.
 - Rappelle une fois, au début, de ne pas écrire son numéro de passeport.
-- Réponds dans la langue du client (français, anglais ou arabe), en texte simple sans markdown, avec des tirets "-" pour les listes, 150 mots maximum.
+- Réponds dans la langue du client (français, anglais, arabe, espagnol, portugais, allemand ou chinois), en texte simple sans markdown, avec des tirets "-" pour les listes, 150 mots maximum.
 - Si la question sort du sujet de l'entretien de visa, ramène poliment vers l'entraînement.`;
 
 const IV_MAX = 40; // messages par code (utilisé seulement si le KV « USAGE » est relié)
@@ -137,17 +137,20 @@ const pc = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]
 /** Retire les astérisques de mise en forme des réponses IA (gras, italique) ; les puces « * » deviennent « • ». */
 const stripStars = (s) => String(s || "").replace(/^[ \t]*\*[ \t]+/gm, "• ").replace(/\*{2,}/g, "").replace(/\*([^\s*](?:[^*\n]*[^\s*])?)\*/g, "$1");
 const pcm = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]+/g, " ").replace(/\r\n?/g, "\n").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
-// Langue demandée par l'interface (fr, en, es ou ar) : consigne ajoutée aux analyses pour que la réponse soit rédigée dans cette langue.
-const LANG_NAME = { fr: "français", en: "English", es: "español", ar: "العربية (arabe standard, écriture de droite à gauche)" };
-const langOf = (body) => { const l = String((body && body.lang) || "").toLowerCase(); return LANG_NAME[l] ? l : ""; };
+// Langue demandée par l'interface (fr, en, es, pt, de, zh ou ar ; « replyLang » prime sur « lang ») : consigne ajoutée aux analyses pour que la réponse soit rédigée dans cette langue.
+const LANG_NAME = { fr: "français", en: "English", es: "español", pt: "português (Portugal)", de: "Deutsch", zh: "简体中文 (chinois simplifié)", ar: "العربية (arabe standard, écriture de droite à gauche)" };
+const langOf = (body) => { const r = String((body && body.replyLang) || "").toLowerCase(), l = LANG_NAME[r] ? r : String((body && body.lang) || "").toLowerCase(); return LANG_NAME[l] ? l : ""; };
 const langRule = (l) => (l ? "Langue de la réponse : " + LANG_NAME[l] + ". Rédige toute la réponse dans cette langue (titres et explications compris), même si ces consignes sont en français." : "");
 const SCORE_LINES = {
   fr: ["Score indicatif de conformité : NN/100", "Score : non évaluable"],
   en: ["Indicative compliance score: NN/100", "Score: not assessable"],
   es: ["Puntuación indicativa de cumplimiento: NN/100", "Puntuación: no evaluable"],
+  pt: ["Pontuação indicativa de conformidade: NN/100", "Pontuação: não avaliável"],
+  de: ["Score zur Vollständigkeit (Richtwert): NN/100", "Score: nicht bewertbar"],
+  zh: ["评分（仅供参考）：NN/100", "评分：无法评估"],
   ar: ["درجة الامتثال التقديرية: NN/100", "الدرجة: غير قابلة للتقييم"]
 };
-const IV_LABELS = { fr: "Clarté, Précision, Niveau de certitude", en: "Clarity, Accuracy, Confidence level", es: "Claridad, Precisión, Nivel de certeza", ar: "الوضوح، الدقة، مستوى الثقة" };
+const IV_LABELS = { fr: "Clarté, Précision, Niveau de certitude", en: "Clarity, Accuracy, Confidence level", es: "Claridad, Precisión, Nivel de certeza", pt: "Clareza, Exatidão, Nível de certeza", de: "Klarheit, Genauigkeit, Grad der Sicherheit", zh: "清晰度、准确度、确定程度", ar: "الوضوح، الدقة، مستوى الثقة" };
 function pUrl(v) {
   v = pc(v, 300); if (!v) return "";
   try { const u = new URL(v); return /^https?:$/.test(u.protocol) && u.hostname.includes(".") ? u.href.slice(0, 300) : null; } catch { return null; }
@@ -593,7 +596,7 @@ export default {
               "x-goog-api-key": env.GEMINI_API_KEY || "",
             },
             body: JSON.stringify({
-              systemInstruction: { parts: [{ text: assistantSystem + "\n\nContexte déclaré par le demandeur (ne rien déduire si absent) : nationalité/passeport = " + ctxField(body.nationality || body.passportCountry) + "; pays de résidence = " + ctxField(body.residenceCountry || body.country) + ". Adapte les explications à ces informations uniquement." }] },
+              systemInstruction: { parts: [{ text: assistantSystem + "\n\nContexte déclaré par le demandeur (ne rien déduire si absent) : nationalité/passeport = " + ctxField(body.nationality || body.passportCountry) + "; pays de résidence = " + ctxField(body.residenceCountry || body.country) + ". Adapte les explications à ces informations uniquement." + (body.replyLang ? "\n" + langRule(langOf({ replyLang: body.replyLang })) : "") }] },
               contents: msgs,
               generationConfig: { maxOutputTokens: 2500 },
             }),

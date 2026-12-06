@@ -304,11 +304,12 @@
     if (!VC.api.base) return Promise.reject(new Error('no-backend'));
     var files;
     try { files = VC.api.validateFiles(fileList || []); } catch (e) { return Promise.reject(e); }
-    /* Le service IA ne répond pas encore en allemand ni en chinois : on lui demande l’anglais plutôt que de recevoir du français. */
-    if (body && (/^(de|zh)$/.test(body.lang) || /^(de|zh)$/.test(body.language))) {
+    /* ES, PT, DE, ZH : « replyLang » donne la langue voulue ; « lang » reste « en » pour qu’un service qui ne la connaît pas réponde en anglais et non en français. */
+    if (body && (/^(es|pt|de|zh)$/.test(body.lang) || /^(es|pt|de|zh)$/.test(body.language))) {
       body = Object.assign({}, body);
-      if (/^(de|zh)$/.test(body.lang)) body.lang = 'en';
-      if (/^(de|zh)$/.test(body.language)) body.language = 'en';
+      body.replyLang = /^(es|pt|de|zh)$/.test(body.lang) ? body.lang : body.language;
+      if (body.lang) body.lang = 'en';
+      if (body.language) body.language = 'en';
     }
     var options = { method: 'POST', cache: 'no-store', credentials: 'omit', redirect: 'error' };
     if (files.length) {

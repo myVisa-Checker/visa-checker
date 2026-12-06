@@ -11,8 +11,8 @@
   var RE_LINE = /missing|manquant|illisible|unreadable|illegible|incoh|inconsisten|discrepan|mismatch|expire|expir|invalid|absence|absent|à fournir|to provide|à corriger|to correct|alert|issue|anomal|not provided|مفقود|ناقص|غير مقروء|غير واضح|تناقض|عدم تطابق|اختلاف|منتهي|ينتهي|انتهت|انتهاء|غير صالح|غير متطابق|غير متوافق|غير متسق|غياب|غائب|يجب تقديم|يجب تصحيح|تنبيه|مشكلة|شاذ/i;
   var RE_HIGH = /missing|manquant|absence|illisible|unreadable|illegible|absent|not provided|مفقود|ناقص|غير مقروء|غير واضح|غياب|غائب/i;
   var RE_MEDIUM = /expire|expir|incoh|invalid|à corriger|différen|inconsisten|discrepan|mismatch|differs|to correct|تناقض|عدم تطابق|اختلاف|منتهي|ينتهي|انتهت|انتهاء|غير صالح|غير متطابق|غير متوافق|غير متسق|يجب تصحيح|تصحيح/i;
-  var RE_SCORE_LINE = /^\s*(?:score|puntuaci[oó]n|الدرجة|درجة|النتيجة)/i;
-  var RE_SCORE = /(?:score|puntuaci[oó]n|cumplimiento|conformit[eé]|compliance|الامتثال|الدرجة|درجة|النتيجة)[^0-9٠-٩]{0,30}([0-9٠-٩]{1,3})\s*(?:\/\s*100|%)/i;
+  var RE_SCORE_LINE = /^\s*(?:score|puntuaci[oó]n|pontua[çc][ãa]o|评分|الدرجة|درجة|النتيجة)/i;
+  var RE_SCORE = /(?:score|puntuaci[oó]n|pontua[çc][ãa]o|conformidade|评分|cumplimiento|conformit[eé]|compliance|الامتثال|الدرجة|درجة|النتيجة)[^0-9٠-٩]{0,30}([0-9٠-٩]{1,3})\s*(?:\/\s*100|%)/i;
 
   function renderFiles() {
     var box = $('ai-file-list'); box.textContent = ''; $('ai-doc-count').textContent = String(files.length);
