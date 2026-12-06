@@ -31,6 +31,13 @@
      POST /hg/admin/offers/:id/(approve|reject|hide|remove)   (X-Admin-Key) {note}
      POST /hg/admin/codes {n, days}      (X-Admin-Key) fabrique des codes de déblocage (affichés une seule fois)
      POST /hg/admin/purge                (X-Admin-Key) applique tout de suite les durées de conservation (RETAIN) -> {scrubbed, deleted}
+   Demandes et messagerie KOVA (facultative, inactive sans KOVA_API_URL / KOVA_HMAC_KEY_ID / KOVA_HMAC_SECRET) :
+     POST /hg/offers/:id/requests        (Bearer visiteur) {name, message} demande d'accueil -> {id, status:"pending"} ; une seule par visiteur et par offre
+     GET  /hg/requests/:rid              (Bearer visiteur) état de SA demande {status, messenger}
+     GET  /hg/offers/:id/requests        (X-Edit-Token) demandes reçues par l'hôte
+     PATCH /hg/offers/:id/requests/:rid  (X-Edit-Token) {status: accepted|declined|closed}
+     GET  /hg/requests/:rid/messenger    (Bearer visiteur) | GET /hg/offers/:id/requests/:rid/messenger (X-Edit-Token) -> {url} lien à usage unique
+   La messagerie s'ouvre UNIQUEMENT quand l'hôte a accepté la demande ; elle se ferme s'il la refuse ou la clôt, ou si l'offre est supprimée ou masquée.
    Tâche planifiée : scheduled() applique RETAIN chaque nuit (cron déclaré dans wrangler.hostgo.toml).
    Le paiement en ligne (Konnect / Flouci) n'est PAS branché : un futur paiement créera simplement des codes ou activera l'accès. */
 
@@ -214,6 +221,66 @@ async function isAdmin(req, env) {
 const bearer = (req) => { const m = /^Bearer ([0-9a-f]{48})$/.exec(req.headers.get("Authorization") || ""); return m ? m[1] : ""; };
 const visitorKey = async (env, token) => "v:" + (await sha256(token + (env.SECRET || ""))).slice(0, 64);
 
+/* ---- Demandes d'accueil + messagerie KOVA (hôte <-> voyageur), ouverte seulement après acceptation par l'hôte ---- */
+const kovaOn = (env) => !!(env.KOVA_API_URL && env.KOVA_HMAC_KEY_ID && env.KOVA_HMAC_SECRET);
+const reqOpen = (env, q, off) => kovaOn(env) && q.status === "accepted" && !!off && off.status === "approved";
+async function hmacHex(secret, msg) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
+}
+async function kovaCall(env, path, payload) {
+  const body = payload === undefined ? "" : JSON.stringify(payload), ts = String(Math.floor(now() / 1000)), nonce = rnd(16);
+  const sig = await hmacHex(env.KOVA_HMAC_SECRET, ["KOVA-HMAC-SHA256", ts, nonce, "POST", path, await sha256(body)].join("\n"));
+  const res = await fetch(new URL(path, env.KOVA_API_URL).toString(), {
+    method: "POST", body: body || undefined, signal: AbortSignal.timeout(10000),
+    headers: { "content-type": "application/json", "x-kova-key-id": env.KOVA_HMAC_KEY_ID, "x-kova-timestamp": ts, "x-kova-nonce": nonce, "x-kova-signature": sig },
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error("kova_" + res.status);
+  return data;
+}
+const kovaAgreement = (q) => "hg-" + q.id;
+const saveReq = (env, q) => env.KV.put("q:" + q.id, JSON.stringify(q), { metadata: { o: q.offerId, s: q.status }, expirationTtl: 120 * 86400 });
+async function loadReq(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null; const raw = await env.KV.get("q:" + id); try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+async function reqsOf(env, offerId) {
+  const out = []; let cursor;
+  do { const r = await env.KV.list({ prefix: "q:", cursor, limit: 1000 }); for (const k of r.keys) if (k.metadata && k.metadata.o === offerId) out.push(k.name.slice(2)); cursor = r.list_complete ? null : r.cursor; } while (cursor);
+  return out;
+}
+async function kovaCloseReq(env, q) {
+  if (!kovaOn(env) || !q || !q.kova) return;
+  try { await kovaCall(env, "/v1/integrations/checkmyvisa/agreements/" + encodeURIComponent(kovaAgreement(q)) + "/close"); } catch (e) { /* meilleur effort : le lien expire de toute façon */ }
+  await env.KV.delete("kl:" + q.id + ":host"); await env.KV.delete("kl:" + q.id + ":traveler");
+}
+async function closeRequestsOf(env, offerId) {
+  for (const id of await reqsOf(env, offerId)) { const q = await loadReq(env, id); if (q && q.status !== "closed") { await kovaCloseReq(env, q); q.status = "closed"; q.updatedAt = now(); await saveReq(env, q); } }
+}
+/* KOVA exige les deux rôles à chaque appel et révoque les liens non utilisés : l'autre lien (à usage unique) reste 1 h en KV pour ne pas être révoqué avant d'avoir servi. */
+async function kovaReqLink(env, q, off, role, lang) {
+  const stored = await env.KV.get("kl:" + q.id + ":" + role);
+  if (stored) { await env.KV.delete("kl:" + q.id + ":" + role); return stored; }
+  const hostId = "host:" + off.id, travId = "trav:" + q.vk.slice(2, 26);
+  const r = await kovaCall(env, "/v1/integrations/checkmyvisa/invitations", {
+    agreementId: kovaAgreement(q), module: "host_go", ttlHours: 72,
+    participants: [
+      { externalUserId: hostId, displayName: String(off.firstName || "Hôte").slice(0, 40), role: "host", locale: role === "host" ? lang : "en" },
+      { externalUserId: travId, displayName: String(q.name || "Voyageur").slice(0, 40), role: "traveler", locale: role === "traveler" ? lang : "en" },
+    ],
+  });
+  const links = {}; for (const i of (r && r.invitations) || []) links[i.externalUserId] = i.url;
+  const mine = links[role === "host" ? hostId : travId], theirs = links[role === "host" ? travId : hostId];
+  if (!mine) throw new Error("kova_no_link");
+  if (theirs) await env.KV.put("kl:" + q.id + ":" + (role === "host" ? "traveler" : "host"), theirs, { expirationTtl: 3600 });
+  if (!q.kova) { q.kova = true; await saveReq(env, q); }
+  return mine;
+}
+const safeLang = (u) => { const l = u.searchParams.get("lang") || ""; return /^[a-z]{2}(-[A-Z]{2})?$/.test(l) ? l : "en"; };
+async function reqMessenger(req, env, url, q, off, role) {
+  if (!reqOpen(env, q, off)) return fail(req, env, 403, "messenger_closed");
+  try { return json(req, env, { ok: true, url: await kovaReqLink(env, q, off, role, safeLang(url)) }); } catch (e) { return fail(req, env, 502, "messenger_unavailable"); }
+}
+const reqView = (env, q, off) => ({ id: q.id, name: q.name, message: q.message, status: q.status, createdAt: q.createdAt, messenger: reqOpen(env, q, off) });
+
 async function handle(req, env) {
   const url = new URL(req.url), path = url.pathname.replace(/\/+$/, ""), m = req.method;
   if (m === "OPTIONS") return new Response(null, { status: 204, headers: cors(req, env) });
@@ -253,6 +320,7 @@ async function handle(req, env) {
       if (off.status === "removed") return fail(req, env, 409, "already_removed");
       r = await readJson(req); const note = str(r.body && r.body.note, LIM.note);
       off.status = { approve: "approved", reject: "rejected", hide: "hidden", remove: "removed" }[a[2]]; off.updatedAt = now();
+      if (off.status !== "approved") await closeRequestsOf(env, off.id);
       (off.notes = off.notes || []).push({ ts: now(), action: a[2], note }); off.notes = off.notes.slice(-20);
       if (a[2] === "approve") { off.reports = []; }
       if (a[2] === "remove") { await purgePhotos(env, off); scrub(off); }
@@ -356,7 +424,7 @@ async function handle(req, env) {
     if (!(await limit(env, "own:" + ip, 30, 3600))) return fail(req, env, 429, "rate");
     const off = await loadOffer(env, a[1]), tok = req.headers.get("X-Edit-Token") || "";
     if (!off || off.status === "removed" || !(await tokenOk(env, off, tok))) return fail(req, env, 404, "not_found");
-    if (m === "DELETE") { off.status = "removed"; off.updatedAt = now(); await purgePhotos(env, off); scrub(off); await saveOffer(env, off); await env.KV.delete("e:" + off.emailHash); return json(req, env, { ok: true, status: "removed" }); }
+    if (m === "DELETE") { off.status = "removed"; off.updatedAt = now(); await closeRequestsOf(env, off.id); await purgePhotos(env, off); scrub(off); await saveOffer(env, off); await env.KV.delete("e:" + off.emailHash); return json(req, env, { ok: true, status: "removed" }); }
     r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
     if (r.body.email !== undefined || r.body.sid !== undefined) return fail(req, env, 400, "immutable_field");
     const parsed = readOffer(r.body, true); if (parsed.error) return fail(req, env, 400, parsed.error);
@@ -407,6 +475,53 @@ async function handle(req, env) {
       v.free -= 1; v.revealed.push(off.id); await env.KV.put(vk, JSON.stringify(v), { expirationTtl: 400 * 86400 });
     }
     return json(req, env, { ok: true, contact: { firstName: off.firstName, email: off.email }, freeContacts: unlocked ? null : v.free });
+  }
+  /* ----- Demandes d'accueil (voyageur -> hôte) et messagerie KOVA ----- */
+  a = /^\/hg\/offers\/([0-9a-f]{20})\/requests$/.exec(path);
+  if (a && m === "POST") {
+    const token = bearer(req); if (!token) return fail(req, env, 401, "session");
+    if (!(await limit(env, "rq:" + ip, 20, 3600))) return fail(req, env, 429, "rate");
+    const vk = await visitorKey(env, token); if (!(await env.KV.get(vk))) return fail(req, env, 401, "session");
+    const off = await loadOffer(env, a[1]); if (!off || off.status !== "approved") return fail(req, env, 404, "not_found");
+    r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+    const name = str(r.body.name, 40), message = str(r.body.message, 1000);
+    if (!name) return fail(req, env, 400, "invalid"); if (message.length < 20) return fail(req, env, 400, "invalid");
+    const id = (await sha256("q|" + vk + "|" + off.id)).slice(0, 20), ex = await loadReq(env, id);
+    if (ex && ex.status !== "closed") return json(req, env, { ok: true, id, status: ex.status, duplicate: true });
+    if (ex) return fail(req, env, 409, "closed");
+    const q = { id, offerId: off.id, vk, name, message, status: "pending", createdAt: now(), updatedAt: now() };
+    await saveReq(env, q); return json(req, env, { ok: true, id, status: "pending" }, 201);
+  }
+  if (a && m === "GET") {
+    const off = await loadOffer(env, a[1]), tok = req.headers.get("X-Edit-Token") || "";
+    if (!off || off.status === "removed" || !(await tokenOk(env, off, tok))) return fail(req, env, 404, "not_found");
+    const items = []; for (const id of await reqsOf(env, off.id)) { const q = await loadReq(env, id); if (q && q.status !== "closed") items.push(reqView(env, q, off)); }
+    items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items });
+  }
+  a = /^\/hg\/offers\/([0-9a-f]{20})\/requests\/([0-9a-f]{20})(\/messenger)?$/.exec(path);
+  if (a) {
+    const off = await loadOffer(env, a[1]), tok = req.headers.get("X-Edit-Token") || "";
+    if (!off || off.status === "removed" || !(await tokenOk(env, off, tok))) return fail(req, env, 404, "not_found");
+    const q = await loadReq(env, a[2]); if (!q || q.offerId !== off.id) return fail(req, env, 404, "not_found");
+    if (a[3] && m === "GET") { if (!(await limit(env, "kv:" + off.id, 30, 3600))) return fail(req, env, 429, "rate"); return reqMessenger(req, env, url, q, off, "host"); }
+    if (!a[3] && m === "PATCH") {
+      r = await readJson(req); const st = r.body && r.body.status;
+      if (!["accepted", "declined", "closed"].includes(st)) return fail(req, env, 400, "bad_status");
+      if (off.status !== "approved" && st === "accepted") return fail(req, env, 409, "offer_unavailable");
+      if (q.status === "closed" || (q.status === "declined" && st === "accepted")) return fail(req, env, 409, "closed");
+      if (st !== q.status) { q.status = st; q.updatedAt = now(); await saveReq(env, q); if (st !== "accepted") await kovaCloseReq(env, q); }
+      return json(req, env, { ok: true, status: q.status, messenger: reqOpen(env, q, off) });
+    }
+    return fail(req, env, 405, "method");
+  }
+  a = /^\/hg\/requests\/([0-9a-f]{20})(\/messenger)?$/.exec(path);
+  if (a && m === "GET") {
+    const token = bearer(req); if (!token) return fail(req, env, 401, "session");
+    if (!(await limit(env, "rq:" + ip, 120, 3600))) return fail(req, env, 429, "rate");
+    const vk = await visitorKey(env, token), q = await loadReq(env, a[1]); if (!q || q.vk !== vk) return fail(req, env, 404, "not_found");
+    const off = await loadOffer(env, q.offerId);
+    if (a[2]) { if (!(await limit(env, "kv:" + q.id, 30, 3600))) return fail(req, env, 429, "rate"); return reqMessenger(req, env, url, q, off, "traveler"); }
+    return json(req, env, { ok: true, status: q.status, messenger: reqOpen(env, q, off) });
   }
   return fail(req, env, 404, "not_found");
 }

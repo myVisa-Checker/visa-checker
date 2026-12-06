@@ -1,0 +1,119 @@
+/* Host & Go : demandes d'accueil et messagerie sécurisée Kova (voyageur <-> hôte).
+   Inactif tant que HG_CONFIG.messenger n'est pas vrai (le Worker doit avoir ses réglages Kova).
+   La messagerie ne s'ouvre QUE lorsque l'hôte a accepté la demande. Deux usages : page des offres (voyageur) et hostgo-demandes.html (hôte).
+   Textes en FR/EN/AR (les autres langues voient l'anglais). Tout texte venant d'un tiers est inséré avec textContent. */
+(function () {
+  "use strict";
+  var CFG = window.HG_CONFIG || {};
+  if (!CFG.messenger) return;
+  var API = String(CFG.api || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
+  var lang = (window.SI && SI.lang) || document.documentElement.lang || "fr"; if (["fr", "en", "ar"].indexOf(lang) < 0) lang = "en";
+  var TX = {
+    fr: { ask: "Demander un accueil", name: "Votre prénom", msg: "Votre message à l'hôte (présentez-vous, dates, durée)", send: "Envoyer la demande", sent: "Demande envoyée. Elle reste en attente : la messagerie s'ouvre si l'hôte accepte.", pending: "Demande en attente de la réponse de l'hôte.", accepted: "L'hôte a accepté votre demande.", declined: "L'hôte n'a pas retenu votre demande.", closed: "Cette demande est terminée.", chat: "Écrire à l'hôte (messagerie sécurisée Kova)", chatH: "Écrire au voyageur (messagerie sécurisée Kova)", why: "Messagerie privée ouverte parce que l'hôte a accepté la demande. Elle se ferme si la demande est refusée ou terminée.", err: "Une erreur est survenue. Réessayez.", rate: "Trop de tentatives. Réessayez plus tard.", short: "Écrivez un message d'au moins 20 caractères.", closedMsg: "La messagerie n'est pas ouverte pour cette demande.", unavailable: "La messagerie est momentanément indisponible.",
+      hTitle: "Demandes d'accueil reçues", hLead: "Collez le jeton de gestion reçu à la publication de votre offre.", hId: "Identifiant de l'offre", hTok: "Jeton de gestion", hGo: "Voir les demandes", none: "Aucune demande pour le moment.", accept: "Accepter", decline: "Refuser", close: "Clôturer", saved: "Enregistré ✓" },
+    en: { ask: "Request to stay", name: "Your first name", msg: "Your message to the host (introduce yourself, dates, length of stay)", send: "Send request", sent: "Request sent. It stays pending: messaging opens if the host accepts.", pending: "Request waiting for the host's answer.", accepted: "The host accepted your request.", declined: "The host did not accept your request.", closed: "This request has ended.", chat: "Write to the host (secure Kova messenger)", chatH: "Write to the traveller (secure Kova messenger)", why: "Private messaging is open because the host accepted the request. It closes if the request is declined or ended.", err: "Something went wrong. Try again.", rate: "Too many attempts. Try again later.", short: "Write a message of at least 20 characters.", closedMsg: "Messaging is not open for this request.", unavailable: "Messaging is temporarily unavailable.",
+      hTitle: "Hosting requests received", hLead: "Paste the management token you received when you published your offer.", hId: "Offer ID", hTok: "Management token", hGo: "Show requests", none: "No requests yet.", accept: "Accept", decline: "Decline", close: "Close", saved: "Saved ✓" },
+    ar: { ask: "طلب استضافة", name: "اسمك الأول", msg: "رسالتك إلى المضيف (عرّف بنفسك، التواريخ، مدة الإقامة)", send: "إرسال الطلب", sent: "تم إرسال الطلب وهو قيد الانتظار: تُفتح المراسلة إذا قبل المضيف.", pending: "الطلب في انتظار رد المضيف.", accepted: "قبل المضيف طلبك.", declined: "لم يقبل المضيف طلبك.", closed: "انتهى هذا الطلب.", chat: "مراسلة المضيف (Kova مراسلة آمنة)", chatH: "مراسلة المسافر (Kova مراسلة آمنة)", why: "المراسلة الخاصة مفتوحة لأن المضيف قبل الطلب. وتُغلق إذا رُفض الطلب أو انتهى.", err: "حدث خطأ. أعد المحاولة.", rate: "محاولات كثيرة. أعد المحاولة لاحقًا.", short: "اكتب رسالة من 20 حرفًا على الأقل.", closedMsg: "المراسلة غير مفتوحة لهذا الطلب.", unavailable: "المراسلة غير متاحة مؤقتًا.",
+      hTitle: "طلبات الاستضافة الواردة", hLead: "الصق رمز الإدارة الذي تلقيته عند نشر عرضك.", hId: "معرّف العرض", hTok: "رمز الإدارة", hGo: "عرض الطلبات", none: "لا توجد طلبات حاليًا.", accept: "قبول", decline: "رفض", close: "إغلاق", saved: "تم الحفظ ✓" }
+  }[lang];
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function api(path, o) {
+    o = o || {};
+    return fetch(API + path, { method: o.method || "GET", headers: Object.assign({ "Content-Type": "application/json" }, o.headers || {}), body: o.body ? JSON.stringify(o.body) : undefined })
+      .then(function (r) { return r.json().catch(function () { return null; }).then(function (d) { return { status: r.status, data: d }; }); })
+      .catch(function () { return { status: 0, data: null }; });
+  }
+  function errOf(r) { var e = r && r.data && r.data.error; return r && r.status === 429 ? TX.rate : e === "messenger_closed" ? TX.closedMsg : e === "messenger_unavailable" ? TX.unavailable : TX.err; }
+  function kovaBtn(label) {
+    var b = el("button", "hgh-btn kovabtn"); b.type = "button"; var i = document.createElement("img"); i.src = "images/kova-logo-64.png"; i.alt = ""; i.width = 22; i.height = 22;
+    b.appendChild(i); b.appendChild(document.createTextNode(" " + label)); return b;
+  }
+  function openChat(path, headers, btn, note) {
+    var w = window.open("about:blank", "_blank"); btn.disabled = true; note.textContent = "";
+    api(path + "?lang=" + encodeURIComponent(lang), { headers: headers }).then(function (r) {
+      btn.disabled = false;
+      if (r.status === 200 && r.data && r.data.url) { if (w) w.location.href = r.data.url; else location.href = r.data.url; }
+      else { if (w) w.close(); note.textContent = errOf(r); }
+    });
+  }
+
+  /* ----- Voyageur : sur le détail d'une offre ----- */
+  function traveller() {
+    var anchor = $("d-contact"); if (!anchor || $("d-request")) return;
+    var tok = function () { try { return localStorage.getItem("hg_visitor") || ""; } catch (e) { return ""; } };
+    function session() {
+      var t = tok(); if (/^[0-9a-f]{48}$/.test(t)) return Promise.resolve(t);
+      return api("/session", { method: "POST", body: {} }).then(function (r) { if (r.status !== 200 || !r.data || !r.data.token) throw r; try { localStorage.setItem("hg_visitor", r.data.token); } catch (e) { /* ignoré */ } return r.data.token; });
+    }
+    var key = function () { return "hg_req_" + window.HG_CURRENT_OFFER; };
+    var rid = function () { try { return localStorage.getItem(key()) || ""; } catch (e) { return ""; } };
+    var btn = el("button", "hgh-btn", TX.ask); btn.type = "button"; btn.id = "d-request"; anchor.parentNode.insertBefore(btn, anchor);
+    var box = el("div", "hgo-box"); box.id = "hg-req-box"; box.setAttribute("aria-live", "polite"); box.hidden = true; anchor.parentNode.parentNode.insertBefore(box, anchor.parentNode.nextSibling);
+    function show(status, messenger, msg) {
+      box.textContent = ""; box.hidden = false;
+      box.appendChild(el("p", "", msg || TX[status] || TX.pending));
+      if (status === "accepted" && messenger) {
+        var note = el("span", "hgo-meta"), b = kovaBtn(TX.chat); b.addEventListener("click", function () { session().then(function (t) { openChat("/requests/" + rid() + "/messenger", { Authorization: "Bearer " + t }, b, note); }); });
+        box.appendChild(b); box.appendChild(note); box.appendChild(el("p", "hgo-meta", TX.why));
+      }
+    }
+    function status() {
+      if (!rid()) return false;
+      session().then(function (t) { return api("/requests/" + rid(), { headers: { Authorization: "Bearer " + t } }); }).then(function (r) {
+        if (r.status === 200 && r.data) show(r.data.status, r.data.messenger); else if (r.status === 404) { try { localStorage.removeItem(key()); } catch (e) { /* ignoré */ } form(); } else show("pending", false, TX.err);
+      }).catch(function () { show("pending", false, TX.err); });
+      return true;
+    }
+    function form() {
+      box.textContent = ""; box.hidden = false;
+      var f = el("form"); f.noValidate = true;
+      var l1 = el("label", "", TX.name), n = el("input"); n.maxLength = 40; n.autocomplete = "given-name"; l1.appendChild(n);
+      var l2 = el("label", "", TX.msg), m = el("textarea"); m.rows = 5; m.maxLength = 1000; l2.appendChild(m);
+      var go = el("button", "hgh-btn", TX.send); go.type = "submit"; var er = el("p", "hgh-err"); er.setAttribute("role", "alert");
+      f.appendChild(l1); f.appendChild(l2); f.appendChild(go); f.appendChild(er); box.appendChild(f);
+      f.addEventListener("submit", function (e) {
+        e.preventDefault(); er.textContent = "";
+        if (!n.value.trim() || m.value.trim().length < 20) { er.textContent = TX.short; return; }
+        go.disabled = true;
+        session().then(function (t) { return api("/offers/" + window.HG_CURRENT_OFFER + "/requests", { method: "POST", headers: { Authorization: "Bearer " + t }, body: { name: n.value.trim(), message: m.value.trim() } }); }).then(function (r) {
+          go.disabled = false;
+          if ((r.status === 201 || r.status === 200) && r.data && r.data.id) { try { localStorage.setItem(key(), r.data.id); } catch (x) { /* ignoré */ } show(r.data.status, false, r.data.duplicate ? null : TX.sent); }
+          else er.textContent = errOf(r);
+        }).catch(function () { go.disabled = false; er.textContent = TX.err; });
+      });
+    }
+    btn.addEventListener("click", function () { if (!status()) form(); });
+  }
+
+  /* ----- Hôte : page hostgo-demandes.html ----- */
+  function host() {
+    var root = $("hg-host"); if (!root) return;
+    $("t-title").textContent = TX.hTitle; $("t-lead").textContent = TX.hLead; $("l-id").textContent = TX.hId; $("l-tok").textContent = TX.hTok; $("go").textContent = TX.hGo;
+    try { var sm = JSON.parse(sessionStorage.getItem("hg_manage") || "null"); if (sm && sm.id) { $("f-id").value = sm.id; $("f-tok").value = sm.token || ""; } } catch (e) { /* ignoré */ }
+    function load() {
+      var id = $("f-id").value.trim(), tok = $("f-tok").value.trim(), box = $("items"), er = $("err"); box.textContent = ""; er.textContent = "";
+      if (!/^[0-9a-f]{20}$/.test(id) || !/^[0-9a-f]{48}$/.test(tok)) { er.textContent = TX.err; return; }
+      var H = { "X-Edit-Token": tok };
+      api("/offers/" + id + "/requests", { headers: H }).then(function (r) {
+        if (r.status !== 200 || !r.data) { er.textContent = r.status === 404 ? TX.err : errOf(r); return; }
+        if (!r.data.items.length) { box.appendChild(el("p", "hgo-meta", TX.none)); return; }
+        r.data.items.forEach(function (q) {
+          var card = el("article", "hgh-card"); card.appendChild(el("h2", "", q.name)); card.appendChild(el("p", "hgo-meta", new Date(q.createdAt).toLocaleDateString(lang === "ar" ? "ar-TN" : lang)));
+          card.appendChild(el("p", "", q.message)); var st = el("p", "hgo-meta", TX[q.status] || ""); card.appendChild(st);
+          var bar = el("div", "hgo-actions"), note = el("p", "hgo-meta"); note.setAttribute("aria-live", "polite"); var mw = el("div");
+          function setMw() { mw.textContent = ""; if (q.messenger) { var b = kovaBtn(TX.chatH); b.addEventListener("click", function () { openChat("/offers/" + id + "/requests/" + q.id + "/messenger", H, b, note); }); mw.appendChild(b); mw.appendChild(el("p", "hgo-meta", TX.why)); } }
+          function act(s, label, ghost) { var b = el("button", "hgh-btn" + (ghost ? " ghost" : ""), label); b.type = "button"; b.addEventListener("click", function () {
+            b.disabled = true; api("/offers/" + id + "/requests/" + q.id, { method: "PATCH", headers: H, body: { status: s } }).then(function (x) { b.disabled = false; if (x.status === 200 && x.data) { q.status = x.data.status; q.messenger = x.data.messenger; st.textContent = TX[q.status] || ""; note.textContent = TX.saved; setMw(); } else note.textContent = TX.err; }); }); bar.appendChild(b); }
+          if (q.status === "pending") { act("accepted", TX.accept); act("declined", TX.decline, true); } else if (q.status === "accepted") act("closed", TX.close, true);
+          card.appendChild(bar); card.appendChild(note); setMw(); card.appendChild(mw); box.appendChild(card);
+        });
+      });
+    }
+    $("go").addEventListener("click", load);
+  }
+  host();
+  if ($("d-contact")) {
+    traveller();
+  }
+})();

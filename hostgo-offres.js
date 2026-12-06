@@ -174,7 +174,7 @@
   /* ----- détail, coordonnées, signalement ----- */
   function setBox(id, show) { ["contact-box", "unlock-box", "report-box"].forEach(function (b) { $(b).hidden = b !== id || !show; }); }
   function openDetail(id, name) {
-    $("d-err").textContent = ""; setBox("", false); current = { id: id };
+    $("d-err").textContent = ""; setBox("", false); current = { id: id }; window.HG_CURRENT_OFFER = id;
     api("/offers/" + id).then(function (r) {
       if (r.status !== 200 || !r.data || !r.data.offer) { $("d-err").textContent = r.status === 404 ? L.notFound : L.err; if (r.status !== 404) return; }
       var o = r.data && r.data.offer; if (!o) return;

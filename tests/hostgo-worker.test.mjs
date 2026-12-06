@@ -446,4 +446,66 @@ await t("carte : position de l'épingle arrondie, jamais publique, refusée si i
   assert.equal(JSON.parse(env.KV.m.get("o:" + a.id).v).geo, undefined);
 });
 
+await t("demandes + Kova : messagerie ouverte seulement après acceptation de l'hôte, liens à usage unique, fermée au refus", async () => {
+  const calls = []; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { const body = o.body ? JSON.parse(o.body) : null; calls.push({ u: String(u), o, body });
+    if (String(u).endsWith("/invitations")) return new Response(JSON.stringify({ conversationId: "c1", invitations: body.participants.map((p) => ({ externalUserId: p.externalUserId, userId: "k", url: "https://kova.test/invite#" + p.role + calls.length, expiresAt: "x" })) }), { status: 201 });
+    return new Response(JSON.stringify({ closed: true }), { status: 200 }); };
+  try {
+    const env = mkEnv(); const h = await publish(env, 60); await approve(env, h.id);
+    const H = { "X-Edit-Token": h.editToken };
+    const tok = (await call(env, "/hg/session", { method: "POST" })).data.token, V = { Authorization: "Bearer " + tok };
+    const tok2 = (await call(env, "/hg/session", { method: "POST" })).data.token, V2 = { Authorization: "Bearer " + tok2 };
+    assert.equal((await call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name: "Amine", message: "court" }, headers: V })).status, 400);
+    assert.equal((await call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name: "Amine", message: "Bonjour, je voyage seul et je cherche un accueil." } })).status, 401);
+    const q = await call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name: "Amine", message: "Bonjour, je voyage seul et je cherche un accueil." }, headers: V });
+    assert.equal(q.status, 201); const rid = q.data.id;
+    assert.equal((await call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name: "Amine", message: "Bonjour, je voyage seul et je cherche un accueil." }, headers: V })).data.duplicate, true);
+    assert.equal((await call(env, `/hg/offers/${h.id}/requests`, { headers: { "X-Edit-Token": "0".repeat(48) } })).status, 404);
+    assert.equal((await call(env, `/hg/offers/${h.id}/requests`, { headers: H })).data.items.length, 1);
+    env.KOVA_API_URL = "https://api.kova.test"; env.KOVA_HMAC_KEY_ID = "k1"; env.KOVA_HMAC_SECRET = "s3cret";
+    assert.equal((await call(env, `/hg/requests/${rid}/messenger`, { headers: V })).status, 403, "en attente : fermée");
+    assert.equal((await call(env, `/hg/offers/${h.id}/requests/${rid}/messenger`, { headers: H })).status, 403);
+    assert.equal(calls.length, 0);
+    assert.equal((await call(env, `/hg/requests/${rid}`, { headers: V2 })).status, 404, "autre visiteur");
+    const ac = await call(env, `/hg/offers/${h.id}/requests/${rid}`, { method: "PATCH", headers: H, body: { status: "accepted" } });
+    assert.equal(ac.data.messenger, true); assert.equal((await call(env, `/hg/requests/${rid}`, { headers: V })).data.messenger, true);
+    const t1 = await call(env, `/hg/requests/${rid}/messenger`, { headers: V });
+    assert.equal(t1.status, 200); assert.match(t1.data.url, /#traveler/);
+    assert.equal(calls[0].body.module, "host_go"); assert.deepEqual(calls[0].body.participants.map((p) => p.role).sort(), ["host", "traveler"]);
+    assert.ok(calls[0].o.headers["x-kova-signature"]);
+    const h1 = await call(env, `/hg/offers/${h.id}/requests/${rid}/messenger`, { headers: H });
+    assert.match(h1.data.url, /#host/); assert.equal(calls.length, 1, "lien hôte pris du stock");
+    assert.equal((await call(env, `/hg/requests/${rid}/messenger`, { headers: V2 })).status, 404);
+    await call(env, `/hg/offers/${h.id}/requests/${rid}`, { method: "PATCH", headers: H, body: { status: "declined" } });
+    assert.ok(calls.at(-1).u.endsWith("/agreements/hg-" + rid + "/close"));
+    assert.equal((await call(env, `/hg/requests/${rid}/messenger`, { headers: V })).status, 403);
+    assert.equal((await call(env, `/hg/offers/${h.id}/requests/${rid}`, { method: "PATCH", headers: H, body: { status: "accepted" } })).status, 409, "refusée : pas de retour");
+  } finally { globalThis.fetch = realFetch; }
+});
+
+await t("demandes + Kova : offre supprimée => demandes closes, Kova fermé ; sans réglages Kova => jamais ouverte", async () => {
+  const calls = []; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { const body = o.body ? JSON.parse(o.body) : null; calls.push(String(u));
+    if (String(u).endsWith("/invitations")) return new Response(JSON.stringify({ invitations: body.participants.map((p) => ({ externalUserId: p.externalUserId, url: "https://kova.test/i#" + p.role })) }), { status: 201 });
+    return new Response("{}", { status: 200 }); };
+  try {
+    const env = mkEnv(); const h = await publish(env, 61); await approve(env, h.id); const H = { "X-Edit-Token": h.editToken };
+    const V = { Authorization: "Bearer " + (await call(env, "/hg/session", { method: "POST" })).data.token };
+    const rid = (await call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name: "Lina", message: "Bonjour, je cherche un accueil pour deux semaines." }, headers: V })).data.id;
+    await call(env, `/hg/offers/${h.id}/requests/${rid}`, { method: "PATCH", headers: H, body: { status: "accepted" } });
+    assert.equal((await call(env, `/hg/requests/${rid}`, { headers: V })).data.messenger, false, "Kova non réglé");
+    env.KOVA_API_URL = "https://api.kova.test"; env.KOVA_HMAC_KEY_ID = "k1"; env.KOVA_HMAC_SECRET = "s3cret";
+    assert.equal((await call(env, `/hg/requests/${rid}/messenger`, { headers: V })).status, 200);
+    await call(env, "/hg/offers/" + h.id, { method: "DELETE", headers: H });
+    assert.ok(calls.at(-1).endsWith("/close"), "Kova fermé");
+    assert.equal((await call(env, `/hg/requests/${rid}/messenger`, { headers: V })).status, 403);
+    globalThis.fetch = async () => new Response("{}", { status: 500 });
+    const h2 = await publish(env, 62); await approve(env, h2.id); const H2 = { "X-Edit-Token": h2.editToken };
+    const rid2 = (await call(env, `/hg/offers/${h2.id}/requests`, { method: "POST", body: { name: "Lina", message: "Bonjour, je cherche un accueil pour deux semaines." }, headers: V })).data.id;
+    await call(env, `/hg/offers/${h2.id}/requests/${rid2}`, { method: "PATCH", headers: H2, body: { status: "accepted" } });
+    assert.equal((await call(env, `/hg/requests/${rid2}/messenger`, { headers: V })).status, 502);
+  } finally { globalThis.fetch = realFetch; }
+});
+
 console.log("\n" + n + " tests du Worker Host & Go réussis");
