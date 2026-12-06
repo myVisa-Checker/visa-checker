@@ -1328,8 +1328,11 @@ body[data-step="0"] .vc-intro{grid-column:1/-1}
 html[lang="fr"] .aus-teaser .aus-in[lang="fr"],html[lang="en"] .aus-teaser .aus-in[lang="en"],html[lang="ar"] .aus-teaser .aus-in[lang="ar"],html[lang="fr"] .soon-teaser .soon-in[lang="fr"],html[lang="en"] .soon-teaser .soon-in[lang="en"],html[lang="ar"] .soon-teaser .soon-in[lang="ar"],html[lang="es"] .aus-teaser .aus-in[lang="es"],html[lang="es"] .soon-teaser .soon-in[lang="es"],html[lang="es"] #first90-teaser .soon-in[lang="en"],html[lang="pt"] .aus-teaser .aus-in[lang="en"],html[lang="pt"] .soon-teaser .soon-in[lang="en"],html[lang="zh"] .aus-teaser .aus-in[lang="en"],html[lang="zh"] .soon-teaser .soon-in[lang="en"]{display:block}
 body[data-step]:not([data-step="0"]) .aus-teaser,body[data-step]:not([data-step="0"]) .soon-teaser{display:none}
 .vc-more{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;max-width:1080px;margin:26px auto 0}
-.vc-more>*{position:relative;aspect-ratio:3/2;min-width:0;margin:0;border-radius:20px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(5,13,34,.85)}
-.aus-teaser .aus-link,.soon-teaser .soon-in{position:absolute;inset:0;line-height:0}
+.vc-more>*{position:relative;min-width:0;margin:0}
+.vc-more .aus-in,.vc-more .soon-in,.vc-more .hg-in{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(5,13,34,.85)}
+.vc-more .vt{display:none;margin:12px 4px 0;font-size:.95rem;line-height:1.5;color:var(--ink)}
+html[lang="fr"] .vc-more .vt[lang="fr"]{display:block}
+.aus-teaser .aus-link,.soon-teaser .soon-in{line-height:0}
 .aus-teaser .aus-link img,.soon-teaser img{display:block;width:100%;height:100%;object-fit:cover}
 .aus-teaser .aus-link:focus-visible{outline:3px solid #ffce00;outline-offset:-5px}
 .soon-link{display:block;width:100%;height:100%}.soon-link:focus-visible{outline:3px solid #ffc928;outline-offset:-3px}.soon-badge{position:absolute;top:5%;right:4%;padding:8px 14px;border-radius:999px;background:#ffc928;color:#06143a;font:800 13px/1 var(--f-body,system-ui,sans-serif);box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
