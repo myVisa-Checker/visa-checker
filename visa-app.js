@@ -30,7 +30,7 @@ fr:{stamp:"Voyageurs de toutes nationalités",h1:"CheckMyVisa",sub:"Choisissez v
  sloganA:"Votre dossier visa, vérifié",sloganB:"avant le dépôt",homeSub2:"Votre conseiller visa : nous vérifions que rien ne manque. Nous ne déposons pas votre demande."
  ,modeTitle:"Que voulez-vous faire ?",modeSub:"CheckMyVisa conseille et vérifie. Nous ne déposons pas votre demande.",mode:{check:["Vérifier mon dossier","Avant le dépôt : la liste exacte des documents à préparer."],appeal:["Recours après un refus","Lettre de recours, conseils pour redéposer, lettres modèles."]},apTitle:"Recours après un refus",apSub:"Reprenez votre dossier avec nos conseils.",adapt:"Adapter la liste à ma situation",ask:"Où partez-vous ?",
  howTitle:"Comment ça marche",how:[["Choisissez","Votre destination et le motif du voyage."],["Répondez","Quelques questions sur votre situation."],["Cochez","Chaque document, au fur et à mesure."]],
- whyTitle:"Pourquoi choisir CheckMyVisa",why:["Guidé étape par étape, en quelques minutes","Liste adaptée à votre situation : motif, activité, famille","Disponible en français, anglais et arabe","Votre progression reste enregistrée sur cet appareil","Aide en cas de refus : recours et lettres modèles"],whyNote:"CheckMyVisa conseille et vérifie votre dossier. Il ne dépose pas la demande, ne garantit pas le visa et n'est lié à aucune ambassade.",
+ whyTitle:"Pourquoi choisir CheckMyVisa",why:["Guidé étape par étape, en quelques minutes","Liste adaptée à votre situation : motif, activité, famille","Disponible en français, anglais, allemand, espagnol, portugais, chinois et arabe","Votre progression reste enregistrée sur cet appareil","Aide en cas de refus : recours et lettres modèles"],whyNote:"CheckMyVisa conseille et vérifie votre dossier. Il ne dépose pas la demande, ne garantit pas le visa et n'est lié à aucune ambassade.",
  needTitle:"Besoin de documents de voyage ?",needSub:"Billet d'avion, réservation d'hôtel… Pour le visa, prenez des réservations annulables",needFlight:"Billet d'avion",needHotel:"Réservation d'hôtel",spTitle:"Nos partenaires",spSub:"Agences de voyage locales et partenaires dans le monde.",spLocal:"Agence de voyage locale",spWorld:"Partenaire dans le monde",spSlot:"Espace disponible",spTag:"Sponsorisé",spJoin:"Devenir partenaire",spSoon:"Contact à venir",
  s_purpose:"Type de visa",purpose:{tourism:"Tourisme",family:"Visite familiale ou amicale",business:"Affaires"},
  reunTitle:"Visa de long séjour",reunText:"Procédure différente d'un voyage touristique : la personne qui vit en France dépose d'abord la demande de regroupement familial auprès de l'OFII. Cette liste est générale. Confirmez les pièces sur France-Visas et auprès du consulat, car elles varient selon votre cas.",
@@ -1090,11 +1090,19 @@ document.addEventListener("change",function(e){
 /* FAQ de l'accueil : pas de montants de frais, aucune promesse de visa. */
 var HFAQ={
 fr:{t:"Questions fréquentes",items:[
- ["Que fait CheckMyVisa ?","Il vous aide à vérifier que votre dossier est complet avant le dépôt : liste de pièces adaptée à votre situation, conseils et aide en cas de refus. Il ne dépose pas la demande à votre place."],
+ ["Qu'est-ce que CheckMyVisa et à quoi sert-il ?","CheckMyVisa est un service indépendant qui aide les voyageurs à préparer leur dossier de visa avant le dépôt. Nous vous aidons à comprendre ce qui sera demandé, à vérifier vos pièces et à éviter les erreurs courantes qui retardent ou font refuser un dossier.\n\nNous ne déposons pas la demande et nous ne sommes ni un consulat ni un centre de visa. Aucun service ne peut garantir l'obtention d'un visa : la décision revient toujours au consulat."],
+ ["À qui s'adresse CheckMyVisa ?","Aux voyageurs qui préparent une demande de visa (tourisme, études, visite familiale, affaires, transit), en commençant par les départs de Tunisie."],
+ ["Comment fonctionne CheckMyVisa ?","Vous choisissez votre destination et le type de visa, vous répondez à quelques questions sur votre situation, puis vous avancez étape par étape avec la liste des pièces à préparer."],
+ ["Comment savoir quels documents préparer pour ma demande de visa ?","La liste s'affiche après vos choix. Elle est indicative : vérifiez toujours auprès du consulat ou du centre de dépôt de visas."],
+ ["Pourquoi la liste des documents varie-t-elle selon ma situation ?","Elle dépend de la destination, du type de visa, du motif et de la durée du séjour, ainsi que de votre situation professionnelle et familiale."],
  ["CheckMyVisa garantit-il l'obtention du visa ?","Non. La décision appartient toujours au consulat, et même un dossier complet peut être refusé. CheckMyVisa vous aide à éviter les erreurs courantes."],
- ["Pour quels pays ça fonctionne ?","Choisissez votre destination dans la liste en haut de cette page. Les pays pas encore disponibles sont signalés « bientôt »."],
- ["Mes données sont-elles protégées ?","Ne tapez jamais votre numéro de passeport ni vos données bancaires dans un message. Si Joury ou Aicha vous demandent un document, joignez seulement la page utile après avoir masqué le numéro et les lignes de chiffres en bas (bouton « Masquer des zones ») : gardez le nom et les dates visibles. Les documents sont analysés par un service d'IA tiers ; la page Confidentialité détaille ce qui est utilisé."],
- ["Que faire après un refus ?","Choisissez l'aide en cas de refus : lettre de recours et conseils. Respectez le délai indiqué sur votre lettre de refus."],
+ ["CheckMyVisa dépose-t-il ma demande de visa à ma place ?","Non. Vous déposez vous-même votre demande auprès du consulat ou du centre de visas."],
+ ["Que faire si ma demande de visa est refusée ?","Choisissez l'aide en cas de refus : lettre de recours et conseils. Respectez le délai indiqué sur votre lettre de refus. Aucun résultat n'est garanti."],
+ ["Comment choisir ma destination et le type de visa adapté ?","Choisissez votre destination dans la liste en haut de cette page ; les pays pas encore disponibles sont signalés « bientôt ». Le type de visa dépend de votre motif et de la durée de votre séjour."],
+ ["Mes données personnelles sont-elles protégées ?","Ne tapez jamais votre numéro de passeport ni vos données bancaires dans un message. Si Joury ou Aicha vous demandent un document, joignez seulement la page utile après avoir masqué le numéro et les lignes de chiffres en bas (bouton « Masquer des zones ») : gardez le nom et les dates visibles. Les documents sont analysés par un service d'IA tiers ; la page Confidentialité détaille ce qui est utilisé."],
+ ["Dans quelles langues CheckMyVisa est-il disponible ?","Français, anglais, allemand, espagnol, portugais, chinois et arabe."],
+ ["Ma progression est-elle conservée si je quitte la plateforme ?","Oui, sur cet appareil et dans ce navigateur, tant que vous n'effacez pas les données du navigateur. Elle n'est pas synchronisée entre vos appareils."],
+ ["CheckMyVisa est-il un site officiel ?","Non. CheckMyVisa est une plateforme privée et indépendante, sans lien avec un consulat, une ambassade ou un centre de visas."],
  ["Une question ?","Envoyez-nous un message privé : il arrive directement à l'administrateur.","social"]]},
 en:{t:"Frequently asked questions",items:[
  ["What does CheckMyVisa do?","It helps you check that your file is complete before you apply: a document list adapted to your situation, advice and help after a refusal. It does not submit the application for you."],
@@ -1128,7 +1136,7 @@ function hfaqSocialHtml(){
 function hfaqHtml(){
   var F=HFAQ[S.lang]||HFAQ.fr;
   return '<section class="hfaq" aria-labelledby="hfaq-t"><h2 id="hfaq-t">'+esc(F.t)+'</h2><div class="hfaq-list">'+F.items.map(function(x){
-    return '<details class="hfaq-i"><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p>'+(x[2]==="social"?hfaqSocialHtml():'')+'</details>'}).join("")+'</div></section>';
+    return '<details class="hfaq-i"><summary>'+esc(x[0])+'</summary><p>'+x[1].split("\n\n").map(esc).join('</p><p>')+'</p>'+(x[2]==="social"?hfaqSocialHtml():'')+'</details>'}).join("")+'</div></section>';
 }
 function homeHtml(t){
   var cur=curC(),L=S.lang;
