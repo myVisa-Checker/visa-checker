@@ -12,3 +12,7 @@ ALLOWED_ORIGIN = "https://checkmyvisa.org,https://www.checkmyvisa.org"
 # Effacement automatique des comptes refusés (RETAIN dans employer-worker.js), chaque nuit à 03:27 UTC.
 [triggers]
 crons = ["27 3 * * *"]
+
+# Messagerie KOVA (facultative : sans ces réglages, les boutons « messagerie » ne s'affichent jamais)
+# [vars]  KOVA_API_URL = "https://api.<domaine-kova>"   KOVA_HMAC_KEY_ID = "k1"
+# Secret : npx wrangler secret put KOVA_HMAC_SECRET -c wrangler.employers.toml   (même valeur que côté API KOVA)

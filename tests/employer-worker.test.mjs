@@ -291,4 +291,52 @@ await t3("suppression du compte candidat ou entreprise : candidatures effacées 
   void id;
 });
 
+/* ---- Messagerie KOVA : ouverte seulement après acceptation par l'entreprise ---- */
+await t3("Kova : désactivée sans réglages ; ouverte seulement dès l'acceptation, liens à usage unique, fermée au refus", async () => {
+  const calls = []; const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, o) => { const body = o.body ? JSON.parse(o.body) : null; calls.push({ u: String(u), o, body });
+    if (String(u).endsWith("/invitations")) return new Response(JSON.stringify({ conversationId: "c1", invitations: body.participants.map((p) => ({ externalUserId: p.externalUserId, userId: "k", url: "https://kova.test/invite#" + p.role + calls.length, expiresAt: "x" })) }), { status: 201 });
+    return new Response(JSON.stringify({ closed: true }), { status: 200 }); };
+  try {
+    const env = mkEnv(); const { a, off, u } = await setup(env, 240);
+    const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+    assert.equal((await call(env, `/emp/cand/me/applications/${id}/messenger`, { headers: auth(u.accessKey) })).status, 403, "reçue : fermée");
+    env.KOVA_API_URL = "https://api.kova.test"; env.KOVA_HMAC_KEY_ID = "k1"; env.KOVA_HMAC_SECRET = "s3cret";
+    assert.equal((await call(env, `/emp/cand/me/applications/${id}/messenger`, { headers: auth(u.accessKey) })).status, 403, "reçue : toujours fermée");
+    assert.equal(calls.length, 0);
+    const r = await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "interview" } });
+    assert.equal(r.data.messenger, true);
+    assert.equal((await call(env, "/emp/cand/me/applications", { headers: auth(u.accessKey) })).data.items[0].messenger, true);
+    const c1 = await call(env, `/emp/cand/me/applications/${id}/messenger`, { headers: auth(u.accessKey) });
+    assert.equal(c1.status, 200); assert.match(c1.data.url, /^https:\/\/kova\.test\/invite#candidate/);
+    const inv = calls[0]; assert.equal(inv.body.module, "ausbildung"); assert.deepEqual(inv.body.participants.map((p) => p.role).sort(), ["candidate", "company"]);
+    assert.ok(inv.o.headers["x-kova-signature"] && inv.o.headers["x-kova-key-id"] === "k1" && /^[0-9a-f]{32}$/.test(inv.o.headers["x-kova-nonce"]));
+    const c2 = await call(env, "/emp/me/applications/" + id + "/messenger", { headers: auth(a.accessKey) });
+    assert.match(c2.data.url, /#company/); assert.equal(calls.length, 1, "le lien de l'entreprise vient du stock, sans révoquer");
+    const c3 = await call(env, "/emp/me/applications/" + id + "/messenger", { headers: auth(a.accessKey) });
+    assert.equal(c3.status, 200); assert.equal(calls.length, 2, "lien utilisé : nouveau lien");
+    const other = await regCand(env, 241);
+    assert.equal((await call(env, `/emp/cand/me/applications/${id}/messenger`, { headers: auth(other.accessKey) })).status, 404, "autre candidat");
+    const b = await approvedCompany(env, 242);
+    assert.equal((await call(env, "/emp/me/applications/" + id + "/messenger", { headers: auth(b.accessKey) })).status, 404, "autre entreprise");
+    await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "rejected" } });
+    assert.ok(calls.at(-1).u.endsWith("/agreements/ausb-" + id + "/close"), "fermée au refus");
+    assert.equal((await call(env, `/emp/cand/me/applications/${id}/messenger`, { headers: auth(u.accessKey) })).status, 403);
+    assert.equal((await call(env, "/emp/cand/me/applications", { headers: auth(u.accessKey) })).data.items[0].messenger, false);
+    assert.ok(!("kova" in (await call(env, "/emp/cand/me/applications", { headers: auth(u.accessKey) })).data.items[0]));
+  } finally { globalThis.fetch = realFetch; }
+});
+
+await t3("Kova : panne de la messagerie => 502 propre, sans fuite", async () => {
+  const realFetch = globalThis.fetch; globalThis.fetch = async () => new Response("{}", { status: 500 });
+  try {
+    const env = mkEnv(); env.KOVA_API_URL = "https://api.kova.test"; env.KOVA_HMAC_KEY_ID = "k1"; env.KOVA_HMAC_SECRET = "s3cret";
+    const { a, off, u } = await setup(env, 250);
+    const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+    await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "interview" } });
+    const r = await call(env, `/emp/cand/me/applications/${id}/messenger`, { headers: auth(u.accessKey) });
+    assert.equal(r.status, 502); assert.equal(r.data.error, "messenger_unavailable");
+  } finally { globalThis.fetch = realFetch; }
+});
+
 console.log(`${m3} tests des candidatures réussis`);

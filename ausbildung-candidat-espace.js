@@ -14,7 +14,7 @@
   var STEPS = [["received", "Envoyée"], ["interview", "Entretien"], ["contract", "Contrat signé"], ["visa", "Visa"], ["arrived", "Arrivée"]];
   var STATUS_TXT = {received: "📥 Envoyée : l'entreprise l'examine.", interview: "💬 Entretien : l'entreprise souhaite vous rencontrer. Surveillez vos e-mails.", contract: "📝 Contrat de formation signé. Préparez votre visa.", visa: "🛂 Démarches de visa en cours.", arrived: "🎉 Arrivé en Allemagne. Bonne formation !", rejected: "❌ Non retenue. Ne vous découragez pas : postulez à d'autres offres.", withdrawn: "↩ Retirée par vous."};
   var FIELD = {firstName: "le prénom", lastName: "le nom", email: "l'e-mail", nationality: "la nationalité", country: "le pays où vous vivez", german: "le niveau d'allemand", cvUrl: "le lien du CV (https://…)", consent: "l'acceptation des conditions", message: "le message (50 caractères minimum)"};
-  var ERR = {email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous avec votre clé.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez.", offer_unavailable: "Cette offre n'est plus disponible.", already_applied: "Vous avez déjà postulé à cette offre.", too_many: "Vous avez déjà 20 candidatures en cours. Retirez-en une pour postuler ailleurs.", closed: "Cette candidature est déjà close.", not_found: "Candidature introuvable."};
+  var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous avec votre clé.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez.", offer_unavailable: "Cette offre n'est plus disponible.", already_applied: "Vous avez déjà postulé à cette offre.", too_many: "Vous avez déjà 20 candidatures en cours. Retirez-en une pour postuler ailleurs.", closed: "Cette candidature est déjà close.", not_found: "Candidature introuvable."};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function region(code) { try { return new Intl.DisplayNames([LG === "es" ? "es" : "fr"], {type: "region"}).of(code) || code; } catch (e) { return code; } }
@@ -106,6 +106,15 @@
     if (!ON) { err("errKey", "Les comptes candidats ouvrent bientôt."); return; }
     key = v; if (e.target.elements.remember.checked) store(false, key); err("errKey", ""); open();
   });
+  function kovaLogo() { var i = document.createElement("img"); i.src = "images/kova-logo-64.png"; i.alt = ""; i.width = 22; i.height = 22; return i; }
+  function openMessenger(path, btn, note) {
+    var w = window.open("about:blank", "_blank"); btn.disabled = true; note.textContent = "";
+    api("GET", path + "?lang=" + encodeURIComponent(document.documentElement.lang || "fr")).then(function (r) {
+      btn.disabled = false;
+      if (r && r.ok && r.url) { if (w) w.location.href = r.url; else location.href = r.url; }
+      else { if (w) w.close(); note.textContent = msgOf(r); }
+    });
+  }
   function open() { api("GET", "/cand/me").then(function (d) { if (!d.ok) { if (d.error === "key") { store(false, ""); key = ""; } tab("key"); err("errKey", msgOf(d)); return; } dash(d.candidate); }); }
 
   function dash(u) {
@@ -165,6 +174,12 @@
         card.appendChild(timeline(x));
         card.appendChild(el("p", "ost " + x.status, T(STATUS_TXT[x.status] || "") || x.status));
         if (x.status === "contract" || x.status === "visa") { var pv = el("p", "muted"); var av = el("a", "", "Préparer mon dossier de visa avec Aïcha"); av.href = "./view-dossier.html"; pv.appendChild(av); card.appendChild(pv); }
+        if (x.messenger) {
+          var mp = el("p", "muted"), mb = el("button", "btn kovabtn", "Écrire à l'entreprise (messagerie sécurisée Kova)"), mn = el("span", "muted"); mb.type = "button"; mb.insertBefore(kovaLogo(), mb.firstChild);
+          mb.addEventListener("click", function () { openMessenger("/cand/me/applications/" + x.id + "/messenger", mb, mn); });
+          mp.appendChild(mb); mp.appendChild(mn); card.appendChild(mp);
+          card.appendChild(el("p", "muted", "Messagerie privée ouverte parce que l'entreprise a accepté votre candidature. Elle se ferme si la candidature est refusée, retirée ou terminée. Rien d'autre n'y est relié."));
+        }
         var det = el("details"); det.appendChild(el("summary", "", "Mon message")); det.appendChild(el("p", "txt", x.message)); card.appendChild(det);
         if (["received", "interview", "contract", "visa"].indexOf(x.status) >= 0) {
           var bar = el("div", "ebtns"), b = el("button", "btn secondary", "Retirer ma candidature"); b.type = "button";

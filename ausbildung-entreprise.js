@@ -20,7 +20,7 @@
   var OFIELD = {occupation: "le métier", start: "la date de début (pas dans le passé)", places: "le nombre de places (1 à 50)", german: "le niveau d'allemand", city: "le lieu", pay: "l'indemnité de chaque année", pay_order: "l'indemnité : elle ne peut pas baisser d'une année à l'autre", description: "la description (30 caractères minimum)", applyUrl: "le lien pour candidater (https://…)", applyEmail: "l'e-mail pour candidater", apply: "le lien ou l'e-mail pour candidater"};
   var OSTATUS = {published: "🟢 En ligne", closed: "⚪ Fermée", hidden: "⛔ Masquée par l'équipe"};
   var FIELD = {name: "le nom de l'entreprise", legal: "la forme juridique", register: "le numéro au registre (ex. HRB 12345)", chamber: "la chambre compétente", street: "la rue", zip: "le code postal (5 chiffres)", city: "la ville", website: "le site internet (https://…)", occupations: "au moins un métier", firstName: "le prénom", lastName: "le nom", email: "l'e-mail", consent: "l'acceptation des conditions"};
-  var ERR = {email_taken: "Un compte existe déjà avec cet e-mail.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez."};
+  var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", email_taken: "Un compte existe déjà avec cet e-mail.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez."};
 
   function store(get, val) { try { if (get) return localStorage.getItem(LS) || ""; if (val) localStorage.setItem(LS, val); else localStorage.removeItem(LS); } catch (e) { /* stockage indisponible */ } return ""; }
   function show(id) { ["pNew", "pKey", "pKeyShow", "pDash", "pOffers", "pApps"].forEach(function (x) { $(x).hidden = x !== id && !((x === "pOffers" || x === "pApps") && id === "pDash"); }); document.querySelector(".etabs").hidden = id === "pKeyShow" || id === "pDash"; }
@@ -220,15 +220,27 @@
         ASTEPS.forEach(function (s) { var op = mk("option", "", s[1]); op.value = s[0]; sel.appendChild(op); });
         sel.value = x.status; lab.appendChild(sel); card.appendChild(lab);
         var ok = mk("p", "muted"); ok.setAttribute("aria-live", "polite"); card.appendChild(ok);
+        var mw = mk("p", "muted"), mbtn = mk("button", "btn kovabtn", "Écrire au candidat (messagerie sécurisée Kova)"), mnote = mk("span", "muted"); mbtn.type = "button"; mbtn.insertBefore(kovaLogo(), mbtn.firstChild); mw.hidden = !x.messenger;
+        mbtn.addEventListener("click", function () { openMessenger("/me/applications/" + x.id + "/messenger", mbtn, mnote); });
+        mw.appendChild(mbtn); mw.appendChild(mnote); card.appendChild(mw);
         sel.addEventListener("change", function () {
           sel.disabled = true; ok.textContent = "";
-          api("PATCH", "/me/applications/" + x.id, {status: sel.value}).then(function (r) { sel.disabled = false; if (r.ok) ok.textContent = "Étape enregistrée ✓ Le candidat la voit dans son espace."; else { sel.value = x.status; ok.textContent = msgOf(r); } if (r.ok) x.status = r.status; });
+          api("PATCH", "/me/applications/" + x.id, {status: sel.value}).then(function (r) { sel.disabled = false; if (r.ok) ok.textContent = "Étape enregistrée ✓ Le candidat la voit dans son espace."; else { sel.value = x.status; ok.textContent = msgOf(r); } if (r.ok) { x.status = r.status; mw.hidden = !r.messenger; } });
         });
         box.appendChild(card);
       });
     });
   }
 
+  function kovaLogo() { var i = document.createElement("img"); i.src = "images/kova-logo-64.png"; i.alt = ""; i.width = 22; i.height = 22; return i; }
+  function openMessenger(path, btn, note) {
+    var w = window.open("about:blank", "_blank"); btn.disabled = true; note.textContent = "";
+    api("GET", path + "?lang=" + encodeURIComponent(document.documentElement.lang || "fr")).then(function (r) {
+      btn.disabled = false;
+      if (r && r.ok && r.url) { if (w) w.location.href = r.url; else location.href = r.url; }
+      else { if (w) w.close(); note.textContent = msgOf(r); }
+    });
+  }
   $("bEdit").addEventListener("click", function () {
     if (!current) return; editing = true; var f = $("fNew");
     ["name", "legal", "register", "court", "chamber", "street", "zip", "city", "website", "sector", "about", "firstName", "lastName", "role", "email"].forEach(function (k) { f.elements[k].value = current[k] || ""; });

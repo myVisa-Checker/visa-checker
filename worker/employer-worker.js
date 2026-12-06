@@ -36,6 +36,11 @@
      POST   /emp/cand/me/applications/:id/withdraw
      GET    /emp/me/applications?offer=   (Bearer clé entreprise) candidatures reçues, avec le profil du candidat
      PATCH  /emp/me/applications/:id      (Bearer clé entreprise) {status: received|interview|contract|visa|arrived|rejected}
+   Messagerie KOVA (facultative, inactive tant que KOVA_API_URL / KOVA_HMAC_KEY_ID / KOVA_HMAC_SECRET ne sont pas réglés) :
+     GET    /emp/cand/me/applications/:id/messenger   (Bearer clé candidat)    -> {ok, url} lien d'invitation à usage unique
+     GET    /emp/me/applications/:id/messenger        (Bearer clé entreprise)  -> {ok, url}
+   Ouverte UNIQUEMENT quand l'entreprise a accepté la candidature (statut interview, contract ou visa) ; fermée si refusée, retirée,
+   arrivée, ou si l'un des comptes est supprimé. Chaque liste de candidatures porte `messenger: true|false`.
    Le profil d'un candidat n'est visible que par les entreprises auxquelles il a lui-même envoyé une candidature.
    Les candidatures refusées ou retirées sont effacées RETAIN.closedApps jours après leur dernière mise à jour.
    Indemnité : contrôlée contre la rémunération minimale légale (§ 17 BBiG, MIN_PAY) pour les métiers en alternance ;
@@ -216,6 +221,63 @@ const candView = (u) => { const { kh, eh, ...rest } = u; return rest; };
 const candForEmployer = (u) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "" } : null);
 const appMeta = (a) => ({ s: a.status, c: a.companyId, u: a.candidateId, f: a.offerId, t: a.updatedAt });
 const saveApp = (env, a) => env.KV.put("a:" + a.id, JSON.stringify(a), { metadata: appMeta(a) });
+/* ---- Messagerie KOVA (candidat <-> entreprise), ouverte seulement après acceptation par l'entreprise ---- */
+const MSG_STATUSES = ["interview", "contract", "visa"];
+const kovaOn = (env) => !!(env.KOVA_API_URL && env.KOVA_HMAC_KEY_ID && env.KOVA_HMAC_SECRET);
+const msgOpen = (env, a) => kovaOn(env) && MSG_STATUSES.includes(a.status);
+async function hmacHex(secret, msg) {
+  const k = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(msg)));
+}
+/* Appel signé vers KOVA (même chaîne signée que integrations/cloudflare-worker/src/hmac.ts) */
+async function kovaCall(env, path, payload) {
+  const body = payload === undefined ? "" : JSON.stringify(payload), ts = String(Math.floor(now() / 1000));
+  const n = new Uint8Array(16); crypto.getRandomValues(n); const nonce = hex(n);
+  const sig = await hmacHex(env.KOVA_HMAC_SECRET, ["KOVA-HMAC-SHA256", ts, nonce, "POST", path, await sha256(body)].join("\n"));
+  const res = await fetch(new URL(path, env.KOVA_API_URL).toString(), {
+    method: "POST", body: body || undefined, signal: AbortSignal.timeout(10000),
+    headers: { "content-type": "application/json", "x-kova-key-id": env.KOVA_HMAC_KEY_ID, "x-kova-timestamp": ts, "x-kova-nonce": nonce, "x-kova-signature": sig },
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw new Error("kova_" + res.status);
+  return data;
+}
+const kovaId = (a) => "ausb-" + a.id;
+/* Ferme la conversation (refus, retrait, arrivée, suppression de compte) ; sans effet si elle n'a jamais été ouverte */
+async function kovaClose(env, a) {
+  if (!kovaOn(env) || !a || !a.kova) return;
+  try { await kovaCall(env, "/v1/integrations/checkmyvisa/agreements/" + encodeURIComponent(kovaId(a)) + "/close"); } catch (e) { /* meilleur effort : le lien expire de toute façon */ }
+  await env.KV.delete("kl:" + a.id + ":candidate"); await env.KV.delete("kl:" + a.id + ":company");
+}
+/* Lien d'invitation pour UNE personne. KOVA exige les deux rôles à chaque appel et révoque les liens non utilisés :
+   on garde donc l'autre lien à usage unique en KV (1 h au plus) pour ne pas le révoquer avant qu'il serve. */
+async function kovaLink(env, a, role, cand, comp, lang) {
+  const stored = await env.KV.get("kl:" + a.id + ":" + role);
+  if (stored) { await env.KV.delete("kl:" + a.id + ":" + role); return stored; }
+  const other = role === "candidate" ? "company" : "candidate";
+  const initial = (cand.lastName || "").trim().slice(0, 1);
+  const r = await kovaCall(env, "/v1/integrations/checkmyvisa/invitations", {
+    agreementId: kovaId(a), module: "ausbildung", ttlHours: 72,
+    participants: [
+      { externalUserId: "cand:" + cand.id, displayName: (String(cand.firstName || "").trim().slice(0, 40) + (initial ? " " + initial + "." : "")) || "Candidat", role: "candidate", locale: role === "candidate" ? lang : "en" },
+      { externalUserId: "comp:" + comp.id, displayName: String(comp.name || "Entreprise").slice(0, 60), role: "company", locale: role === "company" ? lang : "de" },
+    ],
+  });
+  const links = {}; for (const i of (r && r.invitations) || []) links[i.externalUserId] = i.url;
+  const mine = links[(role === "candidate" ? "cand:" : "comp:") + (role === "candidate" ? cand.id : comp.id)], theirs = links[(other === "candidate" ? "cand:" : "comp:") + (other === "candidate" ? cand.id : comp.id)];
+  if (!mine) throw new Error("kova_no_link");
+  if (theirs) await env.KV.put("kl:" + a.id + ":" + other, theirs, { expirationTtl: 3600 });
+  if (!a.kova) { a.kova = true; await saveApp(env, a); }
+  return mine;
+}
+const safeLang = (u) => { const l = u.searchParams.get("lang") || ""; return /^[a-z]{2}(-[A-Z]{2})?$/.test(l) ? l : "en"; };
+async function messengerRoute(req, env, a, role, lang) {
+  if (!msgOpen(env, a)) return fail(req, env, 403, "messenger_closed");
+  const [cand, comp] = await Promise.all([loadCand(env, a.candidateId), load(env, a.companyId)]);
+  if (!cand || !comp) return fail(req, env, 404, "not_found");
+  try { return json(req, env, { ok: true, url: await kovaLink(env, a, role, cand, comp, lang) }); }
+  catch (e) { return fail(req, env, 502, "messenger_unavailable"); }
+}
 async function loadApp(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null; const raw = await env.KV.get("a:" + id); try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
 async function scanApps(env, filter) {
   const out = []; let cursor; let n = 0;
@@ -245,14 +307,14 @@ async function handleCandidates(req, env, path, m, ip, url) {
     await env.KV.put("ue:" + eh, id); await saveCand(env, { id, createdAt: now(), updatedAt: now(), kh, eh, ...v.data }); await env.KV.put("ck:" + kh, id);
     return json(req, env, { ok: true, id, accessKey }, 201);
   }
-  const ca = /^\/emp\/cand\/me(?:\/applications(?:\/([0-9a-f]{20})\/(withdraw))?)?$/.exec(path);
+  const ca = /^\/emp\/cand\/me(?:\/applications(?:\/([0-9a-f]{20})\/(withdraw|messenger))?)?$/.exec(path);
   if (ca) {
     if (!(await limit(env, "cme:" + ip, 120, 900))) return fail(req, env, 429, "rate");
     const u = await candMe(req, env); if (!u) { await limit(env, "cmebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
     if (path === "/emp/cand/me") {
       if (m === "GET") return json(req, env, { ok: true, candidate: candView(u) });
       if (m === "DELETE") {
-        for (const k of await scanApps(env, (x) => x.u === u.id)) await env.KV.delete(k.name);
+        for (const k of await scanApps(env, (x) => x.u === u.id)) { await kovaClose(env, await loadApp(env, k.name.slice(2))); await env.KV.delete(k.name); }
         await env.KV.delete("u:" + u.id); await env.KV.delete("ck:" + u.kh); await env.KV.delete("ue:" + u.eh);
         return json(req, env, { ok: true, deleted: true });
       }
@@ -269,7 +331,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       return fail(req, env, 405, "method");
     }
     if (!ca[1] && m === "GET") {
-      const items = []; for (const k of await scanApps(env, (x) => x.u === u.id)) { const a = await loadApp(env, k.name.slice(2)); if (a) { const { candidateId, companyId, ...rest } = a; items.push(rest); } }
+      const items = []; for (const k of await scanApps(env, (x) => x.u === u.id)) { const a = await loadApp(env, k.name.slice(2)); if (a) { const { candidateId, companyId, kova, ...rest } = a; items.push({ ...rest, messenger: msgOpen(env, a) }); } }
       items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items });
     }
     if (!ca[1] && m === "POST") {
@@ -286,17 +348,22 @@ async function handleCandidates(req, env, path, m, ip, url) {
       const a = { id, candidateId: u.id, companyId: c.id, offerId: f.id, createdAt: now(), message, history: [],
         offer: { occupation: f.occupation, city: f.city, start: f.start, companyName: c.name, website: c.website } };
       step(a, "received", "candidate"); await saveApp(env, a);
-      const { candidateId, companyId, ...out } = a; return json(req, env, { ok: true, application: out }, 201);
+      const { candidateId, companyId, kova, ...out } = a; return json(req, env, { ok: true, application: { ...out, messenger: false } }, 201);
     }
     if (ca[2] === "withdraw" && m === "POST") {
       const a = await loadApp(env, ca[1]); if (!a || a.candidateId !== u.id) return fail(req, env, 404, "not_found");
       if (["withdrawn", "arrived", "rejected"].includes(a.status)) return fail(req, env, 409, "closed");
-      step(a, "withdrawn", "candidate"); await saveApp(env, a); return json(req, env, { ok: true, status: a.status });
+      step(a, "withdrawn", "candidate"); await saveApp(env, a); await kovaClose(env, a); return json(req, env, { ok: true, status: a.status });
+    }
+    if (ca[2] === "messenger" && m === "GET") {
+      if (!(await limit(env, "kv:" + u.id, 30, 3600))) return fail(req, env, 429, "rate");
+      const a = await loadApp(env, ca[1]); if (!a || a.candidateId !== u.id) return fail(req, env, 404, "not_found");
+      return messengerRoute(req, env, a, "candidate", safeLang(url));
     }
     return fail(req, env, 405, "method");
   }
   /* Candidatures reçues par l'entreprise */
-  const ea = /^\/emp\/me\/applications(?:\/([0-9a-f]{20}))?$/.exec(path);
+  const ea = /^\/emp\/me\/applications(?:\/([0-9a-f]{20})(\/messenger)?)?$/.exec(path);
   if (ea) {
     if (!(await limit(env, "me:" + ip, 120, 900))) return fail(req, env, 429, "rate");
     const c = await me(req, env); if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
@@ -305,16 +372,21 @@ async function handleCandidates(req, env, path, m, ip, url) {
       const items = [];
       for (const k of await scanApps(env, (x) => x.c === c.id && x.s !== "withdrawn" && (!of || x.f === of))) {
         const a = await loadApp(env, k.name.slice(2)); if (!a) continue;
-        const { candidateId, companyId, ...rest } = a; items.push({ ...rest, candidate: candForEmployer(await loadCand(env, a.candidateId)) });
+        const { candidateId, companyId, kova, ...rest } = a; items.push({ ...rest, messenger: msgOpen(env, a), candidate: candForEmployer(await loadCand(env, a.candidateId)) });
       }
       items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items: items.filter((x) => x.candidate) });
     }
-    if (ea[1] && m === "PATCH") {
+    if (ea[2] && m === "GET") {
+      if (!(await limit(env, "kv:" + c.id, 30, 3600))) return fail(req, env, 429, "rate");
+      const a = await loadApp(env, ea[1]); if (!a || a.companyId !== c.id || a.status === "withdrawn") return fail(req, env, 404, "not_found");
+      return messengerRoute(req, env, a, "company", safeLang(url));
+    }
+    if (ea[1] && !ea[2] && m === "PATCH") {
       const a = await loadApp(env, ea[1]); if (!a || a.companyId !== c.id || a.status === "withdrawn") return fail(req, env, 404, "not_found");
       r = await readJson(req); const st = r.body && r.body.status;
       if (!APP_STATUSES.includes(st) || st === "withdrawn") return fail(req, env, 400, "bad_status");
-      if (st !== a.status) { step(a, st, "company"); await saveApp(env, a); }
-      return json(req, env, { ok: true, status: a.status });
+      if (st !== a.status) { step(a, st, "company"); await saveApp(env, a); if (!MSG_STATUSES.includes(st)) await kovaClose(env, a); }
+      return json(req, env, { ok: true, status: a.status, messenger: msgOpen(env, a) });
     }
     return fail(req, env, 405, "method");
   }
@@ -397,7 +469,7 @@ async function handle(req, env) {
     const c = await me(req, env);
     if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
     if (m === "GET") return json(req, env, { ok: true, company: ownView(c) });
-    if (m === "DELETE") { await removeOffersOf(env, c.id); for (const k of await scanApps(env, (x) => x.c === c.id)) await env.KV.delete(k.name); await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
+    if (m === "DELETE") { await removeOffersOf(env, c.id); for (const k of await scanApps(env, (x) => x.c === c.id)) { await kovaClose(env, await loadApp(env, k.name.slice(2))); await env.KV.delete(k.name); } await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
     if (m === "PATCH") {
       r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
       const v = readCompany(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
