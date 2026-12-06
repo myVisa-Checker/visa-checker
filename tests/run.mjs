@@ -267,6 +267,12 @@ try {
 } catch (e) {
   ok("chat-worker-guard : Turnstile sur assistants IA, /partner et /contact", false, String(e.stderr || e.message).split("\n")[0]);
 }
+try {
+  execFileSync(process.execPath, ["tests/chat-stars.test.mjs"], { stdio: "inherit" });
+  ok("chat-stars : pas d'astérisques dans les réponses IA", true);
+} catch (e) {
+  ok("chat-stars : pas d'astérisques dans les réponses IA", false, String(e.stderr || e.message).split("\n")[0]);
+}
 {
   const hh = read("hotels.html"), hj = read("hotels.js"), swc = read("sw.js");
   ok("hotels.html : CSP autorise le Worker visa-flight, scripts locaux seulement", /connect-src[^"]*visa-flight\.rabehfly\.workers\.dev/.test(hh) && !/<script(?![^>]*src=)/.test(hh));

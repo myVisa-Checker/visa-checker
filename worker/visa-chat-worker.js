@@ -134,6 +134,8 @@ function partnerLimited(ip) {
   return h.n > PR_MAX;
 }
 const pc = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+/** Retire les astérisques de mise en forme des réponses IA (gras, italique) ; les puces « * » deviennent « • ». */
+const stripStars = (s) => String(s || "").replace(/^[ \t]*\*[ \t]+/gm, "• ").replace(/\*{2,}/g, "").replace(/\*([^\s*](?:[^*\n]*[^\s*])?)\*/g, "$1");
 const pcm = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]+/g, " ").replace(/\r\n?/g, "\n").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
 // Langue demandée par l'interface (fr, en, es ou ar) : consigne ajoutée aux analyses pour que la réponse soit rédigée dans cette langue.
 const LANG_NAME = { fr: "français", en: "English", es: "español", ar: "العربية (arabe standard, écriture de droite à gauche)" };
@@ -341,7 +343,7 @@ async function apiGemini(env, system, userText, files, history) {
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok || data.error) return { error: "ai_request_failed", status: 502 };
-    const reply = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
+    const reply = stripStars(data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("")).trim();
     return reply ? { reply } : { error: "empty_ai_reply", status: 502 };
   } catch (e) {
     return { error: e && e.name === "AbortError" ? "ai_timeout" : "ai_unavailable", status: 503 };
@@ -611,8 +613,7 @@ export default {
       if (interview && env.USAGE && r.ok && !data.error && text) await env.USAGE.put(usageKey, String(used + 1));
 
       const raw = text || FALLBACK;
-      const reply = raw
-        .replace(/\*\*/g, "")
+      const reply = stripStars(raw)
         .replace(/^#+\s*/gm, "")
         .replace(/^\s*[\*\-]\s+/gm, "• ");
       return out({ reply });
