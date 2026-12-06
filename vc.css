@@ -1349,3 +1349,21 @@ body[data-step]:not([data-step="0"]) .vc-more{display:none}
 /* Puces de catégories de l'accueil : rangée qui défile horizontalement (mobile), centrée sur grand écran. */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Kova (accueil, texte français sous les assistants) */
+.vc-intro .kova-sec{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.vc-intro .kova-head{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.vc-intro .kova-img{width:min(70vw,260px);height:auto;border-radius:20px;box-shadow:0 22px 44px -26px rgba(5,13,34,.85)}
+.vc-intro .kova-intro h3{margin:0 0 8px}
+.vc-intro .kova-intro p{margin:0 0 8px}
+.vc-intro .kova-sec h4{font-size:1rem;margin:22px 0 8px}
+.vc-intro .kova-steps{list-style:none;counter-reset:ks;padding:0;margin:0;display:grid;gap:10px}
+.vc-intro .kova-steps li{counter-increment:ks;display:grid;grid-template-columns:34px 1fr;column-gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);margin:0}
+.vc-intro .kova-steps li::before{content:counter(ks);grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:800}
+.vc-intro .kova-steps li span{opacity:.85}
+.vc-intro .kova-list{padding-inline-start:20px}
+.vc-intro .kova-faq details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card,#fff)}
+.vc-intro .kova-faq summary{cursor:pointer;font-weight:700}
+.vc-intro .kova-faq p{margin:8px 0 0}
+.vc-intro .kova-cta{margin-top:16px;font-weight:600}
+@media (min-width:760px){.vc-intro .kova-head{flex-direction:row;align-items:center;gap:26px}.vc-intro .kova-img{flex:none}.vc-intro .kova-steps{grid-template-columns:repeat(3,1fr)}.vc-intro .kova-steps li{grid-template-columns:1fr;row-gap:6px}.vc-intro .kova-steps li::before{grid-row:auto}}
