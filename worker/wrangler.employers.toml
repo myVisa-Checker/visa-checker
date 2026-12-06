@@ -5,7 +5,7 @@ compatibility_date = "2026-11-11"
 [vars]
 ALLOWED_ORIGIN = "https://checkmyvisa.org,https://www.checkmyvisa.org"
 
-# NON DÉPLOYÉ. Worker de l'espace entreprise Ausbildung (inscription, profil, vérification par l'équipe).
+# DÉPLOYÉ le 06/12/2026. Worker de l'espace entreprise Ausbildung (inscription, profil, vérification par l'équipe).
 # Avant tout déploiement : créer un espace KV dédié et le lier sous le nom « KV » ; définir les secrets SECRET et ADMIN_KEY.
 # La page ausbildung-entreprise.html ne l'appelle que si window.EMP_CONFIG.apiEnabled est vrai (ausbildung-entreprise-config.js : faux par défaut).
 

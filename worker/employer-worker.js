@@ -1,5 +1,5 @@
 /* Ausbildung : Worker « visa-employers » — espace entreprise (inscription, profil, vérification par l'équipe).
-   NON DÉPLOYÉ : la page ausbildung-entreprise.html ne l'appelle que si EMP_CONFIG.apiEnabled est vrai (faux par défaut).
+   DÉPLOYÉ le 06/12/2026 (/emp/health vérifié) : les pages Ausbildung l'appellent car EMP_CONFIG.apiEnabled est vrai (ausbildung-entreprise-config.js).
    Configuration : worker/wrangler.employers.toml (liaison KV « KV » dédiée).
 
    Réglages (Cloudflare > Worker > Settings) :
