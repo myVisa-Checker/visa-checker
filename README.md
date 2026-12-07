@@ -20,6 +20,8 @@ Le fichier racine `wrangler.toml` est la configuration Pages (`pages_build_outpu
 
 URL de production configurée dans le frontend : `https://visa-proxy.rabehfly.workers.dev`.
 
+**Attention :** la commande ci-dessous déploie le Worker `visa-rules`, pas `visa-proxy` : elle ne met donc pas à jour l'URL utilisée par le site. Pour y publier de nouvelles règles, modifiez `worker/visa-rules-worker.js`, lancez `node tools/sync-rules.mjs`, puis collez `worker/visa-proxy-worker.js` dans Cloudflare (« Edit code » du Worker `visa-proxy`). Ce script ne recopie que les données (version, nationalités, destinations), pas la logique.
+
 Depuis la racine du dépôt :
 
 ```bash
@@ -70,7 +72,8 @@ GitHub Actions conserve uniquement le déclenchement manuel (`workflow_dispatch`
 - `sw.js`, `visa-pwa.js`, `manifest.json` : PWA.
 - `worker/visa-rules-worker.js` : API indicative d'éligibilité et contrôles passeport.
 - `worker/visa-proxy-worker.js`, `worker/visa-chat-worker.js` : Workers existants pour les fonctions proxy et assistants.
-- `worker/wrangler.toml` : configuration de déploiement de l'API d'éligibilité.
+- `worker/wrangler.rules.toml` : configuration de déploiement du Worker `visa-rules` (API d'éligibilité seule).
+- `worker/wrangler.toml` : description du Worker `visa-proxy` (ne pas déployer avec Wrangler).
 - `wrangler.toml` : configuration Cloudflare Pages à la racine.
 - `tests/` : tests de régression.
 
