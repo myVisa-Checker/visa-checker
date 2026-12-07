@@ -49,7 +49,7 @@ const CATS = ["family", "farm", "garden", "guesthouse", "exchange", "pets"];
 const TYPE_TO_CAT = ["garden", "farm", "pets", "family", "family", "exchange", "guesthouse", "family", "exchange", "family", "family", "pets"];
 const REASONS = ["spam", "fake", "unsafe", "inappropriate", "scam", "other"];
 const STATUSES = ["pending", "approved", "rejected", "hidden", "removed"];
-const MAX_PHOTO = 2 * 1024 * 1024, MAX_PHOTOS = 10, MAX_PHOTOS_TOTAL = 10 * 1024 * 1024, MAX_PIXELS = 40e6, MAX_BODY = 20000, PAGE_SIZE = 20, SCAN_MAX = 5, REPORT_HIDE_AT = 3, FREE_CONTACTS = 3, TOKEN_DAYS = 30;
+const MAX_PHOTO = 2 * 1024 * 1024, MAX_PHOTOS = 6, MAX_PHOTOS_TOTAL = 5 * 1024 * 1024, MAX_PIXELS = 40e6, MAX_BODY = 20000, PAGE_SIZE = 20, SCAN_MAX = 5, REPORT_HIDE_AT = 3, FREE_CONTACTS = 3, TOKEN_DAYS = 30;
 const LIM = { sid: /^hg-[0-9a-f]{16}$/, name: 60, city: 80, addr: 160, zip: 12, pv: 300, email: 254, long: 700, mid: 500, note: 300 };
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");

@@ -276,11 +276,11 @@ await t("photos : taille d'un fichier, taille totale, nombre maximum, longueur o
   assert.equal((await upload(env, a.id, a.editToken, jpeg({ fill: 2 * 1024 * 1024 }))).status, 413);
   assert.equal((await upload(env, a.id, a.editToken, jpeg(), { len: false })).status, 411);
   assert.equal((await upload(env, a.id, a.editToken, jpeg(), { headers: { "Content-Length": String(3 * 1024 * 1024) } })).status, 413, "longueur annoncée trop grande refusée avant lecture");
-  for (let i = 0; i < 5; i++) assert.equal((await upload(env, a.id, a.editToken, jpeg({ fill: 1_900_000, seed: i + 1 }))).status, 201, "photo " + i);
+  for (let i = 0; i < 2; i++) assert.equal((await upload(env, a.id, a.editToken, jpeg({ fill: 1_900_000, seed: i + 1 }))).status, 201, "photo " + i);
   const big = await upload(env, a.id, a.editToken, jpeg({ fill: 1_900_000, seed: 77 })); assert.equal(big.status, 413); assert.equal(big.data.error, "photos_total_too_large");
   const env2 = mkEnv(); const b = await publish(env2, 304);
-  for (let i = 0; i < 10; i++) assert.equal((await upload(env2, b.id, b.editToken, jpeg({ seed: i + 1, fill: 20 + i }))).status, 201, "photo " + i);
-  const eleventh = await upload(env2, b.id, b.editToken, jpeg({ seed: 99, fill: 99 })); assert.equal(eleventh.status, 409); assert.equal(eleventh.data.error, "too_many_photos");
+  for (let i = 0; i < 6; i++) assert.equal((await upload(env2, b.id, b.editToken, jpeg({ seed: i + 1, fill: 20 + i }))).status, 201, "photo " + i);
+  const seventh = await upload(env2, b.id, b.editToken, jpeg({ seed: 99, fill: 99 })); assert.equal(seventh.status, 409); assert.equal(seventh.data.error, "too_many_photos");
 });
 
 await t("photos : même photo envoyée deux fois = une seule (nouvel essai sans doublon) ; suppression libère la place", async () => {
