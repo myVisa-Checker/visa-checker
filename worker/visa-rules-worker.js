@@ -64,7 +64,7 @@ function check(payload) {
   if (departure && returnDate && passportExpiry) {
     if (passportExpiry < addDays(returnDate, rule.passport.minValidityAfterExitDays)) issues.push("passport_validity_below_destination_rule");
   }
-  if (departure && passportIssue && passportIssue < addYears(departure, -rule.passport.maxIssueAgeYears)) issues.push("passport_issued_more_than_10_years_before_travel");
+  if (departure && passportIssue && passportIssue <= addYears(departure, -rule.passport.maxIssueAgeYears)) issues.push("passport_issued_more_than_10_years_before_travel");
   const blanks = Number(payload.blankPages);
   if (!Number.isInteger(blanks) || blanks < 0) issues.push("blank_pages_missing_or_invalid");
   else if (blanks < rule.passport.blankPages) issues.push("insufficient_blank_pages");

@@ -29,7 +29,7 @@ const HANDLERS = {
     if (prm.maxAgeYears != null) {
       const iss = parseDate(doc.issueDate);
       if (!iss) notes.push('date de délivrance à renseigner');
-      else if (addMonths(iss, prm.maxAgeYears * 12) < c.departure) {
+      else if (addMonths(iss, prm.maxAgeYears * 12) <= c.departure) {
         return res(S.MISSING, `Passeport trop ancien : délivré le ${fmt(iss)} (maximum ${prm.maxAgeYears} ans).`);
       }
     }

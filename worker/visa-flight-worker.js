@@ -180,8 +180,9 @@ async function readJson(req, max = 50000) {
 /* ------------------------------ Limite de débit --------------------------- */
 
 /** Best-effort (KV sans incrément atomique). Ne bloque jamais si KV est absente ou en erreur. */
-async function limited(env, req, bucket, max, ttl) {
-  if (!env.KV) return false;
+async function limited(env, req, bucket, max, ttl, strict = false) {
+  // strict = true (réservations) : si le KV est absent ou en panne, on refuse au lieu de laisser passer sans limite.
+  if (!env.KV) return strict;
   try {
     const ip = req.headers.get("CF-Connecting-IP") || "x";
     const key = `fh:${bucket}:${ip}`;
@@ -190,6 +191,22 @@ async function limited(env, req, bucket, max, ttl) {
     await env.KV.put(key, String(n + 1), { expirationTtl: ttl });
   } catch (e) {
     console.error("rate-limit", e?.message);
+    return strict;
+  }
+  return false;
+}
+
+/* Plafond global par jour (toutes adresses confondues), pour borner le coût et les abus en cas d'attaque distribuée. */
+async function dailyCapReached(env, bucket, max) {
+  if (!env.KV) return true;
+  try {
+    const key = `fh:cap:${bucket}:${new Date().toISOString().slice(0, 10)}`;
+    const n = parseInt((await env.KV.get(key)) || "0", 10);
+    if (n >= max) return true;
+    await env.KV.put(key, String(n + 1), { expirationTtl: 90000 });
+  } catch (e) {
+    console.error("daily-cap", e?.message);
+    return true;
   }
   return false;
 }
@@ -290,9 +307,11 @@ async function turnstileOk(env, req, token) {
 async function book(req, env) {
   // Interrupteur d'urgence : BOOK_DISABLED=1 (variable Cloudflare) coupe les nouvelles réservations sans redéployer.
   if (env.BOOK_DISABLED === "1") throw new HttpError(503, "Les réservations sont momentanément suspendues.", "disabled");
-  if (await limited(env, req, "book", 4, 3600)) throw new HttpError(429, "Trop de réservations. Réessayez plus tard.", "rate");
+  if (await limited(env, req, "book", 4, 3600, true)) throw new HttpError(429, "Trop de réservations. Réessayez plus tard.", "rate");
   const body = await readJson(req);
   if (!(await turnstileOk(env, req, body?.turnstile))) throw new HttpError(403, "Vérification anti-robot requise.", "captcha");
+  const dailyMax = Math.max(1, parseInt(env.BOOK_DAILY_MAX || "100", 10) || 100);
+  if (await dailyCapReached(env, "book", dailyMax)) throw new HttpError(503, "Limite de réservations du jour atteinte. Réessayez demain.", "daily_cap");
   const offerId = String(body?.offer_id ?? "");
   if (!/^off_[A-Za-z0-9]+$/.test(offerId)) throw new HttpError(422, "Offre invalide.", "offer");
   // Plusieurs passagers : body.passengers [{type: adult|child|infant, ...}] ; ancien format : body.passenger (un adulte).

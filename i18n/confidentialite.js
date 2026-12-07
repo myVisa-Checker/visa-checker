@@ -35,10 +35,10 @@ SI.add({
   "سياسة الخصوصية — CheckMyVisa",
   "Política de privacidad — CheckMyVisa"
  ],
- "Dernière mise à jour : 29 novembre 2026": [
-  "Last updated: 29 November 2026",
-  "آخر تحديث: 29 نوفمبر 2026",
-  "Última actualización: 29 de noviembre de 2026"
+ "Dernière mise à jour : 7 décembre 2026": [
+  "Last updated: 7 December 2026",
+  "آخر تحديث: 7 ديسمبر 2026",
+  "Última actualización: 7 de diciembre de 2026"
  ],
  "La présente Politique de Confidentialité décrit la manière dont CheckMyVisa (https://checkmyvisa.org) collecte, utilise, protège et traite les informations des utilisateurs du monde entier lors de l'utilisation de son site web, de son application progressive (PWA) et de ses outils d'assistance par intelligence artificielle.": [
   "This Privacy Policy describes how CheckMyVisa (https://checkmyvisa.org) collects, uses, protects and processes the information of users worldwide when using its website, its progressive web app (PWA) and its artificial intelligence assistance tools.",

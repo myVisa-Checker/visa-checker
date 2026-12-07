@@ -287,6 +287,7 @@ async function handle(req, env) {
   const o = req.headers.get("Origin"); if (o && m !== "GET" && !origins(env).includes(o)) return fail(req, env, 403, "origin");
   if (!path.startsWith("/hg")) return fail(req, env, 404, "not_found");
   if (path === "/hg/health" && m === "GET") return json(req, env, { ok: true, service: "visa-hostgo" });
+  if (!env.KV || !env.SECRET) return fail(req, env, 503, "not_configured");
   const ip = await ipOf(req, env);
   let r;
 
