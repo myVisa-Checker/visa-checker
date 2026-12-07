@@ -1336,6 +1336,9 @@ body[data-step]:not([data-step="0"]) .aus-teaser,body[data-step]:not([data-step=
 .vc-more .aus-in,.vc-more .soon-in,.vc-more .hg-in{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(5,13,34,.85)}
 .vc-more .vt{display:none;margin:12px 4px 0;font-size:.95rem;line-height:1.5;color:var(--ink)}
 html[lang="fr"] .vc-more .vt[lang="fr"]{display:block}
+html[lang="en"] .vc-more .vt[lang="en"],html[lang="es"] .vc-more .vt[lang="es"],html[lang="ar"] .vc-more .vt[lang="ar"]{display:block}
+html[data-pt] .vc-more .vt[lang="pt"],html[data-de] .vc-more .vt[lang="de"],html[data-zh] .vc-more .vt[lang="zh"]{display:block}
+html[data-pt] .vc-more .vt[lang="en"],html[data-de] .vc-more .vt[lang="en"],html[data-zh] .vc-more .vt[lang="en"]{display:none}
 .aus-teaser .aus-link,.soon-teaser .soon-in{line-height:0}
 .aus-teaser .aus-link img,.soon-teaser img{display:block;width:100%;height:100%;object-fit:cover}
 .aus-teaser .aus-link:focus-visible{outline:3px solid #ffce00;outline-offset:-5px}

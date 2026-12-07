@@ -1,5 +1,23 @@
 /* 简体中文 — clé = texte anglais affiché par l’application. */
 window.VA_ZH={
+"Who is CheckMyVisa for?":"CheckMyVisa 适合哪些人？",
+"Travellers preparing a visa application (tourism, study, family visit, business, transit), starting with departures from Tunisia.":"适合正在准备签证申请的旅行者（旅游、留学、探亲、商务、过境），首先面向从突尼斯出发的人。",
+"How does CheckMyVisa work?":"CheckMyVisa 如何运作？",
+"You choose your destination and visa type, answer a few questions about your situation, then move forward step by step with the list of documents to prepare.":"您选择目的地和签证类型，回答几个关于您情况的问题，然后按照需要准备的文件清单一步一步进行。",
+"How do I know which documents to prepare for my visa application?":"我怎么知道签证申请需要准备哪些文件？",
+"The list appears after your choices. It is indicative: always check with the consulate or the visa application centre.":"清单会在您做出选择后显示。它仅供参考：请务必向领事馆或签证申请中心核实。",
+"Why does the document list vary with my situation?":"为什么文件清单会因我的情况而不同？",
+"It depends on the destination, the visa type, the purpose and length of stay, and on your professional and family situation.":"它取决于目的地、签证类型、停留目的和时长，以及您的职业和家庭情况。",
+"Does CheckMyVisa submit my visa application for me?":"CheckMyVisa 会代我提交签证申请吗？",
+"No. You submit your application yourself to the consulate or visa centre.":"不会。您需要自己向领事馆或签证中心提交申请。",
+"In which languages is CheckMyVisa available?":"CheckMyVisa 提供哪些语言？",
+"French, English, German, Spanish, Portuguese, Chinese and Arabic.":"法语、英语、德语、西班牙语、葡萄牙语、中文和阿拉伯语。",
+"Is my progress kept if I leave the platform?":"离开平台后，我的进度会保留吗？",
+"Yes, on this device and in this browser, as long as you do not clear the browser data. It is not synced between your devices.":"会，在此设备和此浏览器上保留，只要您不清除浏览器数据。进度不会在您的不同设备之间同步。",
+"Is CheckMyVisa an official website?":"CheckMyVisa 是官方网站吗？",
+"No. CheckMyVisa is a private, independent platform, with no link to any consulate, embassy or visa centre.":"不是。CheckMyVisa 是一个私人的独立平台，与任何领事馆、大使馆或签证中心均无关联。",
+"Available in French, English, German, Spanish, Portuguese, Chinese and Arabic":"提供法语、英语、德语、西班牙语、葡萄牙语、中文和阿拉伯语版本",
+
 "Travellers of all nationalities": "面向所有国籍的旅行者",
 "Pick your destination, then tick each document as you collect it.": "选择您的目的地，然后在收集每份文件后勾选对应项目。",
 "Destination": "目的地",
