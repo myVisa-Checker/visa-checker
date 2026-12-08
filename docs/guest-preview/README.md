@@ -1,0 +1,10 @@
+# Guest Preview : maquette (non branchée au site)
+
+- `ecran-hote.html` : écran vu par l'hôte (données d'exemple).
+- `architecture.html` : parcours en 6 étapes, existant et à créer.
+
+Décisions validées :
+
+1. Raisons de compatibilité à la place d'un pourcentage.
+2. Photo visible seulement après acceptation.
+3. Réponse sous 72 h, puis expiration de la demande.
