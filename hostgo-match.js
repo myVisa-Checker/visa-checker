@@ -35,31 +35,33 @@
 
   /* -> { score, ok, plus: [], minus: [], block: [] } ; textes en français (outil de l'équipe) */
   function score(offer, p) {
-    var r = { score: 0, ok: true, plus: [], minus: [], block: [] }, s = 0;
-    function block(t) { r.ok = false; r.block.push(t); }
-    if (p.dest) { if (offer.country === p.dest) { s += 25; r.plus.push("Destination souhaitée"); } else block("Autre pays que celui souhaité"); }
+    var r = { score: 0, ok: true, plus: [], minus: [], block: [], plusC: [], minusC: [], blockC: [] }, s = 0;
+    function block(c, t) { r.ok = false; r.block.push(t); r.blockC.push(c); }
+    function plus(c, t) { r.plus.push(t); r.plusC.push(c); }
+    function minus(c, t) { r.minus.push(t); r.minusC.push(c); }
+    if (p.dest) { if (offer.country === p.dest) { s += 25; plus("dest", "Destination souhaitée"); } else block("country", "Autre pays que celui souhaité"); }
     else s += 10;
     var best = -1;
     (offer.langs || []).forEach(function (row) { if (p.langs.some(function (l) { return LANG_TO_HOST[l] === row[0]; })) best = Math.max(best, +row[1] || 0); });
-    if (best < 0) block("Aucune langue commune");
-    else if (best >= 2) { s += 25; r.plus.push("Langue commune (niveau courant ou plus)"); }
-    else { s += 12; r.plus.push("Langue commune (niveau débutant ou intermédiaire)"); }
+    if (best < 0) block("noLang", "Aucune langue commune");
+    else if (best >= 2) { s += 25; plus("langGood", "Langue commune (niveau courant ou plus)"); }
+    else { s += 12; plus("langOk", "Langue commune (niveau débutant ou intermédiaire)"); }
     var max = DUR_MAX_WEEKS[p.dur], min = HOST_MIN_WEEKS[+offer.stay || 0] || 0;
     if (max === null) s += 8;
-    else if (max < min) block("Séjour plus court que le minimum de l'hôte");
-    else { s += 15; r.plus.push("Durée compatible"); }
+    else if (max < min) block("shortStay", "Séjour plus court que le minimum de l'hôte");
+    else { s += 15; plus("dur", "Durée compatible"); }
     var want = PURPOSE_CATS[p.purpose] || [];
-    if (want.length && (offer.cats || []).some(function (c) { return want.indexOf(c) >= 0; })) { s += 20; r.plus.push("Type d'accueil adapté à l'objectif"); }
-    else if (want.length) { r.minus.push("Type d'accueil peu lié à l'objectif"); }
+    if (want.length && (offer.cats || []).some(function (c) { return want.indexOf(c) >= 0; })) { s += 20; plus("type", "Type d'accueil adapté à l'objectif"); }
+    else if (want.length) { minus("typeLow", "Type d'accueil peu lié à l'objectif"); }
     else s += 8;
     s += 15;
-    if (has(p.facts, 0) && !has(offer.amen, 2)) { s -= 10; r.minus.push("Fumeur : l'hôte n'a pas indiqué accepter les fumeurs"); }
-    if (has(p.facts, 1)) { if (has(offer.trav, 3)) r.plus.push("Animaux acceptés"); else block("Animal : non accepté par l'hôte"); }
-    if (has(p.facts, 3)) { if (has(offer.trav, 1)) r.plus.push("Familles bienvenues"); else block("Enfants : familles non indiquées par l'hôte"); }
+    if (has(p.facts, 0) && !has(offer.amen, 2)) { s -= 10; minus("smoker", "Fumeur : l'hôte n'a pas indiqué accepter les fumeurs"); }
+    if (has(p.facts, 1)) { if (has(offer.trav, 3)) plus("pets", "Animaux acceptés"); else block("noPets", "Animal : non accepté par l'hôte"); }
+    if (has(p.facts, 3)) { if (has(offer.trav, 1)) plus("family", "Familles bienvenues"); else block("noKids", "Enfants : familles non indiquées par l'hôte"); }
     if (has(p.facts, 2)) {
-      if (has(offer.amen, 3)) { s -= 10; r.minus.push("Télétravail : internet limité"); }
-      else if (has(offer.amen, 0) || has(offer.trav, 0)) { r.plus.push("Télétravail possible (internet)"); }
-      else { s -= 5; r.minus.push("Télétravail : internet non précisé"); }
+      if (has(offer.amen, 3)) { s -= 10; minus("remoteLim", "Télétravail : internet limité"); }
+      else if (has(offer.amen, 0) || has(offer.trav, 0)) { plus("remote", "Télétravail possible (internet)"); }
+      else { s -= 5; minus("remoteUnk", "Télétravail : internet non précisé"); }
     }
     r.score = r.ok ? Math.max(0, Math.min(100, s)) : 0;
     return r;

@@ -21,7 +21,8 @@
       countries: ["Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande", "Autre"],
       stays: ["Aucun minimum", "1 semaine ou moins", "Au moins 1 semaine", "Au moins 2 semaines", "Au moins 3 semaines", "Au moins 1 mois"], stayF: ["Tous les séjours", "Séjour d’1 semaine maximum", "Séjour de 2 semaines maximum", "Séjour de 3 semaines maximum"],
       langs: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Portugais", "Turc", "Russe", "Autre"], travs: ["Nomades numériques", "Familles", "Campeurs / camping-cars", "Voyageurs avec animaux"],
-      months: ["Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."], states: ["", "Voyageurs recherchés", "Disponibilité partielle", "Pas de disponibilité"]
+      months: ["Janv.", "Févr.", "Mars", "Avr.", "Mai", "Juin", "Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."], states: ["", "Voyageurs recherchés", "Disponibilité partielle", "Pas de disponibilité"],
+      mNote: "Compatibilité calculée sur votre appareil à partir de votre profil voyageur. Rien n’est envoyé. Les offres sont classées par compatibilité.", mClear: "Effacer mon profil", mNone: "Pour voir votre compatibilité avec chaque offre, ", mNoneLink: "remplissez votre profil voyageur", mScore: "{n} % compatible", mLow: "Peu compatible", mCheck: "À vérifier :", mr: {"dest":"Destination souhaitée","langGood":"Langue commune (courante ou plus)","langOk":"Langue commune","dur":"Durée compatible","type":"Type d’accueil adapté","pets":"Animaux acceptés","family":"Familles bienvenues","remote":"Télétravail possible","typeLow":"Type d’accueil peu lié à votre objectif","smoker":"Fumeur : l’hôte n’a pas indiqué accepter les fumeurs","remoteLim":"Télétravail : internet limité","remoteUnk":"Télétravail : internet non précisé","country":"Autre pays que celui souhaité","noLang":"Aucune langue commune","shortStay":"Séjour plus court que le minimum de l’hôte","noPets":"Animaux non acceptés par l’hôte","noKids":"Familles non indiquées par l’hôte"}
     },
     en: {
       backHome: "Back to Host & Go", fPriv: "Privacy", fTerms: "Terms", eyebrow: "HOSTING OFFERS", title: "Find a hosting offer", lead: "Only offers reviewed by our team are shown.",
@@ -36,7 +37,8 @@
       countries: ["Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland", "Other"],
       stays: ["No minimum", "1 week or less", "At least 1 week", "At least 2 weeks", "At least 3 weeks", "At least 1 month"], stayF: ["Any stay", "Stay of 1 week at most", "Stay of 2 weeks at most", "Stay of 3 weeks at most"],
       langs: ["Arabic", "French", "English", "German", "Italian", "Spanish", "Portuguese", "Turkish", "Russian", "Other"], travs: ["Digital nomads", "Families", "Campers/motorhomes", "Travelling with pets"],
-      months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], states: ["", "Travellers needed", "Partial availability", "No availability"]
+      months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], states: ["", "Travellers needed", "Partial availability", "No availability"],
+      mNote: "Compatibility is calculated on your device from your traveller profile. Nothing is sent. Offers are ranked by compatibility.", mClear: "Clear my profile", mNone: "To see how well you match each offer, ", mNoneLink: "fill in your traveller profile", mScore: "{n}% match", mLow: "Low match", mCheck: "To check:", mr: {"dest":"Destination you wanted","langGood":"Shared language (fluent or better)","langOk":"Shared language","dur":"Compatible length of stay","type":"Suitable type of hosting","pets":"Pets welcome","family":"Families welcome","remote":"Remote work possible","typeLow":"Hosting type not closely linked to your goal","smoker":"Smoker: the host has not said smokers are welcome","remoteLim":"Remote work: limited internet","remoteUnk":"Remote work: internet not specified","country":"Different country from the one you wanted","noLang":"No shared language","shortStay":"Stay shorter than the host’s minimum","noPets":"Pets not accepted by the host","noKids":"Host has not said families are welcome"}
     },
     es: {
       backHome: "Volver a Host & Go", fPriv: "Privacidad", fTerms: "Condiciones", eyebrow: "OFERTAS DE ACOGIDA", title: "Encuentre una oferta de acogida", lead: "Solo se muestran las ofertas revisadas por nuestro equipo.",
@@ -51,7 +53,8 @@
       countries: ["Túnez", "Marruecos", "Argelia", "Francia", "Alemania", "Italia", "España", "Portugal", "Bélgica", "Países Bajos", "Irlanda", "Otro"],
       stays: ["Sin mínimo", "1 semana o menos", "Al menos 1 semana", "Al menos 2 semanas", "Al menos 3 semanas", "Al menos 1 mes"], stayF: ["Cualquier estancia", "Estancia de 1 semana como máximo", "Estancia de 2 semanas como máximo", "Estancia de 3 semanas como máximo"],
       langs: ["Árabe", "Francés", "Inglés", "Alemán", "Italiano", "Español", "Portugués", "Turco", "Ruso", "Otro"], travs: ["Nómadas digitales", "Familias", "Campistas/autocaravanas", "Viajan con animales"],
-      months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], states: ["", "Se buscan viajeros", "Disponibilidad parcial", "Sin disponibilidad"]
+      months: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"], states: ["", "Se buscan viajeros", "Disponibilidad parcial", "Sin disponibilidad"],
+      mNote: "La compatibilidad se calcula en su dispositivo a partir de su perfil de viajero. No se envía nada. Las ofertas se ordenan por compatibilidad.", mClear: "Borrar mi perfil", mNone: "Para ver su compatibilidad con cada oferta, ", mNoneLink: "complete su perfil de viajero", mScore: "{n} % compatible", mLow: "Poco compatible", mCheck: "A comprobar:", mr: {"dest":"Destino deseado","langGood":"Idioma común (fluido o superior)","langOk":"Idioma común","dur":"Duración compatible","type":"Tipo de acogida adecuado","pets":"Animales aceptados","family":"Familias bienvenidas","remote":"Teletrabajo posible","typeLow":"Tipo de acogida poco relacionado con su objetivo","smoker":"Fumador: el anfitrión no ha indicado que acepte fumadores","remoteLim":"Teletrabajo: internet limitado","remoteUnk":"Teletrabajo: internet sin especificar","country":"País distinto del deseado","noLang":"Ningún idioma común","shortStay":"Estancia más corta que el mínimo del anfitrión","noPets":"Animales no aceptados por el anfitrión","noKids":"El anfitrión no ha indicado que acepte familias"}
     },
     pt: {
       backHome: "Voltar ao Host & Go", fPriv: "Privacidade", fTerms: "Condições", eyebrow: "OFERTAS DE ACOLHIMENTO", title: "Encontrar uma oferta de acolhimento", lead: "São apresentadas apenas as ofertas analisadas pela nossa equipa.",
@@ -66,7 +69,8 @@
       countries: ["Tunísia", "Marrocos", "Argélia", "França", "Alemanha", "Itália", "Espanha", "Portugal", "Bélgica", "Países Baixos", "Irlanda", "Outro"],
       stays: ["Sem duração mínima", "1 semana ou menos", "Pelo menos 1 semana", "Pelo menos 2 semanas", "Pelo menos 3 semanas", "Pelo menos 1 mês"], stayF: ["Todas as estadias", "Estadia até 1 semana", "Estadia até 2 semanas", "Estadia até 3 semanas"],
       langs: ["Árabe", "Francês", "Inglês", "Alemão", "Italiano", "Espanhol", "Português", "Turco", "Russo", "Outro"], travs: ["Nómadas digitais", "Famílias", "Campistas / autocaravanas", "Viajantes com animais"],
-      months: ["Jan.", "Fev.", "Mar.", "Abr.", "Mai.", "Jun.", "Jul.", "Ago.", "Set.", "Out.", "Nov.", "Dez."], states: ["", "Procura-se viajantes", "Disponibilidade parcial", "Sem disponibilidade"]
+      months: ["Jan.", "Fev.", "Mar.", "Abr.", "Mai.", "Jun.", "Jul.", "Ago.", "Set.", "Out.", "Nov.", "Dez."], states: ["", "Procura-se viajantes", "Disponibilidade parcial", "Sem disponibilidade"],
+      mNote: "A compatibilidade é calculada no seu dispositivo a partir do seu perfil de viajante. Nada é enviado. As ofertas são ordenadas por compatibilidade.", mClear: "Apagar o meu perfil", mNone: "Para ver a sua compatibilidade com cada oferta, ", mNoneLink: "preencha o seu perfil de viajante", mScore: "{n} % compatível", mLow: "Pouco compatível", mCheck: "A verificar:", mr: {"dest":"Destino pretendido","langGood":"Idioma comum (fluente ou superior)","langOk":"Idioma comum","dur":"Duração compatível","type":"Tipo de acolhimento adequado","pets":"Animais aceites","family":"Famílias bem-vindas","remote":"Teletrabalho possível","typeLow":"Tipo de acolhimento pouco ligado ao seu objetivo","smoker":"Fumador: o anfitrião não indicou que aceita fumadores","remoteLim":"Teletrabalho: internet limitada","remoteUnk":"Teletrabalho: internet não especificada","country":"País diferente do pretendido","noLang":"Nenhum idioma comum","shortStay":"Estadia mais curta do que o mínimo do anfitrião","noPets":"Animais não aceites pelo anfitrião","noKids":"O anfitrião não indicou que aceita famílias"}
     },
     ar: {
       backHome: "العودة إلى Host & Go", fPriv: "الخصوصية", fTerms: "الشروط", eyebrow: "عروض الاستضافة", title: "ابحث عن عرض استضافة", lead: "تُعرض فقط العروض التي راجعها فريقنا.",
@@ -81,7 +85,8 @@
       countries: ["تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا", "أخرى"],
       stays: ["بلا حد أدنى", "أسبوع أو أقل", "أسبوع على الأقل", "أسبوعان على الأقل", "3 أسابيع على الأقل", "شهر على الأقل"], stayF: ["أي مدة", "إقامة أسبوع كحد أقصى", "إقامة أسبوعان كحد أقصى", "إقامة 3 أسابيع كحد أقصى"],
       langs: ["العربية", "الفرنسية", "الإنجليزية", "الألمانية", "الإيطالية", "الإسبانية", "البرتغالية", "التركية", "الروسية", "أخرى"], travs: ["الرحّالة الرقميون", "العائلات", "المخيّمون / المنازل المتنقلة", "مسافرون مع حيواناتهم"],
-      months: ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"], states: ["", "المسافرون مطلوبون", "توفر جزئي", "لا يوجد توفر"]
+      months: ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"], states: ["", "المسافرون مطلوبون", "توفر جزئي", "لا يوجد توفر"],
+      mNote: "يُحسب التوافق على جهازك انطلاقًا من ملفك كمسافر. لا يُرسل أي شيء. تُرتَّب العروض حسب التوافق.", mClear: "مسح ملفي", mNone: "لمعرفة مدى توافقك مع كل عرض، ", mNoneLink: "املأ ملفك كمسافر", mScore: "توافق {n}%", mLow: "توافق ضعيف", mCheck: "للتحقق:", mr: {"dest":"الوجهة المرغوبة","langGood":"لغة مشتركة (بطلاقة أو أكثر)","langOk":"لغة مشتركة","dur":"مدة إقامة مناسبة","type":"نوع استقبال مناسب","pets":"الحيوانات مقبولة","family":"العائلات مرحّب بها","remote":"العمل عن بُعد ممكن","typeLow":"نوع الاستقبال قليل الصلة بهدفك","smoker":"مدخّن: لم يذكر المضيف أنه يقبل المدخنين","remoteLim":"العمل عن بُعد: إنترنت محدود","remoteUnk":"العمل عن بُعد: الإنترنت غير محدد","country":"بلد مختلف عن المرغوب","noLang":"لا توجد لغة مشتركة","shortStay":"إقامة أقصر من الحد الأدنى للمضيف","noPets":"المضيف لا يقبل الحيوانات","noKids":"لم يذكر المضيف أنه يرحّب بالعائلات"}
     }, de: {
       backHome: "Zurück zu Host & Go", fPriv: "Datenschutz", fTerms: "Bedingungen", eyebrow: "UNTERKUNFTSANGEBOTE", title: "Ein Unterkunftsangebot finden", lead: "Angezeigt werden nur Angebote, die von unserem Team geprüft wurden.",
       any: "Alle", reset: "Filter zurücksetzen", more: "Weitere Angebote anzeigen", back: "← Zurück zu den Angeboten", country: "Land", cat: "Kategorie", stay: "Aufenthalt", lang: "Sprache", trav: "Reisende", filters: "Filter",
@@ -95,7 +100,8 @@
       countries: ["Tunesien", "Marokko", "Algerien", "Frankreich", "Deutschland", "Italien", "Spanien", "Portugal", "Belgien", "Niederlande", "Irland", "Andere"],
       stays: ["Keine Mindestdauer", "1 Woche oder weniger", "Mindestens 1 Woche", "Mindestens 2 Wochen", "Mindestens 3 Wochen", "Mindestens 1 Monat"], stayF: ["Alle Aufenthalte", "Aufenthalt von maximal 1 Woche", "Aufenthalt von maximal 2 Wochen", "Aufenthalt von maximal 3 Wochen"],
       langs: ["Arabisch", "Französisch", "Englisch", "Deutsch", "Italienisch", "Spanisch", "Portugiesisch", "Türkisch", "Russisch", "Andere"], travs: ["Digitale Nomaden", "Familien", "Camper / Wohnmobile", "Reisende mit Haustieren"],
-      months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Jul.", "August", "Sep.", "Okt.", "Nov.", "Dez."], states: ["", "Reisende gesucht", "Teilweise verfügbar", "Nicht verfügbar"]
+      months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Jul.", "August", "Sep.", "Okt.", "Nov.", "Dez."], states: ["", "Reisende gesucht", "Teilweise verfügbar", "Nicht verfügbar"],
+      mNote: "Die Kompatibilität wird auf Ihrem Gerät aus Ihrem Reiseprofil berechnet. Es wird nichts gesendet. Die Angebote sind nach Kompatibilität sortiert.", mClear: "Mein Profil löschen", mNone: "Um Ihre Kompatibilität mit jedem Angebot zu sehen, ", mNoneLink: "füllen Sie Ihr Reiseprofil aus", mScore: "{n} % passend", mLow: "Wenig passend", mCheck: "Zu prüfen:", mr: {"dest":"Gewünschtes Reiseziel","langGood":"Gemeinsame Sprache (fließend oder besser)","langOk":"Gemeinsame Sprache","dur":"Passende Aufenthaltsdauer","type":"Passende Art der Aufnahme","pets":"Tiere willkommen","family":"Familien willkommen","remote":"Remote-Arbeit möglich","typeLow":"Art der Aufnahme passt wenig zu Ihrem Ziel","smoker":"Raucher: Der Gastgeber hat nicht angegeben, dass Raucher willkommen sind","remoteLim":"Remote-Arbeit: eingeschränktes Internet","remoteUnk":"Remote-Arbeit: Internet nicht angegeben","country":"Anderes Land als gewünscht","noLang":"Keine gemeinsame Sprache","shortStay":"Aufenthalt kürzer als das Minimum des Gastgebers","noPets":"Tiere beim Gastgeber nicht erlaubt","noKids":"Der Gastgeber hat Familien nicht ausdrücklich genannt"}
     }, zh: {
       backHome: "返回 Host & Go", fPriv: "隐私政策", fTerms: "条款", eyebrow: "接待提议", title: "查找接待机会", lead: "仅显示经过我们团队审核的接待提议。",
       any: "全部", reset: "重置筛选条件", more: "显示更多接待提议", back: "← 返回接待提议", country: "国家", cat: "类别", stay: "住宿时间", lang: "语言", trav: "旅行者", filters: "筛选条件",
@@ -109,7 +115,8 @@
       countries: ["突尼斯", "摩洛哥", "阿尔及利亚", "法国", "德国", "意大利", "西班牙", "葡萄牙", "比利时", "荷兰", "爱尔兰", "其他"],
       stays: ["无最低要求", "不超过 1 周", "至少 1 周", "至少 2 周", "至少 3 周", "至少 1 个月"], stayF: ["任何住宿时间", "最多住宿 1 周", "最多住宿 2 周", "最多住宿 3 周"],
       langs: ["阿拉伯语", "法语", "英语", "德语", "意大利语", "西班牙语", "葡萄牙语", "土耳其语", "俄语", "其他"], travs: ["数字游民", "家庭", "露营者/房车旅行者", "携带宠物旅行的人"],
-      months: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"], states: ["", "需要旅行者", "部分时间可接待", "暂不接待"]
+      months: ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"], states: ["", "需要旅行者", "部分时间可接待", "暂不接待"],
+      mNote: "兼容度在你的设备上根据你的旅行者资料计算，不会发送任何数据。接待提议按兼容度排序。", mClear: "清除我的资料", mNone: "要查看你与每个接待提议的兼容度，请", mNoneLink: "填写你的旅行者资料", mScore: "匹配度 {n}%", mLow: "匹配度较低", mCheck: "需要确认：", mr: {"dest":"符合你想去的目的地","langGood":"有共同语言（流利或更高）","langOk":"有共同语言","dur":"住宿时长相符","type":"接待类型合适","pets":"欢迎宠物","family":"欢迎家庭","remote":"可以远程工作","typeLow":"接待类型与你的目标关联不大","smoker":"吸烟者：主人未表示接受吸烟者","remoteLim":"远程工作：网络有限","remoteUnk":"远程工作：未说明网络情况","country":"与你想去的国家不同","noLang":"没有共同语言","shortStay":"住宿时间短于主人的最低要求","noPets":"主人不接受宠物","noKids":"主人未表示欢迎家庭"}
     }
   }[lang];
   var $ = function (id) { return document.getElementById(id); };
@@ -150,12 +157,43 @@
   /* ----- liste ----- */
   function photoUrl(id, n) { return API + "/offers/" + id + "/photos/" + n; }
   function pic(id, n, alt, cls) { var im = new Image(); im.className = cls; im.alt = alt; im.loading = "lazy"; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.addEventListener("error", function () { im.remove(); }); im.src = photoUrl(id, n); return im; }
+  /* ----- HostMatch v1 : compatibilité calculée sur l'appareil à partir du profil voyageur enregistré à l'inscription (aucun envoi) ----- */
+  var MKEY = "hg_match", MTTL = 14 * 864e5, prof = null;
+  function loadProf() {
+    prof = null;
+    try {
+      var o = JSON.parse(localStorage.getItem(MKEY) || "null");
+      if (o && o.c && Date.now() - o.t < MTTL && window.HGMatch) prof = window.HGMatch.parse(o.c);
+      else if (o) localStorage.removeItem(MKEY);
+    } catch (e) { prof = null; }
+  }
+  function matchBox() {
+    var b = $("match-box"); b.textContent = ""; b.hidden = false;
+    if (prof) {
+      b.appendChild(el("p", "hgo-meta", L.mNote));
+      var c = el("button", "hgh-btn ghost", L.mClear); c.type = "button";
+      c.addEventListener("click", function () { try { localStorage.removeItem(MKEY); } catch (e) { /* stockage indisponible */ } prof = null; matchBox(); load(true); });
+      b.appendChild(c);
+    } else {
+      var p = el("p", "hgo-meta", L.mNone), a = el("a", "", L.mNoneLink); a.href = "./hostgo-voyageur.html"; p.appendChild(a); p.appendChild(document.createTextNode(".")); b.appendChild(p);
+    }
+  }
+  function matchBadge(li, o) {
+    if (!prof || !window.HGMatch) return;
+    var m = window.HGMatch.score(o, prof), d = el("p", "hgo-match" + (m.ok ? "" : " low"));
+    function say(codes, max) { return codes.slice(0, max).map(function (c) { return L.mr[c]; }).filter(Boolean).join(" · "); }
+    if (m.ok) {
+      d.appendChild(el("strong", "", fmt(L.mScore, { n: m.score }))); var g = say(m.plusC, 2); if (g) d.appendChild(el("span", "", " — " + g));
+      var w = say(m.minusC, 1); if (w) d.appendChild(el("span", "hgo-meta", " (" + L.mCheck + " " + w + ")"));
+    } else { d.appendChild(el("strong", "", L.mLow)); var r = say(m.blockC, 1); if (r) d.appendChild(el("span", "", " — " + r)); }
+    li.appendChild(d);
+  }
   function card(o) {
     var li = el("li", "hgo-item"), h = el("h2", "", (o.cats || []).map(function (c) { return L.cats[c] || ""; }).filter(Boolean).join(" · ") + " — " + o.city);
     var chips = el("ul", "hgo-chips"); chips.appendChild(el("li", "", window.HGCountries.name(o.country, lang)));
     chips.appendChild(el("li", "", L.stays[o.stay] || "")); (o.langs || []).forEach(function (r) { chips.appendChild(el("li", "", (L.langs[r[0]] || "") )); }); (o.trav || []).forEach(function (t) { chips.appendChild(el("li", "", L.travs[t] || "")); });
     var b = el("button", "hgh-btn ghost", L.view); b.type = "button"; b.addEventListener("click", function () { openDetail(o.id, o.firstName); });
-    if (typeof o.cover === "number") li.appendChild(pic(o.id, o.cover, L.photoAlt, "hgo-cover")); li.appendChild(h); li.appendChild(el("p", "hgo-meta", fmt(L.from, { n: o.firstName }))); if (o.excerpt) li.appendChild(el("p", "", o.excerpt)); li.appendChild(chips); li.appendChild(b); return li;
+    if (typeof o.cover === "number") li.appendChild(pic(o.id, o.cover, L.photoAlt, "hgo-cover")); li.appendChild(h); li.appendChild(el("p", "hgo-meta", fmt(L.from, { n: o.firstName }))); if (o.excerpt) li.appendChild(el("p", "", o.excerpt)); li.appendChild(chips); matchBadge(li, o); li.appendChild(b); return li;
   }
   function load(reset) {
     if (busy) return; busy = true; if (reset) { page = 0; $("results").textContent = ""; }
@@ -164,7 +202,8 @@
       busy = false;
       if (closed(r)) { $("state").textContent = L.closed; $("more").hidden = true; return; }
       if (r.status !== 200 || !r.data || !Array.isArray(r.data.items)) { $("state").textContent = r.status === 429 ? L.rate : L.err; return; }
-      r.data.items.forEach(function (o) { $("results").appendChild(card(o)); });
+      var items = r.data.items; if (prof && window.HGMatch) items = window.HGMatch.rank(items, prof).map(function (x) { return x.offer; });
+      items.forEach(function (o) { $("results").appendChild(card(o)); });
       total = r.data.total; var shown = $("results").children.length;
       $("state").textContent = total ? fmt(L.count, { n: total }) : L.none; $("more").hidden = shown >= total;
     });
@@ -232,5 +271,5 @@
     });
   });
 
-  initFilters(); load(true);
+  loadProf(); matchBox(); initFilters(); load(true);
 })();

@@ -40,4 +40,12 @@ t("classement : compatibles d'abord, meilleur score en tête", () => {
   assert.deepEqual(r.map((x) => [x.m.ok, x.offer.cats[0]]), [[true, "farm"], [true, "family"], [false, "family"]]);
 });
 t("aucun critère d'origine : la ville ou le pays d'origine du voyageur n'existent pas dans le code", () => { assert.equal(/origin|nationalit|relig/i.test(M.code({ purpose: 1, langs: [1], dur: 1, facts: [], dest: "" })), false); });
+import fs from "node:fs";
+t("codes de raisons : un code par texte, tous traduits dans la page des offres (7 langues)", () => {
+  const r = M.score(base, { purpose: 1, langs: [1], dur: 3, facts: [0, 2], dest: "de" }), b = M.score(base, { purpose: 1, langs: [1], dur: 3, facts: [1], dest: "fr" });
+  assert.equal(r.plusC.length, r.plus.length); assert.equal(r.minusC.length, r.minus.length); assert.equal(b.blockC.length, b.block.length);
+  const src = fs.readFileSync(new URL("../hostgo-offres.js", import.meta.url), "utf8"), all = new Set([...r.plusC, ...r.minusC, ...b.blockC, "langOk", "remote", "remoteLim", "remoteUnk", "typeLow", "pets", "family", "noPets", "noKids", "noLang", "shortStay", "type", "dur"]);
+  const blocks = src.match(/mr: \{[^}]*\}/g); assert.equal(blocks.length, 7);
+  blocks.forEach((bl) => all.forEach((c) => assert.ok(new RegExp("\"" + c + "\":").test(bl), "raison sans traduction : " + c)));
+});
 console.log(n + " tests HostMatch réussis.");
