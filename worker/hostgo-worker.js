@@ -204,7 +204,15 @@ async function loadOffer(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null;
 
 /* ---------- Limites, identité, accès ---------- */
 const emailHashOf = async (env, email) => sha256("e|" + email + (env.SECRET || ""));
-const ipOf = async (req, env) => (await sha256((req.headers.get("CF-Connecting-IP") || "0") + "|" + (env.SECRET || ""))).slice(0, 16);
+/* Un abonné IPv6 dispose d'un réseau /64 entier : les limites comptent par réseau, sinon il suffit de changer d'adresse pour les contourner. */
+function netOf(ip) {
+  if (!ip.includes(":")) return ip;
+  if (ip.includes(".")) return ip.slice(ip.lastIndexOf(":") + 1);   /* IPv4 mappée (::ffff:a.b.c.d) */
+  const [h, t] = ip.split("::"), head = h ? h.split(":") : [], tail = t ? t.split(":") : [];
+  const all = t === undefined ? head : head.concat(Array(Math.max(0, 8 - head.length - tail.length)).fill("0"), tail);
+  return all.slice(0, 4).map((x) => (parseInt(x, 16) || 0).toString(16)).join(":");
+}
+const ipOf = async (req, env) => (await sha256(netOf(req.headers.get("CF-Connecting-IP") || "0") + "|" + (env.SECRET || ""))).slice(0, 16);
 async function limit(env, key, max, windowSec) {
   const k = "rl:" + key, n = parseInt((await env.KV.get(k)) || "0", 10) || 0;
   if (n >= max) return false; await env.KV.put(k, String(n + 1), { expirationTtl: Math.max(60, windowSec) }); return true;

@@ -521,4 +521,13 @@ await t("demandes + Kova : offre supprimée => demandes closes, Kova fermé ; sa
   } finally { globalThis.fetch = realFetch; }
 });
 
+await t("limites : les adresses IPv6 d'un même réseau /64 comptent pour un seul visiteur", async () => {
+  const open = async (env, ip) => (await call(env, "/hg/session", { method: "POST", ip })).status;
+  const env = mkEnv(), same = ["2001:db8:1:2::1", "2001:db8:1:2::2", "2001:0db8:0001:0002:aaaa:bbbb:cccc:dddd", "2001:DB8:1:2:ffff::", "2001:db8:1:2:0:0:0:5"];
+  for (const ip of same) assert.equal(await open(env, ip), 200);
+  assert.equal(await open(env, "2001:db8:1:2::99"), 429, "sixième adresse du même réseau");
+  assert.equal(await open(env, "2001:db8:1:3::1"), 200, "réseau voisin non touché");
+  const e4 = mkEnv(); for (let i = 1; i <= 6; i++) assert.equal(await open(e4, "::ffff:192.0.2." + i), 200, "IPv4 mappée : chaque adresse reste distincte");
+});
+
 console.log("\n" + n + " tests du Worker Host & Go réussis");
