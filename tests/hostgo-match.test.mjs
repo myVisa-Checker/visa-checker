@@ -41,6 +41,7 @@ t("classement : compatibles d'abord, meilleur score en tête", () => {
 });
 t("aucun critère d'origine : la ville ou le pays d'origine du voyageur n'existent pas dans le code", () => { assert.equal(/origin|nationalit|relig/i.test(M.code({ purpose: 1, langs: [1], dur: 1, facts: [], dest: "" })), false); });
 import fs from "node:fs";
+t("barème nommé : le maximum fait 100 et le profil idéal l atteint", () => { const W = M.W; assert.equal(W.dest + W.langGood + W.dur + W.type + W.base, 100); assert.ok(W.destAny < W.dest && W.langOk < W.langGood && W.durAny < W.dur && W.typeAny < W.type); });
 t("codes de raisons : un code par texte, tous traduits dans la page des offres (7 langues)", () => {
   const r = M.score(base, { purpose: 1, langs: [1], dur: 3, facts: [0, 2], dest: "de" }), b = M.score(base, { purpose: 1, langs: [1], dur: 3, facts: [1], dest: "fr" });
   assert.equal(r.plusC.length, r.plus.length); assert.equal(r.minusC.length, r.minus.length); assert.equal(b.blockC.length, b.block.length);

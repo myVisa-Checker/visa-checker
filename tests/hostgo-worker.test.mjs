@@ -271,6 +271,19 @@ await t("photos : fichiers corrompus, tronqués ou polyglottes refusés", async 
   assert.equal((await upload(env, a.id, a.editToken, new Uint8Array(0), {})).status, 400);
 });
 
+await t("demandes : le code de compatibilité est facultatif, validé, et visible seulement par l'hôte", async () => {
+  const env = mkEnv(); const h = await publish(env, 61); await approve(env, h.id);
+  const H = { "X-Edit-Token": h.editToken }, msg = "Bonjour, je voyage seul et je cherche un accueil.";
+  const mk = async () => { const tk = (await call(env, "/hg/session", { method: "POST" })).data.token; return { Authorization: "Bearer " + tk }; };
+  const V1 = await mk(), V2 = await mk(), V3 = await mk();
+  assert.equal((await call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name: "Amine", message: msg, mc: "hm1.p1.l1,2.d3.f2.c-de" }, headers: V1 })).status, 201);
+  assert.equal((await call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name: "Sara", message: msg, mc: "<script>alert(1)</script>" }, headers: V2 })).status, 201, "valeur invalide ignorée, demande acceptée");
+  assert.equal((await call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name: "Lina", message: msg }, headers: V3 })).status, 201);
+  const items = (await call(env, `/hg/offers/${h.id}/requests`, { headers: H })).data.items, by = (n) => items.find((x) => x.name === n);
+  assert.equal(by("Amine").mc, "hm1.p1.l1,2.d3.f2.c-de"); assert.equal(by("Sara").mc, ""); assert.equal(by("Lina").mc, "");
+  assert.equal(JSON.stringify((await call(env, "/hg/offers/" + h.id)).data).includes("hm1"), false, "jamais dans la vue publique");
+});
+
 await t("photos : taille d'un fichier, taille totale, nombre maximum, longueur obligatoire", async () => {
   const env = mkEnv(); const a = await publish(env, 303);
   assert.equal((await upload(env, a.id, a.editToken, jpeg({ fill: 2 * 1024 * 1024 }))).status, 413);

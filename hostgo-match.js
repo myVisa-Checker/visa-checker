@@ -12,6 +12,8 @@
   /* objectif -> catégories d'offres qui y répondent */
   var PURPOSE_CATS = [[], ["exchange", "family"], ["exchange", "family"], ["farm", "garden", "guesthouse", "pets"], ["family", "guesthouse"], ["exchange", "family"], []];
 
+  /* Barème (total maximal 100). Valeurs identiques à la v1 ; à ajuster ici, à un seul endroit, quand de vraies offres permettront de les calibrer. */
+  var W = { dest: 25, destAny: 10, langGood: 25, langOk: 12, dur: 15, durAny: 8, type: 20, typeAny: 8, base: 15, smoker: 10, remoteLim: 10, remoteUnk: 5 };
   function ints(s) { return s ? s.split(",").filter(Boolean).map(Number).filter(function (n) { return n >= 0 && n < 100; }) : []; }
   /* "hm1.p3.l0,1.d3.f2.c-de" -> profil ; null si absent ou illisible */
   function parse(text) {
@@ -39,29 +41,29 @@
     function block(c, t) { r.ok = false; r.block.push(t); r.blockC.push(c); }
     function plus(c, t) { r.plus.push(t); r.plusC.push(c); }
     function minus(c, t) { r.minus.push(t); r.minusC.push(c); }
-    if (p.dest) { if (offer.country === p.dest) { s += 25; plus("dest", "Destination souhaitée"); } else block("country", "Autre pays que celui souhaité"); }
-    else s += 10;
+    if (p.dest) { if (offer.country === p.dest) { s += W.dest; plus("dest", "Destination souhaitée"); } else block("country", "Autre pays que celui souhaité"); }
+    else s += W.destAny;
     var best = -1;
     (offer.langs || []).forEach(function (row) { if (p.langs.some(function (l) { return LANG_TO_HOST[l] === row[0]; })) best = Math.max(best, +row[1] || 0); });
     if (best < 0) block("noLang", "Aucune langue commune");
-    else if (best >= 2) { s += 25; plus("langGood", "Langue commune (niveau courant ou plus)"); }
-    else { s += 12; plus("langOk", "Langue commune (niveau débutant ou intermédiaire)"); }
+    else if (best >= 2) { s += W.langGood; plus("langGood", "Langue commune (niveau courant ou plus)"); }
+    else { s += W.langOk; plus("langOk", "Langue commune (niveau débutant ou intermédiaire)"); }
     var max = DUR_MAX_WEEKS[p.dur], min = HOST_MIN_WEEKS[+offer.stay || 0] || 0;
-    if (max === null) s += 8;
+    if (max === null) s += W.durAny;
     else if (max < min) block("shortStay", "Séjour plus court que le minimum de l'hôte");
-    else { s += 15; plus("dur", "Durée compatible"); }
+    else { s += W.dur; plus("dur", "Durée compatible"); }
     var want = PURPOSE_CATS[p.purpose] || [];
-    if (want.length && (offer.cats || []).some(function (c) { return want.indexOf(c) >= 0; })) { s += 20; plus("type", "Type d'accueil adapté à l'objectif"); }
+    if (want.length && (offer.cats || []).some(function (c) { return want.indexOf(c) >= 0; })) { s += W.type; plus("type", "Type d'accueil adapté à l'objectif"); }
     else if (want.length) { minus("typeLow", "Type d'accueil peu lié à l'objectif"); }
-    else s += 8;
-    s += 15;
-    if (has(p.facts, 0) && !has(offer.amen, 2)) { s -= 10; minus("smoker", "Fumeur : l'hôte n'a pas indiqué accepter les fumeurs"); }
+    else s += W.typeAny;
+    s += W.base;
+    if (has(p.facts, 0) && !has(offer.amen, 2)) { s -= W.smoker; minus("smoker", "Fumeur : l'hôte n'a pas indiqué accepter les fumeurs"); }
     if (has(p.facts, 1)) { if (has(offer.trav, 3)) plus("pets", "Animaux acceptés"); else block("noPets", "Animal : non accepté par l'hôte"); }
     if (has(p.facts, 3)) { if (has(offer.trav, 1)) plus("family", "Familles bienvenues"); else block("noKids", "Enfants : familles non indiquées par l'hôte"); }
     if (has(p.facts, 2)) {
-      if (has(offer.amen, 3)) { s -= 10; minus("remoteLim", "Télétravail : internet limité"); }
+      if (has(offer.amen, 3)) { s -= W.remoteLim; minus("remoteLim", "Télétravail : internet limité"); }
       else if (has(offer.amen, 0) || has(offer.trav, 0)) { plus("remote", "Télétravail possible (internet)"); }
-      else { s -= 5; minus("remoteUnk", "Télétravail : internet non précisé"); }
+      else { s -= W.remoteUnk; minus("remoteUnk", "Télétravail : internet non précisé"); }
     }
     r.score = r.ok ? Math.max(0, Math.min(100, s)) : 0;
     return r;
@@ -71,6 +73,6 @@
     return (offers || []).map(function (o) { return { offer: o, m: score(o, p) }; })
       .sort(function (a, b) { return (b.m.ok - a.m.ok) || (b.m.score - a.m.score); });
   }
-  var api = { parse: parse, code: code, score: score, rank: rank, CODES: CODES };
+  var api = { parse: parse, code: code, score: score, rank: rank, CODES: CODES, W: W };
   if (typeof module === "object" && module.exports) module.exports = api; else root.HGMatch = api;
 })(this);

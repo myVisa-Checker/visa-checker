@@ -32,3 +32,6 @@
 .hgo-matchbox a{color:var(--blue);text-decoration:underline}
 .hgo-match{margin:0;font-size:14px;line-height:1.45;color:#0b5a2b}
 .hgo-match.low{color:var(--muted)}
+.hgo-only{display:flex;gap:8px;align-items:center;font-size:14px}
+.hgo-matchdet{display:grid;gap:6px}
+.hgo-mlist{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:14px}
