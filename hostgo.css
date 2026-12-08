@@ -210,3 +210,4 @@
 .hg-how-faq summary:focus-visible{outline:3px solid var(--hg-yellow);outline-offset:2px}
 .hg-how-faq p{margin:0;padding:0 4px 14px;color:var(--hg-muted);line-height:1.55}
 @media(min-width:760px){.hg-how-ways:has(li:nth-child(4)){grid-template-columns:repeat(2,1fr)}.hg-how-ways:has(li:nth-child(4)) li{flex-direction:row}}
+.hg-mm-cta{margin-top:16px}.hg-mm-link{margin:12px 0 0}.hg-cb .hg-cb-in .hg-mm-link a{color:#fff;text-decoration:underline;font-weight:600}
