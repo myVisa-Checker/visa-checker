@@ -348,8 +348,8 @@
       .catch(function () { return false; })
       .then(function (sent) {
         if (timer) clearTimeout(timer); btn.disabled = false;
-        guestPreview(name, country);
-        if (sent) { saveMatch(); if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length); } else fallback(msg, name, mail);
+        guestPreview(name, country); saveMatch();
+        if (sent) { if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length); } else fallback(msg, name, mail);
       });
   });
 
