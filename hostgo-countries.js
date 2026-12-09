@@ -77,6 +77,13 @@
     sel.addEventListener("change", function () { if (sel.value) sel.size = 0; });
     return inp;
   }
-  var api = { CODES: CODES, TOP: TOP, valid: valid, name: name, fill: fill, searchable: searchable };
+  /* Continents : un pays = un continent (regroupement usuel ; Turquie, Caucase et Chypre : voir la liste). « world » = pas de filtre. */
+  var CONT = {"europe": "ad al at ax ba be bg by ch cy cz de dk ee es fi fo fr gb gg gi gr hr hu ie im is it je li lt lu lv mc md me mk mt nl no pl pt ro rs ru se si sj sk sm ua va", "asia": "ae af am az bd bh bn bt cn cx ge hk id il in iq ir jo jp kg kh kp kr kw kz la lb lk mm mn mo mv my np om ph pk ps qa sa sg sy th tj tl tm tr tw uz vn ye", "africa": "ao bf bi bj bw cd cf cg ci cm cv dj dz eg eh er et ga gh gm gn gq gw ke km lr ls ly ma mg ml mr mu mw mz na ne ng re rw sc sd sh sl sn so ss st sz td tg tn tz ug yt za zm zw", "namerica": "ag ai aw bb bl bm bq bs bz ca cr cu cw dm do gd gl gp gt hn ht jm kn ky lc mf mq ms mx ni pa pm pr sv sx tc tt us vc vg vi", "samerica": "ar bo br cl co ec fk gf gy pe py sr uy ve", "oceania": "as au cc ck fj fm gu ki mh mp nc nf nr nu nz pf pg pn pw sb tk to tv vu wf ws"};
+  var CONT_KEYS = ["europe", "asia", "africa", "namerica", "samerica", "oceania", "world"];
+  var CONT_NAMES = {"fr": ["Europe", "Asie", "Afrique", "Amérique du Nord", "Amérique du Sud", "Océanie", "Monde entier"], "en": ["Europe", "Asia", "Africa", "N. America", "S. America", "Oceania", "Worldwide"], "ar": ["أوروبا", "آسيا", "أفريقيا", "أمريكا الشمالية", "أمريكا الجنوبية", "أوقيانوسيا", "العالم"], "es": ["Europa", "Asia", "África", "Norteamérica", "Sudamérica", "Oceanía", "Todo el mundo"], "pt": ["Europa", "Ásia", "África", "América do Norte", "América do Sul", "Oceânia", "Mundo inteiro"], "de": ["Europa", "Asien", "Afrika", "Nordamerika", "Südamerika", "Ozeanien", "Weltweit"], "zh": ["欧洲", "亚洲", "非洲", "北美洲", "南美洲", "大洋洲", "全球"]};
+  var CONT_OF = {}; Object.keys(CONT).forEach(function (k) { CONT[k].split(" ").forEach(function (c) { CONT_OF[c] = k; }); });
+  function continentOf(code) { return CONT_OF[code] || ""; }
+  function continentName(key, lang) { var i = CONT_KEYS.indexOf(key); return i < 0 ? "" : (CONT_NAMES[lang] || CONT_NAMES.fr)[i]; }
+  var api = { CODES: CODES, TOP: TOP, valid: valid, name: name, fill: fill, searchable: searchable, CONT: CONT, CONT_KEYS: CONT_KEYS, continentOf: continentOf, continentName: continentName };
   if (typeof module === "object" && module.exports) module.exports = api; else root.HGCountries = api;
 })(this);

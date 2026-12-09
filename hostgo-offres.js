@@ -144,8 +144,8 @@
     window.HGCountries.searchable($("f-country"), lang, { placeholder: L.any, legacy: true }); fill($("f-cat"), L.any, CATS.map(function (c) { return L.cats[c]; }), CATS);
     fill($("f-stay"), L.stayF[0], L.stayF.slice(1), ["1", "3", "4"]); fill($("f-lang"), L.any, L.langs); fill($("f-trav"), L.any, L.travs);
     $("f-reset").textContent = L.reset; $("more").textContent = L.more; $("back-list").textContent = L.back;
-    ["f-country", "f-cat", "f-stay", "f-lang", "f-trav"].forEach(function (id) { $(id).addEventListener("change", function () { load(true); }); });
-    $("f-reset").addEventListener("click", function () { ["f-country", "f-cat", "f-stay", "f-lang", "f-trav"].forEach(function (id) { $(id).value = ""; }); load(true); });
+    ["f-country", "f-cat", "f-stay", "f-lang", "f-trav"].forEach(function (id) { $(id).addEventListener("change", function () { if (id === "f-country" && $(id).value) cont = ""; load(true); }); });
+    $("f-reset").addEventListener("click", function () { ["f-country", "f-cat", "f-stay", "f-lang", "f-trav"].forEach(function (id) { $(id).value = ""; }); cont = ""; load(true); });
     f.addEventListener("submit", function (e) { e.preventDefault(); });
   }
   function query() {
@@ -207,6 +207,8 @@
     if (typeof o.cover === "number") li.appendChild(pic(o.id, o.cover, L.photoAlt, "hgo-cover")); li.appendChild(h); li.appendChild(el("p", "hgo-meta", fmt(L.from, { n: o.firstName }))); if (o.excerpt) li.appendChild(el("p", "", o.excerpt)); li.appendChild(chips); matchBadge(li, o); li.appendChild(b); return li;
   }
   var all = [], onlyOk = false, MAXAUTO = 5;
+  /* Arrivée depuis la recherche du haut de Host & Go : ?country=xx (filtre serveur) ou ?continent=europe (filtre sur l'appareil, 100 offres au plus). */
+  var cont = (function () { var c = new URLSearchParams(location.search).get("continent"); return c && window.HGCountries.CONT[c] ? c : ""; })();
   function load(reset) {
     if (busy) return; busy = true; if (reset) { page = 0; all = []; $("results").textContent = ""; }
     $("state").textContent = L.loading;
@@ -216,15 +218,17 @@
       if (r.status !== 200 || !r.data || !Array.isArray(r.data.items)) { $("state").textContent = r.status === 429 ? L.rate : L.err; return; }
       all = all.concat(r.data.items); total = r.data.total;
       /* Avec un profil, les premières pages sont chargées à la suite (100 offres au plus) pour classer l'ensemble ; « Voir plus » charge le reste. */
-      if (prof && r.data.items.length && all.length < total && page < MAXAUTO - 1) { page += 1; load(false); return; }
+      if ((prof || cont) && r.data.items.length && all.length < total && page < MAXAUTO - 1) { page += 1; load(false); return; }
       renderList();
     });
   }
   function renderList() {
     var rows = prof && window.HGMatch ? window.HGMatch.rank(all, prof) : all.map(function (o) { return { offer: o, m: null }; });
+    if (cont) rows = rows.filter(function (x) { return window.HGCountries.continentOf(x.offer.country) === cont; });
     if (prof && onlyOk) rows = rows.filter(function (x) { return x.m.ok; });
     var box = $("results"); box.textContent = ""; rows.forEach(function (x) { box.appendChild(card(x.offer)); });
-    $("state").textContent = !total ? L.none : prof && onlyOk ? fmt(L.mCount, { n: rows.length, t: all.length }) : fmt(L.count, { n: total });
+    var cn = cont ? window.HGCountries.continentName(cont, lang) + " · " : "";
+    $("state").textContent = !total || (cont && !rows.length) ? cn + L.none : prof && onlyOk ? cn + fmt(L.mCount, { n: rows.length, t: all.length }) : cn + fmt(L.count, { n: cont ? rows.length : total });
     $("more").hidden = all.length >= total;
   }
   $("more").addEventListener("click", function () { page += 1; load(false); });
@@ -290,5 +294,7 @@
     });
   });
 
-  loadProf(); matchBox(); initFilters(); load(true);
+  loadProf(); matchBox(); initFilters();
+  (function () { var c = new URLSearchParams(location.search).get("country"), f = $("f-country"); if (c && window.HGCountries.valid(c)) { f.value = c; if (f.value !== c) f.value = ""; } })();
+  load(true);
 })();
