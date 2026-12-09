@@ -1,0 +1,28 @@
+/* Passerelle : page centrale vers les modules CheckMyVisa. Bleu nuit / jaune, mobile d'abord. */
+.ps{--navy:#061b3b;--blue:#0b2c59;--yellow:#ffc928;--ink:#0b1f42;--muted:#52627a;--line:#dce5f1;margin:0;min-height:100vh;background:#f6f9fe;color:var(--ink);font-family:system-ui,sans-serif}
+body{margin:0}
+.ps *{box-sizing:border-box}
+.ps-head{background:var(--navy);color:#fff;padding:20px clamp(16px,4vw,48px)}
+.ps-head h1{margin:6px 0;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1}
+.ps-head h1 em{color:var(--yellow);font-style:normal}
+.ps-head p{margin:0;max-width:620px;color:#d5e1fb;line-height:1.5}
+.ps-back{color:#dbe6ff;font-size:14px;font-weight:700;text-decoration:underline}
+.ps-wrap{max-width:640px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.ps-quick{display:flex;flex-wrap:wrap;gap:8px}
+.ps-quick a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.ps-lead{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.ps-step{display:flex;gap:12px}
+.ps-rail{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.ps-rail::after{content:"";flex-grow:1;width:3px;margin-top:4px;background:#cdd8ea}
+.ps-last .ps-rail::after{display:none}
+.ps-num{display:grid;place-items:center;width:32px;height:32px;border-radius:99px;background:var(--yellow);color:var(--navy);font-weight:800}
+.ps-card{flex-grow:1;min-width:0;margin-bottom:4px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.ps-last .ps-card{margin-bottom:0}
+.ps-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ps-kick{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em}
+.ps-soon{padding:3px 8px;border-radius:99px;background:var(--yellow);color:var(--navy);font-size:11px;font-weight:800}
+.ps-card h2{margin:0;font-size:18px}
+.ps-card p{margin:0;font-size:14px;line-height:1.5}
+.ps-btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;background:var(--yellow);color:var(--navy);font-size:14px;font-weight:800;text-decoration:none}
+.ps-btn:hover,.ps-btn:focus-visible{background:#ffd75e}
+.ps-note{margin:0;padding:12px 14px;border-radius:14px;background:#fff8dd;font-size:12px;line-height:1.5}
