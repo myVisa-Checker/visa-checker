@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette parrainage, architecture</title>
+<style>body{margin:0;display:flex;justify-content:center}button{cursor:pointer;font-family:inherit}</style>
+</head>
+<body>
+<div style="width: 100%; max-width: 760px; min-height: 1180px; box-sizing: border-box; padding: 40px; background: #ffffff; color: #0b1f42; font-family: system-ui, sans-serif; display: flex; flex-direction: column; gap: 14px">
+  <h1 style="margin: 0; font-size: 30px">Architecture du parrainage d'hôte à hôte</h1>
+  <div style="font-size: 14px; color: #52627a">Tout ce qui suit est une proposition : rien n'existe encore dans le code.</div>
+
+  <section style="border: 2px solid #0b2c59; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <h2 style="margin: 0; font-size: 18px">1. Recommandation créée par l'hôte A</h2>
+    <div style="font-size: 14px; line-height: 1.5">Hôte B choisi parmi les offres approuvées, texte signé, limite de 3 recommandations actives. L'hôte A s'identifie avec son jeton de gestion.</div>
+  </section>
+  <div style="text-align: center; font-size: 18px; color: #0b2c59">↓</div>
+  <section style="border: 2px solid #0b2c59; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <h2 style="margin: 0; font-size: 18px">2. Relecture par l'équipe</h2>
+    <div style="font-size: 14px; line-height: 1.5">Même file que la modération des offres. Refus si échange d'argent, de service ou de recommandations en boucle (A recommande B, B recommande A).</div>
+  </section>
+  <div style="text-align: center; font-size: 18px; color: #0b2c59">↓ approuvée</div>
+  <section style="border: 2px solid #0b2c59; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <h2 style="margin: 0; font-size: 18px">3. Suggestion au voyageur</h2>
+    <div style="font-size: 14px; line-height: 1.5">Seulement aux voyageurs ayant déjà fait une demande à A (complet) ou connaissant les lieux. Le voyageur reçoit l'avis de A et décide seul.</div>
+  </section>
+  <div style="text-align: center; font-size: 18px; color: #0b2c59">↓ si le voyageur dit oui</div>
+  <section style="background: #061b3b; color: #ffffff; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <h2 style="margin: 0; font-size: 18px; color: #ffc928">4. Demande chez l'hôte B</h2>
+    <div style="font-size: 14px; line-height: 1.5">Passe par la demande d'accueil et Guest Preview, avec la mention « Recommandé par un hôte que vous connaissez ». B ne reçoit aucune donnée avant ce oui. Son offre porte le badge « ★ Nouveau, recommandé » tant qu'il n'a pas ses premiers avis.</div>
+  </section>
+  <div style="text-align: center; font-size: 18px; color: #0b2c59">↓ après le séjour</div>
+  <section style="border: 2px dashed #0b2c59; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <h2 style="margin: 0; font-size: 18px">5. Effet sur la réputation</h2>
+    <div style="font-size: 14px; line-height: 1.5">Les avis du séjour vont à l'hôte B. L'hôte A n'est jamais suspendu : il voit simplement comment s'est passé le séjour et peut retirer sa recommandation à tout moment.</div>
+  </section>
+
+  <section style="background: #fff8dd; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <h2 style="margin: 0; font-size: 16px">Points à décider</h2>
+    <div style="font-size: 14px; line-height: 1.5">• La limite de 3 recommandations actives.<br>• Un hôte débutant a-t-il droit à un badge « Nouveau » pendant ses premiers séjours ?<br>• La fonction demande des voyageurs ayant un compte. Les demandes d'accueil sont encore désactivées dans le code actuel.</div>
+  </section>
+</div>
+</body>
+</html>
