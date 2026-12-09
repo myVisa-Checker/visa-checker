@@ -53,10 +53,18 @@
     return box;
   }
   /* Langue choisie : ?lang=, sinon celle enregistrée, sinon celle du navigateur, sinon le français. */
+  /* Adresse propre à chaque langue (accueil) : /en/, /es/, /pt/, /de/, /ar/, /zh/ ; le français reste à la racine. */
+  function pathLang() { var m = /^\/(en|es|pt|de|ar|zh)(?:\/|$)/.exec(w.location.pathname || ""); return m ? m[1] : ""; }
   function pick() {
+    var pl = pathLang();
+    if (pl) { try { w.localStorage.setItem("vc_lang", pl); } catch (e) { /* ignore */ } return pl; }
     var m = /[?&]lang=(fr|en|es|pt|de|ar|zh)\b/.exec(w.location.search || "");
     if (m) return m[1];
     var s = null; try { s = w.localStorage.getItem("vc_lang"); } catch (e) { /* ignore */ }
+    var home = /^\/(?:index\.html)?$/.test(w.location.pathname || "");
+    /* Accueil : la racine reste le français ; une langue déjà choisie mène à son adresse (/en/…), sans langue enregistrée on n'utilise pas celle du navigateur (la page de choix s'affiche). */
+    if (home && s && s !== "fr" && CODES.indexOf(s) >= 0) { w.location.replace("/" + s + "/"); return s; }
+    if (home && !m) return "fr";
     if (s && CODES.indexOf(s) >= 0) return s;
     var n = String((w.navigator.languages && w.navigator.languages[0]) || w.navigator.language || "").slice(0, 2).toLowerCase();
     return CODES.indexOf(n) >= 0 ? n : "fr";
@@ -71,8 +79,10 @@
   /* Recharge la page dans la langue choisie (retire ?lang= de l'adresse). */
   function reload(l) {
     remember(l);
+    if (pathLang() || /^\/(?:index\.html)?$/.test(w.location.pathname || "")) { w.location.replace(l === "fr" ? "/" : "/" + l + "/"); return; }
     var u = w.location.search.replace(/([?&])lang=(fr|en|es|pt|de|ar|zh)&?/, "$1").replace(/[?&]$/, "");
     w.location.replace(w.location.pathname + u + w.location.hash);
   }
-  w.CMVLang = { LIST: LIST, CODES: CODES, build: build, pick: pick, remember: remember, reload: reload };
+  function onHome() { return !!pathLang() || /^\/(?:index\.html)?$/.test(w.location.pathname || ""); }
+  w.CMVLang = { home: onHome, LIST: LIST, CODES: CODES, build: build, pick: pick, remember: remember, reload: reload };
 })(window);

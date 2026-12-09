@@ -1,6 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://checkmyvisa.org/</loc><lastmod>2026-11-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://checkmyvisa.org/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checkmyvisa.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkmyvisa.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://checkmyvisa.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://checkmyvisa.org/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://checkmyvisa.org/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://checkmyvisa.org/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://checkmyvisa.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkmyvisa.org/"/>
+  </url>
+  <url><loc>https://checkmyvisa.org/en/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checkmyvisa.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkmyvisa.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://checkmyvisa.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://checkmyvisa.org/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://checkmyvisa.org/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://checkmyvisa.org/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://checkmyvisa.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkmyvisa.org/"/>
+  </url>
+  <url><loc>https://checkmyvisa.org/es/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checkmyvisa.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkmyvisa.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://checkmyvisa.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://checkmyvisa.org/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://checkmyvisa.org/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://checkmyvisa.org/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://checkmyvisa.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkmyvisa.org/"/>
+  </url>
+  <url><loc>https://checkmyvisa.org/pt/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checkmyvisa.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkmyvisa.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://checkmyvisa.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://checkmyvisa.org/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://checkmyvisa.org/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://checkmyvisa.org/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://checkmyvisa.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkmyvisa.org/"/>
+  </url>
+  <url><loc>https://checkmyvisa.org/de/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checkmyvisa.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkmyvisa.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://checkmyvisa.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://checkmyvisa.org/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://checkmyvisa.org/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://checkmyvisa.org/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://checkmyvisa.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkmyvisa.org/"/>
+  </url>
+  <url><loc>https://checkmyvisa.org/ar/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checkmyvisa.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkmyvisa.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://checkmyvisa.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://checkmyvisa.org/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://checkmyvisa.org/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://checkmyvisa.org/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://checkmyvisa.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkmyvisa.org/"/>
+  </url>
+  <url><loc>https://checkmyvisa.org/zh/</loc><lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://checkmyvisa.org/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://checkmyvisa.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://checkmyvisa.org/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://checkmyvisa.org/pt/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://checkmyvisa.org/de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://checkmyvisa.org/ar/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://checkmyvisa.org/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://checkmyvisa.org/"/>
+  </url>
   <url><loc>https://checkmyvisa.org/partenaires.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://checkmyvisa.org/joury.html</loc><lastmod>2026-11-14</lastmod></url>
   <url><loc>https://checkmyvisa.org/aicha.html</loc><lastmod>2026-11-14</lastmod></url>

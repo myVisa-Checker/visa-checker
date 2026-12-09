@@ -6,12 +6,13 @@
   var L = [["fr", "Français", "Continuer en français"], ["en", "English", "Continue in English"], ["es", "Español", "Continuar en español"], ["pt", "Português", "Continuar em português"], ["de", "Deutsch", "Weiter auf Deutsch"], ["ar", "العربية", "المتابعة بالعربية"], ["zh", "中文", "使用中文继续"]];
   function get(k) { try { return w.localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { w.localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
-  if (/[?&]lang=/.test(location.search || "") || get(KEY)) return;
+  if (/[?&]lang=/.test(location.search || "") || /^\/(en|es|pt|de|ar|zh)(\/|$)/.test(location.pathname || "") || get(KEY)) return;
   try { var raw = get(APPKEY), o = raw ? JSON.parse(raw) : null; if (o && o.d && o.d.lang) return; } catch (e) { /* ignore */ }
   var nav = String((navigator.languages && navigator.languages[0]) || navigator.language || "").slice(0, 2).toLowerCase();
   function choose(l) {
     set(KEY, l);
     try { var raw2 = get(APPKEY), o2 = raw2 ? JSON.parse(raw2) : null; if (o2 && o2.d) { o2.d.lang = /^(pt|de|zh)$/.test(l) ? "en" : l; set(APPKEY, JSON.stringify(o2)); } } catch (e) { /* ignore */ }
+    if (/^\/(?:index\.html)?$/.test(location.pathname || "")) { location.replace(l === "fr" ? "/" : "/" + l + "/"); return; }
     location.reload();
   }
   function build() {

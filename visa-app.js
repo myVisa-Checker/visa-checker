@@ -2863,7 +2863,7 @@ document.addEventListener("keydown",function(e){
     }
   }
 });
-function renderLang(){var b=$("langBox");if(!b||!window.CMVLang)return;var cur=(/^(pt|zh|de)$/.test(PREF))&&!UI[PREF]?PREF:S.lang;if(b.getAttribute("data-cur")===cur)return;b.setAttribute("data-cur",cur);b.innerHTML="";b.appendChild(CMVLang.build(cur,function(l){if(l!==cur&&(/^(pt|zh|de)$/.test(l)||/^(pt|zh|de)$/.test(PREF))){CMVLang.reload(l);return}PREF=l;S.lang=UI[l]?l:"en";save();render();var m=b.querySelector(".cmv-lbtn");if(m)m.focus()}))}
+function renderLang(){var b=$("langBox");if(!b||!window.CMVLang)return;var cur=(/^(pt|zh|de)$/.test(PREF))&&!UI[PREF]?PREF:S.lang;if(b.getAttribute("data-cur")===cur)return;b.setAttribute("data-cur",cur);b.innerHTML="";b.appendChild(CMVLang.build(cur,function(l){if(l!==cur&&(/^(pt|zh|de)$/.test(l)||/^(pt|zh|de)$/.test(PREF)||(CMVLang.home&&CMVLang.home()))){CMVLang.reload(l);return}PREF=l;S.lang=UI[l]?l:"en";save();render();var m=b.querySelector(".cmv-lbtn");if(m)m.focus()}))}
 $("reset").onclick=function(){S.done={};save();render()};
 loadVisaEligibilityRules();
 (function(){var b=document.getElementById("totop");if(!b)return;

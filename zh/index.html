@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<script>(function(){try{var h=location.hostname;if(location.protocol==='http:'&&h!=='localhost'&&h!=='127.0.0.1'&&h!=='[::1]'){location.replace('https://'+location.host+location.pathname+location.search+location.hash)}}catch(e){}})();</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self'; script-src 'self' 'sha256-/Ubt3glbwnFC41S1wneNvjX7/Beg/yqFOhr2Pvfw5Hg=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://visa-proxy.rabehfly.workers.dev https://visa-chat.rabehfly.workers.dev https://visa-flight.rabehfly.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="vc.css">
+<title>CheckMyVisa：递交前先核对您的签证材料</title>
+<meta name="description" content="适用于各国旅客的签证材料清单（法国与电子签证）、被拒后的申诉材料包，以及酒店和机票比价工具。提供多种语言。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1d4ed8">
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CheckMyVisa">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Cpath d='M37 5.5C17 7 4.5 22 6.2 38.5 7.7 50.5 17.5 58.8 29 59.4 19 54.5 11.8 44.5 12.8 33.2 13.9 20.6 23.5 10.6 37 5.5z' fill='%23fff'/%3E%3Cpath fill='%23fff' transform='translate(43.5 19.5) rotate(45) scale(.95) translate(-12 -12)' d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z'/%3E%3Cpath d='M19 39.5l10.5 11.5L53 26' fill='none' stroke='%23fff' stroke-width='8.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- Open Graph (aperçus WhatsApp, Facebook, Telegram) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CheckMyVisa">
+<meta property="og:title" content="CheckMyVisa：递交前先核对您的签证材料">
+<meta property="og:description" content="核对签证材料，准备申诉，并比较酒店和机票。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="fr_TN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_PT">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ar_TN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CheckMyVisa">
+<meta name="twitter:description" content="递交前先核对您的签证材料。">
+<link rel="canonical" href="https://checkmyvisa.org/zh/">
+<!--hreflang-->
+<link rel="alternate" hreflang="fr" href="https://checkmyvisa.org/">
+<link rel="alternate" hreflang="en" href="https://checkmyvisa.org/en/">
+<link rel="alternate" hreflang="es" href="https://checkmyvisa.org/es/">
+<link rel="alternate" hreflang="pt" href="https://checkmyvisa.org/pt/">
+<link rel="alternate" hreflang="de" href="https://checkmyvisa.org/de/">
+<link rel="alternate" hreflang="ar" href="https://checkmyvisa.org/ar/">
+<link rel="alternate" hreflang="zh-Hans" href="https://checkmyvisa.org/zh/">
+<link rel="alternate" hreflang="x-default" href="https://checkmyvisa.org/">
+<!--/hreflang-->
+<meta property="og:url" content="https://checkmyvisa.org/zh/">
+<meta property="og:image" content="https://checkmyvisa.org/hero-voyage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Voyageurs avec leur passeport : CheckMyVisa">
+<meta name="twitter:image" content="https://checkmyvisa.org/hero-voyage.jpg">
+
+<!-- Polices de la landing page (aucune dépendance Tailwind) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./nav.css">
+<link rel="stylesheet" href="./brand.css">
+<link rel="stylesheet" href="./lang-first.css">
+<link rel="stylesheet" href="./flight-hold.css">
+<link rel="stylesheet" href="./hostgo-teaser.css">
+<link rel="stylesheet" href="./harmonie.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://checkmyvisa.org/#org","name":"CheckMyVisa","url":"https://checkmyvisa.org/","logo":"https://checkmyvisa.org/icons/icon-192.png","email":"contact@checkmyvisa.org"},{"@type":"WebSite","@id":"https://checkmyvisa.org/#site","url":"https://checkmyvisa.org/","name":"CheckMyVisa","inLanguage":"fr","publisher":{"@id":"https://checkmyvisa.org/#org"}}]}</script>
+</head>
+<body>
+<nav class="sitenav in-app" aria-label="Navigation principale">
+  <a class="sn-logo" href="./?accueil=1"><b>Check</b>MyVisa</a>
+  <ul>
+    <li><a href="./?accueil=1" aria-current="page">Accueil</a></li>
+    <li><a href="./partenaires.html">Partenaires</a></li>
+    <li><a href="./guide-visa.html">Guide</a></li>
+    <li><a href="./a-propos.html">À propos</a></li>
+    <li><a href="./contact.html">Contact</a></li>
+  </ul>
+
+</nav>
+<div class="kova-bandeau" style="max-width:1100px;margin:10px auto 0;padding:0 12px"><img src="./images/kova-bandeau-600.webp" srcset="./images/kova-bandeau-600.webp 600w, ./images/kova-bandeau.webp 1200w" sizes="(max-width:1100px) 100vw, 1100px" width="1200" height="406" alt="Kova est le messager officiel de HostAndGo et Ausbildung. Les conversations sont ouvertes uniquement après validation d’une demande par l’entreprise ou l’hôte." style="display:block;width:100%;height:auto;border-radius:16px" fetchpriority="high"></div>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <span class="brand" id="brand"></span>
+      <button type="button" class="home-btn" id="homeBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="lang" id="langBox"></div>
+    </div>
+    <div class="ptop" id="ptop" hidden></div>
+    <div class="stepper" id="stepper" hidden></div>
+    <span class="stamp" id="stamp"></span>
+    <h1 id="h1" tabindex="-1"></h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <div id="needsTop"></div>
+
+  <div class="hero" id="home"></div>
+
+  <!-- Carte Ausbildung : accueil uniquement. Visuel compact (images/ausbildung-card-*.webp) dont la carte entière est un lien vers ./ausbildung-allemagne.html (page d'accueil Ausbildung : candidat ou entreprise). Gabarit inerte : visa-app.js l'insère dans la rangée .vc-more, sous la zone principale et avant la FAQ. Langue = celle de la page (FR, EN, AR) ; le visuel est en français, seul le texte alternatif change. -->
+  <template id="aus-tpl">
+  <section class="aus-teaser" id="ausbildung-teaser" aria-label="Ausbildung">
+    <a class="aus-in aus-link" lang="fr" href="./ausbildung-allemagne.html"><img src="./images/ausbildung-v2-600.webp" srcset="./images/ausbildung-v2-600.webp 600w, ./images/ausbildung-v2-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt="Formation professionnelle, Vocational Training, التدريب المهني : 7 pays, 7 systèmes de formation (Allemagne Ausbildung, Suisse, Autriche, Danemark, Pays-Bas, Finlande, Singapour). Découvrir les formations."></a>
+    <a class="aus-in aus-link" lang="en" dir="ltr" href="./ausbildung-allemagne.html"><img src="./images/ausbildung-v2-600.webp" srcset="./images/ausbildung-v2-600.webp 600w, ./images/ausbildung-v2-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt="Vocational training in 7 countries: Germany (Ausbildung), Switzerland, Austria, Denmark, the Netherlands, Finland and Singapore. Discover the training programmes."></a>
+    <a class="aus-in aus-link" lang="es" dir="ltr" href="./ausbildung-allemagne.html"><img src="./images/ausbildung-v2-600.webp" srcset="./images/ausbildung-v2-600.webp 600w, ./images/ausbildung-v2-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt="Formación profesional en 7 países: Alemania (Ausbildung), Suiza, Austria, Dinamarca, Países Bajos, Finlandia y Singapur. Descubra los programas de formación."></a>
+    <a class="aus-in aus-link" lang="ar" dir="rtl" href="./ausbildung-allemagne.html"><img src="./images/ausbildung-v2-600.webp" srcset="./images/ausbildung-v2-600.webp 600w, ./images/ausbildung-v2-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt="التدريب المهني في 7 دول: ألمانيا (Ausbildung) وسويسرا والنمسا والدنمارك وهولندا وفنلندا وسنغافورة. اكتشف التكوينات."></a>
+    <p class="vt" lang="fr">Apprenez un métier par la formation professionnelle. Choisissez votre pays parmi nos pays partenaires, trouvez votre métier et préparez votre candidature, ou inscrivez votre entreprise si vous voulez former un apprenti venu de l’étranger.</p>
+    <p class="vt" lang="en">Learn a trade through vocational training. Choose your country among our partner countries, find your trade and prepare your application, or register your company if you want to train an apprentice from abroad.</p>
+    <p class="vt" lang="es">Aprenda un oficio mediante la formación profesional. Elija su país entre nuestros países socios, encuentre su oficio y prepare su candidatura, o inscriba su empresa si desea formar a un aprendiz venido del extranjero.</p>
+    <p class="vt" lang="pt">Aprenda uma profissão através da formação profissional. Escolha o seu país entre os nossos países parceiros, encontre a sua profissão e prepare a sua candidatura, ou inscreva a sua empresa se quiser formar um aprendiz vindo do estrangeiro.</p>
+    <p class="vt" lang="de">Erlernen Sie einen Beruf durch eine Berufsausbildung. Wählen Sie Ihr Land unter unseren Partnerländern, finden Sie Ihren Beruf und bereiten Sie Ihre Bewerbung vor – oder melden Sie Ihr Unternehmen an, wenn Sie einen Auszubildenden aus dem Ausland ausbilden möchten.</p>
+    <p class="vt" lang="zh">通过职业培训学一门手艺。在我们的合作国家中选择您的国家，找到您的职业并准备申请；如果您想培养一名来自国外的学徒，也可以登记您的企业。</p>
+    <p class="vt" lang="ar" dir="rtl">تعلّم مهنة عبر التكوين المهني. اختر بلدك من بين بلداننا الشريكة، واعثر على مهنتك وحضّر ترشحك، أو سجّل شركتك إن أردت تكوين متدرّب قادم من الخارج.</p>
+  </section>
+  </template>
+
+  <!-- Vitrine Host & Go : accueil uniquement, visuel (images/hostgo-card-*.webp, format 3:2 comme les autres vitrines) dont la carte entière est un lien vers ./hostgo.html (page « Join As… », où se trouvent les six profils). Gabarit inerte : visa-app.js l'insère dans la rangée .vc-more, à côté de la carte Ausbildung. Le visuel est en français, seul le texte alternatif change selon la langue. -->
+  <template id="hg-tpl">
+  <section class="hg-teaser" id="hostgo-teaser" aria-label="Host &amp; Go">
+    <a class="hg-in hg-link" href="./hostgo.html"><img src="./images/hostgo-card-v2-600.webp" srcset="./images/hostgo-card-v2-600.webp 600w, ./images/hostgo-card-v2-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt=""><span class="hg-ov"><span class="hg-bar"><span class="hg-lb hg-l1"><i lang="fr">Maison</i><i lang="en">House</i><i lang="es">Casa</i><i lang="pt">Casa</i><i lang="de">Haus</i><i lang="zh">家</i><i lang="ar" dir="rtl">المنزل</i></span><span class="hg-lb hg-l2"><i lang="fr">Échange et accueil</i><i lang="en">Exchange & welcome</i><i lang="es">Intercambio y acogida</i><i lang="pt">Troca e acolhimento</i><i lang="de">Austausch & Empfang</i><i lang="zh">交流与接待</i><i lang="ar" dir="rtl">التبادل والاستضافة</i></span><span class="hg-lb hg-l3"><i lang="fr">Protection</i><i lang="en">Protection</i><i lang="es">Protección</i><i lang="pt">Proteção</i><i lang="de">Schutz</i><i lang="zh">保护</i><i lang="ar" dir="rtl">الحماية</i></span><span class="hg-lb hg-l4"><i lang="fr">International</i><i lang="en">International</i><i lang="es">Internacional</i><i lang="pt">Internacional</i><i lang="de">International</i><i lang="zh">国际</i><i lang="ar" dir="rtl">دولي</i></span></span><span class="hg-btn"><i lang="fr">Découvrir Host &amp; Go</i><i lang="en">Discover Host &amp; Go</i><i lang="es">Descubrir Host &amp; Go</i><i lang="pt">Descobrir o Host &amp; Go</i><i lang="de">Host &amp; Go entdecken</i><i lang="zh">了解 Host &amp; Go</i><i lang="ar" dir="rtl">اكتشف Host &amp; Go</i></span></span></a>
+    <p class="vt" lang="fr">Voyagez et logez autrement : trouvez un hôte (famille, ferme, jardin, maison d’hôtes), partagez un échange culturel et linguistique, ou rendez service en gardant des animaux. Vous pouvez aussi vous inscrire comme hôte et accueillir des voyageurs.</p>
+    <p class="vt" lang="en">Travel and stay differently: find a host (family, farm, garden, guesthouse), share a cultural and language exchange, or lend a hand by looking after animals. You can also sign up as a host and welcome travellers.</p>
+    <p class="vt" lang="es">Viaje y alójese de otra manera: encuentre un anfitrión (familia, granja, jardín, casa de huéspedes), comparta un intercambio cultural y lingüístico, o eche una mano cuidando animales. También puede inscribirse como anfitrión y acoger a viajeros.</p>
+    <p class="vt" lang="pt">Viaje e fique alojado de outra forma: encontre um anfitrião (família, quinta, jardim, casa de hóspedes), partilhe uma troca cultural e linguística, ou dê uma ajuda cuidando de animais. Também se pode inscrever como anfitrião e receber viajantes.</p>
+    <p class="vt" lang="de">Reisen und wohnen Sie anders: Finden Sie einen Gastgeber (Familie, Bauernhof, Garten, Gästehaus), erleben Sie einen kulturellen und sprachlichen Austausch oder helfen Sie mit, indem Sie Tiere versorgen. Sie können sich auch als Gastgeber registrieren und Reisende aufnehmen.</p>
+    <p class="vt" lang="zh">换一种方式旅行和住宿：寻找接待主人（家庭、农场、花园、民宿），分享文化和语言交流，或通过照看动物来帮忙。您也可以注册成为接待主人，迎接旅行者。</p>
+    <p class="vt" lang="ar" dir="rtl">سافر وأقم بطريقة مختلفة: اعثر على مضيف (عائلة أو مزرعة أو حديقة أو دار ضيافة)، وشارك في تبادل ثقافي ولغوي، أو قدّم المساعدة برعاية الحيوانات. يمكنك أيضًا التسجيل كمضيف واستقبال المسافرين.</p>
+  </section>
+  </template>
+
+  <!-- Vitrines First90 et Safe Landing : accueil uniquement, First90 sans lien tant que sa page n'existe pas ; Safe Landing mène à safelanding/web/. visa-app.js les insère dans la 2e rangée de la grille .vc-more. -->
+  <template id="f90-tpl">
+  <section class="soon-teaser" id="first90-teaser" aria-label="First90">
+    <div class="soon-in" lang="fr"><img src="./images/first90-card-600.webp" srcset="./images/first90-card-600.webp 600w, ./images/first90-card-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt="First90, bientôt : un compagnon complet pour vos 90 premiers jours à l’étranger (logement, démarches, assurance, budget, communauté)."></div>
+    <div class="soon-in" lang="en" dir="ltr"><img src="./images/first90-card-600.webp" srcset="./images/first90-card-600.webp 600w, ./images/first90-card-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt="First90, coming soon: a complete companion for your first 90 days abroad (housing, admin deadlines, insurance, budget, community)."></div>
+    <div class="soon-in" lang="ar" dir="rtl"><img src="./images/first90-card-600.webp" srcset="./images/first90-card-600.webp 600w, ./images/first90-card-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt="First90 قريباً: مرافق متكامل لأول 90 يوماً في الخارج (السكن، الإجراءات، التأمين، الميزانية، المجتمع)."></div>
+    <p class="vt" lang="fr">Bientôt : votre compagnon pour les 90 premiers jours à l’étranger. Logement, démarches administratives, assurance, budget et communauté, étape par étape.</p>
+    <p class="vt" lang="en">Coming soon: your companion for the first 90 days abroad. Housing, paperwork, insurance, budget and community, step by step.</p>
+    <p class="vt" lang="es">Próximamente: su compañero para los primeros 90 días en el extranjero. Alojamiento, trámites administrativos, seguro, presupuesto y comunidad, paso a paso.</p>
+    <p class="vt" lang="pt">Em breve: o seu companheiro para os primeiros 90 dias no estrangeiro. Alojamento, formalidades administrativas, seguro, orçamento e comunidade, passo a passo.</p>
+    <p class="vt" lang="de">Demnächst: Ihr Begleiter für die ersten 90 Tage im Ausland. Wohnen, Behördengänge, Versicherung, Budget und Community, Schritt für Schritt.</p>
+    <p class="vt" lang="zh">即将推出：您在国外头 90 天的好帮手。住房、行政手续、保险、预算和社区，一步一步来。</p>
+    <p class="vt" lang="ar" dir="rtl">قريبًا: رفيقك في أول 90 يومًا بالخارج. السكن والإجراءات الإدارية والتأمين والميزانية والمجتمع، خطوة بخطوة.</p>
+  </section>
+  </template>
+
+  <template id="sl-tpl">
+  <section class="soon-teaser" id="safelanding-teaser" aria-label="Safe Landing">
+    <div class="soon-in" lang="fr"><a class="soon-link" href="./safelanding/web/index.html" aria-label="Ouvrir Safe Landing"><img src="./images/safelanding-card-600.webp" srcset="./images/safelanding-card-600.webp 600w, ./images/safelanding-card-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt=""></a><span class="soon-badge">Bêta</span></div>
+    <div class="soon-in" lang="en" dir="ltr"><a class="soon-link" href="./safelanding/web/index.html" aria-label="Open Safe Landing"><img src="./images/safelanding-card-600.webp" srcset="./images/safelanding-card-600.webp 600w, ./images/safelanding-card-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt=""></a><span class="soon-badge">Beta</span></div>
+    <div class="soon-in" lang="es" dir="ltr"><a class="soon-link" href="./safelanding/web/index.html" aria-label="Abrir Safe Landing"><img src="./images/safelanding-card-600.webp" srcset="./images/safelanding-card-600.webp 600w, ./images/safelanding-card-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt=""></a><span class="soon-badge">Beta</span></div>
+    <div class="soon-in" lang="ar" dir="rtl"><a class="soon-link" href="./safelanding/web/index.html" aria-label="افتح Safe Landing"><img src="./images/safelanding-card-600.webp" srcset="./images/safelanding-card-600.webp 600w, ./images/safelanding-card-1200.webp 1200w" sizes="(min-width:760px) 530px, 92vw" width="600" height="400" loading="lazy" decoding="async" alt=""></a><span class="soon-badge">تجريبي</span></div>
+    <p class="vt" lang="fr">Bêta : avant de partir, vérifiez vos documents, autorisations et justificatifs selon votre nationalité et votre destination, avec une checklist adaptée.</p>
+    <p class="vt" lang="en">Beta: before you leave, check your documents, permits and supporting papers for your nationality and destination, with a tailored checklist.</p>
+    <p class="vt" lang="es">Beta: antes de partir, compruebe sus documentos, autorizaciones y justificantes según su nacionalidad y su destino, con una lista de verificación adaptada.</p>
+    <p class="vt" lang="pt">Beta: antes de partir, verifique os seus documentos, autorizações e comprovativos consoante a sua nacionalidade e o seu destino, com uma lista de verificação adaptada.</p>
+    <p class="vt" lang="de">Beta: Prüfen Sie vor der Abreise Ihre Dokumente, Genehmigungen und Nachweise je nach Staatsangehörigkeit und Reiseziel – mit einer passenden Checkliste.</p>
+    <p class="vt" lang="zh">测试版：出发前，根据您的国籍和目的地，通过量身定制的清单核对您的证件、许可和证明材料。</p>
+    <p class="vt" lang="ar" dir="rtl">نسخة تجريبية: قبل السفر، تحقق من وثائقك وتراخيصك ومستنداتك حسب جنسيتك ووجهتك، مع قائمة تحقق مناسبة.</p>
+  </section>
+  </template>
+
+  <div class="panel" id="mode"></div>
+
+  <div class="panel" id="dest"></div>
+
+  <div class="panel" id="panel"></div>
+
+  <div id="evisa" hidden></div>
+
+  <div id="req" hidden></div>
+
+  <div id="tools" hidden></div>
+
+  <div id="docs">
+    <div class="progress" aria-live="polite">
+      <div class="p-row"><span class="p-num" id="pnum"></span><span class="p-msg" id="pmsg"></span></div>
+      
+    </div>
+    <div id="list"></div>
+  </div>
+
+  <div id="help">
+    <div class="refus" id="refus"></div>
+  </div>
+
+  <div class="nav" id="nav"></div>
+
+  <section class="vc-intro" id="intro" aria-label="CheckMyVisa">
+    <div lang="fr">
+      <h2>À quoi sert CheckMyVisa ?</h2>
+      <p>CheckMyVisa est un service indépendant qui aide les voyageurs à préparer leur dossier de visa avant le dépôt. Nous ne déposons pas la demande et nous ne sommes ni un consulat ni un centre de visa : nous vous aidons à comprendre ce qui sera demandé, à vérifier vos pièces et à éviter les erreurs courantes qui retardent ou font refuser un dossier. Aucun service ne peut garantir l'obtention d'un visa : la décision revient toujours au consulat.</p>
+      <h3>Trois assistants IA, trois situations</h3>
+      <ul class="vc-ai">
+        <li><img src="./images/aicha-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Aïcha</strong> : je vérifie mon dossier avant le dépôt. Téléversez vos documents : Aïcha les examine un par un et les compare entre eux (identité, dates, montants, hébergement, itinéraire). Elle contrôle le calendrier du voyage, la photo biométrique, la cohérence de vos finances, relit vos lettres, vous explique les champs du formulaire officiel et liste les dates à surveiller, puis vous dit quoi corriger avant de déposer. Contrôle indicatif : elle ne certifie pas l'authenticité des pièces.</span></li>
+        <li><img src="./images/joury-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Joury</strong> : j'ai été refusé. Comprendre le motif du refus, obtenir un plan d'action et un brouillon de lettre de recours.</span></li>
+        <li><img src="./images/saden-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Consulat Saden</strong> : j'ai un entretien. S'entraîner à l'entretien consulaire, à la voix ou par écrit.</span></li>
+      </ul>
+      <section class="kova-sec" aria-labelledby="kova-t">
+        <div class="kova-head">
+          <img class="kova-img" src="./images/kova-poster-480.webp" srcset="./images/kova-poster-480.webp 480w, ./images/kova-poster-960.webp 960w" sizes="(min-width:760px) 260px, 70vw" width="480" height="600" loading="lazy" decoding="async" alt="Kova : Connectez. Échangez. Avancez.">
+          <div class="kova-intro">
+            <h3 id="kova-t">Kova : la messagerie privée réservée aux relations déjà approuvées</h3>
+            <p>Kova est l'espace de communication sécurisé de l'écosystème CheckMyVisa, dédié exclusivement aux parcours Host &amp; Go et Ausbildung.</p>
+            <p>Sa mission est simple : offrir un canal direct, rapide et sans distraction entre les candidats, les hôtes d'accueil et les entreprises, une fois que leur mise en relation a été validée. Kova n'est ni un réseau social public ni un site d'annonces.</p>
+          </div>
+        </div>
+        <h4>Comment fonctionne Kova ? En 3 étapes</h4>
+        <ol class="kova-steps">
+          <li><b>Mise en relation sur Host &amp; Go ou Ausbildung</b><span>Vous présentez votre projet à un hôte d'accueil (Host &amp; Go) ou à une entreprise (Ausbildung).</span></li>
+          <li><b>Approbation de l'hôte ou de l'entreprise</b><span>Dès que votre demande est validée, la discussion Kova s'ouvre.</span></li>
+          <li><b>Échange direct et sécurisé</b><span>Vous discutez avec votre interlocuteur pour organiser les modalités pratiques : accueil, départ, intégration ou contrat.</span></li>
+        </ol>
+        <h4>Ce que Kova permet</h4>
+        <ul class="kova-list">
+          <li>Discuter avec l'entreprise ou l'hôte qui a validé votre profil, sur mobile comme sur ordinateur.</li>
+          <li>Organiser le concret : dates d'arrivée, modalités d'accueil, étapes d'intégration professionnelle.</li>
+          <li>Centraliser vos échanges utiles dans un espace dédié, séparé de vos messageries personnelles.</li>
+          <li>Échanger dans un cadre protégé : aucun inconnu ne peut vous écrire sans approbation préalable, sans publicité ni démarchage.</li>
+        </ul>
+        <h4>Pourquoi choisir Kova ?</h4>
+        <ul class="kova-list">
+          <li><b>100 % sur approbation :</b> accès réservé aux relations déjà approuvées par un hôte ou une entreprise.</li>
+          <li><b>Zéro spam, zéro pub :</b> pas de profils publics, pas d'annonces, pas de messages non sollicités.</li>
+          <li><b>Simple et instantané :</b> accessible depuis votre navigateur ou votre téléphone.</li>
+          <li><b>Pensé pour votre parcours :</b> prolonge vos démarches CheckMyVisa, Host &amp; Go et Ausbildung.</li>
+        </ul>
+        <h4>Questions fréquentes sur Kova</h4>
+        <div class="kova-faq">
+          <details><summary>Qui peut utiliser Kova ?</summary><p>Uniquement les candidats, hôtes d'accueil et entreprises dont la mise en relation a été approuvée via Host &amp; Go ou Ausbildung.</p></details>
+          <details><summary>Puis-je chercher un hôte ou une offre d'Ausbildung directement sur Kova ?</summary><p>Non. Kova ne publie aucune annonce et ne permet pas de démarcher des contacts. La mise en relation se fait d'abord sur Host &amp; Go ou Ausbildung ; Kova s'ouvre ensuite pour faciliter vos échanges.</p></details>
+          <details><summary>Pourquoi l'accès est-il fermé au public ?</summary><p>Pour garantir un environnement sérieux, calme et sécurisé : chaque conversation repose sur l'accord préalable des deux parties, ce qui évite les faux comptes, le spam et les sollicitations inutiles.</p></details>
+          <details><summary>Comment ma discussion s'ouvre-t-elle ?</summary><p>Dès qu'un hôte (Host &amp; Go) ou une entreprise (Ausbildung) approuve votre demande de contact.</p></details>
+        </div>
+        <p class="kova-cta">Pas encore de mise en relation ? Commencez votre démarche sur <a href="./hostgo.html">Host &amp; Go</a> ou <a href="./ausbildung-allemagne.html">Ausbildung</a>.</p>
+      </section>
+      <h3>Lire nos guides</h3>
+      <ul class="vc-intro-links">
+        <li><a href="./guide-besoin-visa.html">Ai-je besoin d'un visa ?</a></li>
+        <li><a href="./guide-visa.html">Les 7 piliers d'un dossier solide</a></li>
+        <li><a href="./guide-refus-visa.html">Refus de visa : les motifs fréquents</a></li>
+        <li><a href="./guide-moyens-financiers.html">Prouver ses moyens financiers</a></li>
+        <li><a href="./guide-assurance-voyage.html">Choisir son assurance voyage</a></li>
+        <li><a href="./guide-entretien-consulaire.html">Préparer l'entretien consulaire</a></li>
+        <li><a href="./guide-arnaques-visa.html">Arnaques au visa : 10 signaux d'alerte</a></li>
+      </ul>
+      <p class="vc-intro-note">Ces informations sont indicatives. Vérifiez toujours les règles sur les sites officiels avant de déposer votre demande.</p>
+    </div>
+    <div lang="en">
+      <h2>What is CheckMyVisa for?</h2>
+      <p>CheckMyVisa is an independent service that helps travellers prepare their visa file before submitting it. We do not file the application, and we are not a consulate or a visa centre. We help you understand what will be asked, check your documents, and avoid the common mistakes that delay or sink a file. No service can guarantee a visa: the decision always belongs to the consulate.</p>
+      <h3>Three AI assistants, three situations</h3>
+      <ul class="vc-ai">
+        <li><img src="./images/aicha-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Aïcha</strong>: I check my file before applying. Upload your documents: Aïcha examines them one by one and compares them with each other (identity, dates, amounts, accommodation, itinerary). She checks the travel schedule, the biometric photo and the consistency of your finances, proofreads your letters, explains the fields of the official form and lists the dates to watch, then tells you what to fix before you apply. Indicative check: she does not certify that documents are authentic.</span></li>
+        <li><img src="./images/joury-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Joury</strong>: I was refused. Understand the refusal reason and get an action plan and a draft appeal letter.</span></li>
+        <li><img src="./images/saden-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Consulat Saden</strong>: I have an interview. Practise the consular interview by voice or in writing.</span></li>
+      </ul>
+      <section class="kova-sec" aria-labelledby="kova-t">
+        <div class="kova-head">
+          <img class="kova-img" src="./images/kova-poster-480.webp" srcset="./images/kova-poster-480.webp 480w, ./images/kova-poster-960.webp 960w" sizes="(min-width:760px) 260px, 70vw" width="480" height="600" loading="lazy" decoding="async" alt="Kova: Connect. Chat. Move forward.">
+          <div class="kova-intro">
+            <h3 id="kova-t">Kova: private messaging reserved for relationships that are already approved</h3>
+            <p>Kova is the secure communication space of the CheckMyVisa ecosystem, dedicated exclusively to the Host &amp; Go and Ausbildung journeys.</p>
+            <p>Its mission is simple: to offer a direct, fast and distraction-free channel between candidates, host families and companies, once their connection has been approved. Kova is neither a public social network nor a classifieds site.</p>
+          </div>
+        </div>
+        <h4>How does Kova work? In 3 steps</h4>
+        <ol class="kova-steps">
+          <li><b>Connection on Host &amp; Go or Ausbildung</b><span>You present your project to a host (Host &amp; Go) or a company (Ausbildung).</span></li>
+          <li><b>Approval by the host or company</b><span>As soon as your request is approved, the Kova chat opens.</span></li>
+          <li><b>Direct, secure exchange</b><span>You talk with your contact to organise the practical details: welcome, departure, integration or contract.</span></li>
+        </ol>
+        <h4>What Kova lets you do</h4>
+        <ul class="kova-list">
+          <li>Chat with the company or host who approved your profile, on mobile or computer.</li>
+          <li>Organise the practical side: arrival dates, welcome arrangements, steps of professional integration.</li>
+          <li>Keep your useful conversations in a dedicated space, separate from your personal messaging apps.</li>
+          <li>Communicate in a protected setting: no stranger can write to you without prior approval, with no advertising or cold outreach.</li>
+        </ul>
+        <h4>Why choose Kova?</h4>
+        <ul class="kova-list">
+          <li><b>100% approval-based:</b> access reserved for relationships already approved by a host or company.</li>
+          <li><b>Zero spam, zero ads:</b> no public profiles, no listings, no unsolicited messages.</li>
+          <li><b>Simple and instant:</b> available from your browser or your phone.</li>
+          <li><b>Built for your journey:</b> extends your CheckMyVisa, Host &amp; Go and Ausbildung steps.</li>
+        </ul>
+        <h4>Frequently asked questions about Kova</h4>
+        <div class="kova-faq">
+          <details><summary>Who can use Kova?</summary><p>Only candidates, hosts and companies whose connection has been approved through Host &amp; Go or Ausbildung.</p></details>
+          <details><summary>Can I look for a host or an Ausbildung offer directly on Kova?</summary><p>No. Kova publishes no listings and does not allow cold outreach. The connection is made first on Host &amp; Go or Ausbildung; Kova then opens to make your exchanges easier.</p></details>
+          <details><summary>Why is access closed to the public?</summary><p>To guarantee a serious, calm and secure environment: every conversation rests on the prior agreement of both parties, which prevents fake accounts, spam and unwanted solicitations.</p></details>
+          <details><summary>How does my chat open?</summary><p>As soon as a host (Host &amp; Go) or a company (Ausbildung) approves your contact request.</p></details>
+        </div>
+        <p class="kova-cta">No connection yet? Start your journey on <a href="./hostgo.html">Host &amp; Go</a> or <a href="./ausbildung-allemagne.html">Ausbildung</a>.</p>
+      </section>
+      <h3>Read our guides</h3>
+      <ul class="vc-intro-links">
+        <li><a href="./guide-besoin-visa.html">Do I need a visa?</a></li>
+        <li><a href="./guide-visa.html">The 7 pillars of a solid file</a></li>
+        <li><a href="./guide-refus-visa.html">Visa refusals: the most common reasons</a></li>
+        <li><a href="./guide-moyens-financiers.html">Proving your financial means</a></li>
+        <li><a href="./guide-assurance-voyage.html">Choosing travel insurance</a></li>
+        <li><a href="./guide-entretien-consulaire.html">Preparing for the consular interview</a></li>
+        <li><a href="./guide-arnaques-visa.html">Visa scams: 10 warning signs</a></li>
+      </ul>
+      <p class="vc-intro-note">This information is indicative. Always check the rules on the official websites before you apply.</p>
+    </div>
+    <div lang="es">
+      <h2>¿Para qué sirve CheckMyVisa?</h2>
+      <p>CheckMyVisa es un servicio independiente que ayuda a los viajeros a preparar su expediente de visado antes de presentarlo. No presentamos la solicitud y no somos un consulado ni un centro de visados. Le ayudamos a entender qué se le va a pedir, a revisar sus documentos y a evitar los errores habituales que retrasan o hunden un expediente. Ningún servicio puede garantizar un visado: la decisión corresponde siempre al consulado.</p>
+      <h3>Tres asistentes de IA, tres situaciones</h3>
+      <ul class="vc-ai">
+        <li><img src="./images/aicha-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Aïcha</strong>: reviso mi expediente antes de presentarlo. Suba sus documentos: Aïcha los examina uno por uno y los compara entre sí (identidad, fechas, importes, alojamiento, itinerario). Comprueba el calendario del viaje, la foto biométrica y la coherencia de sus finanzas, revisa sus cartas, le explica los campos del formulario oficial y enumera las fechas que debe vigilar; después le dice qué corregir antes de presentar la solicitud. Control orientativo: no certifica la autenticidad de los documentos.</span></li>
+        <li><img src="./images/joury-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Joury</strong>: me han denegado el visado. Entienda el motivo de la denegación y obtenga un plan de acción y un borrador de recurso.</span></li>
+        <li><img src="./images/saden-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Consulat Saden</strong>: tengo una entrevista. Practique la entrevista consular por voz o por escrito.</span></li>
+      </ul>
+      <section class="kova-sec" aria-labelledby="kova-t">
+        <div class="kova-head">
+          <img class="kova-img" src="./images/kova-poster-480.webp" srcset="./images/kova-poster-480.webp 480w, ./images/kova-poster-960.webp 960w" sizes="(min-width:760px) 260px, 70vw" width="480" height="600" loading="lazy" decoding="async" alt="Kova: Conecte. Converse. Avance.">
+          <div class="kova-intro">
+            <h3 id="kova-t">Kova: la mensajería privada reservada a las relaciones ya aprobadas</h3>
+            <p>Kova es el espacio de comunicación seguro del ecosistema CheckMyVisa, dedicado exclusivamente a los itinerarios Host &amp; Go y Ausbildung.</p>
+            <p>Su misión es sencilla: ofrecer un canal directo, rápido y sin distracciones entre candidatos, anfitriones y empresas, una vez validada su puesta en contacto. Kova no es una red social pública ni un sitio de anuncios.</p>
+          </div>
+        </div>
+        <h4>¿Cómo funciona Kova? En 3 pasos</h4>
+        <ol class="kova-steps">
+          <li><b>Puesta en contacto en Host &amp; Go o Ausbildung</b><span>Usted presenta su proyecto a un anfitrión (Host &amp; Go) o a una empresa (Ausbildung).</span></li>
+          <li><b>Aprobación del anfitrión o de la empresa</b><span>En cuanto su solicitud es aprobada, se abre la conversación de Kova.</span></li>
+          <li><b>Intercambio directo y seguro</b><span>Usted conversa con su interlocutor para organizar los detalles prácticos: acogida, salida, integración o contrato.</span></li>
+        </ol>
+        <h4>Lo que Kova le permite hacer</h4>
+        <ul class="kova-list">
+          <li>Conversar con la empresa o el anfitrión que ha validado su perfil, desde el móvil o el ordenador.</li>
+          <li>Organizar lo concreto: fechas de llegada, modalidades de acogida, etapas de integración profesional.</li>
+          <li>Reunir sus intercambios útiles en un espacio específico, separado de sus mensajerías personales.</li>
+          <li>Comunicarse en un entorno protegido: ningún desconocido puede escribirle sin aprobación previa, sin publicidad ni captación.</li>
+        </ul>
+        <h4>¿Por qué elegir Kova?</h4>
+        <ul class="kova-list">
+          <li><b>100 % con aprobación:</b> acceso reservado a las relaciones ya aprobadas por un anfitrión o una empresa.</li>
+          <li><b>Cero spam, cero publicidad:</b> sin perfiles públicos, sin anuncios, sin mensajes no solicitados.</li>
+          <li><b>Sencillo e instantáneo:</b> accesible desde su navegador o su teléfono.</li>
+          <li><b>Pensado para su itinerario:</b> prolonga sus trámites en CheckMyVisa, Host &amp; Go y Ausbildung.</li>
+        </ul>
+        <h4>Preguntas frecuentes sobre Kova</h4>
+        <div class="kova-faq">
+          <details><summary>¿Quién puede usar Kova?</summary><p>Únicamente los candidatos, anfitriones y empresas cuya puesta en contacto ha sido aprobada a través de Host &amp; Go o Ausbildung.</p></details>
+          <details><summary>¿Puedo buscar un anfitrión o una oferta de Ausbildung directamente en Kova?</summary><p>No. Kova no publica anuncios y no permite captar contactos. La puesta en contacto se hace primero en Host &amp; Go o Ausbildung; después Kova se abre para facilitar sus intercambios.</p></details>
+          <details><summary>¿Por qué el acceso está cerrado al público?</summary><p>Para garantizar un entorno serio, tranquilo y seguro: cada conversación se basa en el acuerdo previo de ambas partes, lo que evita cuentas falsas, spam y solicitaciones inútiles.</p></details>
+          <details><summary>¿Cómo se abre mi conversación?</summary><p>En cuanto un anfitrión (Host &amp; Go) o una empresa (Ausbildung) aprueba su solicitud de contacto.</p></details>
+        </div>
+        <p class="kova-cta">¿Aún no tiene una puesta en contacto? Empiece sus trámites en <a href="./hostgo.html">Host &amp; Go</a> o <a href="./ausbildung-allemagne.html">Ausbildung</a>.</p>
+      </section>
+      <h3>Lea nuestras guías</h3>
+      <ul class="vc-intro-links">
+        <li><a href="./guide-besoin-visa.html">¿Necesito un visado?</a></li>
+        <li><a href="./guide-visa.html">Los 7 pilares de un expediente sólido</a></li>
+        <li><a href="./guide-refus-visa.html">Denegaciones de visado: los motivos más frecuentes</a></li>
+        <li><a href="./guide-moyens-financiers.html">Demostrar sus medios económicos</a></li>
+        <li><a href="./guide-assurance-voyage.html">Elegir un seguro de viaje</a></li>
+        <li><a href="./guide-entretien-consulaire.html">Prepararse para la entrevista consular</a></li>
+        <li><a href="./guide-arnaques-visa.html">Estafas de visado: 10 señales de alerta</a></li>
+      </ul>
+      <p class="vc-intro-note">Esta información es orientativa. Compruebe siempre las normas en los sitios oficiales antes de presentar su solicitud.</p>
+    </div>
+    <div lang="de">
+      <h2>Wozu dient CheckMyVisa?</h2>
+      <p>CheckMyVisa ist ein unabhängiger Dienst, der Reisende dabei unterstützt, ihre Visumunterlagen vor der Antragstellung vorzubereiten. Wir reichen den Antrag nicht ein und sind weder ein Konsulat noch ein Visumzentrum. Wir helfen Ihnen zu verstehen, was verlangt wird, prüfen Ihre Dokumente und helfen Ihnen, häufige Fehler zu vermeiden, die einen Antrag verzögern oder scheitern lassen. Kein Dienst kann ein Visum garantieren: Die Entscheidung liegt immer beim Konsulat.</p>
+      <h3>Drei KI-Assistenten, drei Situationen</h3>
+      <ul class="vc-ai">
+        <li><img src="./images/aicha-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Aïcha</strong>: Ich prüfe meine Unterlagen vor der Einreichung. Laden Sie Ihre Dokumente hoch: Aïcha prüft sie einzeln und vergleicht sie miteinander (Identität, Daten, Beträge, Unterkunft, Reiseroute). Sie kontrolliert den Reisezeitplan, das biometrische Foto und die Stimmigkeit Ihrer Finanzen, liest Ihre Schreiben gegen, erklärt die Felder des offiziellen Formulars und listet die zu beachtenden Termine auf. Danach sagt sie Ihnen, was Sie vor der Einreichung korrigieren sollten. Unverbindliche Prüfung: Sie bestätigt nicht die Echtheit der Unterlagen.</span></li>
+        <li><img src="./images/joury-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Joury</strong>: Mein Antrag wurde abgelehnt. Verstehen Sie den Ablehnungsgrund und erhalten Sie einen Aktionsplan und den Entwurf eines Einspruchsschreibens.</span></li>
+        <li><img src="./images/saden-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Consulat Saden</strong>: Ich habe ein Interview. Üben Sie das Konsulatsgespräch mündlich oder schriftlich.</span></li>
+      </ul>
+      <section class="kova-sec" aria-labelledby="kova-t">
+        <div class="kova-head">
+          <img class="kova-img" src="./images/kova-poster-480.webp" srcset="./images/kova-poster-480.webp 480w, ./images/kova-poster-960.webp 960w" sizes="(min-width:760px) 260px, 70vw" width="480" height="600" loading="lazy" decoding="async" alt="Kova: Verbinden. Austauschen. Vorankommen.">
+          <div class="kova-intro">
+            <h3 id="kova-t">Kova: der private Messenger nur für bereits bestätigte Verbindungen</h3>
+            <p>Kova ist der sichere Kommunikationsraum des CheckMyVisa-Ökosystems und ausschließlich den Wegen Host &amp; Go und Ausbildung gewidmet.</p>
+            <p>Die Aufgabe ist einfach: ein direkter, schneller und ablenkungsfreier Kanal zwischen Bewerbern, Gastgebern und Unternehmen, sobald ihre Verbindung bestätigt wurde. Kova ist weder ein öffentliches soziales Netzwerk noch eine Anzeigenseite.</p>
+          </div>
+        </div>
+        <h4>Wie funktioniert Kova? In 3 Schritten</h4>
+        <ol class="kova-steps">
+          <li><b>Verbindung über Host &amp; Go oder Ausbildung</b><span>Sie stellen Ihr Vorhaben einem Gastgeber (Host &amp; Go) oder einem Unternehmen (Ausbildung) vor.</span></li>
+          <li><b>Bestätigung durch den Gastgeber oder das Unternehmen</b><span>Sobald Ihre Anfrage bestätigt ist, öffnet sich der Kova-Chat.</span></li>
+          <li><b>Direkter, sicherer Austausch</b><span>Sie sprechen mit Ihrem Ansprechpartner, um die praktischen Details zu klären: Empfang, Abreise, Einstieg oder Vertrag.</span></li>
+        </ol>
+        <h4>Was Kova Ihnen ermöglicht</h4>
+        <ul class="kova-list">
+          <li>Mit dem Unternehmen oder Gastgeber chatten, das bzw. der Ihr Profil bestätigt hat, auf dem Handy wie am Computer.</li>
+          <li>Das Praktische klären: Ankunftsdaten, Aufnahmemodalitäten, Schritte der beruflichen Eingliederung.</li>
+          <li>Ihre wichtigen Gespräche in einem eigenen Bereich bündeln, getrennt von Ihren privaten Messengern.</li>
+          <li>In geschütztem Rahmen kommunizieren: Kein Unbekannter kann Sie ohne vorherige Bestätigung anschreiben, ohne Werbung und ohne Akquise.</li>
+        </ul>
+        <h4>Warum Kova?</h4>
+        <ul class="kova-list">
+          <li><b>100 % auf Bestätigung:</b> Zugang nur für Verbindungen, die ein Gastgeber oder ein Unternehmen bereits bestätigt hat.</li>
+          <li><b>Kein Spam, keine Werbung:</b> keine öffentlichen Profile, keine Anzeigen, keine unerwünschten Nachrichten.</li>
+          <li><b>Einfach und sofort:</b> über Ihren Browser oder Ihr Handy erreichbar.</li>
+          <li><b>Für Ihren Weg gemacht:</b> setzt Ihre Schritte bei CheckMyVisa, Host &amp; Go und Ausbildung fort.</li>
+        </ul>
+        <h4>Häufige Fragen zu Kova</h4>
+        <div class="kova-faq">
+          <details><summary>Wer kann Kova nutzen?</summary><p>Nur Bewerber, Gastgeber und Unternehmen, deren Verbindung über Host &amp; Go oder Ausbildung bestätigt wurde.</p></details>
+          <details><summary>Kann ich direkt auf Kova einen Gastgeber oder ein Ausbildungsangebot suchen?</summary><p>Nein. Kova veröffentlicht keine Anzeigen und erlaubt keine Kontaktakquise. Die Verbindung entsteht zuerst über Host &amp; Go oder Ausbildung; danach öffnet sich Kova, um Ihren Austausch zu erleichtern.</p></details>
+          <details><summary>Warum ist der Zugang nicht öffentlich?</summary><p>Um ein seriöses, ruhiges und sicheres Umfeld zu gewährleisten: Jedes Gespräch beruht auf der vorherigen Zustimmung beider Seiten. Das verhindert Fake-Konten, Spam und unerwünschte Ansprache.</p></details>
+          <details><summary>Wie öffnet sich mein Chat?</summary><p>Sobald ein Gastgeber (Host &amp; Go) oder ein Unternehmen (Ausbildung) Ihre Kontaktanfrage bestätigt.</p></details>
+        </div>
+        <p class="kova-cta">Noch keine Verbindung? Starten Sie Ihr Vorhaben auf <a href="./hostgo.html">Host &amp; Go</a> oder <a href="./ausbildung-allemagne.html">Ausbildung</a>.</p>
+      </section>
+      <h3>Lesen Sie unsere Leitfäden</h3>
+      <ul class="vc-intro-links">
+        <li><a href="./guide-besoin-visa.html">Brauche ich ein Visum?</a></li>
+        <li><a href="./guide-visa.html">Die 7 Säulen eines soliden Antrags</a></li>
+        <li><a href="./guide-refus-visa.html">Visumablehnungen: die häufigsten Gründe</a></li>
+        <li><a href="./guide-moyens-financiers.html">Finanzielle Mittel nachweisen</a></li>
+        <li><a href="./guide-assurance-voyage.html">Eine Reiseversicherung wählen</a></li>
+        <li><a href="./guide-entretien-consulaire.html">Auf das Konsulatsgespräch vorbereiten</a></li>
+        <li><a href="./guide-arnaques-visa.html">Visumbetrug: 10 Warnsignale</a></li>
+      </ul>
+      <p class="vc-intro-note">Diese Informationen sind unverbindlich. Prüfen Sie vor der Antragstellung immer die Regeln auf den offiziellen Websites.</p>
+    </div>
+    <div lang="zh">
+      <h2>CheckMyVisa 有什么用？</h2>
+      <p>CheckMyVisa 是一项独立服务，帮助旅行者在递交前准备签证申请材料。我们不代为递交申请，也不是领事馆或签证中心。我们帮助你了解需要提供什么、核查文件，并避免那些会拖延或毁掉申请的常见错误。任何服务都无法保证获签：决定权始终在领事馆。</p>
+      <h3>三位 AI 助手，三种情况</h3>
+      <ul class="vc-ai">
+        <li><img src="./images/aicha-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Aïcha</strong>：我在递交前检查我的材料。上传你的文件：Aïcha 会逐一审阅，并相互核对（身份、日期、金额、住宿、行程）。她会检查行程安排、生物识别照片和你财务状况的一致性，审阅你的信件，讲解官方表格各栏的填写，并列出需要留意的日期，然后告诉你递交前需要修改什么。仅为参考性检查：她不会证明文件的真伪。</span></li>
+        <li><img src="./images/joury-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Joury</strong>：我被拒签了。了解拒签原因，获得行动计划和申诉信草稿。</span></li>
+        <li><img src="./images/saden-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Consulat Saden</strong>：我有一场面谈。用语音或文字练习领事面谈。</span></li>
+      </ul>
+      <section class="kova-sec" aria-labelledby="kova-t">
+        <div class="kova-head">
+          <img class="kova-img" src="./images/kova-poster-480.webp" srcset="./images/kova-poster-480.webp 480w, ./images/kova-poster-960.webp 960w" sizes="(min-width:760px) 260px, 70vw" width="480" height="600" loading="lazy" decoding="async" alt="Kova：连接。交流。前进。">
+          <div class="kova-intro">
+            <h3 id="kova-t">Kova：仅限已获批准关系的私人消息平台</h3>
+            <p>Kova 是 CheckMyVisa 生态中的安全沟通空间，专门服务于 Host &amp; Go 和 Ausbildung 两条路径。</p>
+            <p>它的使命很简单：在申请人、接待主人和企业的对接获得确认之后，为他们提供直接、快速、无干扰的沟通渠道。Kova 既不是公开的社交网络，也不是信息发布网站。</p>
+          </div>
+        </div>
+        <h4>Kova 如何运作？只需 3 步</h4>
+        <ol class="kova-steps">
+          <li><b>通过 Host &amp; Go 或 Ausbildung 对接</b><span>您向接待主人（Host &amp; Go）或企业（Ausbildung）介绍您的计划。</span></li>
+          <li><b>接待主人或企业确认</b><span>您的申请一经确认，Kova 对话即会开启。</span></li>
+          <li><b>直接且安全的交流</b><span>您与对方沟通，安排具体事宜：接待、出发、融入或合同。</span></li>
+        </ol>
+        <h4>Kova 能为您做什么</h4>
+        <ul class="kova-list">
+          <li>在手机或电脑上，与确认了您资料的企业或接待主人交流。</li>
+          <li>安排具体事项：抵达日期、接待方式、职业融入的各个步骤。</li>
+          <li>把有用的交流集中在专属空间里，与您的个人通讯软件分开。</li>
+          <li>在受保护的环境中交流：未经事先确认，任何陌生人都无法给您发消息，没有广告，也没有推销。</li>
+        </ul>
+        <h4>为什么选择 Kova？</h4>
+        <ul class="kova-list">
+          <li><b>100% 须经确认：</b> 仅限已获接待主人或企业确认的关系使用。</li>
+          <li><b>零垃圾信息，零广告：</b> 没有公开资料，没有信息发布，没有不请自来的消息。</li>
+          <li><b>简单即时：</b> 可通过浏览器或手机使用。</li>
+          <li><b>为您的路径而设计：</b> 延伸您在 CheckMyVisa、Host &amp; Go 和 Ausbildung 的各项步骤。</li>
+        </ul>
+        <h4>关于 Kova 的常见问题</h4>
+        <div class="kova-faq">
+          <details><summary>谁可以使用 Kova？</summary><p>只有通过 Host &amp; Go 或 Ausbildung 对接获得确认的申请人、接待主人和企业。</p></details>
+          <details><summary>我可以直接在 Kova 上寻找接待主人或 Ausbildung 职位吗？</summary><p>不可以。Kova 不发布任何信息，也不允许主动推销联系。对接首先在 Host &amp; Go 或 Ausbildung 上完成；之后 Kova 才会开启，方便你们沟通。</p></details>
+          <details><summary>为什么不向公众开放？</summary><p>为了保证一个认真、安静且安全的环境：每次对话都基于双方事先同意，从而避免虚假账号、垃圾信息和不必要的骚扰。</p></details>
+          <details><summary>我的对话如何开启？</summary><p>一旦接待主人（Host &amp; Go）或企业（Ausbildung）批准您的联系请求，对话即会开启。</p></details>
+        </div>
+        <p class="kova-cta">还没有对接？请先在 <a href="./hostgo.html">Host &amp; Go</a> 或 <a href="./ausbildung-allemagne.html">Ausbildung</a> 开始您的流程。</p>
+      </section>
+      <h3>阅读我们的指南</h3>
+      <ul class="vc-intro-links">
+        <li><a href="./guide-besoin-visa.html">我需要签证吗？</a></li>
+        <li><a href="./guide-visa.html">打造可靠申请材料的七大支柱</a></li>
+        <li><a href="./guide-refus-visa.html">拒签：最常见的原因</a></li>
+        <li><a href="./guide-moyens-financiers.html">证明你的经济能力</a></li>
+        <li><a href="./guide-assurance-voyage.html">如何选择旅行保险</a></li>
+        <li><a href="./guide-entretien-consulaire.html">准备领事面谈</a></li>
+        <li><a href="./guide-arnaques-visa.html">签证诈骗：10 个警示信号</a></li>
+      </ul>
+      <p class="vc-intro-note">以上信息仅供参考。申请前请务必在官方网站核实相关规定。</p>
+    </div>
+    <div lang="pt">
+      <h2>Para que serve a CheckMyVisa?</h2>
+      <p>A CheckMyVisa é um serviço independente que ajuda os viajantes a preparar o processo de visto antes de o submeter. Não submetemos o pedido e não somos um consulado nem um centro de vistos. Ajudamos a perceber o que lhe vai ser pedido, a verificar os seus documentos e a evitar os erros mais comuns que atrasam ou comprometem um processo. Nenhum serviço pode garantir um visto: a decisão pertence sempre ao consulado.</p>
+      <h3>Três assistentes de IA, três situações</h3>
+      <ul class="vc-ai">
+        <li><img src="./images/aicha-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Aïcha</strong>: verifico o meu processo antes da entrega. Carregue os seus documentos: a Aïcha examina-os um a um e compara-os entre si (identidade, datas, montantes, alojamento, itinerário). Verifica o calendário da viagem, a fotografia biométrica e a coerência das suas finanças, relê as suas cartas, explica os campos do formulário oficial e lista as datas a vigiar; depois diz-lhe o que corrigir antes de entregar. Verificação indicativa: não certifica a autenticidade dos documentos.</span></li>
+        <li><img src="./images/joury-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Joury</strong>: fui recusado. Compreenda o motivo da recusa e obtenha um plano de ação e um rascunho de carta de recurso.</span></li>
+        <li><img src="./images/saden-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Consulat Saden</strong>: tenho uma entrevista. Pratique a entrevista consular por voz ou por escrito.</span></li>
+      </ul>
+      <section class="kova-sec" aria-labelledby="kova-t">
+        <div class="kova-head">
+          <img class="kova-img" src="./images/kova-poster-480.webp" srcset="./images/kova-poster-480.webp 480w, ./images/kova-poster-960.webp 960w" sizes="(min-width:760px) 260px, 70vw" width="480" height="600" loading="lazy" decoding="async" alt="Kova: Ligue. Converse. Avance.">
+          <div class="kova-intro">
+            <h3 id="kova-t">Kova: a mensagaria privada reservada a relações já aprovadas</h3>
+            <p>O Kova é o espaço de comunicação seguro do ecossistema CheckMyVisa, dedicado exclusivamente aos percursos Host &amp; Go e Ausbildung.</p>
+            <p>A sua missão é simples: oferecer um canal direto, rápido e sem distrações entre candidatos, anfitriões e empresas, depois de a ligação entre eles ter sido validada. O Kova não é uma rede social pública nem um site de anúncios.</p>
+          </div>
+        </div>
+        <h4>Como funciona o Kova? Em 3 passos</h4>
+        <ol class="kova-steps">
+          <li><b>Ligação no Host &amp; Go ou no Ausbildung</b><span>Apresenta o seu projeto a um anfitrião (Host &amp; Go) ou a uma empresa (Ausbildung).</span></li>
+          <li><b>Aprovação do anfitrião ou da empresa</b><span>Assim que o seu pedido é aprovado, a conversa no Kova abre-se.</span></li>
+          <li><b>Troca direta e segura</b><span>Conversa com o seu interlocutor para organizar os detalhes práticos: acolhimento, partida, integração ou contrato.</span></li>
+        </ol>
+        <h4>O que o Kova permite</h4>
+        <ul class="kova-list">
+          <li>Conversar com a empresa ou o anfitrião que validou o seu perfil, no telemóvel ou no computador.</li>
+          <li>Organizar o concreto: datas de chegada, modalidades de acolhimento, etapas de integração profissional.</li>
+          <li>Reunir as suas conversas úteis num espaço dedicado, separado das suas mensagens pessoais.</li>
+          <li>Comunicar num ambiente protegido: nenhum desconhecido lhe pode escrever sem aprovação prévia, sem publicidade nem angariação.</li>
+        </ul>
+        <h4>Porquê escolher o Kova?</h4>
+        <ul class="kova-list">
+          <li><b>100 % sob aprovação:</b> acesso reservado às relações já aprovadas por um anfitrião ou uma empresa.</li>
+          <li><b>Zero spam, zero publicidade:</b> sem perfis públicos, sem anúncios, sem mensagens não solicitadas.</li>
+          <li><b>Simples e instantâneo:</b> acessível a partir do navegador ou do telemóvel.</li>
+          <li><b>Pensado para o seu percurso:</b> prolonga os seus passos no CheckMyVisa, no Host &amp; Go e no Ausbildung.</li>
+        </ul>
+        <h4>Perguntas frequentes sobre o Kova</h4>
+        <div class="kova-faq">
+          <details><summary>Quem pode usar o Kova?</summary><p>Apenas os candidatos, anfitriões e empresas cuja ligação foi aprovada através do Host &amp; Go ou do Ausbildung.</p></details>
+          <details><summary>Posso procurar um anfitrião ou uma oferta de Ausbildung diretamente no Kova?</summary><p>Não. O Kova não publica anúncios e não permite angariar contactos. A ligação faz-se primeiro no Host &amp; Go ou no Ausbildung; o Kova abre-se depois para facilitar as suas conversas.</p></details>
+          <details><summary>Porque é que o acesso está fechado ao público?</summary><p>Para garantir um ambiente sério, calmo e seguro: cada conversa assenta no acordo prévio das duas partes, o que evita contas falsas, spam e solicitações inúteis.</p></details>
+          <details><summary>Como se abre a minha conversa?</summary><p>Assim que um anfitrião (Host &amp; Go) ou uma empresa (Ausbildung) aprova o seu pedido de contacto.</p></details>
+        </div>
+        <p class="kova-cta">Ainda sem ligação? Comece o seu processo no <a href="./hostgo.html">Host &amp; Go</a> ou no <a href="./ausbildung-allemagne.html">Ausbildung</a>.</p>
+      </section>
+      <h3>Leia os nossos guias</h3>
+      <ul class="vc-intro-links">
+        <li><a href="./guide-besoin-visa.html">Preciso de visto?</a></li>
+        <li><a href="./guide-visa.html">Os 7 pilares de um processo sólido</a></li>
+        <li><a href="./guide-refus-visa.html">Recusas de visto: os motivos mais frequentes</a></li>
+        <li><a href="./guide-moyens-financiers.html">Comprovar os seus meios financeiros</a></li>
+        <li><a href="./guide-assurance-voyage.html">Escolher um seguro de viagem</a></li>
+        <li><a href="./guide-entretien-consulaire.html">Preparar a entrevista consular</a></li>
+        <li><a href="./guide-arnaques-visa.html">Burlas de visto: 10 sinais de alerta</a></li>
+      </ul>
+      <p class="vc-intro-note">Estas informações são indicativas. Verifique sempre as regras nos sítios oficiais antes de submeter o pedido.</p>
+    </div>
+    <div lang="ar" dir="rtl">
+      <h2>ما فائدة CheckMyVisa؟</h2>
+      <p>CheckMyVisa خدمة مستقلة تساعد المسافرين على تحضير ملف التأشيرة قبل إيداعه. نحن لا نودع الطلب، ولسنا قنصلية ولا مركزاً لطلبات التأشيرة. نساعدك على فهم ما سيُطلب منك، ومراجعة وثائقك، وتفادي الأخطاء الشائعة التي تؤخر الملف أو تؤدي إلى رفضه. لا يمكن لأي خدمة ضمان الحصول على التأشيرة، فالقرار يعود دائماً إلى القنصلية.</p>
+      <h3>ثلاثة مساعدين أذكياء لثلاث حالات</h3>
+      <ul class="vc-ai">
+        <li><img src="./images/aicha-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>عائشة</strong>: أراجع ملفي قبل الإيداع. ارفع وثائقك: تفحصها عائشة واحدة تلو الأخرى وتقارن بينها (الهوية والتواريخ والمبالغ والإقامة والمسار). تتحقق من جدول السفر والصورة البيومترية وتناسق وضعك المالي، وتراجع رسائلك، وتشرح لك خانات الاستمارة الرسمية وتسرد التواريخ التي يجب مراقبتها، ثم تخبرك بما يجب تصحيحه قبل الإيداع. فحص إرشادي: لا تشهد بصحة الوثائق.</span></li>
+        <li><img src="./images/joury-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>جوري</strong>: تم رفض طلبي. فهم سبب الرفض، مع خطة عمل ومسودة رسالة طعن.</span></li>
+        <li><img src="./images/saden-avatar.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>قنصلية سادن</strong>: لدي مقابلة. التدرّب على المقابلة القنصلية بالصوت أو بالكتابة.</span></li>
+      </ul>
+      <section class="kova-sec" aria-labelledby="kova-t">
+        <div class="kova-head">
+          <img class="kova-img" src="./images/kova-poster-480.webp" srcset="./images/kova-poster-480.webp 480w, ./images/kova-poster-960.webp 960w" sizes="(min-width:760px) 260px, 70vw" width="480" height="600" loading="lazy" decoding="async" alt="Kova: تواصل. تبادل. تقدّم.">
+          <div class="kova-intro">
+            <h3 id="kova-t">Kova: المراسلة الخاصة المخصّصة للعلاقات المعتمدة مسبقًا</h3>
+            <p>Kova هو فضاء التواصل الآمن ضمن منظومة CheckMyVisa، مخصّص حصريًا لمساري Host &amp; Go وAusbildung.</p>
+            <p>مهمته بسيطة: توفير قناة مباشرة وسريعة وخالية من المشتّتات بين المترشحين والمضيفين والشركات، بعد اعتماد التواصل بينهم. Kova ليس شبكة اجتماعية عامة ولا موقعًا للإعلانات.</p>
+          </div>
+        </div>
+        <h4>كيف يعمل Kova؟ في 3 خطوات</h4>
+        <ol class="kova-steps">
+          <li><b>التواصل عبر Host &amp; Go أو Ausbildung</b><span>تعرض مشروعك على مضيف (Host &amp; Go) أو على شركة (Ausbildung).</span></li>
+          <li><b>موافقة المضيف أو الشركة</b><span>بمجرد اعتماد طلبك، تُفتح محادثة Kova.</span></li>
+          <li><b>تبادل مباشر وآمن</b><span>تتحدث مع الطرف الآخر لتنظيم التفاصيل العملية: الاستقبال والمغادرة والاندماج أو العقد.</span></li>
+        </ol>
+        <h4>ما الذي يتيحه Kova</h4>
+        <ul class="kova-list">
+          <li>التحدث مع الشركة أو المضيف الذي اعتمد ملفك، من الهاتف أو الحاسوب.</li>
+          <li>تنظيم الأمور العملية: مواعيد الوصول وترتيبات الاستقبال ومراحل الاندماج المهني.</li>
+          <li>جمع مراسلاتك المفيدة في فضاء مخصّص، منفصل عن تطبيقات المراسلة الشخصية.</li>
+          <li>التواصل في إطار محمي: لا يمكن لأي غريب مراسلتك دون موافقة مسبقة، دون إعلانات ودون استدراج.</li>
+        </ul>
+        <h4>لماذا تختار Kova؟</h4>
+        <ul class="kova-list">
+          <li><b>بالموافقة فقط 100%:</b> الوصول مخصّص للعلاقات التي اعتمدها مضيف أو شركة مسبقًا.</li>
+          <li><b>لا رسائل مزعجة ولا إعلانات:</b> لا ملفات عامة ولا إعلانات ولا رسائل غير مرغوب فيها.</li>
+          <li><b>بسيط وفوري:</b> متاح من متصفحك أو من هاتفك.</li>
+          <li><b>مصمَّم لمسارك:</b> يواصل خطواتك في CheckMyVisa وHost &amp; Go وAusbildung.</li>
+        </ul>
+        <h4>أسئلة شائعة حول Kova</h4>
+        <div class="kova-faq">
+          <details><summary>من يمكنه استخدام Kova؟</summary><p>فقط المترشحون والمضيفون والشركات الذين اعتُمد التواصل بينهم عبر Host &amp; Go أو Ausbildung.</p></details>
+          <details><summary>هل يمكنني البحث عن مضيف أو عرض Ausbildung مباشرة في Kova؟</summary><p>لا. لا ينشر Kova أي إعلانات ولا يسمح باستدراج جهات الاتصال. يتم التواصل أولًا عبر Host &amp; Go أو Ausbildung، ثم يُفتح Kova لتسهيل تبادلكم.</p></details>
+          <details><summary>لماذا الوصول مغلق أمام العموم؟</summary><p>لضمان بيئة جادة وهادئة وآمنة: تقوم كل محادثة على اتفاق مسبق بين الطرفين، مما يمنع الحسابات المزيفة والرسائل المزعجة والطلبات غير المرغوب فيها.</p></details>
+          <details><summary>كيف تُفتح محادثتي؟</summary><p>بمجرد أن يوافق مضيف (Host &amp; Go) أو شركة (Ausbildung) على طلب التواصل الخاص بك.</p></details>
+        </div>
+        <p class="kova-cta">لا يوجد تواصل بعد؟ ابدأ مسارك عبر <a href="./hostgo.html">Host &amp; Go</a> أو <a href="./ausbildung-allemagne.html">Ausbildung</a>.</p>
+      </section>
+      <h3>اقرأ أدلتنا</h3>
+      <ul class="vc-intro-links">
+        <li><a href="./guide-besoin-visa.html">هل أحتاج إلى تأشيرة؟</a></li>
+        <li><a href="./guide-visa.html">الركائز السبع لملف قوي</a></li>
+        <li><a href="./guide-refus-visa.html">رفض التأشيرة: الأسباب الأكثر شيوعاً</a></li>
+        <li><a href="./guide-moyens-financiers.html">إثبات الموارد المالية</a></li>
+        <li><a href="./guide-assurance-voyage.html">اختيار تأمين السفر</a></li>
+        <li><a href="./guide-entretien-consulaire.html">التحضير للمقابلة القنصلية</a></li>
+        <li><a href="./guide-arnaques-visa.html">احتيال التأشيرات: 10 علامات تحذير</a></li>
+      </ul>
+      <p class="vc-intro-note">هذه المعلومات إرشادية. تحقق دائماً من القواعد على المواقع الرسمية قبل تقديم طلبك.</p>
+    </div>
+  </section>
+
+  <section class="trd" id="trans" aria-label="Traducteurs assermentés" hidden></section>
+
+  <section class="sponsors" id="sponsors" aria-labelledby="sp-h"></section>
+
+  <div class="dock" id="dock" hidden></div>
+
+  <button type="button" class="totop" id="totop" aria-label="Haut de page" title="Haut de page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <footer>
+    <div class="links"><a href="./partenaires.html">Partenaires</a><a href="./guide-visa.html">Guide</a><a href="./a-propos.html">À propos</a><a href="./faq.html">FAQ</a><a href="./contact.html">Contact</a><a href="./confidentialite.html">Confidentialité</a><a href="./conditions.html">Conditions d'utilisation</a><a href="./mentions-legales.html">Mentions légales</a><a href="./cookies.html">Cookies</a>
+</div>
+    <div class="links" id="links"></div>
+    <p id="disc"></p>
+    <nav class="legal" id="legal"></nav>
+    <button type="button" class="reset" id="reset"></button>
+  </footer>
+</div>
+<div class="pwa" id="pwa" role="region" aria-live="polite" aria-labelledby="pwa-t" hidden>
+  <img src="icons/icon-192.png" alt="" width="44" height="44">
+  <div class="pwa-t"><b id="pwa-t"></b><span id="pwa-d"></span><ol class="pwa-steps" id="pwa-s" hidden></ol></div>
+  <button type="button" class="pwa-go" id="pwa-go"></button>
+  <button type="button" class="pwa-x" id="pwa-x"></button>
+</div>
+<dialog id="lg" aria-labelledby="lg-t" aria-modal="true" aria-hidden="true"><div class="lg-in"><div class="lg-top"><h2 id="lg-t"></h2><button type="button" class="lg-x" id="lg-x"></button></div><div id="lg-b"></div></div></dialog>
+
+<script src="turnstile.js" defer></script>
+<script src="flight-hold.js" defer></script>
+<script src="lang-first.js" defer></script>
+<script src="lang-menu.js" defer></script>
+<script src="visa-app.min.js" defer></script>
+
+<script src="visa-pwa.js" defer></script>
+<script src="avatar3d.js" defer></script>
+
+
+
+
+
+<script src="./shortcuts.js" defer></script>
+</body></html>
