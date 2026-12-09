@@ -1409,3 +1409,17 @@ html[lang="fr"] .f9-ov i[lang="fr"],html[lang="en"]:not([data-pt]):not([data-de]
 .f9-tag i[lang="ar"],.f9-steps i[lang="ar"]{position:relative;left:0}
 .f9-slot{position:absolute;left:58.3%;top:64%;width:41.7%;height:28.5%;background:linear-gradient(135deg,rgba(14,42,100,.55),rgba(8,26,71,.8));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px 0 0 18px}
 #home .vc-more .vt{color:#d6e2ff}
+
+/* Bandeau Kova : texte en HTML (7 langues) */
+.kv-in{position:relative;container-type:inline-size;border-radius:16px;overflow:hidden;line-height:0}
+.kv-in img{display:block;width:100%;height:auto}
+.kv-ov{position:absolute;inset:0;display:block;direction:ltr;pointer-events:none}
+.kv-ov i{display:none;font-style:normal}
+html[lang="fr"] .kv-ov i[lang="fr"],html[lang="en"]:not([data-pt]):not([data-de]):not([data-zh]) .kv-ov i[lang="en"],html[lang="es"] .kv-ov i[lang="es"],html[lang="ar"] .kv-ov i[lang="ar"],html[data-pt] .kv-ov i[lang="pt"],html[data-de] .kv-ov i[lang="de"],html[data-zh] .kv-ov i[lang="zh"]{display:block}
+.kv-h{position:absolute;left:35.4%;width:62%;top:31%;height:30%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:4.1cqw;line-height:1.18}
+.kv-p{position:absolute;left:44%;width:44.5%;top:69.4%;height:22.6%;display:flex;align-items:center;color:#fff;font-weight:500;font-size:2.15cqw;line-height:1.25;text-align:left}
+.kv-ov b{color:#22e4ee;font-weight:inherit}
+.kv-h b{font-weight:800}.kv-p b{font-weight:700}
+.kv-ov i[lang="ar"]{direction:rtl}.kv-p i[lang="ar"]{text-align:right}
+@media (max-width:520px){.kv-p{left:43%;width:50%}}
+html[data-de] .kv-h{font-size:3.6cqw}
