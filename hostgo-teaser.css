@@ -2,9 +2,16 @@
 .hg-teaser{--hg-n0:#06143a;--hg-n1:#0b2257;--hg-n2:#12337a;--hg-y:#ffc928;--hg-y2:#ffd75a;--hg-tx:#fff;--hg-mu:#c3d0ee;--hg-ink:#0b1f4d}
 
 /* ---------- Vitrine (accueil) : visuel unique, même format 3:2 et même largeur que les autres vitrines ---------- */
-.hg-teaser .hg-in{display:none}
-html[lang="fr"] .hg-teaser .hg-in[lang="fr"],html[lang="en"] .hg-teaser .hg-in[lang="en"],html[lang="ar"] .hg-teaser .hg-in[lang="ar"],html[lang="es"] .hg-teaser .hg-in[lang="es"],html[lang="pt"] .hg-teaser .hg-in[lang="en"],html[lang="zh"] .hg-teaser .hg-in[lang="en"]{display:block}
 body[data-step]:not([data-step="0"]) .hg-teaser{display:none}
-.hg-teaser .hg-link{line-height:0}
-.hg-teaser .hg-link img{display:block;width:100%;height:100%;object-fit:cover}
+.vc-more .hg-teaser .hg-in,.hg-teaser .hg-in{aspect-ratio:auto;background:#0b2257}
+.hg-teaser .hg-link{text-decoration:none;display:block;line-height:0;container-type:inline-size}
+/* Textes posés sur le visuel : sous chaque icône, et bouton orange. Une variante par langue (<i lang>), affichée comme les .vt. Les icônes sont dans l'image, donc leur ordre ne change pas en arabe ; seul le sens d'écriture du texte change. */
+.hg-teaser .hg-ov{display:block;pointer-events:none}
+.hg-teaser .hg-ov i{display:none;font-style:normal}
+html[lang="fr"] .hg-teaser .hg-ov i[lang="fr"],html[lang="en"]:not([data-pt]):not([data-de]):not([data-zh]) .hg-teaser .hg-ov i[lang="en"],html[lang="es"] .hg-teaser .hg-ov i[lang="es"],html[lang="ar"] .hg-teaser .hg-ov i[lang="ar"],html[data-pt] .hg-teaser .hg-ov i[lang="pt"],html[data-de] .hg-teaser .hg-ov i[lang="de"],html[data-zh] .hg-teaser .hg-ov i[lang="zh"]{display:block}
+.hg-teaser .hg-bar{position:static;height:16cqw;display:flex;direction:ltr;align-items:center;background:#0b2257;pointer-events:none}
+.hg-teaser .hg-lb{flex:1 1 0;min-width:0;padding:0 1.2cqw;text-align:center;font-weight:700;font-size:3.1cqw;line-height:1.15;color:#fff;overflow-wrap:break-word;hyphens:auto}
+.hg-teaser .hg-lb+.hg-lb{border-left:1px solid rgba(255,255,255,.22)}
+.hg-teaser .hg-btn{position:absolute;right:4%;bottom:calc(16cqw + 4cqw);padding:1.6cqw 3.2cqw;border-radius:999px;background:#ff8a00;color:#fff;font-weight:800;font-size:3cqw;line-height:1.1;box-shadow:0 3px 10px #0005;white-space:nowrap}
+.hg-teaser .hg-link img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .hg-teaser .hg-link:focus-visible{outline:3px solid #ffc928;outline-offset:-5px}
