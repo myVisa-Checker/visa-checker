@@ -12,3 +12,5 @@ Décisions validées :
 5. Carnet de parcours : séjours confirmés par l'hôte, avis réciproques, compétences et fiabilité, présentés avec chaque demande.
 
 Parrainage d'hôte à hôte (TwinHosts) : `parrainage-hote.html`, `parrainage-voyageur.html`, `parrainage-architecture.html`. Jamais de suspension d'hôte ; badge « Nouveau, recommandé » ; 3 recommandations actives maximum.
+
+Passerelle (remplace ReturnLoop) : `passerelle.html`, page centrale avec une carte et un bouton par module (CheckMyVisa, SafeLanding, HostAndGo, First90, Ausbildung). Texte de First90 à compléter.
