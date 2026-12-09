@@ -15,6 +15,6 @@ stamp("index.html", (s) => s
   .replace(/(window\.APP_VERSION=")[^"]*(";\s*\/\*@version\*\/)/, `$1${v}$2`)
   .replace(/((?:manifest\.json|apple-touch-icon\.png|icon-192\.png)\?v=)[^"]*/g, `$1${v}`), false);
 for (const page of ["vols.html", "hotels.html"]) stamp(page, (s) => s.replace(/(data-version=")[^"]*"/, `$1${v}"`).replace(/(<p class="vl-ver" id="vl-ver">v )[^<]*/, `$1${v}`), false);
-import("./tools/build-langs.mjs").then((m) => { const o = m.build(); for (const [f, c] of Object.entries(o)) if (f !== "index.html") { mkdirSync(f.split("/")[0], { recursive: true }); writeFileSync(f, c); } });
+import("./tools/build-langs.mjs").then((m) => { const o = m.build(); for (const [f, c] of Object.entries(o)) { if (f !== "index.html") mkdirSync(f.split("/")[0], { recursive: true }); writeFileSync(f, c); } });
 writeFileSync("version.json", JSON.stringify({ version: v }) + "\n");
 console.log("Version estampillée :", v);

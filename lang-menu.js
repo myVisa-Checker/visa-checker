@@ -62,9 +62,8 @@
     if (m) return m[1];
     var s = null; try { s = w.localStorage.getItem("vc_lang"); } catch (e) { /* ignore */ }
     var home = /^\/(?:index\.html)?$/.test(w.location.pathname || "");
-    /* Accueil : la racine reste le français ; une langue déjà choisie mène à son adresse (/en/…), sans langue enregistrée on n'utilise pas celle du navigateur (la page de choix s'affiche). */
-    if (home && s && s !== "fr" && CODES.indexOf(s) >= 0) { w.location.replace("/" + s + "/"); return s; }
-    if (home && !m) return "fr";
+    /* Accueil : la racine est toujours en français (une adresse = une langue) ; aucune redirection automatique, le visiteur choisit sa langue dans le menu. */
+    if (home) return "fr";
     if (s && CODES.indexOf(s) >= 0) return s;
     var n = String((w.navigator.languages && w.navigator.languages[0]) || w.navigator.language || "").slice(0, 2).toLowerCase();
     return CODES.indexOf(n) >= 0 ? n : "fr";
@@ -76,13 +75,37 @@
       if (o && o.d) { o.d.lang = (/^(pt|zh|de)$/.test(l)) ? "en" : l; w.localStorage.setItem("dossier-schengen-v2", JSON.stringify(o)); }
     } catch (e) { /* ignore */ }
   }
-  /* Recharge la page dans la langue choisie (retire ?lang= de l'adresse). */
+  /* Pages de contenu qui ont une adresse par langue (/en/guide-visa.html …) : liste remplie par tools/prerender-pages.mjs. */
+  var PAGES = /*pages*/["a-propos.html","conditions.html","confidentialite.html","contact.html","cookies.html","faq.html","guide-arnaques-visa.html","guide-arrivee-allemagne.html","guide-assurance-voyage.html","guide-ausbildung.html","guide-besoin-visa.html","guide-entretien-consulaire.html","guide-justificatifs-professionnels.html","guide-lettre-invitation.html","guide-lettre-motivation.html","guide-moyens-financiers.html","guide-passeport.html","guide-photo-biometrique.html","guide-quand-deposer.html","guide-refus-visa.html","guide-reservation-vol-hotel.html","guide-traduction-legalisation.html","guide-visa-affaires.html","guide-visa-etudiant.html","guide-visa-transit.html","guide-visa.html","guide-visite-familiale.html","guide-voyage-enfants.html","mentions-legales.html"]/*end*/;
+  function bare(p) { return (p || "/").replace(/^\/(?:en|es|pt|de|ar|zh)(?=\/|$)/, "") || "/"; }
+  function pageKey() {
+    var r = bare(w.location.pathname);
+    if (r === "/" || r === "/index.html") return "index";
+    var n = r.replace(/^\//, "");
+    return PAGES.indexOf(n) >= 0 ? n : "";
+  }
+  function langUrl(l, key) { var pre = l === "fr" ? "" : "/" + l; return key === "index" ? pre + "/" : pre + "/" + key; }
+  /* Recharge la page dans la langue choisie : adresse de la langue si la page en a une, sinon la même adresse (retire ?lang=). */
   function reload(l) {
     remember(l);
-    if (pathLang() || /^\/(?:index\.html)?$/.test(w.location.pathname || "")) { w.location.replace(l === "fr" ? "/" : "/" + l + "/"); return; }
-    var u = w.location.search.replace(/([?&])lang=(fr|en|es|pt|de|ar|zh)&?/, "$1").replace(/[?&]$/, "");
+    var u = w.location.search.replace(/([?&])lang=(fr|en|es|pt|de|ar|zh)&?/, "$1").replace(/[?&]$/, ""), key = pageKey();
+    if (key) { w.location.replace(langUrl(l, key) + (key === "index" ? "" : u) + w.location.hash); return; }
     w.location.replace(w.location.pathname + u + w.location.hash);
   }
-  function onHome() { return !!pathLang() || /^\/(?:index\.html)?$/.test(w.location.pathname || ""); }
-  w.CMVLang = { home: onHome, LIST: LIST, CODES: CODES, build: build, pick: pick, remember: remember, reload: reload };
+  function onHome() { return pageKey() === "index"; }
+  /* Page de contenu servie à son adresse française (sans préfixe) : toujours en français, une adresse = une langue. */
+  function isRootPage() { return !pathLang() && !!pageKey() && pageKey() !== "index"; }
+  /* Sur une adresse de langue, les liens internes vers une page traduite mènent à sa version dans la même langue (y compris les liens créés par JavaScript). */
+  (function () {
+    var L = pathLang(); if (!L || !w.document) return;
+    function fix(e) {
+      var t = e.target, a = t && t.closest ? t.closest("a[href]") : null; if (!a || a.hasAttribute("hreflang")) return;
+      var u; try { u = new URL(a.getAttribute("href"), w.location.href); } catch (x) { return; }
+      if (u.origin !== w.location.origin || /^\/(?:en|es|pt|de|ar|zh)(?:\/|$)/.test(u.pathname)) return;
+      var r = u.pathname, k = (r === "/" || r === "/index.html") ? "index" : (PAGES.indexOf(r.replace(/^\//, "")) >= 0 ? r.replace(/^\//, "") : "");
+      if (k) a.setAttribute("href", langUrl(L, k) + u.search + u.hash);
+    }
+    w.document.addEventListener("click", fix, true); w.document.addEventListener("auxclick", fix, true);
+  })();
+  w.CMVLang = { home: onHome, isRootPage: isRootPage, pages: PAGES, LIST: LIST, CODES: CODES, build: build, pick: pick, remember: remember, reload: reload };
 })(window);

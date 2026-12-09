@@ -13,8 +13,11 @@
     return null;
   }
   function pick() {
+    var pm = /^\/(en|es|pt|de|ar|zh)(?:\/|$)/.exec(location.pathname || "");
+    if (pm) { ls("vc_lang", pm[1]); return pm[1]; }
     var m = /[?&]lang=(fr|en|es|pt|de|ar|zh)\b/.exec(location.search || "");
     if (m) return m[1];
+    if (w.CMVLang && w.CMVLang.isRootPage && w.CMVLang.isRootPage()) return "fr";
     var s = ls("vc_lang");
     if (s && LANGS.indexOf(s) >= 0) return s;
     try {

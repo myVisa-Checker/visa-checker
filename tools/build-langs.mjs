@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { rewriteLinks, withLangAlt } from "./pages.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://checkmyvisa.org";
 export const LANGS = ["fr", "en", "es", "pt", "de", "ar", "zh"];
@@ -25,6 +26,58 @@ const META = {
 const alt = () => LIST_ALT;
 const LIST_ALT = LANGS.map((l) => `<link rel="alternate" hreflang="${HREF[l]}" href="${url(l)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${url("fr")}">`;
 const MARK_A = "<!--hreflang-->", MARK_B = "<!--/hreflang-->";
+/* Contenu pré-rendu (tools/prerender.mjs) : injecté dans les éléments que visa-app.js remplit au chargement. */
+const PRE_FILE = path.join(root, "tools/prerender-data.json");
+const PRE = existsSync(PRE_FILE) ? JSON.parse(readFileSync(PRE_FILE, "utf8")) : {};
+function inject(html, l) {
+  const d = PRE[l];
+  if (!d) return html;
+  for (const [id, c] of Object.entries(d)) {
+    if (!c) continue;
+    const re = new RegExp(`(<(\\w+)\\b[^>]*\\bid="${id}"[^>]*>)(?:<!--pre-->[\\s\\S]*?<!--/pre-->)?(</\\2>)`);
+    if (!re.test(html)) throw new Error("élément introuvable pour le pré-rendu : #" + id);
+    html = html.replace(re, (m, a, t, z) => a + "<!--pre-->" + c + "<!--/pre-->" + z);
+  }
+  return html;
+}
+/* Une seule langue par adresse : retire du HTML les blocs lang="xx" des autres langues. Dans un même parent, si un bloc existe dans la langue
+   de la page, les autres sont supprimés ; pour pt/de/zh sans bloc propre, on garde l'anglais (repli prévu par les feuilles de style). */
+const VOID = new Set(["meta", "link", "img", "br", "hr", "input", "source", "wbr", "area", "col", "base", "track", "embed"]);
+export function stripLangs(html, L) {
+  const re = /<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1>|<(\/?)([a-zA-Z][\w:-]*)([^>]*)>/g;
+  const root = { kids: [], tag: "#root" };
+  const stack = [root];
+  let m;
+  while ((m = re.exec(html))) {
+    if (m[0].startsWith("<!--") || m[1]) continue;
+    const close = m[2] === "/", tag = m[3].toLowerCase();
+    if (!close) {
+      const lm = /\slang="([a-zA-Z-]+)"/.exec(m[4]);
+      const node = { tag, start: m.index, end: m.index + m[0].length, lang: lm && tag !== "html" && !/\shreflang=/.test(m[4]) ? lm[1].toLowerCase() : "", kids: [] };
+      stack[stack.length - 1].kids.push(node);
+      if (!VOID.has(tag) && !/\/\s*$/.test(m[4])) stack.push(node);
+    } else {
+      let i = stack.length - 1;
+      while (i > 0 && stack[i].tag !== tag) i--;
+      if (i > 0) { stack[i].end = m.index + m[0].length; stack.length = i; }
+    }
+  }
+  if (stack.length > 1) throw new Error("HTML non équilibré (balise <" + stack[stack.length - 1].tag + "> non fermée)");
+  const cut = [];
+  (function walk(n) {
+    const g = n.kids.filter((k) => k.lang);
+    if (g.length) {
+      let keep = null;
+      if (g.some((k) => k.lang === L)) keep = new Set([L]);
+      else if (/^(pt|de|zh)$/.test(L) && g.some((k) => k.lang === "en")) keep = new Set(["en"]);
+      if (keep) for (const k of g) if (!keep.has(k.lang)) cut.push([k.start, k.end]);
+    }
+    for (const k of n.kids) if (!cut.some(([a, b]) => k.start >= a && k.end <= b)) walk(k);
+  })(root);
+  cut.sort((a, b) => b[0] - a[0]);
+  for (const [a, b] of cut) html = html.slice(0, a) + html.slice(b);
+  return html;
+}
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 export function build() {
@@ -32,10 +85,11 @@ export function build() {
   const block = `${MARK_A}\n${LIST_ALT}\n${MARK_B}`;
   if (src.includes(MARK_A)) src = src.replace(new RegExp(MARK_A + "[\\s\\S]*?" + MARK_B), block);
   else src = src.replace(/(<link rel="canonical" href="[^"]*">)/, `$1\n${block}`);
-  const out = { "index.html": src };
+  src = withLangAlt(src, "index");
+  const out = { "index.html": inject(src, "fr") };
   for (const l of LANGS.filter((x) => x !== "fr")) {
     const m = META[l];
-    let h = src;
+    let h = inject(src, l);
     const rep = (re, to) => { if (!re.test(h)) throw new Error("motif introuvable : " + re); h = h.replace(re, () => to); };
     rep(/<html lang="fr">/, `<html lang="${l}"${l === "ar" ? ' dir="rtl"' : ""}>`);
     rep(/<meta charset="utf-8">/, `<meta charset="utf-8">\n<base href="/">`);
@@ -47,7 +101,7 @@ export function build() {
     rep(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(m[3])}">`);
     rep(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url(l)}">`);
     rep(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url(l)}">`);
-    out[l + "/index.html"] = h;
+    out[l + "/index.html"] = rewriteLinks(stripLangs(h, l), l);
   }
   return out;
 }
