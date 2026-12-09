@@ -1333,13 +1333,13 @@ html[lang="fr"] .aus-teaser .aus-in[lang="fr"],html[lang="en"] .aus-teaser .aus-
 body[data-step]:not([data-step="0"]) .aus-teaser,body[data-step]:not([data-step="0"]) .soon-teaser{display:none}
 .vc-more{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;width:100%;max-width:1080px;margin:26px auto 0}
 .vc-more>*{position:relative;min-width:0;margin:0}
-.vc-more .aus-in,.vc-more .soon-in,.vc-more .hg-in{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(5,13,34,.85)}
+.vc-more .aus-in,.vc-more .soon-in,.vc-more .hg-in,.vc-more .sl-in{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(5,13,34,.85)}
 .vc-more .vt{display:none;margin:12px 4px 0;font-size:.95rem;line-height:1.5;color:var(--ink)}
 html[lang="fr"] .vc-more .vt[lang="fr"]{display:block}
 html[lang="en"] .vc-more .vt[lang="en"],html[lang="es"] .vc-more .vt[lang="es"],html[lang="ar"] .vc-more .vt[lang="ar"]{display:block}
 html[data-pt] .vc-more .vt[lang="pt"],html[data-de] .vc-more .vt[lang="de"],html[data-zh] .vc-more .vt[lang="zh"]{display:block}
 html[data-pt] .vc-more .vt[lang="en"],html[data-de] .vc-more .vt[lang="en"],html[data-zh] .vc-more .vt[lang="en"]{display:none}
-.aus-teaser .aus-link,.soon-teaser .soon-in{line-height:0}
+.aus-teaser .aus-link,.soon-teaser .soon-in,.soon-teaser .sl-in{line-height:0}
 .aus-teaser .aus-link img,.soon-teaser img{display:block;width:100%;height:100%;object-fit:cover}
 .aus-teaser .aus-link:focus-visible{outline:3px solid #ffce00;outline-offset:-5px}
 .soon-link{display:block;width:100%;height:100%}.soon-link:focus-visible{outline:3px solid #ffc928;outline-offset:-3px}.soon-badge{position:absolute;top:5%;right:4%;padding:8px 14px;border-radius:999px;background:#ffc928;color:#06143a;font:800 13px/1 var(--f-body,system-ui,sans-serif);box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
@@ -1370,3 +1370,10 @@ html{scroll-behavior:smooth}
 .vc-intro .kova-faq p{margin:8px 0 0}
 .vc-intro .kova-cta{margin-top:16px;font-weight:600}
 @media (min-width:760px){.vc-intro .kova-head{flex-direction:row;align-items:center;gap:26px}.vc-intro .kova-img{flex:none}.vc-intro .kova-steps{grid-template-columns:repeat(3,1fr)}.vc-intro .kova-steps li{grid-template-columns:1fr;row-gap:6px}.vc-intro .kova-steps li::before{grid-row:auto}}
+/* Safe Landing (accueil) : slogan et bouton du visuel écrits en HTML, une variante par langue (<i lang>), pour être traduits. */
+.sl-link{container-type:inline-size;position:relative}
+.sl-ov i{display:none;font-style:normal}
+html[lang="fr"] .sl-ov i[lang="fr"],html[lang="en"] .sl-ov i[lang="en"],html[lang="es"] .sl-ov i[lang="es"],html[lang="ar"] .sl-ov i[lang="ar"],html[data-pt] .sl-ov i[lang="pt"],html[data-de] .sl-ov i[lang="de"],html[data-zh] .sl-ov i[lang="zh"]{display:block}
+.sl-tag{position:absolute;left:38.7%;width:57.1%;top:54%;text-align:center;color:#fff;font-weight:700;font-style:italic;font-size:3.5cqw;line-height:1.22;text-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
+.sl-tag i{font-style:italic}.sl-tag i[lang="ar"],.sl-tag i[lang="zh"]{font-style:normal}
+.sl-btn{position:absolute;left:46.1%;width:38.2%;top:86.5%;height:10%;display:flex;align-items:center;justify-content:center;color:#06143a;font-weight:800;font-size:3.1cqw;line-height:1.1;white-space:nowrap;pointer-events:none}

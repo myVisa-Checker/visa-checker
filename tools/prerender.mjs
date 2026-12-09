@@ -28,7 +28,7 @@ for (const l of ["fr", "en", "es", "pt", "de", "ar", "zh"]) {
       if (!e) continue;
       const c = e.cloneNode(true);
       c.querySelectorAll("script,canvas,[data-a3d]").forEach((n) => n.removeAttribute && n.removeAttribute("data-a3d"));
-      r[id] = c.innerHTML.trim();
+      r[id] = c.innerHTML.replace(/<!--\/?pre-->/g, "").trim();
     }
     return r;
   }, IDS);
