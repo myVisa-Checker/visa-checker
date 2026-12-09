@@ -8,3 +8,4 @@ Décisions validées :
 1. Raisons de compatibilité à la place d'un pourcentage.
 2. Photo visible seulement après acceptation.
 3. Réponse sous 72 h, puis expiration de la demande.
+4. Chaque hôte écrit ses propres règles ; le voyageur répond « d'accord » ou « à discuter ».
