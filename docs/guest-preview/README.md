@@ -9,3 +9,4 @@ Décisions validées :
 2. Photo visible seulement après acceptation.
 3. Réponse sous 72 h, puis expiration de la demande.
 4. Chaque hôte écrit ses propres règles ; le voyageur répond « d'accord » ou « à discuter ».
+5. Carnet de parcours : séjours confirmés par l'hôte, avis réciproques, compétences et fiabilité, présentés avec chaque demande.
