@@ -305,3 +305,10 @@
   }
   #hostgo .hg-nav .hg-sign{display:none}
 }
+
+/* Carte de recherche : fond de l'image (marine) au lieu du blanc */
+.hg-sr>div{background:transparent;color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.22)}
+.hg-sr-l{color:#fff}
+.hg-sr-cont a{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.hg-sr-cont a:hover,.hg-sr-cont a:focus-visible{background:rgba(255,255,255,.2)}
+.hg-sr .hg-sr-alt{color:#fff}
