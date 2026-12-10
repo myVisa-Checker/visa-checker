@@ -1,4 +1,4 @@
-/* Ausbildung : les 9 pays (données communes aux pages « choix du pays » et « fiche pays »).
+/* Ausbildung : les 8 pays (données communes aux pages « choix du pays » et « fiche pays »).
    Règle produit : aucune valeur inventée ; un pays dont les informations ne sont pas encore vérifiées sur des sources officielles l'indique. */
 (function (w) {
   "use strict";
@@ -6,7 +6,6 @@
   w.AusPays = [
     {id: "de", name: "Allemagne", system: "Ausbildung", ready: true},
     {id: "es", name: "Espagne", system: "Formación Profesional (FP)"},
-    {id: "it", name: "Italie", system: "Formazione professionale"},
     {id: "pt", name: "Portugal", system: "Ensino profissional (cursos profissionais)"},
     {id: "fi", name: "Finlande", system: "Ammatillinen koulutus"},
     {id: "ca", name: "Canada", system: "Formation collégiale et professionnelle"},
