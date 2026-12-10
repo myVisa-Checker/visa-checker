@@ -243,3 +243,13 @@
 .hg-hero .hg-roles-row:not(:has([data-role="host"][aria-pressed="true"])) [data-role="traveler-worker"] .hg-role-ico,.hg-hero .hg-role[aria-pressed="true"] .hg-role-ico{color:#ffc928}
 .hg-sr-alt{display:flex;align-items:center;justify-content:center;min-height:44px;color:#0b2c59;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hg-hero .hg-role[aria-pressed="true"] .hg-role-ico{background:transparent;box-shadow:none}
+
+/* Grand écran (et téléphone en « site pour ordinateur ») : la photo occupe toute la largeur du haut de page, sous le menu ; onglets et recherche posés dessous. */
+@media(min-width:761px){
+  .hg-hero{padding:0;background:linear-gradient(180deg,rgba(8,33,74,0) 55%,#08214a 100%) center 96px/min(100%,1600px) min(50.3vw,808px) no-repeat,url('./images/hostgo/hero-v4-1199.webp') center 96px/min(100%,1600px) auto no-repeat,#08214a}
+  .hg-hero:before{display:none}
+  .hg-art{max-width:none;margin:0;padding-top:calc(min(50vw,800px) + 96px);border-radius:0;box-shadow:none;overflow:visible}
+  .hg-art-img{display:none}
+  .hg-hero .hg-roles{margin-top:-30px}
+  .hg-sr{max-width:592px;margin:0 auto}
+}
