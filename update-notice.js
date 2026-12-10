@@ -1,6 +1,6 @@
 /* Bannière « Nouvelle version disponible » pour toutes les pages (l'accueil et les vues IA ont la leur : visa-pwa.js).
    Enregistre le service worker si besoin, vérifie les mises à jour au retour sur l'onglet et toutes les 5 minutes,
-   puis propose de recharger. Aucune donnée envoyée, aucun stockage. */
+   puis propose de recharger. Le numéro de version est mémorisé localement, sans donnée personnelle. */
 (function () {
   "use strict";
   if (document.getElementById("pwa") || !("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
