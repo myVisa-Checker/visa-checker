@@ -186,27 +186,9 @@
     roleBtns.concat(themeBtns).forEach(function (b) { if (b.getAttribute("aria-pressed") === "true") parts.push(label(b)); });
     $("hg-status").textContent = parts.length ? t(UI.sel) + " : " + parts.join(" · ") + " — " + t(UI.soon) : "";
   }
-  roleBtns.forEach(function (b) { b.addEventListener("click", function () { pick(roleBtns, b); }); });
+  /* Les rôles sont gérés une seule fois dans la rangée d'onglets, plus bas.
+     Les thèmes gardent leur sélection indépendante. */
   themeBtns.forEach(function (b) { b.addEventListener("click", function () { pick(themeBtns, b); }); });
-
-
-  /* ---------- Suite du parcours : Hôte -> inscription hôte, Voyageur / Worker -> tarifs et compte voyageur ---------- */
-  var PAGES = { host: "./hostgo-hote.html", "traveler-worker": "./hostgo-voyageur.html" };
-  var CTA = {
-    host: ["Devenir hôte : commencer mon inscription →", "Become a host: start my sign-up →", "كن مضيفاً: ابدأ تسجيلي ←", "Ser anfitrión: empezar mi inscripción →"],
-    "traveler-worker": ["Voyageur / Worker : s’inscrire →", "Traveller / Worker: sign up →", "مسافر / عامل: سجّل ←", "Viajero / trabajador: inscribirme →"]
-  };
-  function selected(list, attr) { var r = list.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0]; return r ? r.getAttribute(attr) : ""; }
-  function syncCta() {
-    var r = selected(roleBtns, "data-role"), box = $("hg-host-cta");
-    box.hidden = !r; if (r) { var a = $("hg-host-link"); a.href = PAGES[r]; a.textContent = t(CTA[r]); }
-  }
-  var baseStatus = status;
-  status = function () { baseStatus(); syncCta(); };
-  syncCta();
-  roleBtns.forEach(function (b) {
-    b.addEventListener("click", function () { if (b.getAttribute("aria-pressed") === "true") window.location.href = PAGES[b.getAttribute("data-role")]; });
-  });
 
   /* ---------- Recherche du haut de page : pays ou continent -> offres filtrées ; l'onglet Hôte montre l'accès à l'inscription ---------- */
   (function () {
@@ -219,18 +201,28 @@
     });
     function link() { go.href = sel.value ? "./hostgo-offres.html?country=" + encodeURIComponent(sel.value) : "./hostgo-offres.html"; }
     sel.addEventListener("change", link); link();
-    /* Les deux boutons de rôle servent d'onglets : ils changent de panneau (la suite du parcours est dans chaque panneau). */
-    function show(host) { $("hg-sr-trav").hidden = host; $("hg-sr-host").hidden = !host; }
+    /* Les boutons Hôte / Voyageur sont de vrais onglets :
+       sélectionner un rôle affiche son panneau sans déclencher de navigation cachée. */
+    function show(host) {
+      $("hg-sr-trav").hidden = host;
+      $("hg-sr-host").hidden = !host;
+    }
+    function selectRole(roleName) {
+      var host = roleName === "host";
+      roleBtns.forEach(function (b) {
+        var active = b.getAttribute("data-role") === roleName;
+        b.setAttribute("aria-pressed", String(active));
+      });
+      show(host);
+    }
     var row = document.querySelector(".hg-roles-row");
     if (row) row.addEventListener("click", function (e) {
-      var b = e.target.closest ? e.target.closest("[data-role]") : null; if (!b) return;
-      e.stopPropagation(); e.preventDefault();
-      var host = b.getAttribute("data-role") === "host";
-      roleBtns.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); show(host);
-    }, true);
-    setTimeout(function () { show(roleBtns.some(function (b) { return b.getAttribute("data-role") === "host" && b.getAttribute("aria-pressed") === "true"; })); }, 0);
+      var b = e.target.closest ? e.target.closest(".hg-role[data-role]") : null;
+      if (!b || !row.contains(b)) return;
+      selectRole(b.getAttribute("data-role"));
+    });
+    var requestedRole = new URLSearchParams(window.location.search).get("role");
+    selectRole(requestedRole === "host" ? "host" : "traveler-worker");
   })();
 
-  var role = new URLSearchParams(window.location.search).get("role");
-  roleBtns.forEach(function (b) { if (b.getAttribute("data-role") === role) pick(roleBtns, b); });
 })();
