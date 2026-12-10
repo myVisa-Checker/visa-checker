@@ -63,4 +63,5 @@ footer{background:#173d35;color:#eaf0e8;padding:32px 0}.foot{display:flex;justif
 document.querySelectorAll('[data-toggle]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const target=document.getElementById(link.dataset.toggle);target.classList.toggle('open');if(target.classList.contains('open'))target.scrollIntoView({behavior:'smooth',block:'nearest'});}));
 </script>
 <script src="./update-notice.js" defer></script>
+<script src="./totop.js" defer></script>
 </body></html>

@@ -273,6 +273,7 @@ const PRECACHE = [
   "ausbildung-candidat-espace.html",
   "ausbildung-candidat-espace.js",
   "back.js",
+  "totop.js",
   "update-notice.js",
   "update-notice.css",
   "ausbildung-candidat.js",
