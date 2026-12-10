@@ -530,4 +530,23 @@ await t("limites : les adresses IPv6 d'un même réseau /64 comptent pour un seu
   const e4 = mkEnv(); for (let i = 1; i <= 6; i++) assert.equal(await open(e4, "::ffff:192.0.2." + i), 200, "IPv4 mappée : chaque adresse reste distincte");
 });
 
+await t("demandes : profil voyageur joint (v1 ancien, v2 complet), validé strictement, visible seulement par l'hôte", async () => {
+  const env = mkEnv(); const h = await publish(env, 62); await approve(env, h.id);
+  const H = { "X-Edit-Token": h.editToken }, msg = "Bonjour, je cherche un accueil pour février.";
+  const mk = async () => { const tk = (await call(env, "/hg/session", { method: "POST" })).data.token; return { Authorization: "Bearer " + tk }; };
+  const send = async (name, guestProfile) => call(env, `/hg/offers/${h.id}/requests`, { method: "POST", body: { name, message: msg, guestProfile }, headers: await mk() });
+  const v2 = { version: 2, purpose: 5, languages: [1, 4], levels: [3, 1], duration: 3, destination: "fr", city: "Lyon", travellers: 2, arrival: "2027-02-10", departure: "2027-02-20", flexible: true, skills: [0, 2], facts: [1], needs: "Sans gluten", experience: 1, introduction: "Bonjour" };
+  assert.equal((await send("Ok2", v2)).status, 201);
+  assert.equal((await send("Ok1", { version: 1, purpose: 2, languages: [1], duration: 1, destination: "", facts: [], travelType: "solo" })).status, 201, "ancien format toujours accepté");
+  const bad = [
+    { ...v2, purpose: 12 }, { ...v2, purpose: 0 }, { ...v2, languages: [] }, { ...v2, languages: [1, 8], levels: [1, 1] }, { ...v2, levels: [3] }, { ...v2, levels: [3, 4] },
+    { ...v2, travellers: 0 }, { ...v2, travellers: 13 }, { ...v2, arrival: "10/02/2027" }, { ...v2, arrival: "2027-02-30" }, { ...v2, departure: "2027-02-10" },
+    { ...v2, flexible: "oui" }, { ...v2, skills: [13] }, { ...v2, skills: [1, 1] }, { ...v2, experience: 2 }, { ...v2, email: "a@b.c" }, { ...v2, city: 5 }, { ...v2, version: 3 },
+  ];
+  for (const b of bad) assert.equal((await send("X" + Math.random(), b)).status, 400, JSON.stringify(b).slice(0, 80));
+  const items = (await call(env, `/hg/offers/${h.id}/requests`, { headers: H })).data.items, g = items.find((x) => x.name === "Ok2").guestProfile;
+  assert.equal(g.version, 2); assert.deepEqual(g.levels, [3, 1]); assert.equal(g.city, "Lyon"); assert.equal(g.needs, "Sans gluten"); assert.equal(g.travellers, 2);
+  assert.equal(JSON.stringify((await call(env, "/hg/offers/" + h.id)).data).includes("Sans gluten"), false, "jamais dans la vue publique");
+});
+
 console.log("\n" + n + " tests du Worker Host & Go réussis");

@@ -11,10 +11,38 @@
     fr: {
       visaH:"Avant de commencer : votre visa", visaP:"Dans beaucoup de pays, rendre des services contre un logement ou des repas, même sans salaire, est considéré comme un travail. Avec un visa touriste ou sans permis de travail, cela peut être interdit et entraîner une expulsion ou une interdiction de retour.", visaChk:"Je m’engage à vérifier, avant chaque échange, que mon visa ou mon titre de séjour m’autorise à le faire dans le pays d’accueil. Je reste seul(e) responsable du respect de ces règles.", visaLink:"Vérifier si j’ai besoin d’un visa →", eVisa:"Cochez l’engagement sur le visa pour continuer.",
       next: "Continuer →", eb_pr: "VOTRE PROFIL INVITÉ", h_pr: "Présentez-vous aux hôtes", lead_pr: "Avant d’accepter, l’hôte voit cette présentation. Elle l’aide à savoir si votre séjour lui convient.",
-      destL: "Pays où vous souhaitez être accueilli", dests: ["Peu importe", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"], gpDest: "Destination", purposeL: "Objectif de votre voyage", purposes: ["Choisissez…", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"],
-      langsL: "Langues que vous parlez (au moins une)", langsList: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Autre"],
-      durL: "Durée de séjour souhaitée", durs: ["Pas encore décidé", "Moins d’une semaine", "1 à 2 semaines", "2 à 4 semaines", "1 à 3 mois", "Plus de 3 mois"],
+      destL: "Pays où vous souhaitez être accueilli", dests: ["Peu importe", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"], gpDest: "Destination", purposeL: "Objectif de votre voyage", purposes: ["Choisissez…", "Découverte culturelle et immersion locale", "Apprendre ou pratiquer une langue", "Échange de services contre hébergement", "Bénévolat et projets associatifs", "Agriculture et vie à la ferme", "Projets écologiques et environnementaux", "Vie et partage avec une famille d’accueil", "Expérience dans une auberge ou un hébergement", "Protection et soins aux animaux", "Apprentissage de nouvelles compétences", "Autre"],
+      langsL: "Langues que vous parlez (au moins une)", langsList: ["Arabe", "Français", "Anglais", "Allemand", "Espagnol", "Portugais", "Italien", "Autre"],
+      durL: "Durée de séjour souhaitée", durs: ["Pas encore décidé", "Quelques jours", "1 à 2 semaines", "2 semaines à 1 mois", "1 à 3 mois", "Plus de 3 mois"],
       factsL: "Pour vérifier la compatibilité avec les règles de la maison", factsList: ["Je fume", "Je voyage avec un animal", "Je travaille à distance (nomade numérique)", "Je voyage avec des enfants"],
+      levels: ["Débutant", "Intermédiaire", "Avancé", "Courant"],
+      lvlPh: "Niveau…",
+      lvlL: "Niveau en {l}",
+      eLvl: "Indiquez votre niveau pour chaque langue choisie.",
+      skillsList: ["Jardinage", "Agriculture", "Cuisine", "Bricolage et rénovation", "Construction", "Garde d’enfants", "Soins aux animaux", "Ménage et entretien", "Informatique et numérique", "Photographie et vidéo", "Enseignement et langues", "Communication et réseaux sociaux", "Autres compétences"],
+      cityL: "Région ou ville souhaitée (facultatif)",
+      paxL: "Nombre de voyageurs",
+      paxSolo: "Solo · 1 personne",
+      paxCouple: "Couple · 2 personnes",
+      paxGroup: "Groupe · {n} personnes",
+      datesL: "Disponibilité",
+      arrL: "Date d’arrivée souhaitée",
+      depL: "Date de départ prévue (facultatif)",
+      flexL: "Mes dates sont flexibles",
+      skillsL: "Compétences que vous pouvez partager avec votre hôte (facultatif)",
+      needsL: "Besoins particuliers à signaler (facultatif)",
+      needsPh: "Régime alimentaire, accessibilité, allergies…",
+      xpL: "Avez-vous déjà participé à un échange d’accueil (aide contre hébergement) ?",
+      xpList: ["Non, c’est ma première expérience", "Oui"],
+      confirmL: "Je confirme que les informations fournies dans mon profil sont exactes.",
+      eConfirm: "Cochez la confirmation d’exactitude pour continuer.",
+      eDates: "La date de départ doit être après la date d’arrivée.",
+      gpPax: "Voyageurs",
+      gpDates: "Dates",
+      gpSkills: "Compétences",
+      gpNeeds: "Besoins particuliers",
+      gpXp: "Expérience d’échange d’accueil",
+      gpFlex: "dates flexibles",
       aboutL: "Quelques mots sur vous (facultatif)", aboutPh: "Ce que vous aimez, ce que vous voulez découvrir, ce que vous pouvez partager…",
       prPriv: "Votre profil ne sera visible que par les hôtes à qui vous enverrez une demande. Vous pourrez le modifier.",
       ePurpose: "Choisissez l’objectif de votre voyage.", eLangs: "Indiquez au moins une langue.",
@@ -41,10 +69,38 @@
     en: {
       visaH:"Before you start: your visa", visaP:"In many countries, helping out in exchange for accommodation or meals, even without pay, counts as work. On a tourist visa or without a work permit, it may be forbidden and lead to removal or a ban on returning.", visaChk:"I undertake to check, before each exchange, that my visa or residence permit allows it in the host country. I remain solely responsible for following these rules.", visaLink:"Check whether I need a visa →", eVisa:"Please tick the visa commitment to continue.",
       next: "Continue →", eb_pr: "YOUR GUEST PROFILE", h_pr: "Introduce yourself to hosts", lead_pr: "Before accepting, the host sees this introduction. It helps them know whether your stay suits them.",
-      destL: "Country where you would like to stay", dests: ["Any country", "Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland"], gpDest: "Destination", purposeL: "Purpose of your trip", purposes: ["Choose…", "Cultural discovery", "Learning or practising a language", "Work exchange (help for accommodation)", "Family holiday", "Studies or training", "Other"],
-      langsL: "Languages you speak (at least one)", langsList: ["Arabic", "French", "English", "German", "Italian", "Spanish", "Other"],
-      durL: "Preferred length of stay", durs: ["Not decided yet", "Less than a week", "1 to 2 weeks", "2 to 4 weeks", "1 to 3 months", "More than 3 months"],
+      destL: "Country where you would like to stay", dests: ["Any country", "Tunisia", "Morocco", "Algeria", "France", "Germany", "Italy", "Spain", "Portugal", "Belgium", "Netherlands", "Ireland"], gpDest: "Destination", purposeL: "Purpose of your trip", purposes: ["Choose…", "Cultural discovery and local immersion", "Learning or practising a language", "Work exchange for accommodation", "Volunteering and community projects", "Farming and farm life", "Ecological and environmental projects", "Living with and sharing time with a host family", "Experience in a hostel or guesthouse", "Animal care and protection", "Learning new skills", "Other"],
+      langsL: "Languages you speak (at least one)", langsList: ["Arabic", "French", "English", "German", "Spanish", "Portuguese", "Italian", "Other"],
+      durL: "Preferred length of stay", durs: ["Not decided yet", "A few days", "1 to 2 weeks", "2 weeks to 1 month", "1 to 3 months", "More than 3 months"],
       factsL: "To check compatibility with house rules", factsList: ["I smoke", "I travel with a pet", "I work remotely (digital nomad)", "I travel with children"],
+      levels: ["Beginner", "Intermediate", "Advanced", "Fluent"],
+      lvlPh: "Level…",
+      lvlL: "Level in {l}",
+      eLvl: "Please set your level for each language you selected.",
+      skillsList: ["Gardening", "Farming", "Cooking", "DIY and renovation", "Construction", "Childcare", "Animal care", "Cleaning and housekeeping", "IT and digital", "Photography and video", "Teaching and languages", "Communication and social media", "Other skills"],
+      cityL: "Preferred region or city (optional)",
+      paxL: "Number of travellers",
+      paxSolo: "Solo · 1 person",
+      paxCouple: "Couple · 2 people",
+      paxGroup: "Group · {n} people",
+      datesL: "Availability",
+      arrL: "Desired arrival date",
+      depL: "Planned departure date (optional)",
+      flexL: "My dates are flexible",
+      skillsL: "Skills you could share with your host (optional)",
+      needsL: "Special needs to mention (optional)",
+      needsPh: "Diet, accessibility, allergies…",
+      xpL: "Have you already taken part in a hosting exchange (help for accommodation)?",
+      xpList: ["No, this is my first experience", "Yes"],
+      confirmL: "I confirm that the information in my profile is accurate.",
+      eConfirm: "Please tick the accuracy confirmation to continue.",
+      eDates: "The departure date must be after the arrival date.",
+      gpPax: "Travellers",
+      gpDates: "Dates",
+      gpSkills: "Skills",
+      gpNeeds: "Special needs",
+      gpXp: "Hosting-exchange experience",
+      gpFlex: "flexible dates",
       aboutL: "A few words about you (optional)", aboutPh: "What you enjoy, what you want to discover, what you can share…",
       prPriv: "Your profile will only be visible to hosts you send a request to. You can change it later.",
       ePurpose: "Please choose the purpose of your trip.", eLangs: "Please select at least one language.",
@@ -71,10 +127,38 @@
     es: {
       visaH:"Antes de empezar: su visado", visaP:"En muchos países, ayudar a cambio de alojamiento o de comidas, aunque sea sin remuneración, se considera trabajo. Con un visado de turista o sin permiso de trabajo, puede estar prohibido y conllevar la expulsión o la prohibición de volver.", visaChk:"Me comprometo a comprobar, antes de cada intercambio, que mi visado o mi permiso de residencia lo permite en el país de acogida. Sigo siendo el único responsable de respetar estas normas.", visaLink:"Comprobar si necesito un visado →", eVisa:"Marque el compromiso sobre el visado para continuar.",
       next: "Continuar →", eb_pr: "SU PERFIL DE HUÉSPED", h_pr: "Preséntese a los anfitriones", lead_pr: "Antes de aceptar, el anfitrión ve esta presentación. Le ayuda a saber si su estancia le conviene.",
-      destL: "País donde le gustaría alojarse", dests: ["Cualquier país", "Túnez", "Marruecos", "Argelia", "Francia", "Alemania", "Italia", "España", "Portugal", "Bélgica", "Países Bajos", "Irlanda"], gpDest: "Destino", purposeL: "Motivo de su viaje", purposes: ["Elija…", "Descubrimiento cultural", "Aprender o practicar un idioma", "Intercambio de servicios (ayuda a cambio de alojamiento)", "Vacaciones en familia", "Estudios o formación", "Otro"],
-      langsL: "Idiomas que habla (al menos uno)", langsList: ["Árabe", "Francés", "Inglés", "Alemán", "Italiano", "Español", "Otro"],
-      durL: "Duración de estancia preferida", durs: ["Todavía no decidido", "Menos de una semana", "De 1 a 2 semanas", "De 2 a 4 semanas", "De 1 a 3 meses", "Más de 3 meses"],
+      destL: "País donde le gustaría alojarse", dests: ["Cualquier país", "Túnez", "Marruecos", "Argelia", "Francia", "Alemania", "Italia", "España", "Portugal", "Bélgica", "Países Bajos", "Irlanda"], gpDest: "Destino", purposeL: "Motivo de su viaje", purposes: ["Elija…", "Descubrimiento cultural e inmersión local", "Aprender o practicar un idioma", "Intercambio de servicios por alojamiento", "Voluntariado y proyectos asociativos", "Agricultura y vida en la granja", "Proyectos ecológicos y medioambientales", "Vida y convivencia con una familia anfitriona", "Experiencia en un albergue o alojamiento", "Protección y cuidado de animales", "Aprendizaje de nuevas competencias", "Otro"],
+      langsL: "Idiomas que habla (al menos uno)", langsList: ["Árabe", "Francés", "Inglés", "Alemán", "Español", "Portugués", "Italiano", "Otro"],
+      durL: "Duración de estancia preferida", durs: ["Todavía no decidido", "Unos días", "De 1 a 2 semanas", "De 2 semanas a 1 mes", "De 1 a 3 meses", "Más de 3 meses"],
       factsL: "Para comprobar la compatibilidad con las normas de la casa", factsList: ["Fumo", "Viajo con un animal", "Trabajo a distancia (nómada digital)", "Viajo con niños"],
+      levels: ["Principiante", "Intermedio", "Avanzado", "Fluido"],
+      lvlPh: "Nivel…",
+      lvlL: "Nivel de {l}",
+      eLvl: "Indique su nivel en cada idioma elegido.",
+      skillsList: ["Jardinería", "Agricultura", "Cocina", "Bricolaje y reformas", "Construcción", "Cuidado de niños", "Cuidado de animales", "Limpieza y mantenimiento", "Informática y digital", "Fotografía y vídeo", "Enseñanza e idiomas", "Comunicación y redes sociales", "Otras competencias"],
+      cityL: "Región o ciudad preferida (opcional)",
+      paxL: "Número de viajeros",
+      paxSolo: "Solo · 1 persona",
+      paxCouple: "Pareja · 2 personas",
+      paxGroup: "Grupo · {n} personas",
+      datesL: "Disponibilidad",
+      arrL: "Fecha de llegada deseada",
+      depL: "Fecha de salida prevista (opcional)",
+      flexL: "Mis fechas son flexibles",
+      skillsL: "Competencias que podría compartir con su anfitrión (opcional)",
+      needsL: "Necesidades particulares que señalar (opcional)",
+      needsPh: "Dieta, accesibilidad, alergias…",
+      xpL: "¿Ha participado ya en un intercambio de acogida (ayuda a cambio de alojamiento)?",
+      xpList: ["No, es mi primera experiencia", "Sí"],
+      confirmL: "Confirmo que la información de mi perfil es exacta.",
+      eConfirm: "Marque la confirmación de exactitud para continuar.",
+      eDates: "La fecha de salida debe ser posterior a la de llegada.",
+      gpPax: "Viajeros",
+      gpDates: "Fechas",
+      gpSkills: "Competencias",
+      gpNeeds: "Necesidades particulares",
+      gpXp: "Experiencia de intercambio de acogida",
+      gpFlex: "fechas flexibles",
       aboutL: "Unas palabras sobre usted (opcional)", aboutPh: "Lo que le gusta, lo que quiere descubrir, lo que puede compartir…",
       prPriv: "Su perfil solo será visible para los anfitriones a los que envíe una solicitud. Podrá modificarlo más tarde.",
       ePurpose: "Elija el motivo de su viaje.", eLangs: "Seleccione al menos un idioma.",
@@ -101,10 +185,38 @@
     pt: {
       visaH:"Antes de começar: o seu visto", visaP:"Em muitos países, prestar serviços em troca de alojamento ou refeições, mesmo sem remuneração, é considerado trabalho. Com um visto de turista ou sem autorização de trabalho, essa atividade pode ser proibida e levar à expulsão ou à proibição de regressar.", visaChk:"Comprometo-me a verificar, antes de cada intercâmbio, se o meu visto ou título de residência me permite fazê-lo no país de acolhimento. Sou o único responsável pelo cumprimento destas regras.", visaLink:"Verificar se preciso de visto →", eVisa:"Assinale o compromisso relativo ao visto para continuar.",
       next: "Continuar →", eb_pr: "O SEU PERFIL DE VISITANTE", h_pr: "Apresente-se aos anfitriões", lead_pr: "Antes de aceitar, o anfitrião vê esta apresentação. Ajuda-o a perceber se a sua estadia é adequada.",
-      destL: "País onde gostaria de ficar alojado", dests: ["Qualquer país", "Tunísia", "Marrocos", "Argélia", "França", "Alemanha", "Itália", "Espanha", "Portugal", "Bélgica", "Países Baixos", "Irlanda"], gpDest: "Destino", purposeL: "Objetivo da sua viagem", purposes: ["Escolha…", "Descoberta cultural", "Aprender ou praticar um idioma", "Intercâmbio de serviços (ajuda em troca de alojamento)", "Férias em família", "Estudos ou formação", "Outro"],
-      langsL: "Idiomas que fala (pelo menos um)", langsList: ["Árabe", "Francês", "Inglês", "Alemão", "Italiano", "Espanhol", "Português", "Outro"],
-      durL: "Duração de estadia pretendida", durs: ["Ainda não decidi", "Menos de uma semana", "1 a 2 semanas", "2 a 4 semanas", "1 a 3 meses", "Mais de 3 meses"],
+      destL: "País onde gostaria de ficar alojado", dests: ["Qualquer país", "Tunísia", "Marrocos", "Argélia", "França", "Alemanha", "Itália", "Espanha", "Portugal", "Bélgica", "Países Baixos", "Irlanda"], gpDest: "Destino", purposeL: "Objetivo da sua viagem", purposes: ["Escolha…", "Descoberta cultural e imersão local", "Aprender ou praticar um idioma", "Intercâmbio de serviços por alojamento", "Voluntariado e projetos associativos", "Agricultura e vida na quinta", "Projetos ecológicos e ambientais", "Vida e convívio com uma família de acolhimento", "Experiência num hostel ou alojamento", "Proteção e cuidados com animais", "Aprendizagem de novas competências", "Outro"],
+      langsL: "Idiomas que fala (pelo menos um)", langsList: ["Árabe", "Francês", "Inglês", "Alemão", "Espanhol", "Português", "Italiano", "Outro"],
+      durL: "Duração de estadia pretendida", durs: ["Ainda não decidi", "Alguns dias", "1 a 2 semanas", "2 semanas a 1 mês", "1 a 3 meses", "Mais de 3 meses"],
       factsL: "Para verificar a compatibilidade com as regras da casa", factsList: ["Fumo", "Viajo com um animal", "Trabalho à distância (nómada digital)", "Viajo com crianças"],
+      levels: ["Iniciante", "Intermédio", "Avançado", "Fluente"],
+      lvlPh: "Nível…",
+      lvlL: "Nível de {l}",
+      eLvl: "Indique o seu nível em cada idioma escolhido.",
+      skillsList: ["Jardinagem", "Agricultura", "Cozinha", "Bricolage e renovação", "Construção", "Cuidado de crianças", "Cuidado de animais", "Limpeza e manutenção", "Informática e digital", "Fotografia e vídeo", "Ensino e idiomas", "Comunicação e redes sociais", "Outras competências"],
+      cityL: "Região ou cidade pretendida (opcional)",
+      paxL: "Número de viajantes",
+      paxSolo: "Individual · 1 pessoa",
+      paxCouple: "Casal · 2 pessoas",
+      paxGroup: "Grupo · {n} pessoas",
+      datesL: "Disponibilidade",
+      arrL: "Data de chegada pretendida",
+      depL: "Data de partida prevista (opcional)",
+      flexL: "As minhas datas são flexíveis",
+      skillsL: "Competências que poderia partilhar com o anfitrião (opcional)",
+      needsL: "Necessidades particulares a assinalar (opcional)",
+      needsPh: "Dieta, acessibilidade, alergias…",
+      xpL: "Já participou num intercâmbio de acolhimento (ajuda em troca de alojamento)?",
+      xpList: ["Não, é a minha primeira experiência", "Sim"],
+      confirmL: "Confirmo que as informações do meu perfil são exatas.",
+      eConfirm: "Assinale a confirmação de exatidão para continuar.",
+      eDates: "A data de partida tem de ser posterior à de chegada.",
+      gpPax: "Viajantes",
+      gpDates: "Datas",
+      gpSkills: "Competências",
+      gpNeeds: "Necessidades particulares",
+      gpXp: "Experiência de intercâmbio de acolhimento",
+      gpFlex: "datas flexíveis",
       aboutL: "Algumas palavras sobre si (opcional)", aboutPh: "O que gosta de fazer, o que gostaria de descobrir e o que pode partilhar…",
       prPriv: "O seu perfil só será visível para os anfitriões a quem enviar um pedido. Poderá alterá-lo mais tarde.",
       ePurpose: "Escolha o objetivo da sua viagem.", eLangs: "Selecione pelo menos um idioma.",
@@ -131,10 +243,38 @@
     ar: {
       visaH:"قبل أن تبدأ: تأشيرتك", visaP:"في كثير من البلدان، يُعتبر تقديم خدمات مقابل السكن أو الطعام عملاً، حتى دون أجر. وبتأشيرة سياحية أو دون تصريح عمل، قد يكون ذلك ممنوعاً ويؤدي إلى الترحيل أو المنع من العودة.", visaChk:"أتعهد بالتحقق قبل كل تبادل من أن تأشيرتي أو تصريح إقامتي يسمح لي بذلك في بلد الاستقبال. وأتحمّل وحدي مسؤولية احترام هذه القواعد.", visaLink:"تحقق هل أحتاج إلى تأشيرة ←", eVisa:"ضع علامة على التعهد الخاص بالتأشيرة للمتابعة.",
       next: "← متابعة", eb_pr: "ملفك كضيف", h_pr: "قدّم نفسك للمضيفين", lead_pr: "قبل القبول، يطّلع المضيف على هذا التقديم. يساعده ذلك على معرفة إن كانت إقامتك تناسبه.",
-      destL: "البلد الذي تودّ الإقامة فيه", dests: ["أي بلد", "تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا"], gpDest: "الوجهة", purposeL: "هدف رحلتك", purposes: ["اختر…", "اكتشاف ثقافي", "تعلّم لغة أو ممارستها", "تبادل خدمات (مساعدة مقابل السكن)", "عطلة عائلية", "دراسة أو تكوين", "أخرى"],
-      langsL: "اللغات التي تتحدثها (لغة واحدة على الأقل)", langsList: ["العربية", "الفرنسية", "الإنجليزية", "الألمانية", "الإيطالية", "الإسبانية", "أخرى"],
-      durL: "مدة الإقامة المرغوبة", durs: ["لم أقرّر بعد", "أقل من أسبوع", "من أسبوع إلى أسبوعين", "من أسبوعين إلى 4 أسابيع", "من شهر إلى 3 أشهر", "أكثر من 3 أشهر"],
+      destL: "البلد الذي تودّ الإقامة فيه", dests: ["أي بلد", "تونس", "المغرب", "الجزائر", "فرنسا", "ألمانيا", "إيطاليا", "إسبانيا", "البرتغال", "بلجيكا", "هولندا", "إيرلندا"], gpDest: "الوجهة", purposeL: "هدف رحلتك", purposes: ["اختر…", "اكتشاف ثقافي واندماج محلي", "تعلّم لغة أو ممارستها", "تبادل خدمات مقابل السكن", "تطوّع ومشاريع جمعوية", "الزراعة والحياة في المزرعة", "مشاريع بيئية وإيكولوجية", "العيش والمشاركة مع أسرة مضيفة", "تجربة في نُزُل أو مكان إقامة", "حماية الحيوانات والعناية بها", "تعلّم مهارات جديدة", "أخرى"],
+      langsL: "اللغات التي تتحدثها (لغة واحدة على الأقل)", langsList: ["العربية", "الفرنسية", "الإنجليزية", "الألمانية", "الإسبانية", "البرتغالية", "الإيطالية", "أخرى"],
+      durL: "مدة الإقامة المرغوبة", durs: ["لم أقرّر بعد", "بضعة أيام", "من أسبوع إلى أسبوعين", "من أسبوعين إلى شهر", "من شهر إلى 3 أشهر", "أكثر من 3 أشهر"],
       factsL: "للتحقق من التوافق مع قواعد المنزل", factsList: ["أدخّن", "أسافر مع حيوان أليف", "أعمل عن بُعد (رحّالة رقمي)", "أسافر مع أطفال"],
+      levels: ["مبتدئ", "متوسط", "متقدم", "طليق"],
+      lvlPh: "المستوى…",
+      lvlL: "المستوى في {l}",
+      eLvl: "حدّد مستواك في كل لغة اخترتها.",
+      skillsList: ["البستنة", "الزراعة", "الطبخ", "أعمال يدوية وترميم", "البناء", "رعاية الأطفال", "رعاية الحيوانات", "التنظيف والصيانة", "المعلوماتية والرقمنة", "التصوير والفيديو", "التعليم واللغات", "التواصل ووسائل التواصل الاجتماعي", "مهارات أخرى"],
+      cityL: "المنطقة أو المدينة المرغوبة (اختياري)",
+      paxL: "عدد المسافرين",
+      paxSolo: "فردي · شخص واحد",
+      paxCouple: "زوجان · شخصان",
+      paxGroup: "مجموعة · {n} أشخاص",
+      datesL: "التوفر",
+      arrL: "تاريخ الوصول المرغوب",
+      depL: "تاريخ المغادرة المتوقع (اختياري)",
+      flexL: "مواعيدي مرنة",
+      skillsL: "المهارات التي يمكنك مشاركتها مع مضيفك (اختياري)",
+      needsL: "احتياجات خاصة للإشارة إليها (اختياري)",
+      needsPh: "نظام غذائي، سهولة الوصول، حساسية…",
+      xpL: "هل سبق أن شاركت في تبادل استضافة (مساعدة مقابل السكن)؟",
+      xpList: ["لا، هذه تجربتي الأولى", "نعم"],
+      confirmL: "أؤكد أن المعلومات الواردة في ملفي صحيحة.",
+      eConfirm: "ضع علامة على تأكيد الصحة للمتابعة.",
+      eDates: "يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول.",
+      gpPax: "المسافرون",
+      gpDates: "التواريخ",
+      gpSkills: "المهارات",
+      gpNeeds: "احتياجات خاصة",
+      gpXp: "تجربة تبادل استضافة",
+      gpFlex: "مواعيد مرنة",
       aboutL: "بضع كلمات عنك (اختياري)", aboutPh: "ما تحبه، وما تريد اكتشافه، وما يمكنك مشاركته…",
       prPriv: "لن يرى ملفك إلا المضيفون الذين ترسل إليهم طلباً. ويمكنك تعديله لاحقاً.",
       ePurpose: "اختر هدف رحلتك.", eLangs: "اختر لغة واحدة على الأقل.",
@@ -160,10 +300,38 @@
     }, de: {
       visaH:"Bevor Sie beginnen: Ihr Visum", visaP:"In vielen Ländern gilt das Erbringen von Dienstleistungen im Austausch gegen Unterkunft oder Mahlzeiten auch ohne Gehalt als Arbeit. Mit einem Touristenvisum oder ohne Arbeitserlaubnis kann dies verboten sein und zu einer Ausweisung oder einem Einreiseverbot führen.", visaChk:"Ich verpflichte mich, vor jedem Austausch zu prüfen, ob mein Visum oder mein Aufenthaltstitel mir diese Tätigkeit im Gastland erlaubt. Ich bin allein dafür verantwortlich, diese Vorschriften einzuhalten.", visaLink:"Prüfen, ob ich ein Visum benötige →", eVisa:"Bestätigen Sie die Verpflichtung bezüglich des Visums, um fortzufahren.",
       next: "Weiter →", eb_pr: "IHR GÄSTEPROFIL", h_pr: "Stellen Sie sich den Gastgebern vor", lead_pr: "Bevor der Gastgeber Ihre Anfrage annimmt, sieht er diese Vorstellung. Sie hilft ihm einzuschätzen, ob Ihr Aufenthalt zu ihm passt.",
-      destL: "Land, in dem Sie eine Unterkunft suchen", dests: ["Egal", "Tunesien", "Marokko", "Algerien", "Frankreich", "Deutschland", "Italien", "Spanien", "Portugal", "Belgien", "Niederlande", "Irland"], gpDest: "Zielland", purposeL: "Zweck Ihrer Reise", purposes: ["Auswählen…", "Kulturelle Entdeckungsreise", "Eine Sprache lernen oder üben", "Austausch von Dienstleistungen (Mithilfe gegen Unterkunft)", "Familienurlaub", "Studium oder Ausbildung", "Andere"],
-      langsL: "Sprachen, die Sie sprechen (mindestens eine)", langsList: ["Arabisch", "Französisch", "Englisch", "Deutsch", "Italienisch", "Spanisch", "Andere"],
-      durL: "Gewünschte Aufenthaltsdauer", durs: ["Noch nicht entschieden", "Weniger als eine Woche", "1 bis 2 Wochen", "2 bis 4 Wochen", "1 bis 3 Monate", "Mehr als 3 Monate"],
+      destL: "Land, in dem Sie eine Unterkunft suchen", dests: ["Egal", "Tunesien", "Marokko", "Algerien", "Frankreich", "Deutschland", "Italien", "Spanien", "Portugal", "Belgien", "Niederlande", "Irland"], gpDest: "Zielland", purposeL: "Zweck Ihrer Reise", purposes: ["Bitte wählen…", "Kulturelle Entdeckung und Eintauchen in den Alltag vor Ort", "Eine Sprache lernen oder üben", "Hilfe gegen Unterkunft", "Freiwilligenarbeit und Vereinsprojekte", "Landwirtschaft und Leben auf dem Bauernhof", "Ökologische und Umweltprojekte", "Leben und Austausch mit einer Gastfamilie", "Erfahrung in einem Hostel oder einer Unterkunft", "Tierschutz und Tierpflege", "Neue Fähigkeiten erlernen", "Sonstiges"],
+      langsL: "Sprachen, die Sie sprechen (mindestens eine)", langsList: ["Arabisch", "Französisch", "Englisch", "Deutsch", "Spanisch", "Portugiesisch", "Italienisch", "Andere"],
+      durL: "Gewünschte Aufenthaltsdauer", durs: ["Noch nicht entschieden", "Einige Tage", "1 bis 2 Wochen", "2 Wochen bis 1 Monat", "1 bis 3 Monate", "Mehr als 3 Monate"],
       factsL: "Zur Prüfung der Vereinbarkeit mit den Hausregeln", factsList: ["Ich rauche", "Ich reise mit einem Haustier", "Ich arbeite aus der Ferne (digitaler Nomade)", "Ich reise mit Kindern"],
+      levels: ["Anfänger", "Mittelstufe", "Fortgeschritten", "Fließend"],
+      lvlPh: "Niveau…",
+      lvlL: "Niveau in {l}",
+      eLvl: "Bitte geben Sie für jede gewählte Sprache Ihr Niveau an.",
+      skillsList: ["Gartenarbeit", "Landwirtschaft", "Kochen", "Heimwerken und Renovieren", "Bauarbeiten", "Kinderbetreuung", "Tierpflege", "Reinigung und Instandhaltung", "IT und Digitales", "Fotografie und Video", "Unterricht und Sprachen", "Kommunikation und soziale Netzwerke", "Weitere Fähigkeiten"],
+      cityL: "Gewünschte Region oder Stadt (optional)",
+      paxL: "Anzahl der Reisenden",
+      paxSolo: "Allein · 1 Person",
+      paxCouple: "Paar · 2 Personen",
+      paxGroup: "Gruppe · {n} Personen",
+      datesL: "Verfügbarkeit",
+      arrL: "Gewünschtes Anreisedatum",
+      depL: "Geplantes Abreisedatum (optional)",
+      flexL: "Meine Daten sind flexibel",
+      skillsL: "Fähigkeiten, die Sie mit Ihrem Gastgeber teilen können (optional)",
+      needsL: "Besondere Bedürfnisse (optional)",
+      needsPh: "Ernährung, Barrierefreiheit, Allergien…",
+      xpL: "Haben Sie schon an einem Gastaustausch (Hilfe gegen Unterkunft) teilgenommen?",
+      xpList: ["Nein, es ist meine erste Erfahrung", "Ja"],
+      confirmL: "Ich bestätige, dass die Angaben in meinem Profil richtig sind.",
+      eConfirm: "Bitte bestätigen Sie die Richtigkeit, um fortzufahren.",
+      eDates: "Das Abreisedatum muss nach dem Anreisedatum liegen.",
+      gpPax: "Reisende",
+      gpDates: "Daten",
+      gpSkills: "Fähigkeiten",
+      gpNeeds: "Besondere Bedürfnisse",
+      gpXp: "Erfahrung mit Gastaustausch",
+      gpFlex: "flexible Daten",
       aboutL: "Ein paar Worte über Sie (optional)", aboutPh: "Was Sie gerne tun, was Sie entdecken möchten, was Sie teilen können…",
       prPriv: "Ihr Profil ist nur für Gastgeber sichtbar, an die Sie eine Anfrage senden. Sie können es jederzeit bearbeiten.",
       ePurpose: "Wählen Sie den Zweck Ihrer Reise aus.", eLangs: "Geben Sie mindestens eine Sprache an.",
@@ -189,10 +357,38 @@
     }, zh: {
       visaH:"开始之前：你的签证", visaP:"在许多国家，即使没有报酬，以住宿或餐食作为交换提供帮助，也可能被视为工作。持旅游签证或没有工作许可时，这种行为可能被禁止，并导致被驱逐出境或被禁止再次入境。", visaChk:"我承诺，在每次交换开始之前，确认我的签证或居留许可允许我在接待国进行相关活动。我将独自承担遵守这些规定的全部责任。", visaLink:"检查我是否需要签证 →", eVisa:"请勾选签证承诺，以便继续。",
       next: "继续 →", eb_pr: "你的旅行者资料", h_pr: "向房东介绍自己", lead_pr: "在接受你的申请之前，房东会看到这段介绍。这有助于他们判断你的住宿安排是否适合自己。",
-      destL: "你希望入住的国家", dests: ["任何国家", "突尼斯", "摩洛哥", "阿尔及利亚", "法国", "德国", "意大利", "西班牙", "葡萄牙", "比利时", "荷兰", "爱尔兰"], gpDest: "目的地", purposeL: "旅行目的", purposes: ["请选择…", "文化探索", "学习或练习语言", "工作交换（以劳动换取住宿）", "家庭度假", "学习或培训", "其他"],
-      langsL: "你会说的语言（至少一种）", langsList: ["阿拉伯语", "法语", "英语", "德语", "意大利语", "西班牙语", "其他"],
-      durL: "希望的住宿时长", durs: ["尚未决定", "不到一周", "1 至 2 周", "2 至 4 周", "1 至 3 个月", "超过 3 个月"],
+      destL: "你希望入住的国家", dests: ["任何国家", "突尼斯", "摩洛哥", "阿尔及利亚", "法国", "德国", "意大利", "西班牙", "葡萄牙", "比利时", "荷兰", "爱尔兰"], gpDest: "目的地", purposeL: "旅行目的", purposes: ["请选择…", "文化探索与融入当地", "学习或练习语言", "以服务换住宿", "志愿服务与公益项目", "农业与农场生活", "生态与环保项目", "与接待家庭共同生活", "在青年旅舍或住宿场所的体验", "动物保护与照料", "学习新技能", "其他"],
+      langsL: "你会说的语言（至少一种）", langsList: ["阿拉伯语", "法语", "英语", "德语", "西班牙语", "葡萄牙语", "意大利语", "其他"],
+      durL: "希望的住宿时长", durs: ["尚未决定", "几天", "1至2周", "2周至1个月", "1至3个月", "3个月以上"],
       factsL: "用于确认与你的家庭规则是否兼容", factsList: ["我吸烟", "我携带宠物旅行", "我远程工作（数字游民）", "我带孩子旅行"],
+      levels: ["初级", "中级", "高级", "流利"],
+      lvlPh: "水平…",
+      lvlL: "{l}水平",
+      eLvl: "请为每种所选语言选择你的水平。",
+      skillsList: ["园艺", "农业", "烹饪", "手工维修与翻新", "建筑施工", "照看儿童", "照顾动物", "清洁与维护", "信息技术与数字", "摄影与视频", "教学与语言", "传播与社交媒体", "其他技能"],
+      cityL: "期望的地区或城市（可选）",
+      paxL: "旅行人数",
+      paxSolo: "独自 · 1人",
+      paxCouple: "两人 · 2人",
+      paxGroup: "团体 · {n}人",
+      datesL: "可入住时间",
+      arrL: "期望到达日期",
+      depL: "预计离开日期（可选）",
+      flexL: "我的日期可以灵活调整",
+      skillsL: "你可以与主人分享的技能（可选）",
+      needsL: "需要说明的特殊情况（可选）",
+      needsPh: "饮食、无障碍、过敏等…",
+      xpL: "你是否参加过接待交换（以帮助换住宿）？",
+      xpList: ["没有，这是我的第一次", "有"],
+      confirmL: "我确认个人资料中填写的信息准确无误。",
+      eConfirm: "请勾选信息准确的确认以继续。",
+      eDates: "离开日期必须晚于到达日期。",
+      gpPax: "旅行人数",
+      gpDates: "日期",
+      gpSkills: "技能",
+      gpNeeds: "特殊情况",
+      gpXp: "接待交换经历",
+      gpFlex: "日期灵活",
       aboutL: "简单介绍一下你自己（选填）", aboutPh: "你的兴趣、想探索的事物，以及你可以分享的内容……",
       prPriv: "你的个人资料只会对你发送申请的房东可见。你可以之后修改。",
       ePurpose: "请选择旅行目的。", eLangs: "请至少选择一种语言。",
@@ -246,6 +442,7 @@
     [].slice.call(document.querySelectorAll(".hgv-opt")).forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-plan") === plan ? "true" : "false"); });
     $("chosen").textContent = (SHOW_PRICES ? T.chosen : T.chosenFree).replace("{p}", solo ? T.soloName : T.coupleName).replace("{n}", PRICES[plan]);
     $("plan-price").parentNode.hidden = !SHOW_PRICES;
+    if (!paxTouched) $("pax").value = solo ? 1 : 2;
   }
   [].slice.call(document.querySelectorAll(".hgv-opt")).forEach(function (b) { b.addEventListener("click", function () { plan = b.getAttribute("data-plan"); drawPlan(); }); });
   drawPlan();
@@ -263,14 +460,42 @@
   function opts(sel, list) { list.forEach(function (t, i) { var o = document.createElement("option"); o.value = String(i); o.textContent = t; sel.appendChild(o); }); }
   opts($("purpose"), T.purposes); $("purpose").options[0].value = ""; opts($("dur"), T.durs); window.HGCountries.searchable($("dest"), lang, { placeholder: T.dests[0] });
   function checks(box, list, cls) { list.forEach(function (t, i) { var l = document.createElement("label"); if (cls) l.className = cls; var c = document.createElement("input"); c.type = "checkbox"; c.value = String(i); var sp = document.createElement("span"); sp.textContent = t; l.appendChild(c); l.appendChild(sp); box.appendChild(l); }); }
-  checks($("langs"), T.langsList, "hgv-chip"); checks($("facts"), T.factsList);
+  checks($("langs"), T.langsList, "hgv-chip"); checks($("skills"), T.skillsList, "hgv-chip"); checks($("facts"), T.factsList);
+  opts($("xp"), T.xpList);
+  /* Un niveau par langue cochée (jamais préchoisi : le voyageur le déclare lui-même) */
+  function drawLevels() {
+    var box = $("lvls"), keep = {}; [].slice.call(box.querySelectorAll("select")).forEach(function (x) { keep[x.getAttribute("data-l")] = x.value; });
+    box.textContent = "";
+    picked($("langs")).forEach(function (i) {
+      var row = document.createElement("label"), sp = document.createElement("span"), sel = document.createElement("select");
+      row.className = "hgv-lvl"; sp.textContent = T.lvlL.replace("{l}", T.langsList[i]);
+      sel.setAttribute("data-l", String(i)); sel.setAttribute("aria-label", sp.textContent);
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = T.lvlPh; sel.appendChild(o0);
+      T.levels.forEach(function (t, k) { var o = document.createElement("option"); o.value = String(k); o.textContent = t; sel.appendChild(o); });
+      if (keep[i] != null) sel.value = keep[i];
+      sel.addEventListener("change", function () { $("error-pr").textContent = ""; });
+      row.appendChild(sp); row.appendChild(sel); box.appendChild(row);
+    });
+  }
+  $("langs").addEventListener("change", drawLevels);
+  var paxTouched = false; $("pax").addEventListener("input", function () { paxTouched = true; });
+  var today = new Date(); today = today.getFullYear() + "-" + ("0" + (today.getMonth() + 1)).slice(-2) + "-" + ("0" + today.getDate()).slice(-2);
+  $("arr").min = today; $("dep").min = today;
+  $("arr").addEventListener("change", function () { if ($("arr").value) $("dep").min = $("arr").value; $("error-pr").textContent = ""; });
+  $("confirm").addEventListener("change", function () { $("error-pr").textContent = ""; });
   $("about").placeholder = T.aboutPh;
   function picked(box) { return [].slice.call(box.querySelectorAll("input:checked")).map(function (c) { return +c.value; }); }
-  function profile() { return { purpose: $("purpose").value === "" ? -1 : +$("purpose").value, langs: picked($("langs")), dur: +$("dur").value, dest: window.HGCountries.valid($("dest").value) ? $("dest").value : "", facts: picked($("facts")), about: $("about").value.trim().slice(0, 400) }; }
+  function levelsOf(langs) { return langs.map(function (i) { var x = $("lvls").querySelector('select[data-l="' + i + '"]'); return x && x.value !== "" ? +x.value : -1; }); }
+  function paxN() { var n = Math.round(+$("pax").value); return n >= 1 && n <= 12 ? n : (plan === "couple" ? 2 : 1); }
+  function paxText(n) { return n === 1 ? T.paxSolo : n === 2 ? T.paxCouple : T.paxGroup.replace("{n}", n); }
+  function profile() { var langs = picked($("langs")); return { purpose: $("purpose").value === "" ? -1 : +$("purpose").value, langs: langs, levels: levelsOf(langs), dur: +$("dur").value, dest: window.HGCountries.valid($("dest").value) ? $("dest").value : "", dcity: $("dcity").value.trim().slice(0, 80), pax: paxN(), arr: $("arr").value, dep: $("dep").value, flex: $("flex").checked, skills: picked($("skills")), facts: picked($("facts")), needs: $("needs").value.trim().slice(0, 200), xp: +$("xp").value, about: $("about").value.trim().slice(0, 400) }; }
   function checkProfile() {
     var p = profile(), e = $("error-pr");
     if (p.purpose < 1) { e.textContent = T.ePurpose; $("purpose").focus(); return false; }
     if (!p.langs.length) { e.textContent = T.eLangs; var c = $("langs").querySelector("input"); if (c) c.focus(); return false; }
+    if (p.levels.some(function (v) { return v < 0; })) { e.textContent = T.eLvl; var s0 = $("lvls").querySelector("select"); [].slice.call($("lvls").querySelectorAll("select")).some(function (x) { if (x.value === "") { s0 = x; return true; } return false; }); if (s0) s0.focus(); return false; }
+    if (p.arr && p.dep && p.dep <= p.arr) { e.textContent = T.eDates; $("dep").focus(); return false; }
+    if (!$("confirm").checked) { e.textContent = T.eConfirm; $("confirm").focus(); return false; }
     e.textContent = ""; return true;
   }
   ["purpose", "langs"].forEach(function (id) { $(id).addEventListener("change", function () { $("error-pr").textContent = ""; }); });
@@ -278,27 +503,32 @@
     var p = profile(), dl = $("gp-dl"); dl.textContent = "";
     $("gp-av").textContent = (name || "?").charAt(0).toUpperCase(); $("gp-name").textContent = name; $("gp-where").textContent = country;
     function row(k, v) { var dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; dl.appendChild(dt); dl.appendChild(dd); }
-    if (p.dest) row(T.gpDest, window.HGCountries.name(p.dest, lang));
+    if (p.dest || p.dcity) row(T.gpDest, [p.dest ? window.HGCountries.name(p.dest, lang) : "", p.dcity].filter(Boolean).join(", "));
     row(T.gpPurpose, T.purposes[p.purpose] || "—");
-    row(T.gpLangs, p.langs.map(function (i) { return T.langsList[i]; }).join(", "));
+    row(T.gpPax, paxText(p.pax));
+    row(T.gpLangs, p.langs.map(function (i, k) { return T.langsList[i] + " (" + T.levels[p.levels[k]] + ")"; }).join(", "));
     row(T.gpDur, T.durs[p.dur] || T.durs[0]);
+    if (p.arr || p.flex) row(T.gpDates, [p.arr ? p.arr + (p.dep ? " → " + p.dep : "") : "", p.flex ? T.gpFlex : ""].filter(Boolean).join(" · "));
+    if (p.skills.length) row(T.gpSkills, p.skills.map(function (i) { return T.skillsList[i]; }).join(", "));
+    row(T.gpXp, T.xpList[p.xp] || T.xpList[0]);
+    if (p.needs) row(T.gpNeeds, p.needs);
     row(T.gpRules, p.facts.length ? p.facts.map(function (i) { return T.factsList[i]; }).join(" · ") : T.gpNone);
     row(T.gpPlan, plan === "solo" ? T.soloName : T.coupleName);
     $("gp-about").textContent = p.about; $("gp-about").hidden = !p.about;
   }
   /* Le texte envoyé à l'équipe reste en français (même langue que le reste de la demande). */
-  var FR = { purposes: ["", "Découverte culturelle", "Apprendre ou pratiquer une langue", "Échange de services (aide contre logement)", "Vacances en famille", "Études ou formation", "Autre"], langs: ["Arabe", "Français", "Anglais", "Allemand", "Italien", "Espagnol", "Autre"], durs: ["Pas encore décidé", "Moins d’une semaine", "1 à 2 semaines", "2 à 4 semaines", "1 à 3 mois", "Plus de 3 mois"], facts: ["Fume", "Voyage avec un animal", "Travaille à distance", "Voyage avec des enfants"], dests: ["", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"] };
-  function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Langues : " + p.langs.map(function (i) { return FR.langs[i]; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—"), "Pays souhaité : " + (p.dest ? window.HGCountries.name(p.dest, "fr") : "peu importe"), "Code matching : " + matchCode(p)]; }
+  var FR = { purposes: ["", "Découverte culturelle et immersion locale", "Apprendre ou pratiquer une langue", "Échange de services contre hébergement", "Bénévolat et projets associatifs", "Agriculture et vie à la ferme", "Projets écologiques et environnementaux", "Vie et partage avec une famille d’accueil", "Expérience dans une auberge ou un hébergement", "Protection et soins aux animaux", "Apprentissage de nouvelles compétences", "Autre"], langs: ["Arabe", "Français", "Anglais", "Allemand", "Espagnol", "Portugais", "Italien", "Autre"], levels: ["Débutant", "Intermédiaire", "Avancé", "Courant"], skills: ["Jardinage", "Agriculture", "Cuisine", "Bricolage et rénovation", "Construction", "Garde d’enfants", "Soins aux animaux", "Ménage et entretien", "Informatique et numérique", "Photographie et vidéo", "Enseignement et langues", "Communication et réseaux sociaux", "Autres compétences"], xp: ["Non, première expérience", "Oui"], durs: ["Pas encore décidé", "Quelques jours", "1 à 2 semaines", "2 semaines à 1 mois", "1 à 3 mois", "Plus de 3 mois"], facts: ["Fume", "Voyage avec un animal", "Travaille à distance", "Voyage avec des enfants"], dests: ["", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"] };
+  function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Voyageurs : " + (p.pax === 1 ? "solo (1)" : p.pax === 2 ? "couple (2)" : "groupe (" + p.pax + ")"), "Langues : " + p.langs.map(function (i, k) { return FR.langs[i] + " (" + FR.levels[p.levels[k]] + ")"; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Dates : " + (p.arr ? "arrivée " + p.arr + (p.dep ? ", départ " + p.dep : "") : "non précisées") + (p.flex ? " (flexibles)" : ""), "Région ou ville souhaitée : " + (p.dcity || "—"), "Compétences : " + (p.skills.length ? p.skills.map(function (i) { return FR.skills[i]; }).join(", ") : "—"), "Besoins particuliers : " + (p.needs || "—"), "Expérience d’échange d’accueil : " + FR.xp[p.xp], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—"), "Pays souhaité : " + (p.dest ? window.HGCountries.name(p.dest, "fr") : "peu importe"), "Code matching : " + matchCode(p)]; }
   /* HostMatch côté voyageur : le code (objectif, langues, durée, habitudes, pays souhaité ; sans nom ni e-mail) reste sur cet appareil 14 jours pour afficher la compatibilité des offres. */
   function saveMatch() { try { localStorage.setItem("hg_match", JSON.stringify({ c: matchCode(profile()), t: Date.now() })); } catch (e) { /* stockage indisponible */ } }
   function saveGuestProfile() {
     var p = profile();
-    var safe = { version: 1, purpose: p.purpose, languages: p.langs, duration: p.dur,
-      destination: p.dest || "", facts: p.facts, travelType: plan === "couple" ? "couple" : "solo",
-      introduction: p.about.slice(0, 400) };
+    var safe = { version: 2, purpose: p.purpose, languages: p.langs, levels: p.levels, duration: p.dur,
+      destination: p.dest || "", city: p.dcity, travellers: p.pax, arrival: p.arr, departure: p.dep, flexible: !!p.flex,
+      skills: p.skills, facts: p.facts, needs: p.needs, experience: p.xp, introduction: p.about.slice(0, 400) };
     try { localStorage.setItem("hg_guest_profile_v1", JSON.stringify(safe)); } catch (e) { /* stockage indisponible */ }
   }
-  function matchCode(p) { return "hm1.p" + Math.max(0, p.purpose) + ".l" + p.langs.join(",") + ".d" + p.dur + ".f" + p.facts.join(",") + ".c-" + (p.dest || ""); }
+  function matchCode(p) { return "hm2.p" + Math.max(0, p.purpose) + ".l" + p.langs.join(",") + ".v" + p.levels.join(",") + ".d" + p.dur + ".f" + p.facts.join(",") + ".c-" + (p.dest || ""); }
 
   /* Étapes à venir (aperçu du tableau de bord) */
   var dash = $("dash");

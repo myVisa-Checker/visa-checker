@@ -70,14 +70,31 @@
       <div class="hgh-card hgh-form">
         <label class="hgh-label" for="dest" data-i="destL"></label>
         <select id="dest"></select>
+        <label class="hgh-label" for="dcity" data-i="cityL"></label>
+        <input id="dcity" maxlength="80" autocomplete="off">
         <label class="hgh-label" for="purpose" data-i="purposeL"></label>
         <select id="purpose" required></select>
-        <fieldset class="hgv-fs"><legend class="hgh-label" data-i="langsL"></legend><div class="hgv-chips" id="langs"></div></fieldset>
+        <label class="hgh-label" for="pax" data-i="paxL"></label>
+        <input id="pax" type="number" min="1" max="12" step="1" inputmode="numeric" value="1">
+        <fieldset class="hgv-fs"><legend class="hgh-label" data-i="langsL"></legend><div class="hgv-chips" id="langs"></div><div class="hgv-lvls" id="lvls"></div></fieldset>
         <label class="hgh-label" for="dur" data-i="durL"></label>
         <select id="dur"></select>
+        <fieldset class="hgv-fs"><legend class="hgh-label" data-i="datesL"></legend>
+          <div class="hgv-dates">
+            <label for="arr" data-i="arrL"></label><input id="arr" type="date">
+            <label for="dep" data-i="depL"></label><input id="dep" type="date">
+          </div>
+          <div class="hgh-checks"><label><input type="checkbox" id="flex"><span data-i="flexL"></span></label></div>
+        </fieldset>
+        <fieldset class="hgv-fs"><legend class="hgh-label" data-i="skillsL"></legend><div class="hgv-chips" id="skills"></div></fieldset>
         <fieldset class="hgv-fs"><legend class="hgh-label" data-i="factsL"></legend><div class="hgh-checks" id="facts"></div></fieldset>
+        <label class="hgh-label" for="needs" data-i="needsL"></label>
+        <input id="needs" maxlength="200" autocomplete="off">
+        <label class="hgh-label" for="xp" data-i="xpL"></label>
+        <select id="xp"></select>
         <label class="hgh-label" for="about" data-i="aboutL"></label>
         <textarea id="about" rows="4" maxlength="400"></textarea>
+        <div class="hgh-checks consent"><label><input type="checkbox" id="confirm"><span data-i="confirmL"></span></label></div>
         <p class="hgh-note" data-i="prPriv"></p>
       </div>
       <div class="hgh-actions">

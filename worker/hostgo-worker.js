@@ -497,7 +497,29 @@ async function handle(req, env) {
     let guestProfile = null;
     if (r.body.guestProfile !== undefined) {
       const p = r.body.guestProfile;
-      if (!p || typeof p !== "object" || Array.isArray(p) || p.version !== 1) return fail(req, env, 400, "bad_guest_profile");
+      if (!p || typeof p !== "object" || Array.isArray(p) || (p.version !== 1 && p.version !== 2)) return fail(req, env, 400, "bad_guest_profile");
+      if (p.version === 2) {
+        /* Profil voyageur complet (v2) : niveaux de langue, voyageurs, dates, compétences, besoins, expérience. Tout est déclaratif, rien n'est vérifié. */
+        const list = (value, max, limit) => {
+          if (!Array.isArray(value) || value.length > limit) return null;
+          const out = [];
+          for (const item of value) { const n = int(item, 0, max); if (n === null || out.includes(n)) return null; out.push(n); }
+          return out;
+        };
+        const day = (v) => (v === "" ? "" : typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + "T00:00:00Z")) ? v : null);
+        const purpose = int(p.purpose, 1, 11), duration = int(p.duration, 0, 5), travellers = int(p.travellers, 1, 12), experience = int(p.experience, 0, 1);
+        const languages = list(p.languages, 7, 8), facts = list(p.facts, 3, 4), skills = list(p.skills, 12, 13);
+        const levels = Array.isArray(p.levels) && languages && p.levels.length === languages.length && p.levels.every((n) => int(n, 0, 3) !== null) ? p.levels.slice() : null;
+        const destination = p.destination === "" ? "" : (typeof p.destination === "string" && /^[a-z]{2}$/i.test(p.destination) ? p.destination.toLowerCase() : null);
+        const arrival = day(p.arrival), departure = day(p.departure);
+        const bad = purpose === null || duration === null || travellers === null || experience === null || !languages || !languages.length || !levels || !facts || !skills || destination === null ||
+          arrival === null || departure === null || (arrival && departure && departure <= arrival) || typeof p.flexible !== "boolean" ||
+          (p.city !== undefined && typeof p.city !== "string") || (p.needs !== undefined && typeof p.needs !== "string") || (p.introduction !== undefined && typeof p.introduction !== "string") ||
+          Object.keys(p).some((k) => !["version", "purpose", "languages", "levels", "duration", "destination", "city", "travellers", "arrival", "departure", "flexible", "skills", "facts", "needs", "experience", "introduction"].includes(k));
+        if (bad) return fail(req, env, 400, "bad_guest_profile");
+        const city = str(p.city, 80), needs = str(p.needs, 200), introduction = str(p.introduction, 400);
+        guestProfile = { version: 2, purpose, languages, levels, duration, destination, ...(city ? { city } : {}), travellers, arrival, departure, flexible: p.flexible, skills, facts, ...(needs ? { needs } : {}), experience, ...(introduction ? { introduction } : {}) };
+      } else {
       const purpose = int(p.purpose, 1, 6), duration = int(p.duration, 0, 5);
       const pickList = (value, max, limit) => {
         if (!Array.isArray(value) || value.length > limit) return null;
@@ -515,9 +537,10 @@ async function handle(req, env) {
         return fail(req, env, 400, "bad_guest_profile");
       }
       guestProfile = { version: 1, purpose, languages, duration, destination, facts, travelType: p.travelType, ...(introduction ? { introduction } : {}) };
+      }
     }
     /* Code de compatibilité (objectif, langues, durée, habitudes, pays souhaité) : facultatif, sans nom ni e-mail ; une valeur invalide est simplement ignorée. */
-    const mcRaw = typeof r.body.mc === "string" ? r.body.mc.trim() : "", mc = mcRaw.length <= 80 && /^hm1(\.[pldfc][-a-z0-9,]*)+$/.test(mcRaw) ? mcRaw : "";
+    const mcRaw = typeof r.body.mc === "string" ? r.body.mc.trim() : "", mc = mcRaw.length <= 80 && /^hm[12](\.[pldfcv][-a-z0-9,]*)+$/.test(mcRaw) ? mcRaw : "";
     if (!name) return fail(req, env, 400, "invalid"); if (message.length < 20) return fail(req, env, 400, "invalid");
     const id = (await sha256("q|" + vk + "|" + off.id)).slice(0, 20), ex = await loadReq(env, id);
     if (ex && ex.status !== "closed") return json(req, env, { ok: true, id, status: ex.status, duplicate: true });
