@@ -37,7 +37,7 @@
   }
 
   /* Dictionnaires : [anglais, arabe] ; espagnol, portugais, chinois via SI.addLang (le français est la clé). */
-  var lang = pick(), IDX = lang === "en" ? 0 : lang === "ar" ? 1 : -1, DICT = {}, DX = { es: {}, pt: {}, de: {}, zh: {} }, EXT = lang === "es" || lang === "pt" || lang === "de" || lang === "zh";
+  var lang = pick(), IDX = lang === "en" ? 0 : lang === "ar" ? 1 : -1, DICT = {}, DX = { en: {}, ar: {}, es: {}, pt: {}, de: {}, zh: {} }, EXT = lang === "es" || lang === "pt" || lang === "de" || lang === "zh";
   function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
   function add(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) DICT[norm(k)] = o[k]; }
   /* Langues ajoutées (espagnol, portugais) : SI.addLang("es", { "texte français": "texto" }). Un texte sans traduction s'affiche en anglais, puis en français. */
@@ -46,6 +46,7 @@
     var nk = norm(key);
     if (EXT) { var x = DX[lang][nk]; if (x) return x; var en = DICT[nk]; return en && en[0] ? en[0] : null; }
     if (IDX < 0) return null;
+    var dx = DX[lang] && DX[lang][nk]; if (dx) return dx;
     var e = DICT[nk];
     return e && e[IDX] ? e[IDX] : null;
   }
@@ -175,8 +176,8 @@
   }
   /* Espagnol / portugais : charge /i18n/<langue>/<page>.js pour chaque dictionnaire de la page, puis applique. */
   function loadExt(cb) {
-    var src = [], n;
-    Array.prototype.forEach.call(d.querySelectorAll('script[src*="i18n/"]'), function (x) {
+    var src = [], n, ea = lang === "en" || lang === "ar";
+    if (!ea) Array.prototype.forEach.call(d.querySelectorAll('script[src*="i18n/"]'), function (x) {
       var raw = x.getAttribute("src") || "", m = /^(.*?)i18n\/([\w-]+)\.js/.exec(raw); if (m) src.push({ name: m[2], base: m[1] || "./" });
     });
     var ext = d.querySelector("[data-i18n-ext]"); if (ext && ext.getAttribute("data-i18n-ext")) src.push({ name: ext.getAttribute("data-i18n-ext"), base: "./" });
@@ -187,7 +188,8 @@
       d.head.appendChild(sc);
     });
   }
-  function init() { var go = function () { apply(d.body); if (EXT) { var mx = d.querySelector("[data-i18n-ext]"); if (mx) { textPass(mx); watch(); } } switcher(); hero(); }; if (EXT) loadExt(go); else go(); }
+  /* Anglais / arabe : seules les pages qui déclarent data-i18n-ext (texte aussi produit par JavaScript) chargent /i18n/<langue>/<page>.js. */
+  function init() { var EA = !EXT && IDX >= 0 && !!d.querySelector("[data-i18n-ext]"); var go = function () { apply(d.body); if (EXT || EA) { var mx = d.querySelector("[data-i18n-ext]"); if (mx) { textPass(mx); watch(); } } switcher(); hero(); }; if (EXT || EA) loadExt(go); else go(); }
 
   setAttrs();
   w.SI = { lang: lang, add: add, addLang: addLang, offer: OFFER, collect: collect, apply: apply, tr: tr, norm: norm, remember: remember };

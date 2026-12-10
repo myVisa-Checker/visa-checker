@@ -463,6 +463,20 @@ try {
   ok("Guest Preview hôte : gpDeclared et gpFoot présents en FR, EN et AR ; liste des pays chargée avant la messagerie", (mj.match(/gpDeclared:/g) || []).length === 3 && (mj.match(/gpFoot:/g) || []).length === 3 && hm.indexOf("hostgo-countries.js") > 0 && hm.indexOf("hostgo-countries.js") < hm.indexOf("hostgo-messagerie.js"));
 }
 
+/* Ausbildung : anglais et arabe sur les pages à texte produit par JavaScript */
+{
+  const pages = ["offres", "radar", "entreprise", "candidat", "candidat-espace"], swt = read("sw.js");
+  const keysOf = (f) => { const o = {}; (0, eval)("var SI={addLang:function(l,m){globalThis.__d=m}};" + read(f)); return Object.keys(globalThis.__d); };
+  for (const p of pages) {
+    const es = keysOf(`i18n/es/ausbildung-${p}.js`);
+    for (const l of ["en", "ar"]) {
+      const ks = keysOf(`i18n/${l}/ausbildung-${p}.js`), d = globalThis.__d;
+      ok(`Ausbildung ${p} : ${l} couvre toutes les clés de l'espagnol, sans valeur vide, précaché`, es.every((k) => ks.includes(k)) && ks.length === es.length && Object.values(d).every((v) => typeof v === "string" && v.trim()) && swt.includes(`"i18n/${l}/ausbildung-${p}.js"`));
+    }
+  }
+  ok("site-i18n : l'anglais et l'arabe chargent leur dictionnaire de page seulement si data-i18n-ext est présent", /EA = !EXT && IDX >= 0 && !!d\.querySelector\("\[data-i18n-ext\]"\)/.test(read("site-i18n.js")) && /DX = \{ en: \{\}, ar: \{\}/.test(read("site-i18n.js")));
+}
+
 console.log("\n" + pass + " réussis, " + fail + " échoués");
 
 process.exit(fail ? 1 : 0);

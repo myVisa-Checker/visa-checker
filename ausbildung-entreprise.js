@@ -3,7 +3,7 @@
   "use strict";
   var CFG = window.EMP_CONFIG || {}, API = CFG.api || "", ON = !!CFG.apiEnabled;
   var T = function (s) { var v = window.SI && window.SI.tr && window.SI.tr(s); if (!v) return s; return (/^\s/.test(s) ? " " : "") + v.replace(/<[^>]*>/g, "") + (/\s$/.test(s) ? " " : ""); };
-  var LG = (window.SI && window.SI.lang) || "fr", OT = function (o) { return (LG === "es" && o.title_es) || (LG === "pt" && o.title_pt) || (LG === "de" && o.title_de) || (LG === "zh" && o.title_zh) || o.title_fr; };
+  var LG = (window.SI && window.SI.lang) || "fr", OT = function (o) { return (LG === "es" && o.title_es) || (LG === "pt" && o.title_pt) || (LG === "de" && o.title_de) || (LG === "zh" && o.title_zh) || (LG === "en" && o.title_en) || (LG === "ar" && o.title_ar) || o.title_fr; };
   var $ = function (id) { return document.getElementById(id); };
   var LS = "emp_key", key = "", editing = false, occ = [];
   var LEGAL = {gmbh: "GmbH", ug: "UG (haftungsbeschränkt)", ag: "AG", ek: "e.K.", gbr: "GbR", kg: "KG", ohg: "OHG", gmbh_co_kg: "GmbH & Co. KG", eg: "eG", public: "Organisme public", other: "Autre"};
@@ -196,7 +196,7 @@
   /* ---------- Candidatures reçues ---------- */
   var ASTEPS = [["received", "📥 Reçue"], ["interview", "💬 Entretien"], ["contract", "📝 Contrat signé"], ["visa", "🛂 Démarches de visa"], ["arrived", "🎉 Arrivé en Allemagne"], ["rejected", "❌ Non retenue"]];
   var GERMAN_L = {none: "aucune notion", A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2"};
-  function region(code) { try { return new Intl.DisplayNames([LG === "es" ? "es" : "fr"], {type: "region"}).of(code) || code; } catch (e) { return code; } }
+  function region(code) { try { return new Intl.DisplayNames([LG], {type: "region"}).of(code) || code; } catch (e) { return code; } }
   function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function loadApps() {
     var box = $("aList"); box.textContent = "";
@@ -206,7 +206,7 @@
       d.items.forEach(function (x) {
         var c = x.candidate, card = mk("article", "ocard acand");
         card.appendChild(mk("h3", "", c.firstName + " " + c.lastName));
-        card.appendChild(mk("p", "muted", OT(occOf(x.offer.occupation)) + T(" · début ") + x.offer.start + T(" · reçue le ") + new Date(x.createdAt).toLocaleDateString(LG === "es" ? "es-ES" : "fr-FR")));
+        card.appendChild(mk("p", "muted", OT(occOf(x.offer.occupation)) + T(" · début ") + x.offer.start + T(" · reçue le ") + new Date(x.createdAt).toLocaleDateString(({en: "en-GB", ar: "ar", de: "de-DE", es: "es-ES", pt: "pt-PT", zh: "zh-CN"})[LG] || "fr-FR")));
         var dl = mk("dl", "fl");
         row(dl, "Nationalité", region(c.nationality)); row(dl, "Pays de résidence", region(c.country)); row(dl, "Allemand", T(GERMAN_L[c.german] || "") || c.german);
         card.appendChild(dl);
