@@ -31,7 +31,7 @@
         if(!data||!data.version)return;
         var previous=null;
         try{previous=localStorage.getItem(VERSION_KEY)}catch(e){}
-        if(previous&&previous!==data.version){waiting=null;show("update");return}
+        if(previous&&previous!==data.version){try{localStorage.setItem(VERSION_KEY,data.version)}catch(e){}waiting=null;show("update");return}
         try{if(!previous)localStorage.setItem(VERSION_KEY,data.version)}catch(e){}
       }).catch(function(){});
   }
