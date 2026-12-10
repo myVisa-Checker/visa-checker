@@ -116,6 +116,21 @@
         r.data.items.forEach(function (q) {
           var card = el("article", "hgh-card"); card.appendChild(el("h2", "", q.name)); card.appendChild(el("p", "hgo-meta", new Date(q.createdAt).toLocaleDateString(lang === "ar" ? "ar-TN" : lang)));
           card.appendChild(el("p", "", q.message));
+          if (q.guestProfile && q.guestProfile.version === 1) {
+            var gp = q.guestProfile, panel = el("section", "hgo-guest-preview");
+            panel.appendChild(el("h3", "", TX.gpTitle));
+            var dl = el("dl", "hgo-guest-data");
+            function gpRow(label, value) { if (value == null || value === "") return; dl.appendChild(el("dt", "", label)); dl.appendChild(el("dd", "", value)); }
+            gpRow(TX.gpPurpose, TX.gpPurposes[gp.purpose] || "");
+            gpRow(TX.gpLangs, (gp.languages || []).map(function (n) { return TX.gpLanguages[n] || ""; }).filter(Boolean).join(", "));
+            gpRow(TX.gpDuration, TX.gpDurations[gp.duration] || "");
+            gpRow(TX.gpDestination, gp.destination || "");
+            gpRow(TX.gpFacts, (gp.facts || []).map(function (n) { return TX.gpFactsList[n] || ""; }).filter(Boolean).join(" · ") || "—");
+            gpRow(TX.gpTravelType, gp.travelType === "couple" ? TX.gpCouple : TX.gpSolo);
+            if (dl.childNodes.length) panel.appendChild(dl);
+            if (gp.introduction) panel.appendChild(el("p", "hgo-guest-intro", gp.introduction));
+            card.appendChild(panel);
+          }
           if (q.mc && od && window.HGMatch) { var pm = window.HGMatch.parse(q.mc); if (pm) { var sc = window.HGMatch.score(od, pm); card.appendChild(el("p", "hgo-meta", sc.ok ? TX.mHost.replace("{n}", sc.score) : TX.mHostLow)); } } var st = el("p", "hgo-meta", TX[q.status] || ""); card.appendChild(st);
           var bar = el("div", "hgo-actions"), note = el("p", "hgo-meta"); note.setAttribute("aria-live", "polite"); var mw = el("div");
           function setMw() { mw.textContent = ""; if (q.messenger) { var b = kovaBtn(TX.chatH); b.addEventListener("click", function () { openChat("/offers/" + id + "/requests/" + q.id + "/messenger", H, b, note); }); mw.appendChild(b); mw.appendChild(el("p", "hgo-meta", TX.why)); } }
