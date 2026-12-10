@@ -499,11 +499,16 @@ async function handle(req, env) {
       const p = r.body.guestProfile;
       if (!p || typeof p !== "object" || Array.isArray(p) || p.version !== 1) return fail(req, env, 400, "bad_guest_profile");
       const purpose = int(p.purpose, 1, 6), duration = int(p.duration, 0, 5);
-      const languages = intList(p.languages, 6, 7), facts = intList(p.facts, 3, 4);
+      const pickList = (value, max, limit) => {
+        if (!Array.isArray(value) || value.length > limit) return null;
+        const out = [];
+        for (const item of value) { const n = int(item, 0, max); if (n === null || out.includes(n)) return null; out.push(n); }
+        return out;
+      };
+      const languages = pickList(p.languages, 6, 7), facts = pickList(p.facts, 3, 4);
       const destination = p.destination === "" ? "" : str(p.destination, 2).toLowerCase();
       const introduction = str(p.introduction, 400);
-      if (purpose === null || duration === null || !Array.isArray(p.languages) || !p.languages.length || languages.length !== p.languages.length ||
-          !Array.isArray(p.facts) || facts.length !== p.facts.length ||
+      if (purpose === null || duration === null || !languages || !languages.length || !facts ||
           (destination && !/^[a-z]{2}$/.test(destination)) ||
           !["solo", "couple"].includes(p.travelType) ||
           Object.keys(p).some((k) => !["version", "purpose", "languages", "duration", "destination", "facts", "travelType", "introduction"].includes(k))) {
