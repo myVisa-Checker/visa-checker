@@ -23,6 +23,18 @@
   };
   var SNOOZE="vc-pwa-snooze",DAYS=14,box=document.getElementById("pwa"),
       el=function(i){return document.getElementById(i)},mode=null,deferred=null,waiting=null;
+  var VERSION_KEY="vc-site-version";
+  function checkSiteVersion(){
+    fetch("/version.json?check="+Date.now(),{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error("version unavailable");return r.json()})
+      .then(function(data){
+        if(!data||!data.version)return;
+        var previous=null;
+        try{previous=localStorage.getItem(VERSION_KEY)}catch(e){}
+        if(previous&&previous!==data.version){try{localStorage.setItem(VERSION_KEY,data.version)}catch(e){}waiting=null;show("update");return}
+        try{if(!previous)localStorage.setItem(VERSION_KEY,data.version)}catch(e){}
+      }).catch(function(){});
+  }
   function lang(){var l=document.documentElement.lang;return T[l]?l:"fr"}
   function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   function standalone(){return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}

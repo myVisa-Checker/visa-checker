@@ -1,6 +1,6 @@
 /* Bannière « Nouvelle version disponible » pour toutes les pages (l'accueil et les vues IA ont la leur : visa-pwa.js).
    Enregistre le service worker si besoin, vérifie les mises à jour au retour sur l'onglet et toutes les 5 minutes,
-   puis propose de recharger. Aucune donnée envoyée, aucun stockage. */
+   puis propose de recharger. Le numéro de version est mémorisé localement, sans donnée personnelle. */
 (function () {
   "use strict";
   if (document.getElementById("pwa") || !("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
@@ -13,6 +13,21 @@
   };
   function lang() { var l = (window.SI && window.SI.lang) || document.documentElement.lang || "fr"; return T[l] ? l : "fr"; }
   var waiting = null, box = null;
+  var VERSION_KEY = "vc-site-version";
+  function checkSiteVersion() {
+    fetch("/version.json?check=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("version unavailable"); return r.json(); })
+      .then(function (data) {
+        if (!data || !data.version) return;
+        var previous = null;
+        try { previous = localStorage.getItem(VERSION_KEY); } catch (e) {}
+        if (previous && previous !== data.version) {
+          show();
+          return;
+        }
+        try { if (!previous) localStorage.setItem(VERSION_KEY, data.version); } catch (e) {}
+      }).catch(function () {});
+  }
   function show() {
     if (box) return;
     var link = document.createElement("link"); link.rel = "stylesheet"; link.href = "./update-notice.css"; document.head.appendChild(link);
@@ -28,7 +43,7 @@
   }
   function announce(reg) { if (reg.waiting && navigator.serviceWorker.controller) { waiting = reg.waiting; show(); } }
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
+    checkSiteVersion();\n    setInterval(checkSiteVersion, 60 * 1000);\n    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") checkSiteVersion(); });\n    navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
       reg.addEventListener("updatefound", function () {
         var w = reg.installing; if (!w) return;
         w.addEventListener("statechange", function () { if (w.state === "installed" && navigator.serviceWorker.controller) { waiting = w; show(); } });
