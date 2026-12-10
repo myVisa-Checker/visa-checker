@@ -287,7 +287,7 @@ async function reqMessenger(req, env, url, q, off, role) {
   if (!reqOpen(env, q, off)) return fail(req, env, 403, "messenger_closed");
   try { return json(req, env, { ok: true, url: await kovaReqLink(env, q, off, role, safeLang(url)) }); } catch (e) { return fail(req, env, 502, "messenger_unavailable"); }
 }
-const reqView = (env, q, off) => ({ id: q.id, name: q.name, message: q.message, mc: q.mc || "", status: q.status, createdAt: q.createdAt, messenger: reqOpen(env, q, off) });
+const reqView = (env, q, off) => ({ id: q.id, name: q.name, message: q.message, mc: q.mc || "", guestProfile: q.guestProfile || null, status: q.status, createdAt: q.createdAt, messenger: reqOpen(env, q, off) });
 
 async function handle(req, env) {
   const url = new URL(req.url), path = url.pathname.replace(/\/+$/, ""), m = req.method;
@@ -494,13 +494,35 @@ async function handle(req, env) {
     const off = await loadOffer(env, a[1]); if (!off || off.status !== "approved") return fail(req, env, 404, "not_found");
     r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
     const name = str(r.body.name, 40), message = str(r.body.message, 1000);
+    let guestProfile = null;
+    if (r.body.guestProfile !== undefined) {
+      const p = r.body.guestProfile;
+      if (!p || typeof p !== "object" || Array.isArray(p) || p.version !== 1) return fail(req, env, 400, "bad_guest_profile");
+      const purpose = int(p.purpose, 1, 6), duration = int(p.duration, 0, 5);
+      const pickList = (value, max, limit) => {
+        if (!Array.isArray(value) || value.length > limit) return null;
+        const out = [];
+        for (const item of value) { const n = int(item, 0, max); if (n === null || out.includes(n)) return null; out.push(n); }
+        return out;
+      };
+      const languages = pickList(p.languages, 6, 7), facts = pickList(p.facts, 3, 4);
+      const destination = p.destination === "" ? "" : (typeof p.destination === "string" && p.destination.length === 2 ? p.destination.toLowerCase() : null);
+      const introduction = str(p.introduction, 400);
+      if (purpose === null || duration === null || !languages || !languages.length || !facts ||
+          (destination === null || (destination && !/^[a-z]{2}$/.test(destination))) ||
+          !["solo", "couple"].includes(p.travelType) ||
+          Object.keys(p).some((k) => !["version", "purpose", "languages", "duration", "destination", "facts", "travelType", "introduction"].includes(k))) {
+        return fail(req, env, 400, "bad_guest_profile");
+      }
+      guestProfile = { version: 1, purpose, languages, duration, destination, facts, travelType: p.travelType, ...(introduction ? { introduction } : {}) };
+    }
     /* Code de compatibilité (objectif, langues, durée, habitudes, pays souhaité) : facultatif, sans nom ni e-mail ; une valeur invalide est simplement ignorée. */
     const mcRaw = typeof r.body.mc === "string" ? r.body.mc.trim() : "", mc = mcRaw.length <= 80 && /^hm1(\.[pldfc][-a-z0-9,]*)+$/.test(mcRaw) ? mcRaw : "";
     if (!name) return fail(req, env, 400, "invalid"); if (message.length < 20) return fail(req, env, 400, "invalid");
     const id = (await sha256("q|" + vk + "|" + off.id)).slice(0, 20), ex = await loadReq(env, id);
     if (ex && ex.status !== "closed") return json(req, env, { ok: true, id, status: ex.status, duplicate: true });
     if (ex) return fail(req, env, 409, "closed");
-    const q = { id, offerId: off.id, vk, name, message, ...(mc ? { mc } : {}), status: "pending", createdAt: now(), updatedAt: now() };
+    const q = { id, offerId: off.id, vk, name, message, ...(mc ? { mc } : {}), ...(guestProfile ? { guestProfile } : {}), status: "pending", createdAt: now(), updatedAt: now() };
     await saveReq(env, q); return json(req, env, { ok: true, id, status: "pending" }, 201);
   }
   if (a && m === "GET") {
