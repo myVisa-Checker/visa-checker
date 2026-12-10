@@ -456,6 +456,13 @@ try {
   ok("liens partenaires (identifiant d'affilié) : mention visible « aff-note »", /var AFFN=/.test(read("visa-app.js")) && /aff-note/.test(read("vc.css")));
 }
 
+/* Guest Preview côté hôte : fiche nette, sans innerHTML, textes dans les 3 langues */
+{
+  const mj = read("hostgo-messagerie.js"), css = read("hostgo-hote.css"), hm = read("hostgo-demandes.html");
+  ok("Guest Preview hôte : fiche hgo-gc (couverture, initiale, étiquettes, mention « déclaré ») sans innerHTML", /hgo-gc-cover/.test(mj) && /hgo-gc-badge/.test(mj) && !/innerHTML/.test(mj) && ["hgo-gc", "hgo-gc-av", "hgo-gc-tag", "hgo-gc-block"].every((c) => css.includes("." + c)));
+  ok("Guest Preview hôte : gpDeclared et gpFoot présents en FR, EN et AR ; liste des pays chargée avant la messagerie", (mj.match(/gpDeclared:/g) || []).length === 3 && (mj.match(/gpFoot:/g) || []).length === 3 && hm.indexOf("hostgo-countries.js") > 0 && hm.indexOf("hostgo-countries.js") < hm.indexOf("hostgo-messagerie.js"));
+}
+
 console.log("\n" + pass + " réussis, " + fail + " échoués");
 
 process.exit(fail ? 1 : 0);
