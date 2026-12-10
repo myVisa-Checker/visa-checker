@@ -291,6 +291,13 @@
   function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Langues : " + p.langs.map(function (i) { return FR.langs[i]; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—"), "Pays souhaité : " + (p.dest ? window.HGCountries.name(p.dest, "fr") : "peu importe"), "Code matching : " + matchCode(p)]; }
   /* HostMatch côté voyageur : le code (objectif, langues, durée, habitudes, pays souhaité ; sans nom ni e-mail) reste sur cet appareil 14 jours pour afficher la compatibilité des offres. */
   function saveMatch() { try { localStorage.setItem("hg_match", JSON.stringify({ c: matchCode(profile()), t: Date.now() })); } catch (e) { /* stockage indisponible */ } }
+  function saveGuestProfile() {
+    var p = profile();
+    var safe = { version: 1, purpose: p.purpose, languages: p.langs, duration: p.dur,
+      destination: p.dest || "", facts: p.facts, travelType: plan === "couple" ? "couple" : "solo",
+      introduction: p.about.slice(0, 400) };
+    try { localStorage.setItem("hg_guest_profile_v1", JSON.stringify(safe)); } catch (e) { /* stockage indisponible */ }
+  }
   function matchCode(p) { return "hm1.p" + Math.max(0, p.purpose) + ".l" + p.langs.join(",") + ".d" + p.dur + ".f" + p.facts.join(",") + ".c-" + (p.dest || ""); }
 
   /* Étapes à venir (aperçu du tableau de bord) */
@@ -349,7 +356,7 @@
       .then(function (sent) {
         if (timer) clearTimeout(timer); btn.disabled = false;
         guestPreview(name, country); saveMatch();
-        if (sent) { if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length); } else fallback(msg, name, mail);
+        if (sent) { saveGuestProfile(); if (!other) saveRole(mail, "traveler"); $("doneMsg").textContent = T.doneOk; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length); } else fallback(msg, name, mail);
       });
   });
 
