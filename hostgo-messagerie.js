@@ -72,7 +72,7 @@
       var l2 = el("label", "", TX.msg), m = el("textarea"); m.rows = 5; m.maxLength = 1000; l2.appendChild(m);
       var go = el("button", "hgh-btn", TX.send); go.type = "submit"; var er = el("p", "hgh-err"); er.setAttribute("role", "alert");
       var mcode = (function () { try { var o = JSON.parse(localStorage.getItem("hg_match") || "null"); if (o && o.c && Date.now() - o.t < 14 * 864e5 && /^hm1(\.[pldfc][-a-z0-9,]*)+$/.test(o.c) && o.c.length <= 80) return o.c; } catch (e) { /* ignoré */ } return ""; })();
-      var l3 = null, c3 = null;
+      var l3 = null, c3 = null, l4 = null, c4 = null;
       var guest = null;
       try { guest = JSON.parse(localStorage.getItem("hg_guest_profile_v1") || "null"); } catch (e) { guest = null; }
       var validGuest = guest && guest.version === 1 && Number.isInteger(guest.purpose) && Array.isArray(guest.languages) && guest.languages.length && Number.isInteger(guest.duration) && Array.isArray(guest.facts) && ["solo", "couple"].includes(guest.travelType);
@@ -84,13 +84,13 @@
           destination: guest.destination || "", facts: guest.facts, travelType: guest.travelType,
           introduction: String(guest.introduction || "").slice(0, 400) };
       }
-      if (mcode && !l3) { l3 = el("label", "hgo-only"); c3 = document.createElement("input"); c3.type = "checkbox"; l3.appendChild(c3); l3.appendChild(document.createTextNode(" " + TX.mJoin)); }
-      f.appendChild(l1); f.appendChild(l2); if (l3) f.appendChild(l3); f.appendChild(go); f.appendChild(er); box.appendChild(f);
+      if (mcode) { l4 = el("label", "hgo-only"); c4 = document.createElement("input"); c4.type = "checkbox"; l4.appendChild(c4); l4.appendChild(document.createTextNode(" " + TX.mJoin)); }
+      f.appendChild(l1); f.appendChild(l2); if (l3) f.appendChild(l3); if (l4) f.appendChild(l4); f.appendChild(go); f.appendChild(er); box.appendChild(f);
       f.addEventListener("submit", function (e) {
         e.preventDefault(); er.textContent = "";
         if (!n.value.trim() || m.value.trim().length < 20) { er.textContent = TX.short; return; }
         go.disabled = true;
-        session().then(function (t) { return api("/offers/" + window.HG_CURRENT_OFFER + "/requests", { method: "POST", headers: { Authorization: "Bearer " + t }, body: { name: n.value.trim(), message: m.value.trim(), mc: mcode && c3 && c3.checked ? mcode : undefined, guestProfile: gp && c3 && c3.checked ? gp : undefined } }); }).then(function (r) {
+        session().then(function (t) { return api("/offers/" + window.HG_CURRENT_OFFER + "/requests", { method: "POST", headers: { Authorization: "Bearer " + t }, body: { name: n.value.trim(), message: m.value.trim(), mc: mcode && c4 && c4.checked ? mcode : undefined, guestProfile: gp && c3 && c3.checked ? gp : undefined } }); }).then(function (r) {
           go.disabled = false;
           if ((r.status === 201 || r.status === 200) && r.data && r.data.id) { try { localStorage.setItem(key(), r.data.id); } catch (x) { /* ignoré */ } show(r.data.status, false, r.data.duplicate ? null : TX.sent); }
           else er.textContent = errOf(r);
