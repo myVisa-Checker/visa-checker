@@ -506,10 +506,10 @@ async function handle(req, env) {
         return out;
       };
       const languages = pickList(p.languages, 6, 7), facts = pickList(p.facts, 3, 4);
-      const destination = p.destination === "" ? "" : str(p.destination, 2).toLowerCase();
+      const destination = p.destination === "" ? "" : (typeof p.destination === "string" && p.destination.length === 2 ? p.destination.toLowerCase() : null);
       const introduction = str(p.introduction, 400);
       if (purpose === null || duration === null || !languages || !languages.length || !facts ||
-          (destination && !/^[a-z]{2}$/.test(destination)) ||
+          (destination === null || (destination && !/^[a-z]{2}$/.test(destination))) ||
           !["solo", "couple"].includes(p.travelType) ||
           Object.keys(p).some((k) => !["version", "purpose", "languages", "duration", "destination", "facts", "travelType", "introduction"].includes(k))) {
         return fail(req, env, 400, "bad_guest_profile");
