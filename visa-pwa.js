@@ -25,7 +25,7 @@
       el=function(i){return document.getElementById(i)},mode=null,deferred=null,waiting=null;
   var VERSION_KEY="vc-site-version";
   function checkSiteVersion(){
-    fetch("./version.json?check="+Date.now(),{cache:"no-store"})
+    fetch("/version.json?check="+Date.now(),{cache:"no-store"})
       .then(function(r){if(!r.ok)throw new Error("version unavailable");return r.json()})
       .then(function(data){
         if(!data||!data.version)return;
