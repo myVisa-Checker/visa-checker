@@ -45,8 +45,8 @@ const DEFAULT_ORIGINS = "https://checkmyvisa.org,https://www.checkmyvisa.org";
 /* Codes ISO 3166-1 alpha-2 des pays et territoires habités (même liste que hostgo-countries.js) ; « other » reste accepté pour les anciennes offres. */
 const COUNTRIES = "ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im in iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sj sk sl sm sn so sr ss st sv sx sy sz tc td tg th tj tk tl tm tn to tr tt tv tw tz ua ug us uy uz va vc ve vg vi vn vu wf ws ye yt za zm zw".split(" ").concat(["other"]);
 const CATS = ["family", "farm", "garden", "guesthouse", "exchange", "pets"];
-/* Les 12 types d'aide du formulaire -> les 6 catégories validées */
-const TYPE_TO_CAT = ["garden", "farm", "pets", "family", "family", "exchange", "guesthouse", "family", "exchange", "family", "family", "pets"];
+/* Les 18 types d'aide du formulaire -> les 6 catégories validées (les 12 premiers sont historiques : on ajoute à la fin, jamais de réindexation) */
+const TYPE_TO_CAT = ["garden", "farm", "pets", "family", "family", "exchange", "guesthouse", "family", "exchange", "family", "family", "pets", "exchange", "farm", "family", "guesthouse", "exchange", "farm"];
 const REASONS = ["spam", "fake", "unsafe", "inappropriate", "scam", "other"];
 const STATUSES = ["pending", "approved", "rejected", "hidden", "removed"];
 const MAX_PHOTO = 2 * 1024 * 1024, MAX_PHOTOS = 6, MAX_PHOTOS_TOTAL = 5 * 1024 * 1024, MAX_PIXELS = 40e6, MAX_BODY = 20000, PAGE_SIZE = 20, SCAN_MAX = 5, REPORT_HIDE_AT = 3, FREE_CONTACTS = 3, TOKEN_DAYS = 30;
@@ -96,10 +96,10 @@ function readOffer(b, partial) {
   }
   if (!partial || has("cats") || has("types")) {
     let cats = Array.isArray(b.cats) ? [...new Set(b.cats.filter((c) => CATS.includes(c)))] : [];
-    if (!cats.length && Array.isArray(b.types)) cats = [...new Set(intList(b.types, 11, 12).map((i) => TYPE_TO_CAT[i]))];
+    if (!cats.length && Array.isArray(b.types)) cats = [...new Set(intList(b.types, 17, 18).map((i) => TYPE_TO_CAT[i]))];
     if (!cats.length) return { error: "bad_categories" }; o.cats = cats;
   }
-  if (has("types")) o.types = intList(b.types, 11, 12);
+  if (has("types")) o.types = intList(b.types, 17, 18);
   for (const [k, max] of [["hours", 2], ["days", 2], ["stay", 5]]) if (!partial || has(k)) { const n = b[k] === undefined ? 0 : int(b[k], 0, max); if (n === null) return { error: "bad_" + k }; o[k] = n; }
   if (has("langs")) o.langs = (Array.isArray(b.langs) ? b.langs.slice(0, 10) : []).map((r) => (Array.isArray(r) && int(r[0], 0, 9) !== null && int(r[1], 0, 3) !== null ? [r[0], r[1]] : null)).filter(Boolean);
   if (has("lxOn")) o.lxOn = b.lxOn === true;
@@ -508,7 +508,7 @@ async function handle(req, env) {
         };
         const day = (v) => (v === "" ? "" : typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + "T00:00:00Z")) ? v : null);
         const purpose = int(p.purpose, 1, 11), duration = int(p.duration, 0, 5), travellers = int(p.travellers, 1, 12), experience = int(p.experience, 0, 1);
-        const languages = list(p.languages, 7, 8), facts = list(p.facts, 3, 4), skills = list(p.skills, 12, 13);
+        const languages = list(p.languages, 7, 8), facts = list(p.facts, 3, 4), skills = list(p.skills, 13, 14);
         const levels = Array.isArray(p.levels) && languages && p.levels.length === languages.length && p.levels.every((n) => int(n, 0, 3) !== null) ? p.levels.slice() : null;
         const destination = p.destination === "" ? "" : (typeof p.destination === "string" && /^[a-z]{2}$/i.test(p.destination) ? p.destination.toLowerCase() : null);
         const arrival = day(p.arrival), departure = day(p.departure);

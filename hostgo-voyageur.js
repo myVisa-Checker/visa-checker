@@ -19,7 +19,7 @@
       lvlPh: "Niveau…",
       lvlL: "Niveau en {l}",
       eLvl: "Indiquez votre niveau pour chaque langue choisie.",
-      skillsList: ["Jardinage", "Agriculture", "Cuisine", "Bricolage et rénovation", "Construction", "Garde d’enfants", "Soins aux animaux", "Ménage et entretien", "Informatique et numérique", "Photographie et vidéo", "Enseignement et langues", "Communication et réseaux sociaux", "Autres compétences"],
+      skillsList: ["Jardinage", "Agriculture", "Cuisine", "Bricolage et rénovation", "Construction", "Garde d’enfants", "Soins aux animaux", "Ménage et entretien", "Informatique et numérique", "Photographie et vidéo", "Enseignement et langues", "Communication et réseaux sociaux", "Artisanat et savoir-faire", "Autres compétences"],
       cityL: "Région ou ville souhaitée (facultatif)",
       paxL: "Nombre de voyageurs",
       paxSolo: "Solo · 1 personne",
@@ -77,7 +77,7 @@
       lvlPh: "Level…",
       lvlL: "Level in {l}",
       eLvl: "Please set your level for each language you selected.",
-      skillsList: ["Gardening", "Farming", "Cooking", "DIY and renovation", "Construction", "Childcare", "Animal care", "Cleaning and housekeeping", "IT and digital", "Photography and video", "Teaching and languages", "Communication and social media", "Other skills"],
+      skillsList: ["Gardening", "Farming", "Cooking", "DIY and renovation", "Construction", "Childcare", "Animal care", "Cleaning and housekeeping", "IT and digital", "Photography and video", "Teaching and languages", "Communication and social media", "Crafts and traditional skills", "Other skills"],
       cityL: "Preferred region or city (optional)",
       paxL: "Number of travellers",
       paxSolo: "Solo · 1 person",
@@ -135,7 +135,7 @@
       lvlPh: "Nivel…",
       lvlL: "Nivel de {l}",
       eLvl: "Indique su nivel en cada idioma elegido.",
-      skillsList: ["Jardinería", "Agricultura", "Cocina", "Bricolaje y reformas", "Construcción", "Cuidado de niños", "Cuidado de animales", "Limpieza y mantenimiento", "Informática y digital", "Fotografía y vídeo", "Enseñanza e idiomas", "Comunicación y redes sociales", "Otras competencias"],
+      skillsList: ["Jardinería", "Agricultura", "Cocina", "Bricolaje y reformas", "Construcción", "Cuidado de niños", "Cuidado de animales", "Limpieza y mantenimiento", "Informática y digital", "Fotografía y vídeo", "Enseñanza e idiomas", "Comunicación y redes sociales", "Artesanía y oficios tradicionales", "Otras competencias"],
       cityL: "Región o ciudad preferida (opcional)",
       paxL: "Número de viajeros",
       paxSolo: "Solo · 1 persona",
@@ -193,7 +193,7 @@
       lvlPh: "Nível…",
       lvlL: "Nível de {l}",
       eLvl: "Indique o seu nível em cada idioma escolhido.",
-      skillsList: ["Jardinagem", "Agricultura", "Cozinha", "Bricolage e renovação", "Construção", "Cuidado de crianças", "Cuidado de animais", "Limpeza e manutenção", "Informática e digital", "Fotografia e vídeo", "Ensino e idiomas", "Comunicação e redes sociais", "Outras competências"],
+      skillsList: ["Jardinagem", "Agricultura", "Cozinha", "Bricolage e renovação", "Construção", "Cuidado de crianças", "Cuidado de animais", "Limpeza e manutenção", "Informática e digital", "Fotografia e vídeo", "Ensino e idiomas", "Comunicação e redes sociais", "Artesanato e ofícios tradicionais", "Outras competências"],
       cityL: "Região ou cidade pretendida (opcional)",
       paxL: "Número de viajantes",
       paxSolo: "Individual · 1 pessoa",
@@ -251,7 +251,7 @@
       lvlPh: "المستوى…",
       lvlL: "المستوى في {l}",
       eLvl: "حدّد مستواك في كل لغة اخترتها.",
-      skillsList: ["البستنة", "الزراعة", "الطبخ", "أعمال يدوية وترميم", "البناء", "رعاية الأطفال", "رعاية الحيوانات", "التنظيف والصيانة", "المعلوماتية والرقمنة", "التصوير والفيديو", "التعليم واللغات", "التواصل ووسائل التواصل الاجتماعي", "مهارات أخرى"],
+      skillsList: ["البستنة", "الزراعة", "الطبخ", "أعمال يدوية وترميم", "البناء", "رعاية الأطفال", "رعاية الحيوانات", "التنظيف والصيانة", "المعلوماتية والرقمنة", "التصوير والفيديو", "التعليم واللغات", "التواصل ووسائل التواصل الاجتماعي", "الحِرف والمهارات التقليدية", "مهارات أخرى"],
       cityL: "المنطقة أو المدينة المرغوبة (اختياري)",
       paxL: "عدد المسافرين",
       paxSolo: "فردي · شخص واحد",
@@ -308,7 +308,7 @@
       lvlPh: "Niveau…",
       lvlL: "Niveau in {l}",
       eLvl: "Bitte geben Sie für jede gewählte Sprache Ihr Niveau an.",
-      skillsList: ["Gartenarbeit", "Landwirtschaft", "Kochen", "Heimwerken und Renovieren", "Bauarbeiten", "Kinderbetreuung", "Tierpflege", "Reinigung und Instandhaltung", "IT und Digitales", "Fotografie und Video", "Unterricht und Sprachen", "Kommunikation und soziale Netzwerke", "Weitere Fähigkeiten"],
+      skillsList: ["Gartenarbeit", "Landwirtschaft", "Kochen", "Heimwerken und Renovieren", "Bauarbeiten", "Kinderbetreuung", "Tierpflege", "Reinigung und Instandhaltung", "IT und Digitales", "Fotografie und Video", "Unterricht und Sprachen", "Kommunikation und soziale Netzwerke", "Handwerk und traditionelle Fertigkeiten", "Weitere Fähigkeiten"],
       cityL: "Gewünschte Region oder Stadt (optional)",
       paxL: "Anzahl der Reisenden",
       paxSolo: "Allein · 1 Person",
@@ -365,7 +365,7 @@
       lvlPh: "水平…",
       lvlL: "{l}水平",
       eLvl: "请为每种所选语言选择你的水平。",
-      skillsList: ["园艺", "农业", "烹饪", "手工维修与翻新", "建筑施工", "照看儿童", "照顾动物", "清洁与维护", "信息技术与数字", "摄影与视频", "教学与语言", "传播与社交媒体", "其他技能"],
+      skillsList: ["园艺", "农业", "烹饪", "手工维修与翻新", "建筑施工", "照看儿童", "照顾动物", "清洁与维护", "信息技术与数字", "摄影与视频", "教学与语言", "传播与社交媒体", "手工艺与传统技艺", "其他技能"],
       cityL: "期望的地区或城市（可选）",
       paxL: "旅行人数",
       paxSolo: "独自 · 1人",
@@ -517,7 +517,7 @@
     $("gp-about").textContent = p.about; $("gp-about").hidden = !p.about;
   }
   /* Le texte envoyé à l'équipe reste en français (même langue que le reste de la demande). */
-  var FR = { purposes: ["", "Découverte culturelle et immersion locale", "Apprendre ou pratiquer une langue", "Échange de services contre hébergement", "Bénévolat et projets associatifs", "Agriculture et vie à la ferme", "Projets écologiques et environnementaux", "Vie et partage avec une famille d’accueil", "Expérience dans une auberge ou un hébergement", "Protection et soins aux animaux", "Apprentissage de nouvelles compétences", "Autre"], langs: ["Arabe", "Français", "Anglais", "Allemand", "Espagnol", "Portugais", "Italien", "Autre"], levels: ["Débutant", "Intermédiaire", "Avancé", "Courant"], skills: ["Jardinage", "Agriculture", "Cuisine", "Bricolage et rénovation", "Construction", "Garde d’enfants", "Soins aux animaux", "Ménage et entretien", "Informatique et numérique", "Photographie et vidéo", "Enseignement et langues", "Communication et réseaux sociaux", "Autres compétences"], xp: ["Non, première expérience", "Oui"], durs: ["Pas encore décidé", "Quelques jours", "1 à 2 semaines", "2 semaines à 1 mois", "1 à 3 mois", "Plus de 3 mois"], facts: ["Fume", "Voyage avec un animal", "Travaille à distance", "Voyage avec des enfants"], dests: ["", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"] };
+  var FR = { purposes: ["", "Découverte culturelle et immersion locale", "Apprendre ou pratiquer une langue", "Échange de services contre hébergement", "Bénévolat et projets associatifs", "Agriculture et vie à la ferme", "Projets écologiques et environnementaux", "Vie et partage avec une famille d’accueil", "Expérience dans une auberge ou un hébergement", "Protection et soins aux animaux", "Apprentissage de nouvelles compétences", "Autre"], langs: ["Arabe", "Français", "Anglais", "Allemand", "Espagnol", "Portugais", "Italien", "Autre"], levels: ["Débutant", "Intermédiaire", "Avancé", "Courant"], skills: ["Jardinage", "Agriculture", "Cuisine", "Bricolage et rénovation", "Construction", "Garde d’enfants", "Soins aux animaux", "Ménage et entretien", "Informatique et numérique", "Photographie et vidéo", "Enseignement et langues", "Communication et réseaux sociaux", "Artisanat et savoir-faire", "Autres compétences"], xp: ["Non, première expérience", "Oui"], durs: ["Pas encore décidé", "Quelques jours", "1 à 2 semaines", "2 semaines à 1 mois", "1 à 3 mois", "Plus de 3 mois"], facts: ["Fume", "Voyage avec un animal", "Travaille à distance", "Voyage avec des enfants"], dests: ["", "Tunisie", "Maroc", "Algérie", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Belgique", "Pays-Bas", "Irlande"] };
   function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Voyageurs : " + (p.pax === 1 ? "solo (1)" : p.pax === 2 ? "couple (2)" : "groupe (" + p.pax + ")"), "Langues : " + p.langs.map(function (i, k) { return FR.langs[i] + " (" + FR.levels[p.levels[k]] + ")"; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Dates : " + (p.arr ? "arrivée " + p.arr + (p.dep ? ", départ " + p.dep : "") : "non précisées") + (p.flex ? " (flexibles)" : ""), "Région ou ville souhaitée : " + (p.dcity || "—"), "Compétences : " + (p.skills.length ? p.skills.map(function (i) { return FR.skills[i]; }).join(", ") : "—"), "Besoins particuliers : " + (p.needs || "—"), "Expérience d’échange d’accueil : " + FR.xp[p.xp], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—"), "Pays souhaité : " + (p.dest ? window.HGCountries.name(p.dest, "fr") : "peu importe"), "Code matching : " + matchCode(p)]; }
   /* HostMatch côté voyageur : le code (objectif, langues, durée, habitudes, pays souhaité ; sans nom ni e-mail) reste sur cet appareil 14 jours pour afficher la compatibilité des offres. */
   function saveMatch() { try { localStorage.setItem("hg_match", JSON.stringify({ c: matchCode(profile()), t: Date.now() })); } catch (e) { /* stockage indisponible */ } }

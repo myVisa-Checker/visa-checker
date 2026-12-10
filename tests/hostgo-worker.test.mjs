@@ -31,7 +31,7 @@ async function approve(env, id) { const r = await call(env, `/hg/admin/offers/${
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("  ok   " + name); };
 console.log("Worker Host & Go");
 
-await t("les 12 types d'aide du formulaire correspondent aux 6 catégories validées", () => { assert.equal(TYPE_TO_CAT.length, 12); assert.ok(TYPE_TO_CAT.every((c) => CATS.includes(c))); assert.equal(CATS.length, 6); assert.deepEqual(new Set(TYPE_TO_CAT), new Set(CATS)); });
+await t("les 18 types d'aide du formulaire correspondent aux 6 catégories validées", () => { assert.equal(TYPE_TO_CAT.length, 18); assert.ok(TYPE_TO_CAT.every((c) => CATS.includes(c))); assert.equal(CATS.length, 6); assert.deepEqual(new Set(TYPE_TO_CAT), new Set(CATS)); });
 
 await t("publication : offre créée en attente, jeton de gestion affiché une seule fois, rien de public", async () => {
   const env = mkEnv(); const r = await publish(env, 1);
@@ -541,12 +541,19 @@ await t("demandes : profil voyageur joint (v1 ancien, v2 complet), validé stric
   const bad = [
     { ...v2, purpose: 12 }, { ...v2, purpose: 0 }, { ...v2, languages: [] }, { ...v2, languages: [1, 8], levels: [1, 1] }, { ...v2, levels: [3] }, { ...v2, levels: [3, 4] },
     { ...v2, travellers: 0 }, { ...v2, travellers: 13 }, { ...v2, arrival: "10/02/2027" }, { ...v2, arrival: "2027-02-30" }, { ...v2, departure: "2027-02-10" },
-    { ...v2, flexible: "oui" }, { ...v2, skills: [13] }, { ...v2, skills: [1, 1] }, { ...v2, experience: 2 }, { ...v2, email: "a@b.c" }, { ...v2, city: 5 }, { ...v2, version: 3 },
+    { ...v2, flexible: "oui" }, { ...v2, skills: [14] }, { ...v2, skills: [1, 1] }, { ...v2, experience: 2 }, { ...v2, email: "a@b.c" }, { ...v2, city: 5 }, { ...v2, version: 3 },
   ];
   for (const b of bad) assert.equal((await send("X" + Math.random(), b)).status, 400, JSON.stringify(b).slice(0, 80));
   const items = (await call(env, `/hg/offers/${h.id}/requests`, { headers: H })).data.items, g = items.find((x) => x.name === "Ok2").guestProfile;
   assert.equal(g.version, 2); assert.deepEqual(g.levels, [3, 1]); assert.equal(g.city, "Lyon"); assert.equal(g.needs, "Sans gluten"); assert.equal(g.travellers, 2);
   assert.equal(JSON.stringify((await call(env, "/hg/offers/" + h.id)).data).includes("Sans gluten"), false, "jamais dans la vue publique");
+});
+
+await t("types d'aide : les 6 nouveaux (indices 12 à 17) sont acceptés et classés ; l'indice 18 est ignoré ; les anciens indices ne bougent pas", async () => {
+  assert.deepEqual(TYPE_TO_CAT.slice(0, 12), ["garden", "farm", "pets", "family", "family", "exchange", "guesthouse", "family", "exchange", "family", "family", "pets"]);
+  const env = mkEnv(); const r = await call(env, "/hg/offers", { method: "POST", body: offer(3, { cats: undefined, types: [12, 13, 15, 17, 18] }) });
+  assert.equal(r.status, 201); await approve(env, r.data.id);
+  const d = (await call(env, "/hg/offers/" + r.data.id)).data.offer; assert.deepEqual(d.cats.sort(), ["exchange", "farm", "guesthouse"]);
 });
 
 console.log("\n" + n + " tests du Worker Host & Go réussis");
