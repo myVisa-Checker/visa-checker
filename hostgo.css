@@ -253,3 +253,55 @@
   .hg-hero .hg-roles{margin-top:-30px}
   .hg-sr{max-width:592px;margin:0 auto}
 }
+
+
+/* Navigation mobile : conserver le logo et rendre les liens principaux accessibles. */
+@media(max-width:760px){
+  #hostgo .hg-nav{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:0;
+    padding:52px 14px 0;
+  }
+  #hostgo .hg-nav .hg-logo{
+    visibility:visible;
+    flex:0 0 auto;
+    min-width:0;
+    text-shadow:0 1px 8px rgba(0,0,0,.55);
+  }
+  #hostgo .hg-nav .hg-navlinks{
+    display:flex;
+    order:3;
+    flex:0 0 100%;
+    width:100%;
+    min-width:0;
+    gap:6px;
+    margin-top:10px;
+    padding:6px;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:14px;
+    background:rgba(4,24,52,.82);
+    backdrop-filter:blur(10px);
+  }
+  #hostgo .hg-nav .hg-navlinks::-webkit-scrollbar{display:none}
+  #hostgo .hg-nav .hg-navlinks a{
+    flex:0 0 auto;
+    padding:9px 11px;
+    border-radius:9px;
+    color:#fff;
+    font-size:12px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  #hostgo .hg-nav .hg-navlinks a:first-child{
+    background:var(--hg-yellow);
+    color:#111;
+  }
+  #hostgo .hg-nav .hg-sign{display:none}
+}
