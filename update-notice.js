@@ -43,7 +43,10 @@
   }
   function announce(reg) { if (reg.waiting && navigator.serviceWorker.controller) { waiting = reg.waiting; show(); } }
   window.addEventListener("load", function () {
-    checkSiteVersion();\n    setInterval(checkSiteVersion, 60 * 1000);\n    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") checkSiteVersion(); });\n    navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
+    checkSiteVersion();
+    setInterval(checkSiteVersion, 60 * 1000);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") checkSiteVersion(); });
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).then(function (reg) {
       reg.addEventListener("updatefound", function () {
         var w = reg.installing; if (!w) return;
         w.addEventListener("statechange", function () { if (w.state === "installed" && navigator.serviceWorker.controller) { waiting = w; show(); } });

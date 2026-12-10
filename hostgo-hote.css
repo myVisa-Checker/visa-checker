@@ -161,14 +161,7 @@ a.hgh-btn.ghost{color:var(--ink)}
 
 
 /* Guest Preview — carte de présentation intégrée aux demandes reçues */
-.hgo-guest-preview{margin:16px 0;padding:16px;border:1px solid rgba(31,112,76,.18);border-radius:16px;background:linear-gradient(145deg,#f3faf5,#fff);color:#193b2b}
-.hgo-guest-preview h3{margin:0 0 12px;font-size:1rem;font-weight:700;letter-spacing:.01em}
-.hgo-guest-data{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:8px 14px;margin:0}
-.hgo-guest-data dt{color:#668072;font-size:.84rem}
-.hgo-guest-data dd{margin:0;font-size:.9rem;font-weight:600;overflow-wrap:anywhere}
-.hgo-guest-intro{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(31,112,76,.14);font-size:.9rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:480px){.hgo-guest-data{grid-template-columns:1fr;gap:3px}.hgo-guest-data dd{margin-bottom:8px}}
-
+@media(max-width:480px){
 /* Guest Preview côté hôte : fiche nette du voyageur (couverture, initiale, repères, étiquettes). */
 .hgo-gc{margin:16px 0;border:1px solid #e1e8df;border-radius:18px;background:#fffefa;overflow:hidden;box-shadow:0 12px 34px rgba(25,48,38,.07);color:#1d2a24}
 .hgo-gc-cover{height:84px;background:linear-gradient(115deg,#173a30,#355c49);position:relative;overflow:hidden}
