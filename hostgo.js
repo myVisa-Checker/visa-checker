@@ -71,6 +71,24 @@
     go(0); track.scrollLeft = center(0); mark();
   }
   if (lang !== "fr") document.documentElement.classList.add("hg-nofr");
+  /* Carrousel « Choisissez votre expérience » : trois tuiles illustrées en tête (découverte culturelle, volontariat, ONG), puis les tuiles photo ; chaque tuile a son titre et sa description. */
+  (function () {
+    var track = $("hg-track"); if (!track) return;
+    var NEW = [["culture", "theme-culture.webp", ["Découverte culturelle", "Cultural discovery", "اكتشاف الثقافة", "Descubrimiento cultural", "Descoberta cultural", "Kulturelle Entdeckungen", "文化探索"], ["Cuisine locale, artisanat, traditions et savoir-faire.", "Local cooking, crafts, traditions and know-how.", "المطبخ المحلي والحِرف والتقاليد والمهارات.", "Cocina local, artesanía, tradiciones y saberes.", "Culinária local, artesanato, tradições e saberes.", "Lokale Küche, Handwerk, Traditionen und traditionelles Können.", "当地美食、手工艺、传统与技艺。"]], ["benevolat", "theme-benevolat.webp", ["Volontariat & projets sociaux", "Volunteering & social projects", "التطوع والمشاريع الاجتماعية", "Voluntariado y proyectos sociales", "Voluntariado e projetos sociais", "Freiwilligenarbeit und soziale Projekte", "志愿服务与社会项目"], ["Participer à un projet, donner un coup de main et échanger ses compétences.", "Take part in a project, lend a hand and exchange skills.", "شارك في مشروع، وقدّم المساعدة، وتبادل المهارات.", "Participar en un proyecto, echar una mano e intercambiar habilidades.", "Participar num projeto, dar uma ajuda e trocar competências.", "An einem Projekt teilnehmen, mit anpacken und Fähigkeiten austauschen.", "参与项目、出一份力、交流技能。"]], ["ong", "theme-ong.webp", ["ONG", "NGOs", "المنظمات غير الحكومية", "ONG", "ONG", "NGOs", "非政府组织"], ["Soutenez une association ou une ONG sur le terrain.", "Support a charity or NGO on the ground.", "ادعم جمعية أو منظمة غير حكومية ميدانياً.", "Apoya a una asociación u ONG sobre el terreno.", "Apoie uma associação ou ONG no terreno.", "Unterstützen Sie einen Verein oder eine NGO vor Ort.", "在当地支持协会或非政府组织。"]]];
+    var OLD = { farm: 0, guesthouse: 1, exchange: 2, pets: 3 };
+    function desc(li, text) { li.classList.add("hd"); var d = document.createElement("small"); d.textContent = text; li.appendChild(d); }
+    var firstOld = track.firstElementChild;
+    NEW.forEach(function (n) {
+      var li = document.createElement("li"); li.className = "hg-theme clean";
+      var img = document.createElement("img"); img.src = "./images/hostgo/" + n[1]; img.alt = ""; img.width = 640; img.height = 640; img.loading = "lazy"; img.decoding = "async";
+      var sp = document.createElement("span"); sp.textContent = t(n[2]); li.appendChild(img); li.appendChild(sp); desc(li, t(n[3])); track.insertBefore(li, firstOld);
+    });
+    [].slice.call(track.querySelectorAll("li.hg-theme:not(.hd)")).forEach(function (li) {
+      var src = (li.querySelector("img") || {}).src || "", k = /theme-(ferme|hotes|echange|animaux)/.exec(src); if (!k) return;
+      var id = { ferme: "farm", hotes: "guesthouse", echange: "exchange", animaux: "pets" }[k[1]];
+      THEMES.forEach(function (th) { if (th.id === id) desc(li, t(th.d)); });
+    });
+  })();
   carousel($("hg-car"), copy.carA);
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (copy[k] != null) el.textContent = copy[k]; });
   ["headline", "secure", "global", "human", "together"].forEach(function (k) { var el = document.querySelector('[data-i="' + k + '"]'); if (el && copy[k]) el.innerHTML = copy[k]; });
