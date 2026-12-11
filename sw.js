@@ -280,6 +280,7 @@ const PRECACHE = [
   "ausbildung-allemagne.html",
   "ausbildung-allemagne.css",
   "ausbildung-allemagne.js",
+  "ausbildung-parcours.js",
   "ausbildung-candidat.html",
   "ausbildung-entreprise.html",
   "ausbildung-entreprise.js",
