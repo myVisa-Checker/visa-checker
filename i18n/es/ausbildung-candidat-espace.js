@@ -144,5 +144,13 @@ SI.addLang("es", {
  "Pas encore de compte ?": "¿Aún no tiene cuenta?",
  "S'inscrire": "Registrarse",
  "Déjà un compte ?": "¿Ya tiene cuenta?",
- "Se connecter": "Iniciar sesión"
+ "Se connecter": "Iniciar sesión",
+ "Mot de passe *": "Contraseña *",
+ "Mot de passe * (8 caractères minimum)": "Contraseña * (mínimo 8 caracteres)",
+ "Afficher le mot de passe": "Mostrar contraseña",
+ "le mot de passe (8 caractères minimum)": "la contraseña (mínimo 8 caracteres)",
+ "E-mail ou mot de passe incorrect.": "E-mail o contraseña incorrectos.",
+ "Un compte existe déjà avec cet e-mail. Connectez-vous.": "Ya existe una cuenta con este e-mail. Inicie sesión.",
+ "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "Gratis. Postule a ofertas de empresas verificadas y siga cada candidatura.",
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "Cree su cuenta o inicie sesión para enviar su candidatura."
 });

@@ -212,11 +212,20 @@ function readCandidate(b, partial) {
   if (has("cvUrl")) { o.cvUrl = str(b.cvUrl, LIM.url); if (o.cvUrl && !(urlOk(o.cvUrl) && /^https:/.test(o.cvUrl))) return { error: "cvUrl" }; }
   return { data: o };
 }
+/* Mot de passe candidat : PBKDF2-SHA256 (100 000 itérations, sel aléatoire), jamais stocké en clair. */
+const b64 = (u) => btoa(String.fromCharCode(...u)), unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+async function pwHash(pw, salt) { const k = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]); return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 100000 }, k, 256)); }
+async function pwMake(pw) { const salt = crypto.getRandomValues(new Uint8Array(16)); return { s: b64(salt), h: b64(await pwHash(pw, salt)) }; }
+async function pwCheck(pw, rec) {
+  const a = await pwHash(pw, rec ? unb64(rec.s) : new Uint8Array(16)); if (!rec) return false;
+  const b = unb64(rec.h); let d = a.length ^ b.length; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0;
+}
+const pwOk = (p) => typeof p === "string" && p.length >= 8 && p.length <= 128;
 const candKeyHash = (env, k) => sha256("ck|" + k + (env.SECRET || ""));
 async function loadCand(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null; const raw = await env.KV.get("u:" + id); try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
 const saveCand = (env, u) => env.KV.put("u:" + u.id, JSON.stringify(u));
 async function candMe(req, env) { const k = bearer(req); if (!k) return null; const id = await env.KV.get("ck:" + (await candKeyHash(env, k))); return id ? loadCand(env, id) : null; }
-const candView = (u) => { const { kh, eh, ...rest } = u; return rest; };
+const candView = (u) => { const { kh, eh, pw, sessions, ...rest } = u; return rest; };
 /* Profil transmis à une entreprise qui a reçu la candidature */
 const candForEmployer = (u) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "" } : null);
 const appMeta = (a) => ({ s: a.status, c: a.companyId, u: a.candidateId, f: a.offerId, t: a.updatedAt });
@@ -299,13 +308,28 @@ async function handleCandidates(req, env, path, m, ip, url) {
     const b = r.body; if (b.consent !== true) return fail(req, env, 400, "consent");
     if (typeof b.sid !== "string" || !/^cand-[0-9a-f]{16}$/.test(b.sid)) return fail(req, env, 400, "sid");
     const v = readCandidate({ occupations: [], about: "", cvUrl: "", ...b }, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+    if (!pwOk(b.password)) return fail(req, env, 400, "invalid", { field: "password" });
     const id = (await sha256("uid|" + b.sid + (env.SECRET || ""))).slice(0, 20), accessKey = (await sha256("ukey|" + b.sid + "|" + env.SECRET)).slice(0, 48);
     if (await loadCand(env, id)) return json(req, env, { ok: true, id, accessKey });
     const eh = await sha256("ue|" + v.data.email + (env.SECRET || "")), taken = await env.KV.get("ue:" + eh);
     if (taken && taken !== id) return fail(req, env, 409, "email_taken");
     const kh = await candKeyHash(env, accessKey);
-    await env.KV.put("ue:" + eh, id); await saveCand(env, { id, createdAt: now(), updatedAt: now(), kh, eh, ...v.data }); await env.KV.put("ck:" + kh, id);
+    await env.KV.put("ue:" + eh, id); await saveCand(env, { id, createdAt: now(), updatedAt: now(), kh, eh, pw: await pwMake(b.password), ...v.data }); await env.KV.put("ck:" + kh, id);
     return json(req, env, { ok: true, id, accessKey }, 201);
+  }
+  if (path === "/emp/cand/login" && m === "POST") {
+    if (!(await limit(env, "clog:" + ip, 20, 900))) return fail(req, env, 429, "rate");
+    r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+    const email = str(r.body.email, LIM.email).toLowerCase(), password = typeof r.body.password === "string" ? r.body.password.slice(0, 128) : "";
+    if (!emailOk(email) || !password) return fail(req, env, 401, "login");
+    const eh = await sha256("ue|" + email + (env.SECRET || ""));
+    if (!(await limit(env, "clogm:" + eh, 10, 900))) return fail(req, env, 429, "rate");
+    const uid = await env.KV.get("ue:" + eh), u = uid ? await loadCand(env, uid) : null;
+    if (!(await pwCheck(password, u && u.pw)) || !u) return fail(req, env, 401, "login");
+    const accessKey = hex(crypto.getRandomValues(new Uint8Array(24))), kh = await candKeyHash(env, accessKey);
+    u.sessions = [...(u.sessions || []), kh]; while (u.sessions.length > 5) await env.KV.delete("ck:" + u.sessions.shift());
+    await env.KV.put("ck:" + kh, u.id); u.updatedAt = now(); await saveCand(env, u);
+    return json(req, env, { ok: true, accessKey });
   }
   const ca = /^\/emp\/cand\/me(?:\/applications(?:\/([0-9a-f]{20})\/(withdraw|messenger))?)?$/.exec(path);
   if (ca) {
@@ -315,6 +339,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       if (m === "GET") return json(req, env, { ok: true, candidate: candView(u) });
       if (m === "DELETE") {
         for (const k of await scanApps(env, (x) => x.u === u.id)) { await kovaClose(env, await loadApp(env, k.name.slice(2))); await env.KV.delete(k.name); }
+        for (const x of u.sessions || []) await env.KV.delete("ck:" + x);
         await env.KV.delete("u:" + u.id); await env.KV.delete("ck:" + u.kh); await env.KV.delete("ue:" + u.eh);
         return json(req, env, { ok: true, deleted: true });
       }

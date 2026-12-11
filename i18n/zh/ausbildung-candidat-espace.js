@@ -144,5 +144,13 @@ SI.addLang("zh", {
  "Pas encore de compte ?": "还没有账户？",
  "S'inscrire": "注册",
  "Déjà un compte ?": "已有账户？",
- "Se connecter": "登录"
+ "Se connecter": "登录",
+ "Mot de passe *": "密码 *",
+ "Mot de passe * (8 caractères minimum)": "密码 *（至少 8 个字符）",
+ "Afficher le mot de passe": "显示密码",
+ "le mot de passe (8 caractères minimum)": "密码（至少 8 个字符）",
+ "E-mail ou mot de passe incorrect.": "电子邮箱或密码不正确。",
+ "Un compte existe déjà avec cet e-mail. Connectez-vous.": "此邮箱已有账户，请登录。",
+ "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "免费。申请经过核实企业的职位，并跟踪每一份申请。",
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "请创建账户或登录以发送您的申请。"
 });

@@ -144,5 +144,13 @@ SI.addLang("en", {
  "Pas encore de compte ?": "Don't have an account yet?",
  "S'inscrire": "Sign up",
  "Déjà un compte ?": "Already have an account?",
- "Se connecter": "Sign in"
+ "Se connecter": "Sign in",
+ "Mot de passe *": "Password *",
+ "Mot de passe * (8 caractères minimum)": "Password * (8 characters minimum)",
+ "Afficher le mot de passe": "Show password",
+ "le mot de passe (8 caractères minimum)": "the password (8 characters minimum)",
+ "E-mail ou mot de passe incorrect.": "Incorrect e-mail or password.",
+ "Un compte existe déjà avec cet e-mail. Connectez-vous.": "An account already exists with this e-mail. Sign in.",
+ "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "Free. Apply to offers from verified companies and follow each application.",
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "Create your account or sign in to send your application."
 });

@@ -13,18 +13,18 @@
   var GERMAN_L = {none: "aucune notion", A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2"};
   var STEPS = [["received", "Envoyée"], ["interview", "Entretien"], ["contract", "Contrat signé"], ["visa", "Visa"], ["arrived", "Arrivée"]];
   var STATUS_TXT = {received: "📥 Envoyée : l'entreprise l'examine.", interview: "💬 Entretien : l'entreprise souhaite vous rencontrer. Surveillez vos e-mails.", contract: "📝 Contrat de formation signé. Préparez votre visa.", visa: "🛂 Démarches de visa en cours.", arrived: "🎉 Arrivé en Allemagne. Bonne formation !", rejected: "❌ Non retenue. Ne vous découragez pas : postulez à d'autres offres.", withdrawn: "↩ Retirée par vous."};
-  var FIELD = {firstName: "le prénom", lastName: "le nom", email: "l'e-mail", nationality: "la nationalité", country: "le pays où vous vivez", german: "le niveau d'allemand", cvUrl: "le lien du CV (https://…)", consent: "l'acceptation des conditions", message: "le message (50 caractères minimum)"};
-  var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous avec votre clé.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez.", offer_unavailable: "Cette offre n'est plus disponible.", already_applied: "Vous avez déjà postulé à cette offre.", too_many: "Vous avez déjà 20 candidatures en cours. Retirez-en une pour postuler ailleurs.", closed: "Cette candidature est déjà close.", not_found: "Candidature introuvable."};
+  var FIELD = {firstName: "le prénom", lastName: "le nom", email: "l'e-mail", nationality: "la nationalité", country: "le pays où vous vivez", german: "le niveau d'allemand", cvUrl: "le lien du CV (https://…)", password: "le mot de passe (8 caractères minimum)", consent: "l'acceptation des conditions", message: "le message (50 caractères minimum)"};
+  var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", login: "E-mail ou mot de passe incorrect.", email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez.", offer_unavailable: "Cette offre n'est plus disponible.", already_applied: "Vous avez déjà postulé à cette offre.", too_many: "Vous avez déjà 20 candidatures en cours. Retirez-en une pour postuler ailleurs.", closed: "Cette candidature est déjà close.", not_found: "Candidature introuvable."};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function region(code) { try { return new Intl.DisplayNames([LG], {type: "region"}).of(code) || code; } catch (e) { return code; } }
   function store(get, val) { try { if (get) return localStorage.getItem(LS) || ""; if (val) localStorage.setItem(LS, val); else localStorage.removeItem(LS); } catch (e) { /* stockage indisponible */ } return ""; }
   function show(id) {
-    ["pNew", "pKey", "pKeyShow", "pDash", "pApps", "pApply"].forEach(function (x) { $(x).hidden = x !== id && !(x === "pApps" && id === "pDash") && !(x === "pApply" && id === "pDash" && target); });
-    document.querySelector(".etabs").hidden = true;
+    ["pNew", "pKey", "pOld", "pKeyShow", "pDash", "pApps", "pApply"].forEach(function (x) { $(x).hidden = x !== id && !(x === "pApps" && id === "pDash") && !(x === "pApply" && id === "pDash" && target); });
+    document.querySelector(".etabs").hidden = true; document.body.classList.toggle("authpg", ["pNew", "pKey", "pOld"].indexOf(id) >= 0 && !editing);
     $("pTarget").hidden = !$("tOffer").textContent || id === "pDash";
   }
-  function tab(which) { $("tabNew").setAttribute("aria-selected", String(which === "new")); $("tabKey").setAttribute("aria-selected", String(which === "key")); show(which === "new" ? "pNew" : "pKey"); }
+  function tab(which) { $("tabNew").setAttribute("aria-selected", String(which === "new")); $("tabKey").setAttribute("aria-selected", String(which !== "new")); show(which === "new" ? "pNew" : which === "old" ? "pOld" : "pKey") }
   function err(id, msg) { $(id).textContent = msg || ""; $(id).hidden = !msg; if (msg) $(id).scrollIntoView({block: "center", behavior: "smooth"}); }
   function api(method, path, body) {
     var h = {"Content-Type": "application/json"}; if (key) h.Authorization = "Bearer " + key;
@@ -72,11 +72,13 @@
     o.occupations = [].slice.call(f.querySelectorAll('input[name="occupations"]:checked')).map(function (x) { return x.value; });
     return o;
   }
+  function pwOk(p) { return typeof p === "string" && p.length >= 8 && p.length <= 128; }
   function check(o, f) {
     var req = ["firstName", "lastName", "email", "nationality", "country", "german"];
     for (var i = 0; i < req.length; i++) if (!o[req[i]]) return req[i];
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) return "email";
     if (o.cvUrl && !/^https:\/\/[^\s]+\.[^\s]+/.test(o.cvUrl)) return "cvUrl";
+    if (!editing && !pwOk(f.elements.password.value)) return "password";
     if (!editing && !f.elements.consent.checked) return "consent";
     return "";
   }
@@ -87,12 +89,12 @@
     err("errNew", ""); $("bNew").disabled = true;
     var p;
     if (editing) p = api("PATCH", "/cand/me", o);
-    else { if (!f.dataset.sid) f.dataset.sid = sid(); o.sid = f.dataset.sid; o.consent = true; p = api("POST", "/candidates", o); }
+    else { if (!f.dataset.sid) f.dataset.sid = sid(); o.sid = f.dataset.sid; o.consent = true; o.password = f.elements.password.value; p = api("POST", "/candidates", o); }
     p.then(function (d) {
       $("bNew").disabled = false;
       if (!d.ok) { err("errNew", msgOf(d)); return; }
       if (editing) { editing = false; $("bNew").textContent = "Créer mon compte"; dash(d.candidate); return; }
-      key = d.accessKey; store(false, key); $("keyVal").textContent = key; show("pKeyShow"); window.scrollTo(0, 0);
+      key = d.accessKey; store(false, key); f.elements.password.value = ""; open();
     });
   });
   $("bCopy").addEventListener("click", function () {
@@ -101,11 +103,22 @@
   });
   $("bGo").addEventListener("click", function () { open(); });
   $("fKey").addEventListener("submit", function (e) {
-    e.preventDefault(); var v = (e.target.elements.key.value || "").replace(/\s+/g, "").toLowerCase();
-    if (!/^[0-9a-f]{48}$/.test(v)) { err("errKey", T("La clé contient 48 caractères (chiffres et lettres a à f).")); return; }
+    e.preventDefault(); var f = e.target, em = (f.elements.email.value || "").trim().toLowerCase(), pw = f.elements.password.value || "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || !pw) { err("errKey", T("E-mail ou mot de passe incorrect.")); return; }
     if (!ON) { err("errKey", "Les comptes candidats ouvrent bientôt."); return; }
-    key = v; if (e.target.elements.remember.checked) store(false, key); err("errKey", ""); open();
+    err("errKey", "");
+    api("POST", "/cand/login", {email: em, password: pw}).then(function (d) {
+      if (!d.ok) { err("errKey", msgOf(d)); return; }
+      key = d.accessKey; store(false, key); f.elements.password.value = ""; open();
+    });
   });
+  $("fOld").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = (e.target.elements.key.value || "").replace(/\s+/g, "").toLowerCase();
+    if (!/^[0-9a-f]{48}$/.test(v)) { err("errOld", T("La clé contient 48 caractères (chiffres et lettres a à f).")); return; }
+    if (!ON) { err("errOld", "Les comptes candidats ouvrent bientôt."); return; }
+    key = v; if (e.target.elements.remember.checked) store(false, key); err("errOld", ""); open();
+  });
+  [].forEach.call(document.querySelectorAll(".pweye"), function (b) { b.addEventListener("click", function () { var i = b.parentNode.querySelector("input"); i.type = i.type === "password" ? "text" : "password"; }); });
   function kovaLogo() { var i = document.createElement("img"); i.src = "images/kova-logo-64.png"; i.alt = ""; i.width = 22; i.height = 22; return i; }
   function openMessenger(path, btn, note) {
     var w = window.open("about:blank", "_blank"); btn.disabled = true; note.textContent = "";
@@ -130,7 +143,7 @@
     loadApps();
   }
   $("bEdit").addEventListener("click", function () {
-    if (!current) return; editing = true; var f = $("fNew");
+    if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew");
     ["firstName", "lastName", "email", "nationality", "country", "german", "about", "cvUrl"].forEach(function (k) { f.elements[k].value = current[k] || ""; });
     renderOcc(current.occupations || []); f.querySelector(".consent").hidden = true; $("bNew").textContent = "Enregistrer";
     document.querySelector(".etabs").hidden = true; ["pDash", "pApps", "pApply", "pKey"].forEach(function (x) { $(x).hidden = true; }); $("pNew").hidden = false; window.scrollTo(0, 0);
@@ -196,6 +209,8 @@
   $("tabKey").addEventListener("click", function () { tab("key"); });
   $("goSignup").addEventListener("click", function () { tab("new"); window.scrollTo(0, 0); });
   $("goLogin").addEventListener("click", function () { tab("key"); window.scrollTo(0, 0); });
+  $("goOld").addEventListener("click", function () { tab("old"); window.scrollTo(0, 0); });
+  $("goNew2").addEventListener("click", function () { tab("key"); window.scrollTo(0, 0); });
   function start() {
     var m = /[?&]offre=([0-9a-f]{20})/.exec(location.search);
     var go = function () { key = store(true); if (key && /^[0-9a-f]{48}$/.test(key)) open(); else tab("key"); };

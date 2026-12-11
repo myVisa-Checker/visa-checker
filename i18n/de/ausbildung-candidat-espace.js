@@ -144,5 +144,13 @@ SI.addLang("de", {
  "Pas encore de compte ?": "Noch kein Konto?",
  "S'inscrire": "Registrieren",
  "Déjà un compte ?": "Schon ein Konto?",
- "Se connecter": "Anmelden"
+ "Se connecter": "Anmelden",
+ "Mot de passe *": "Passwort *",
+ "Mot de passe * (8 caractères minimum)": "Passwort * (mindestens 8 Zeichen)",
+ "Afficher le mot de passe": "Passwort anzeigen",
+ "le mot de passe (8 caractères minimum)": "das Passwort (mindestens 8 Zeichen)",
+ "E-mail ou mot de passe incorrect.": "E-Mail oder Passwort falsch.",
+ "Un compte existe déjà avec cet e-mail. Connectez-vous.": "Mit dieser E-Mail existiert bereits ein Konto. Bitte melden Sie sich an.",
+ "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "Kostenlos. Bewerben Sie sich auf Angebote geprüfter Unternehmen und verfolgen Sie jede Bewerbung.",
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "Erstellen Sie Ihr Konto oder melden Sie sich an, um Ihre Bewerbung zu senden."
 });

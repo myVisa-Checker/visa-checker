@@ -215,7 +215,21 @@ console.log(`${m2} tests des offres de formation réussis`);
 /* ---------- Étape 3 : compte candidat et candidatures ---------- */
 let m3 = 0; const t3 = async (name, fn) => { await fn(); m3++; console.log("  ok   " + name); };
 console.log("Candidats et candidatures");
-const cand = (n, x = {}) => ({ sid: "cand-" + String(n).padStart(16, "0"), consent: true, firstName: "Amina", lastName: "Ben Ali", email: `amina${n}@example.org`, country: "TN", nationality: "TN", german: "B1", occupations: ["baecker"], about: "Motivée.", ...x });
+await (async () => {
+  const env = mkEnv(); const cd = (n) => ({ sid: "cand-" + String(n).padStart(16, "0"), consent: true, firstName: "A", lastName: "B", email: `pw${n}@example.org`, country: "TN", nationality: "TN", german: "B1", password: "Motdepasse-2026" });
+  const bad = await call(env, "/emp/candidates", { method: "POST", body: { ...cd(1), password: "court" } }); assert.equal(bad.data.field, "password");
+  const reg = await call(env, "/emp/candidates", { method: "POST", body: cd(1) }); assert.equal(reg.status, 201);
+  assert.ok(![...env.KV.m.values()].some((e) => e.v.includes("Motdepasse-2026")), "mot de passe stocké en clair");
+  const ok = await call(env, "/emp/cand/login", { method: "POST", body: { email: "PW1@example.org", password: "Motdepasse-2026" } }); assert.equal(ok.status, 200); assert.match(ok.data.accessKey, /^[0-9a-f]{48}$/);
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth(ok.data.accessKey) })).data.candidate.email, "pw1@example.org");
+  assert.ok(!("pw" in (await call(env, "/emp/cand/me", { headers: auth(ok.data.accessKey) })).data.candidate), "hachage exposé");
+  assert.equal((await call(env, "/emp/cand/login", { method: "POST", body: { email: "pw1@example.org", password: "mauvais-mot-de-passe" } })).status, 401);
+  assert.equal((await call(env, "/emp/cand/login", { method: "POST", body: { email: "inconnu@example.org", password: "Motdepasse-2026" } })).status, 401);
+  for (let i = 0; i < 6; i++) await call(env, "/emp/cand/login", { method: "POST", body: { email: "pw1@example.org", password: "Motdepasse-2026" }, ip: "7.7.7." + i });
+  assert.ok([...env.KV.m.keys()].filter((k) => k.startsWith("ck:")).length <= 6, "sessions non plafonnées");
+  n++; console.log("  ok   candidats : mot de passe (8 à 128 caractères), haché, connexion par e-mail, sessions plafonnées");
+})();
+const cand = (n, x = {}) => ({ sid: "cand-" + String(n).padStart(16, "0"), consent: true, firstName: "Amina", lastName: "Ben Ali", email: `amina${n}@example.org`, country: "TN", nationality: "TN", german: "B1", occupations: ["baecker"], about: "Motivée.", password: "Motdepasse-2026", ...x });
 async function regCand(env, n, x) { const r = await call(env, "/emp/candidates", { method: "POST", body: cand(n, x), ip: "9.9.9." + (n % 200) }); assert.equal(r.status === 201 || r.status === 200, true, JSON.stringify(r.data)); return r.data; }
 const MSG = "Bonjour, je souhaite faire ma formation de boulanger chez vous, j'ai déjà un an d'expérience.";
 async function setup(env, n) {

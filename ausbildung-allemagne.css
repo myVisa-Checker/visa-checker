@@ -138,3 +138,8 @@ html[dir="rtl"] .hub .flow li+li::before{content:"←"}
 .hub .engage li{position:relative;padding-inline-start:26px;margin:6px 0;font-size:14px;color:#1f2a24;line-height:1.45}
 .hub .engage li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;font-weight:700;color:#15803d}
 .hub .engage a{color:#0f5132;font-weight:600}
+.hub .pwrow{position:relative;display:block}
+.hub .pwrow input{width:100%;padding-inline-end:46px}
+.hub .pweye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:18px;cursor:pointer;padding:6px;line-height:1}
+body.authpg .pg-hero{display:none}
+body.authpg .hub .ewelcome{margin-top:28px}

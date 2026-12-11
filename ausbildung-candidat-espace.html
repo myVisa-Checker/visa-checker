@@ -39,14 +39,14 @@
 <main id="emp" class="hub emp cand" data-no-i18n data-i18n-ext="ausbildung-candidat-espace">
   <p class="back"><a href="./ausbildung-offres.html">← Retour</a></p>
   <h1 class="ctitle">Mon espace candidat</h1>
-  <p class="csub">Gratuit, sans mot de passe. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.</p>
+  <p class="csub">Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.</p>
 
   <p class="eoff" id="eoff" hidden>Les comptes candidats ouvrent bientôt. En attendant, consultez les <a href="./ausbildung/">fiches métiers</a> et préparez votre dossier.</p>
 
   <section class="edash" id="pTarget" hidden aria-live="polite">
     <h2>Votre candidature</h2>
     <p id="tOffer"></p>
-    <p class="muted" id="tHint">Créez votre compte ou connectez-vous avec votre clé pour envoyer votre candidature.</p>
+    <p class="muted" id="tHint">Créez votre compte ou connectez-vous pour envoyer votre candidature.</p>
   </section>
 
   <div class="etabs" role="tablist">
@@ -63,6 +63,7 @@
           <label>Nom *<input name="lastName" required maxlength="60" autocomplete="family-name"></label>
         </div>
         <label>E-mail *<input name="email" type="email" required maxlength="254" autocomplete="email"><small>Les entreprises auxquelles vous postulez vous répondent à cette adresse.</small></label>
+        <label id="pwLab">Mot de passe * (8 caractères minimum)<span class="pwrow"><input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password"><button type="button" class="pweye" aria-label="Afficher le mot de passe">👁</button></span></label>
         <div class="row2">
           <label>Nationalité *<select name="nationality" required><option value="">Choisir…</option></select></label>
           <label>Pays où vous vivez *<select name="country" required><option value="">Choisir…</option></select></label>
@@ -86,12 +87,23 @@
     <h2 id="wlc">Bienvenue</h2>
     <p class="ewsub">Connectez-vous à votre espace candidat pour continuer.</p>
     <form id="fKey" class="eform" novalidate>
-      <label>Votre clé d'accès<input name="key" required autocomplete="off" spellcheck="false" maxlength="60" placeholder="48 caractères"></label>
-      <label class="ck"><input type="checkbox" name="remember" checked> Rester connecté sur cet appareil</label>
+      <label>E-mail *<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Mot de passe *<span class="pwrow"><input name="password" type="password" required maxlength="128" autocomplete="current-password"><button type="button" class="pweye" aria-label="Afficher le mot de passe">👁</button></span></label>
       <p class="eerr" id="errKey" role="alert" hidden></p>
       <button class="btn" type="submit">Continuer</button>
     </form>
     <p class="eswitch"><span>Pas encore de compte ?</span> <button type="button" class="linkbtn" id="goSignup">S'inscrire</button></p>
+    <p class="eswitch"><button type="button" class="linkbtn" id="goOld">J'ai déjà une clé d'accès</button></p>
+  </section>
+
+  <section id="pOld" class="ewelcome" hidden>
+    <form id="fOld" class="eform" novalidate>
+      <label>Votre clé d'accès<input name="key" required autocomplete="off" spellcheck="false" maxlength="60" placeholder="48 caractères"></label>
+      <label class="ck"><input type="checkbox" name="remember" checked> Rester connecté sur cet appareil</label>
+      <p class="eerr" id="errOld" role="alert" hidden></p>
+      <button class="btn" type="submit">Ouvrir mon espace</button>
+    </form>
+    <p class="eswitch"><button type="button" class="linkbtn" id="goNew2">Se connecter</button></p>
   </section>
 
   <section id="pKeyShow" class="ekey" hidden aria-live="polite">

@@ -144,5 +144,13 @@ SI.addLang("ar", {
  "Pas encore de compte ?": "ليس لديك حساب بعد؟",
  "S'inscrire": "التسجيل",
  "Déjà un compte ?": "هل لديك حساب بالفعل؟",
- "Se connecter": "تسجيل الدخول"
+ "Se connecter": "تسجيل الدخول",
+ "Mot de passe *": "كلمة المرور *",
+ "Mot de passe * (8 caractères minimum)": "كلمة المرور * (8 أحرف على الأقل)",
+ "Afficher le mot de passe": "إظهار كلمة المرور",
+ "le mot de passe (8 caractères minimum)": "كلمة المرور (8 أحرف على الأقل)",
+ "E-mail ou mot de passe incorrect.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+ "Un compte existe déjà avec cet e-mail. Connectez-vous.": "يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول.",
+ "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "مجاني. تقدّم إلى عروض شركات موثّقة وتابع كل طلب.",
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "أنشئ حسابك أو سجّل الدخول لإرسال طلبك."
 });
