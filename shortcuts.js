@@ -15,7 +15,7 @@
   }
   var nav = d.createElement("nav"); nav.className = "sc-bar";
   var items = [["🏡", "Host & Go", "hostgo.html"], ["🧭", "First90", "?accueil=1#first90-teaser"],
-    ["🛬", "Safe Landing", "safelanding/"], ["🎓", "", "ausbildung-allemagne.html"]];
+    ["🛬", "Safe Landing", "?accueil=1#safelanding-teaser"], ["🎓", "", "ausbildung-allemagne.html"]];
   var shown;
   function paint() {
     var l = lang(); if (l === shown) return; shown = l;
@@ -25,8 +25,8 @@
       var a = d.createElement("a"), i = d.createElement("span"), s = d.createElement("span");
       a.className = "sc-chip"; a.href = base + x[2]; i.setAttribute("aria-hidden", "true"); i.textContent = x[0];
       s.textContent = x[1] || T[l][1]; a.appendChild(i); a.appendChild(s);
-      if (x[1] === "First90") a.addEventListener("click", function (e) {
-        var t = d.getElementById("first90-teaser");
+      if (x[1] === "First90" || x[1] === "Safe Landing") a.addEventListener("click", function (e) {
+        var t = d.getElementById(x[1] === "First90" ? "first90-teaser" : "safelanding-teaser");
         if (t) { e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "center" }); }
       });
       nav.appendChild(a);
@@ -42,9 +42,9 @@
   }
   /* Arrivée depuis une autre page avec #first90-teaser : la vitrine est créée après le chargement. */
   function follow() {
-    if (location.hash !== "#first90-teaser") return;
+    if (location.hash !== "#first90-teaser" && location.hash !== "#safelanding-teaser") return;
     var n = 0, k = setInterval(function () {
-      var t = d.getElementById("first90-teaser");
+      var t = d.getElementById(location.hash.slice(1));
       if (t || ++n > 30) { clearInterval(k); if (t) t.scrollIntoView({ block: "center" }); }
     }, 150);
   }
