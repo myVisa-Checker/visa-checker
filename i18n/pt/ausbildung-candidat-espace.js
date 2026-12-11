@@ -137,5 +137,12 @@ SI.addLang("pt", {
  "Mon message": "A minha mensagem",
  "Retirer ma candidature": "Retirar a minha candidatura",
  "Retirer cette candidature ? L'entreprise ne la verra plus.": "Retirar esta candidatura? A empresa deixará de a ver.",
- "aucune notion": "sem conhecimentos"
+ "aucune notion": "sem conhecimentos",
+ "Bienvenue": "Bem-vindo/a",
+ "Connectez-vous à votre espace candidat pour continuer.": "Inicie sessão na sua área de candidato para continuar.",
+ "Continuer": "Continuar",
+ "Pas encore de compte ?": "Ainda não tem conta?",
+ "S'inscrire": "Registar-se",
+ "Déjà un compte ?": "Já tem conta?",
+ "Se connecter": "Iniciar sessão"
 });

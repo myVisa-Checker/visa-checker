@@ -21,7 +21,7 @@
   function store(get, val) { try { if (get) return localStorage.getItem(LS) || ""; if (val) localStorage.setItem(LS, val); else localStorage.removeItem(LS); } catch (e) { /* stockage indisponible */ } return ""; }
   function show(id) {
     ["pNew", "pKey", "pKeyShow", "pDash", "pApps", "pApply"].forEach(function (x) { $(x).hidden = x !== id && !(x === "pApps" && id === "pDash") && !(x === "pApply" && id === "pDash" && target); });
-    document.querySelector(".etabs").hidden = id === "pKeyShow" || id === "pDash";
+    document.querySelector(".etabs").hidden = true;
     $("pTarget").hidden = !$("tOffer").textContent || id === "pDash";
   }
   function tab(which) { $("tabNew").setAttribute("aria-selected", String(which === "new")); $("tabKey").setAttribute("aria-selected", String(which === "key")); show(which === "new" ? "pNew" : "pKey"); }
@@ -194,9 +194,11 @@
   /* ---------- Démarrage ---------- */
   $("tabNew").addEventListener("click", function () { tab("new"); });
   $("tabKey").addEventListener("click", function () { tab("key"); });
+  $("goSignup").addEventListener("click", function () { tab("new"); window.scrollTo(0, 0); });
+  $("goLogin").addEventListener("click", function () { tab("key"); window.scrollTo(0, 0); });
   function start() {
     var m = /[?&]offre=([0-9a-f]{20})/.exec(location.search);
-    var go = function () { key = store(true); if (key && /^[0-9a-f]{48}$/.test(key)) open(); else tab("new"); };
+    var go = function () { key = store(true); if (key && /^[0-9a-f]{48}$/.test(key)) open(); else tab("key"); };
     if (!m) { go(); return; }
     fetch(API + "/offers/" + m[1]).then(function (r) { return r.json(); }).then(function (d) {
       if (d.ok) { target = d.offer; $("tOffer").textContent = offerLine(target, target.company.name); }
@@ -206,5 +208,5 @@
   }
   fetch("./ausbildung/data/occupations.json").then(function (r) { return r.json(); }).then(function (d) { occ = d.occupations || []; renderOcc([]); })
     .catch(function () { $("occList").textContent = "Impossible de charger la liste des métiers. Rechargez la page."; })
-    .then(function () { if (ON) start(); else { $("eoff").hidden = false; tab("new"); } });
+    .then(function () { if (ON) start(); else { $("eoff").hidden = false; tab("key"); } });
 })();

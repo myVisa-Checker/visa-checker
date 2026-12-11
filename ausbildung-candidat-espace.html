@@ -55,6 +55,7 @@
   </div>
 
   <section id="pNew" role="tabpanel" aria-labelledby="tabNew">
+    <p class="eswitch"><span>Déjà un compte ?</span> <button type="button" class="linkbtn" id="goLogin">Se connecter</button></p>
     <form id="fNew" class="eform" novalidate>
       <fieldset><legend>Vous</legend>
         <div class="row2">
@@ -81,13 +82,16 @@
     </form>
   </section>
 
-  <section id="pKey" role="tabpanel" aria-labelledby="tabKey" hidden>
+  <section id="pKey" class="ewelcome" role="tabpanel" aria-labelledby="wlc" hidden>
+    <h2 id="wlc">Bienvenue</h2>
+    <p class="ewsub">Connectez-vous à votre espace candidat pour continuer.</p>
     <form id="fKey" class="eform" novalidate>
       <label>Votre clé d'accès<input name="key" required autocomplete="off" spellcheck="false" maxlength="60" placeholder="48 caractères"></label>
       <label class="ck"><input type="checkbox" name="remember" checked> Rester connecté sur cet appareil</label>
       <p class="eerr" id="errKey" role="alert" hidden></p>
-      <button class="btn" type="submit">Ouvrir mon espace</button>
+      <button class="btn" type="submit">Continuer</button>
     </form>
+    <p class="eswitch"><span>Pas encore de compte ?</span> <button type="button" class="linkbtn" id="goSignup">S'inscrire</button></p>
   </section>
 
   <section id="pKeyShow" class="ekey" hidden aria-live="polite">

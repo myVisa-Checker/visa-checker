@@ -137,5 +137,12 @@ SI.addLang("en", {
  "Mon message": "My message",
  "Retirer ma candidature": "Withdraw my application",
  "Retirer cette candidature ? L'entreprise ne la verra plus.": "Withdraw this application? The company will no longer see it.",
- "aucune notion": "no knowledge"
+ "aucune notion": "no knowledge",
+ "Bienvenue": "Welcome",
+ "Connectez-vous à votre espace candidat pour continuer.": "Sign in to your candidate area to continue.",
+ "Continuer": "Continue",
+ "Pas encore de compte ?": "Don't have an account yet?",
+ "S'inscrire": "Sign up",
+ "Déjà un compte ?": "Already have an account?",
+ "Se connecter": "Sign in"
 });

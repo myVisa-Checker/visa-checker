@@ -137,5 +137,12 @@ SI.addLang("ar", {
  "Mon message": "رسالتي",
  "Retirer ma candidature": "سحب طلبي",
  "Retirer cette candidature ? L'entreprise ne la verra plus.": "سحب هذا الطلب؟ لن تراه الشركة بعد الآن.",
- "aucune notion": "لا معرفة"
+ "aucune notion": "لا معرفة",
+ "Bienvenue": "مرحباً بك",
+ "Connectez-vous à votre espace candidat pour continuer.": "سجّل الدخول إلى فضاء المترشح للمتابعة.",
+ "Continuer": "متابعة",
+ "Pas encore de compte ?": "ليس لديك حساب بعد؟",
+ "S'inscrire": "التسجيل",
+ "Déjà un compte ?": "هل لديك حساب بالفعل؟",
+ "Se connecter": "تسجيل الدخول"
 });

@@ -137,5 +137,12 @@ SI.addLang("zh", {
 "Mon message": "我的留言",
 "Retirer ma candidature": "撤回我的申请",
 "Retirer cette candidature ? L'entreprise ne la verra plus.": "撤回此申请？企业将不再看到它。",
-"aucune notion": "完全不会"
+"aucune notion": "完全不会",
+ "Bienvenue": "欢迎",
+ "Connectez-vous à votre espace candidat pour continuer.": "请登录您的候选人空间以继续。",
+ "Continuer": "继续",
+ "Pas encore de compte ?": "还没有账户？",
+ "S'inscrire": "注册",
+ "Déjà un compte ?": "已有账户？",
+ "Se connecter": "登录"
 });

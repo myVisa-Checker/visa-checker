@@ -137,5 +137,12 @@ SI.addLang("de", {
 "Mon message": "Meine Nachricht",
 "Retirer ma candidature": "Meine Bewerbung zurückziehen",
 "Retirer cette candidature ? L'entreprise ne la verra plus.": "Möchten Sie diese Bewerbung zurückziehen? Der Ausbildungsbetrieb kann sie danach nicht mehr sehen.",
-"aucune notion": "keine Vorkenntnisse"
+"aucune notion": "keine Vorkenntnisse",
+ "Bienvenue": "Willkommen",
+ "Connectez-vous à votre espace candidat pour continuer.": "Melden Sie sich in Ihrem Bewerberbereich an, um fortzufahren.",
+ "Continuer": "Weiter",
+ "Pas encore de compte ?": "Noch kein Konto?",
+ "S'inscrire": "Registrieren",
+ "Déjà un compte ?": "Schon ein Konto?",
+ "Se connecter": "Anmelden"
 });
