@@ -118,6 +118,7 @@
     if (!ON) { err("errOld", "Les comptes candidats ouvrent bientôt."); return; }
     key = v; if (e.target.elements.remember.checked) store(false, key); err("errOld", ""); open();
   });
+  [].forEach.call(document.querySelectorAll(".gbtn"), function (b) { b.addEventListener("click", function () { var m = b.parentNode.querySelector(".gerr"); m.textContent = T("La connexion avec Google sera bientôt disponible."); m.hidden = false; }); });
   [].forEach.call(document.querySelectorAll(".pweye"), function (b) { b.addEventListener("click", function () { var i = b.parentNode.querySelector("input"); i.type = i.type === "password" ? "text" : "password"; }); });
   function kovaLogo() { var i = document.createElement("img"); i.src = "images/kova-logo-64.png"; i.alt = ""; i.width = 22; i.height = 22; return i; }
   function openMessenger(path, btn, note) {

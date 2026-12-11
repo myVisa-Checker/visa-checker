@@ -152,5 +152,9 @@ SI.addLang("ar", {
  "E-mail ou mot de passe incorrect.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
  "Un compte existe déjà avec cet e-mail. Connectez-vous.": "يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول.",
  "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "مجاني. تقدّم إلى عروض شركات موثّقة وتابع كل طلب.",
- "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "أنشئ حسابك أو سجّل الدخول لإرسال طلبك."
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "أنشئ حسابك أو سجّل الدخول لإرسال طلبك.",
+ "OU": "أو",
+ "Continuer avec Google": "المتابعة باستخدام Google",
+ "La connexion avec Google sera bientôt disponible.": "تسجيل الدخول عبر Google سيتوفر قريباً.",
+ "Créer votre compte": "أنشئ حسابك"
 });

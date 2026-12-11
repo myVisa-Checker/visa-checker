@@ -152,5 +152,9 @@ SI.addLang("es", {
  "E-mail ou mot de passe incorrect.": "E-mail o contraseña incorrectos.",
  "Un compte existe déjà avec cet e-mail. Connectez-vous.": "Ya existe una cuenta con este e-mail. Inicie sesión.",
  "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "Gratis. Postule a ofertas de empresas verificadas y siga cada candidatura.",
- "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "Cree su cuenta o inicie sesión para enviar su candidatura."
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "Cree su cuenta o inicie sesión para enviar su candidatura.",
+ "OU": "O",
+ "Continuer avec Google": "Continuar con Google",
+ "La connexion avec Google sera bientôt disponible.": "El acceso con Google estará disponible pronto.",
+ "Créer votre compte": "Cree su cuenta"
 });

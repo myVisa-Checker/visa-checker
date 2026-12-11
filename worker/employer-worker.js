@@ -146,14 +146,14 @@ async function me(req, env) {
   const id = await env.KV.get("k:" + (await keyHash(env, k))); return id ? load(env, id) : null;
 }
 /* Vue renvoyée à l'entreprise : jamais les hachages internes ni les notes de l'équipe. */
-function ownView(c) { const { kh, eh, notes, ...rest } = c; return { ...rest, decision: c.status === "rejected" || c.status === "suspended" ? (notes || []).slice(-1)[0]?.note || "" : "" }; }
+function ownView(c) { const { kh, eh, notes, pw, sessions, ...rest } = c; return { ...rest, decision: c.status === "rejected" || c.status === "suspended" ? (notes || []).slice(-1)[0]?.note || "" : "" }; }
 
 async function scan(env) {
   const out = []; let cursor; let n = 0;
   do { const r = await env.KV.list({ prefix: "c:", cursor, limit: 1000 }); out.push(...r.keys); cursor = r.list_complete ? null : r.cursor; n++; } while (cursor && n < 20);
   return out;
 }
-async function remove(env, c) { await env.KV.delete("c:" + c.id); await env.KV.delete("k:" + c.kh); if (c.eh) await env.KV.delete("e:" + c.eh); }
+async function remove(env, c) { await env.KV.delete("c:" + c.id); await env.KV.delete("k:" + c.kh); for (const x of c.sessions || []) await env.KV.delete("k:" + x); if (c.eh) await env.KV.delete("e:" + c.eh); }
 async function purge(env) {
   let deleted = 0; const limitTs = now() - RETAIN.rejected * 86400000;
   for (const k of await scan(env)) { if (k.metadata && k.metadata.s === "rejected") { const c = await load(env, k.name.slice(2)); if (c && (c.updatedAt || c.createdAt) < limitTs) { await remove(env, c); deleted++; } } }
@@ -437,7 +437,7 @@ async function handle(req, env) {
       const st = url.searchParams.get("status") || "pending"; if (!STATUSES.includes(st)) return fail(req, env, 400, "bad_status");
       const all = await scan(env), counts = {}; for (const k of all) if (k.metadata) counts[k.metadata.s] = (counts[k.metadata.s] || 0) + 1;
       const ids = all.filter((k) => k.metadata && k.metadata.s === st).sort((a, b) => a.metadata.t - b.metadata.t).slice(0, 100);
-      const items = []; for (const k of ids) { const c = await load(env, k.name.slice(2)); if (c) { const { kh, eh, ...rest } = c; items.push({ ...rest, checks: checks(c) }); } }
+      const items = []; for (const k of ids) { const c = await load(env, k.name.slice(2)); if (c) { const { kh, eh, pw, sessions, ...rest } = c; items.push({ ...rest, checks: checks(c) }); } }
       return json(req, env, { ok: true, items, counts });
     }
     const a = /^\/emp\/admin\/companies\/([0-9a-f]{20})\/(approve|reject|suspend)$/.exec(path);
@@ -475,6 +475,7 @@ async function handle(req, env) {
     if (b.consent !== true) return fail(req, env, 400, "consent");
     if (typeof b.sid !== "string" || !LIM.sid.test(b.sid)) return fail(req, env, 400, "sid");
     const v = readCompany(b, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+    if (!pwOk(b.password)) return fail(req, env, 400, "invalid", { field: "password" });
     /* Identifiant et clé dérivés de la demande : une relance renvoie exactement le même compte et la même clé. */
     const id = (await sha256("id|" + b.sid + (env.SECRET || ""))).slice(0, 20);
     const accessKey = (await sha256("key|" + b.sid + "|" + env.SECRET)).slice(0, 48);
@@ -483,9 +484,25 @@ async function handle(req, env) {
     const eh = await emailHash(env, v.data.email), taken = await env.KV.get("e:" + eh);
     if (taken && taken !== id) return fail(req, env, 409, "email_taken");
     const kh = await keyHash(env, accessKey);
-    const c = { id, status: "pending", createdAt: now(), updatedAt: now(), kh, eh, register: "", court: "", sector: "", about: "", role: "", support: [], ...v.data };
+    const c = { id, status: "pending", createdAt: now(), updatedAt: now(), kh, eh, pw: await pwMake(b.password), register: "", court: "", sector: "", about: "", role: "", support: [], ...v.data };
     await env.KV.put("e:" + eh, id); await save(env, c); await env.KV.put("k:" + kh, id);
     return json(req, env, { ok: true, id, accessKey, status: c.status }, 201);
+  }
+
+  /* ----- Connexion de l'entreprise par e-mail et mot de passe ----- */
+  if (path === "/emp/login" && m === "POST") {
+    if (!(await limit(env, "clogin:" + ip, 20, 900))) return fail(req, env, 429, "rate");
+    r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+    const email = str(r.body.email, LIM.email).toLowerCase(), password = typeof r.body.password === "string" ? r.body.password.slice(0, 128) : "";
+    if (!emailOk(email) || !password) return fail(req, env, 401, "login");
+    const eh = await emailHash(env, email);
+    if (!(await limit(env, "cloginm:" + eh, 10, 900))) return fail(req, env, 429, "rate");
+    const cid = await env.KV.get("e:" + eh), c = cid ? await load(env, cid) : null;
+    if (!(await pwCheck(password, c && c.pw)) || !c) return fail(req, env, 401, "login");
+    const accessKey = hex(crypto.getRandomValues(new Uint8Array(24))), kh = await keyHash(env, accessKey);
+    c.sessions = [...(c.sessions || []), kh]; while (c.sessions.length > 5) await env.KV.delete("k:" + c.sessions.shift());
+    await env.KV.put("k:" + kh, c.id); c.updatedAt = now(); await save(env, c);
+    return json(req, env, { ok: true, accessKey });
   }
 
   /* ----- Espace de l'entreprise (clé d'accès) ----- */

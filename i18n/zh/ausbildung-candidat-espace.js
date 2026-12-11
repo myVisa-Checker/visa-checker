@@ -152,5 +152,9 @@ SI.addLang("zh", {
  "E-mail ou mot de passe incorrect.": "电子邮箱或密码不正确。",
  "Un compte existe déjà avec cet e-mail. Connectez-vous.": "此邮箱已有账户，请登录。",
  "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "免费。申请经过核实企业的职位，并跟踪每一份申请。",
- "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "请创建账户或登录以发送您的申请。"
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "请创建账户或登录以发送您的申请。",
+ "OU": "或",
+ "Continuer avec Google": "使用 Google 继续",
+ "La connexion avec Google sera bientôt disponible.": "Google 登录即将推出。",
+ "Créer votre compte": "创建您的账户"
 });

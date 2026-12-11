@@ -23,7 +23,7 @@ async function call(env, path, { method = "GET", body, headers = {}, ip } = {}) 
   return { status: res.status, data };
 }
 const sid = (n) => "emp-" + String(n).padStart(16, "0");
-const company = (n, x = {}) => ({ sid: sid(n), consent: true, name: "Bäckerei Müller GmbH", legal: "gmbh", register: "HRB 12345", court: "Amtsgericht München", chamber: "hwk", street: "Hauptstraße 5", zip: "80331", city: "München", website: "https://www.baeckerei-mueller.de", sector: "Boulangerie", occupations: ["baecker", "verkaeufer"], support: ["housing", "language"], firstName: "Anna", lastName: "Müller", role: "Ausbilderin", email: `anna${n}@baeckerei-mueller.de`, ...x });
+const company = (n, x = {}) => ({ sid: sid(n), consent: true, name: "Bäckerei Müller GmbH", legal: "gmbh", register: "HRB 12345", court: "Amtsgericht München", chamber: "hwk", street: "Hauptstraße 5", zip: "80331", city: "München", website: "https://www.baeckerei-mueller.de", sector: "Boulangerie", occupations: ["baecker", "verkaeufer"], support: ["housing", "language"], firstName: "Anna", lastName: "Müller", role: "Ausbilderin", email: `anna${n}@baeckerei-mueller.de`, password: "Motdepasse-2026", ...x });
 const ADMIN = { "X-Admin-Key": "admin-test-key" };
 const auth = (k) => ({ Authorization: "Bearer " + k });
 async function register(env, n, x) { const r = await call(env, "/emp/companies", { method: "POST", body: company(n, x) }); assert.equal(r.status, 201, JSON.stringify(r.data)); return r.data; }
@@ -38,6 +38,19 @@ await t("inscription : compte en vérification, clé affichée une fois et jamai
   assert.equal(r.status, "pending"); assert.match(r.accessKey, /^[0-9a-f]{48}$/); assert.match(r.id, /^[0-9a-f]{20}$/);
   assert.ok(![...env.KV.m.values()].some((e) => e.v.includes(r.accessKey)), "clé stockée en clair");
   assert.ok(![...env.KV.m.values()].some((e) => e.v.includes("anna1@") && !e.v.includes("\"email\"")), "e-mail ailleurs que dans le profil");
+});
+
+await t("entreprise : mot de passe (8 à 128 caractères), haché ; connexion par e-mail ; pas d'exposition du hachage", async () => {
+  const env = mkEnv();
+  assert.equal((await call(env, "/emp/companies", { method: "POST", body: company(40, { password: "court" }) })).data.field, "password");
+  const r = await register(env, 40);
+  assert.ok(![...env.KV.m.values()].some((e) => e.v.includes("Motdepasse-2026")), "mot de passe stocké en clair");
+  const ok = await call(env, "/emp/login", { method: "POST", body: { email: "ANNA40@baeckerei-mueller.de", password: "Motdepasse-2026" } });
+  assert.equal(ok.status, 200); assert.match(ok.data.accessKey, /^[0-9a-f]{48}$/);
+  const me = await call(env, "/emp/me", { headers: auth(ok.data.accessKey) }); assert.equal(me.data.company.email, "anna40@baeckerei-mueller.de"); assert.ok(!("pw" in me.data.company) && !("sessions" in me.data.company));
+  assert.equal((await call(env, "/emp/login", { method: "POST", body: { email: "anna40@baeckerei-mueller.de", password: "faux-mot-de-passe" } })).status, 401);
+  assert.equal((await call(env, "/emp/login", { method: "POST", body: { email: "inconnu@baeckerei-mueller.de", password: "Motdepasse-2026" } })).status, 401);
+  assert.ok(r.accessKey);
 });
 
 await t("inscription idempotente : même demande = même compte et même clé, aucun doublon", async () => {

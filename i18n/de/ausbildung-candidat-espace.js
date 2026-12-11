@@ -152,5 +152,9 @@ SI.addLang("de", {
  "E-mail ou mot de passe incorrect.": "E-Mail oder Passwort falsch.",
  "Un compte existe déjà avec cet e-mail. Connectez-vous.": "Mit dieser E-Mail existiert bereits ein Konto. Bitte melden Sie sich an.",
  "Gratuit. Postulez aux offres d'entreprises vérifiées et suivez chaque candidature.": "Kostenlos. Bewerben Sie sich auf Angebote geprüfter Unternehmen und verfolgen Sie jede Bewerbung.",
- "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "Erstellen Sie Ihr Konto oder melden Sie sich an, um Ihre Bewerbung zu senden."
+ "Créez votre compte ou connectez-vous pour envoyer votre candidature.": "Erstellen Sie Ihr Konto oder melden Sie sich an, um Ihre Bewerbung zu senden.",
+ "OU": "ODER",
+ "Continuer avec Google": "Weiter mit Google",
+ "La connexion avec Google sera bientôt disponible.": "Die Anmeldung mit Google ist bald verfügbar.",
+ "Créer votre compte": "Konto erstellen"
 });

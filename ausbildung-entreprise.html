@@ -44,7 +44,7 @@
 <main id="emp" class="hub emp" data-no-i18n data-i18n-ext="ausbildung-entreprise">
   <p class="back"><a href="./ausbildung-allemagne.html">← Retour</a></p>
   <h1 class="ctitle">Espace entreprise</h1>
-  <p class="csub">Formez un apprenti venu de l'étranger. Inscription gratuite, sans mot de passe.</p>
+  <p class="csub">Formez un apprenti venu de l'étranger. Inscription gratuite.</p>
 
   <ol class="esteps" aria-label="Comment ça marche">
     <li><b>1. Inscrivez l'entreprise</b><span>Quelques informations, 5 minutes.</span></li>
@@ -60,6 +60,11 @@
   </div>
 
   <section id="pNew" role="tabpanel" aria-labelledby="tabNew">
+    <h2 class="awtitle">Créer votre compte</h2>
+    <p class="eswitch"><span>Déjà un compte ?</span> <button type="button" class="linkbtn" id="goLogin">Se connecter</button></p>
+    <p class="eor">OU</p>
+    <button type="button" class="gbtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuer avec Google</span></button>
+    <p class="eerr gerr" role="alert" hidden></p>
     <form id="fNew" class="eform" novalidate>
       <fieldset><legend>L'entreprise</legend>
         <label>Nom de l'entreprise *<input name="name" required maxlength="120" autocomplete="organization"></label>
@@ -103,6 +108,7 @@
         </div>
         <label>Fonction<input name="role" maxlength="80" placeholder="Ex. responsable de la formation"></label>
         <label>E-mail professionnel *<input name="email" type="email" required maxlength="254" autocomplete="email"><small>De préférence sur le domaine de votre site : la vérification va plus vite.</small></label>
+        <label id="pwLab">Mot de passe * (8 caractères minimum)<span class="pwrow"><input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password"><button type="button" class="pweye" aria-label="Afficher le mot de passe">👁</button></span></label>
       </fieldset>
       <label class="ck consent"><input type="checkbox" name="consent" required> J'accepte les <a href="./conditions.html">conditions d'utilisation</a> et la <a href="./confidentialite.html">politique de confidentialité</a>. Je confirme représenter cette entreprise. *</label>
       <p class="eerr" id="errNew" role="alert" hidden></p>
@@ -110,13 +116,30 @@
     </form>
   </section>
 
-  <section id="pKey" role="tabpanel" aria-labelledby="tabKey" hidden>
+  <section id="pKey" class="ewelcome" role="tabpanel" aria-labelledby="wlc" hidden>
+    <h2 id="wlc">Bienvenue</h2>
+    <p class="ewsub">Connectez-vous à votre espace entreprise pour continuer.</p>
     <form id="fKey" class="eform" novalidate>
-      <label>Clé d'accès<input name="key" required autocomplete="off" spellcheck="false" maxlength="60" placeholder="48 caractères"></label>
-      <label class="ck"><input type="checkbox" name="remember"> Se souvenir de moi sur cet appareil</label>
+      <label>E-mail *<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Mot de passe *<span class="pwrow"><input name="password" type="password" required maxlength="128" autocomplete="current-password"><button type="button" class="pweye" aria-label="Afficher le mot de passe">👁</button></span></label>
       <p class="eerr" id="errKey" role="alert" hidden></p>
+      <button class="btn" type="submit">Continuer</button>
+    </form>
+    <p class="eswitch"><span>Pas encore de compte ?</span> <button type="button" class="linkbtn" id="goSignup">S'inscrire</button></p>
+    <p class="eor">OU</p>
+    <button type="button" class="gbtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuer avec Google</span></button>
+    <p class="eerr gerr" role="alert" hidden></p>
+    <p class="eswitch"><button type="button" class="linkbtn" id="goOld">J'ai déjà une clé d'accès</button></p>
+  </section>
+
+  <section id="pOld" class="ewelcome" hidden>
+    <form id="fOld" class="eform" novalidate>
+      <label>Clé d'accès<input name="key" required autocomplete="off" spellcheck="false" maxlength="60" placeholder="48 caractères"></label>
+      <label class="ck"><input type="checkbox" name="remember" checked> Se souvenir de moi sur cet appareil</label>
+      <p class="eerr" id="errOld" role="alert" hidden></p>
       <button class="btn" type="submit">Ouvrir mon espace</button>
     </form>
+    <p class="eswitch"><button type="button" class="linkbtn" id="goNew2">Se connecter</button></p>
   </section>
 
   <section id="pKeyShow" class="ekey" hidden aria-live="polite">
@@ -183,7 +206,7 @@
       <li>Votre entreprise est vérifiée par notre équipe avant d'être visible : registre du commerce, site internet, e-mail professionnel.</li>
       <li>Si vous modifiez le nom de l'entreprise, son numéro au registre, son site ou l'e-mail, l'entreprise repasse en vérification.</li>
       <li>Un e-mail correspond à un seul compte entreprise.</li>
-      <li>Votre clé d'accès remplace le mot de passe. Elle n'est affichée qu'une seule fois : gardez-la. En cas de perte, écrivez-nous depuis la page <a href="./contact.html">Contact</a>.</li>
+      <li>Votre compte est protégé par votre e-mail et votre mot de passe, que nous ne stockons jamais en clair.</li>
       <li>En cas de refus ou de suspension, le motif vous est indiqué dans votre espace.</li>
       <li>Une inscription refusée est effacée automatiquement après 30 jours.</li>
       <li>Vous pouvez supprimer votre compte et toutes ses données à tout moment depuis votre espace.</li>

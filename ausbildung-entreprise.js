@@ -19,12 +19,12 @@
   var MIN_PAY = {2026: [724, 854, 977, 1014], 2027: [764, 902, 1031, 1070]}, NO_MIN_PAY = ["pflegefachkraft"];
   var OFIELD = {occupation: "le métier", start: "la date de début (pas dans le passé)", places: "le nombre de places (1 à 50)", german: "le niveau d'allemand", city: "le lieu", pay: "l'indemnité de chaque année", pay_order: "l'indemnité : elle ne peut pas baisser d'une année à l'autre", description: "la description (30 caractères minimum)", applyUrl: "le lien pour candidater (https://…)", applyEmail: "l'e-mail pour candidater", apply: "le lien ou l'e-mail pour candidater"};
   var OSTATUS = {published: "🟢 En ligne", closed: "⚪ Fermée", hidden: "⛔ Masquée par l'équipe"};
-  var FIELD = {name: "le nom de l'entreprise", legal: "la forme juridique", register: "le numéro au registre (ex. HRB 12345)", chamber: "la chambre compétente", street: "la rue", zip: "le code postal (5 chiffres)", city: "la ville", website: "le site internet (https://…)", occupations: "au moins un métier", firstName: "le prénom", lastName: "le nom", email: "l'e-mail", consent: "l'acceptation des conditions"};
-  var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", email_taken: "Un compte existe déjà avec cet e-mail.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez."};
+  var FIELD = {password: "le mot de passe (8 caractères minimum)", name: "le nom de l'entreprise", legal: "la forme juridique", register: "le numéro au registre (ex. HRB 12345)", chamber: "la chambre compétente", street: "la rue", zip: "le code postal (5 chiffres)", city: "la ville", website: "le site internet (https://…)", occupations: "au moins un métier", firstName: "le prénom", lastName: "le nom", email: "l'e-mail", consent: "l'acceptation des conditions"};
+  var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", login: "E-mail ou mot de passe incorrect.", email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez."};
 
   function store(get, val) { try { if (get) return localStorage.getItem(LS) || ""; if (val) localStorage.setItem(LS, val); else localStorage.removeItem(LS); } catch (e) { /* stockage indisponible */ } return ""; }
-  function show(id) { ["pNew", "pKey", "pKeyShow", "pDash", "pOffers", "pApps"].forEach(function (x) { $(x).hidden = x !== id && !((x === "pOffers" || x === "pApps") && id === "pDash"); }); document.querySelector(".etabs").hidden = id === "pKeyShow" || id === "pDash"; }
-  function tab(which) { $("tabNew").setAttribute("aria-selected", String(which === "new")); $("tabKey").setAttribute("aria-selected", String(which === "key")); show(which === "new" ? "pNew" : "pKey"); }
+  function show(id) { ["pNew", "pKey", "pOld", "pKeyShow", "pDash", "pOffers", "pApps"].forEach(function (x) { $(x).hidden = x !== id && !((x === "pOffers" || x === "pApps") && id === "pDash"); }); document.querySelector(".etabs").hidden = true; document.body.classList.toggle("authpg", ["pNew", "pKey", "pOld"].indexOf(id) >= 0 && !editing); }
+  function tab(which) { $("tabNew").setAttribute("aria-selected", String(which === "new")); $("tabKey").setAttribute("aria-selected", String(which !== "new")); show(which === "new" ? "pNew" : which === "old" ? "pOld" : "pKey"); }
   function err(el, msg) { $(el).textContent = msg || ""; $(el).hidden = !msg; if (msg) $(el).scrollIntoView({block: "center", behavior: "smooth"}); }
   function api(method, path, body) {
     var h = {"Content-Type": "application/json"}; if (key) h.Authorization = "Bearer " + key;
@@ -55,6 +55,7 @@
     o.support = [].slice.call(f.querySelectorAll('input[name="support"]:checked')).map(function (x) { return x.value; });
     return o;
   }
+  function pwOk(p) { return typeof p === "string" && p.length >= 8 && p.length <= 128; }
   function check(o, f) {
     var req = ["name", "legal", "chamber", "street", "zip", "city", "website", "firstName", "lastName", "email"];
     for (var i = 0; i < req.length; i++) if (!o[req[i]]) return req[i];
@@ -62,6 +63,7 @@
     if (o.register && !/^(HRA|HRB|GNR|PR|VR)\s?\d{1,7}(\s?[A-Z]{1,3})?$/i.test(o.register)) return "register";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) return "email";
     if (!o.occupations.length) return "occupations";
+    if (!editing && !pwOk(f.elements.password.value)) return "password";
     if (!editing && !f.elements.consent.checked) return "consent";
     return "";
   }
@@ -73,12 +75,12 @@
     err("errNew", ""); $("bNew").disabled = true;
     var p;
     if (editing) p = api("PATCH", "/me", o);
-    else { if (!f.dataset.sid) f.dataset.sid = sid(); o.sid = f.dataset.sid; o.consent = true; p = api("POST", "/companies", o); }
+    else { if (!f.dataset.sid) f.dataset.sid = sid(); o.sid = f.dataset.sid; o.consent = true; o.password = f.elements.password.value; p = api("POST", "/companies", o); }
     p.then(function (d) {
       $("bNew").disabled = false;
       if (!d.ok) { err("errNew", msgOf(d)); return; }
       if (editing) { editing = false; dash(d.company, d.recheck); return; }
-      key = d.accessKey; $("keyVal").textContent = key; show("pKeyShow"); window.scrollTo(0, 0);
+      key = d.accessKey; store(false, key); f.elements.password.value = ""; open();
     });
   });
 
@@ -89,11 +91,27 @@
   $("bGo").addEventListener("click", function () { open(); });
 
   $("fKey").addEventListener("submit", function (e) {
-    e.preventDefault(); var v = (e.target.elements.key.value || "").replace(/\s+/g, "").toLowerCase();
-    if (!/^[0-9a-f]{48}$/.test(v)) { err("errKey", T("La clé contient 48 caractères (chiffres et lettres a à f).")); return; }
+    e.preventDefault(); var f = e.target, em = (f.elements.email.value || "").trim().toLowerCase(), pw = f.elements.password.value || "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || !pw) { err("errKey", T("E-mail ou mot de passe incorrect.")); return; }
     if (!ON) { err("errKey", "L'espace entreprise ouvre bientôt."); return; }
-    key = v; if (e.target.elements.remember.checked) store(false, key); err("errKey", ""); open();
+    err("errKey", "");
+    api("POST", "/login", {email: em, password: pw}).then(function (d) {
+      if (!d.ok) { err("errKey", msgOf(d)); return; }
+      key = d.accessKey; store(false, key); f.elements.password.value = ""; open();
+    });
   });
+  $("fOld").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = (e.target.elements.key.value || "").replace(/\s+/g, "").toLowerCase();
+    if (!/^[0-9a-f]{48}$/.test(v)) { err("errOld", T("La clé contient 48 caractères (chiffres et lettres a à f).")); return; }
+    if (!ON) { err("errOld", "L'espace entreprise ouvre bientôt."); return; }
+    key = v; if (e.target.elements.remember.checked) store(false, key); err("errOld", ""); open();
+  });
+  [].forEach.call(document.querySelectorAll(".pweye"), function (b) { b.addEventListener("click", function () { var i = b.parentNode.querySelector("input"); i.type = i.type === "password" ? "text" : "password"; }); });
+  [].forEach.call(document.querySelectorAll(".gbtn"), function (b) { b.addEventListener("click", function () { var m = b.parentNode.querySelector(".gerr"); m.textContent = T("La connexion avec Google sera bientôt disponible."); m.hidden = false; }); });
+  $("goSignup").addEventListener("click", function () { tab("new"); window.scrollTo(0, 0); });
+  $("goLogin").addEventListener("click", function () { tab("key"); window.scrollTo(0, 0); });
+  $("goOld").addEventListener("click", function () { tab("old"); window.scrollTo(0, 0); });
+  $("goNew2").addEventListener("click", function () { tab("key"); window.scrollTo(0, 0); });
 
   function open() { api("GET", "/me").then(function (d) { if (!d.ok) { if (d.error === "key") { store(false, ""); key = ""; } tab("key"); err("errKey", msgOf(d)); return; } dash(d.company); }); }
 
@@ -242,7 +260,7 @@
     });
   }
   $("bEdit").addEventListener("click", function () {
-    if (!current) return; editing = true; var f = $("fNew");
+    if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew");
     ["name", "legal", "register", "court", "chamber", "street", "zip", "city", "website", "sector", "about", "firstName", "lastName", "role", "email"].forEach(function (k) { f.elements[k].value = current[k] || ""; });
     renderOcc(current.occupations || []);
     [].forEach.call(f.querySelectorAll('input[name="support"]'), function (x) { x.checked = (current.support || []).indexOf(x.value) >= 0; });
@@ -257,6 +275,6 @@
   $("tabNew").addEventListener("click", function () { tab("new"); });
   $("tabKey").addEventListener("click", function () { tab("key"); });
 
-  if (!ON) $("eoff").hidden = false;
-  else { key = store(true); if (/^[0-9a-f]{48}$/.test(key)) open(); else key = ""; }
+  if (!ON) { $("eoff").hidden = false; tab("key"); }
+  else { key = store(true); if (/^[0-9a-f]{48}$/.test(key)) open(); else { key = ""; tab("key"); } }
 })();
