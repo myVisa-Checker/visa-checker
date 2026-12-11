@@ -192,6 +192,8 @@
 .hg-how-def{padding:18px 6px 4px;text-align:center}
 .hg-how-def p{margin:0 0 14px;font-size:1.08rem;line-height:1.55;color:var(--hg-ink)}
 .hg-how-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:999px;background:var(--hg-yellow);color:#111;font-weight:800;text-decoration:none}
+.hg-how-cta[hidden]{display:none}
+.hg-how-end{display:flex;justify-content:center;margin:26px 0 6px}
 .hg-how-steps{list-style:none;counter-reset:hw;margin:24px 0 0;padding:0;display:grid;gap:14px;background:#f4f7fc;border-radius:20px;padding:18px}
 .hg-how-steps li{counter-increment:hw;position:relative;display:grid;gap:2px;padding-left:46px}
 .hg-how-steps li::before{content:counter(hw);position:absolute;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hg-navy);color:#fff;font-weight:800}
@@ -203,7 +205,7 @@
 .hg-how-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hg-how-ways b{display:block;color:var(--hg-ink)}
 .hg-how-ways span{color:var(--hg-muted);line-height:1.45}
-@media(min-width:760px){.hg-how-steps{grid-template-columns:repeat(3,1fr)}.hg-how-ways{grid-template-columns:repeat(3,1fr)}.hg-how-ways li{flex-direction:column}}
+@media(min-width:760px){.hg-how-steps{grid-template-columns:repeat(3,1fr)}.hg-how-steps.is4{grid-template-columns:repeat(4,1fr)}.hg-how-ways{grid-template-columns:repeat(3,1fr)}.hg-how-ways li{flex-direction:column}}
 
 .hg-how-faq{display:grid;gap:0;border-top:1px solid #dce5f1}
 .hg-how-faq details{border-bottom:1px solid #dce5f1}
