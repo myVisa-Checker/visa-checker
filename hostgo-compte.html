@@ -35,34 +35,34 @@
       </div>
 
       <form class="hgh-card hgh-form" id="p-new" role="tabpanel" aria-labelledby="tab-new" novalidate>
-        <label class="hgh-label" for="firstName" data-i="fName"></label>
-        <input id="firstName" autocomplete="given-name" maxlength="60" required>
-        <label class="hgh-label" for="email" data-i="fEmail"></label>
-        <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="nom@exemple.com" dir="ltr" required>
         <fieldset class="hgv-fs"><legend class="hgh-label" data-i="roleL"></legend>
           <div class="hgc-roles">
             <label class="hgc-role"><input type="radio" name="role" value="traveller" checked><span><b data-i="roleT"></b><small data-i="roleTd"></small></span></label>
             <label class="hgc-role"><input type="radio" name="role" value="host"><span><b data-i="roleH"></b><small data-i="roleHd"></small></span></label>
           </div>
         </fieldset>
-        <div class="hgh-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
         <div class="hgh-checks consent">
           <label><input type="checkbox" id="terms"><span><span data-i="termsPre"></span> <a href="./conditions.html" target="_blank" rel="noopener" data-i="termsLink"></a> <span data-i="termsMid"></span> <a href="./confidentialite.html" target="_blank" rel="noopener" data-i="privLink"></a>.</span></label>
         </div>
+        <div class="hgc-soc" id="soc-new" hidden><div class="hgc-google" id="g-new"></div><button class="hgc-ms" type="button" id="ms-new" hidden><svg viewBox="0 0 21 21" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg><span data-i="continueMs"></span></button><p class="hgh-err" id="err-soc-new" role="alert"></p><div class="hgc-or"><span data-i="orL"></span></div></div>
+        <label class="hgh-label" for="firstName" data-i="fName"></label>
+        <input id="firstName" autocomplete="given-name" maxlength="60" required>
+        <label class="hgh-label" for="email" data-i="fEmail"></label>
+        <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="nom@exemple.com" dir="ltr" required>
+        <div class="hgh-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
         <p class="hgh-note" data-i="noPass"></p>
         <div class="hgh-actions"><button class="hgh-btn" type="submit" id="btn-new" data-i="btnCreate"></button></div>
         <p class="hgh-err" id="err-new" role="alert"></p>
-        <div class="hgc-or" id="or-new" hidden><span data-i="orL"></span></div><div class="hgc-google" id="g-new"></div>
       </form>
 
       <form class="hgh-card hgh-form" id="p-in" role="tabpanel" aria-labelledby="tab-in" hidden novalidate>
+        <div class="hgc-soc" id="soc-in" hidden><div class="hgc-google" id="g-in"></div><button class="hgc-ms" type="button" id="ms-in" hidden><svg viewBox="0 0 21 21" width="18" height="18" aria-hidden="true" focusable="false"><path fill="#f25022" d="M1 1h9v9H1z"/><path fill="#7fba00" d="M11 1h9v9h-9z"/><path fill="#00a4ef" d="M1 11h9v9H1z"/><path fill="#ffb900" d="M11 11h9v9h-9z"/></svg><span data-i="continueMs"></span></button><p class="hgh-err" id="err-soc-in" role="alert"></p><div class="hgc-or"><span data-i="orL"></span></div></div>
         <p class="hgh-note" data-i="loginLead"></p>
         <label class="hgh-label" for="email2" data-i="fEmail"></label>
         <input id="email2" type="email" autocomplete="email" maxlength="254" placeholder="nom@exemple.com" dir="ltr" required>
         <div class="hgh-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" id="hp2" tabindex="-1" autocomplete="off"></label></div>
         <div class="hgh-actions"><button class="hgh-btn" type="submit" id="btn-in" data-i="btnLogin"></button></div>
         <p class="hgh-err" id="err-in" role="alert"></p>
-        <div class="hgc-or" id="or-in" hidden><span data-i="orL"></span></div><div class="hgc-google" id="g-in"></div>
       </form>
     </section>
 

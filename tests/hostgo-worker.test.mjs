@@ -672,4 +672,34 @@ await t("e-mails : envoi par Resend (clé en secret, expéditeur du domaine), é
   } finally { globalThis.fetch = realFetch; }
 });
 
+/* ---- Connexion avec Microsoft (comptes personnels seulement ; réutilise la clé de test RS256) ---- */
+const MID = "11111111-2222-3333-4444-555555555555", MTID = "9188040d-6c67-4c5b-b112-36a304b66dad", NONCE = "0123456789abcdef0123456789abcdef";
+async function mToken(over = {}, head = {}, key = gKeys.privateKey) {
+  const h = b64(JSON.stringify({ alg: "RS256", kid: "k1", typ: "JWT", ...head })), nowS = Math.floor(Date.now() / 1000);
+  const p = b64(JSON.stringify({ iss: "https://login.microsoftonline.com/" + MTID + "/v2.0", tid: MTID, aud: MID, exp: nowS + 3600, iat: nowS, nbf: nowS, nonce: NONCE, email: "Omar@Outlook.com", name: "Omar Ben", ...over }));
+  const sig = Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(h + "." + p))).toString("base64url");
+  return h + "." + p + "." + sig;
+}
+const mEnv = () => { const env = mkEnv(); env.MICROSOFT_JWKS = JSON.stringify({ keys: [gJwk] }); env.MICROSOFT_CLIENT_ID = MID; return env; };
+await t("Microsoft : désactivé sans réglage ; jeton valide d'un compte personnel -> compte créé et activé, reconnexion, rôle et conditions exigés", async () => {
+  const off = mkEnv(); off.MICROSOFT_JWKS = JSON.stringify({ keys: [gJwk] });
+  assert.equal((await call(off, "/hg/account/microsoft", { method: "POST", body: { credential: await mToken(), nonce: NONCE, role: "traveller", consent: true } })).status, 503);
+  const env = mEnv(), post = async (b) => call(env, "/hg/account/microsoft", { method: "POST", body: { nonce: NONCE, ...b } });
+  assert.equal((await post({ credential: await mToken() })).status, 404, "sans compte : il faut choisir un rôle");
+  assert.equal((await post({ credential: await mToken(), role: "host" })).status, 404, "sans accord : refusé");
+  const c = await post({ credential: await mToken(), role: "host", consent: true, lang: "fr" });
+  assert.equal(c.status, 200); assert.equal(c.data.account.email, "omar@outlook.com"); assert.equal(c.data.account.firstName, "Omar"); assert.equal(c.data.account.role, "host");
+  assert.equal((await call(env, "/hg/account/me", { headers: { Authorization: "Bearer " + c.data.session } })).status, 200);
+  assert.equal((await post({ credential: await mToken() })).status, 200, "reconnexion sans rôle");
+  assert.equal((await post({ credential: await mToken(), role: "traveller" })).status, 409, "un hôte ne devient pas voyageur");
+});
+await t("Microsoft : jetons refusés (signature, destinataire, compte professionnel, émetteur, nonce, expiré, algorithme, clé inconnue, e-mail invalide)", async () => {
+  const env = mEnv(), other = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+  const bad = [[await mToken({}, {}, other.privateKey), NONCE], [await mToken({ aud: "autre" }), NONCE], [await mToken({ tid: "72f988bf-86f1-41af-91ab-2d7cd011db47", iss: "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/v2.0" }), NONCE],
+    [await mToken({ iss: "https://evil.example" }), NONCE], [await mToken(), "ffffffffffffffffffffffffffffffff"], [await mToken({ nonce: "autre" }), NONCE], [await mToken(), "court"], [await mToken({ exp: Math.floor(Date.now() / 1000) - 10 }), NONCE],
+    [await mToken({}, { alg: "none" }), NONCE], [await mToken({}, { kid: "inconnu" }), NONCE], [await mToken({ email: "pas-un-mail", preferred_username: "x" }), NONCE], ["a.b.c", NONCE], ["", NONCE], ["x".repeat(5000), NONCE]];
+  for (const [credential, nonce] of bad) assert.equal((await call(env, "/hg/account/microsoft", { method: "POST", body: { credential, nonce, role: "traveller", consent: true } })).status, 401);
+  assert.equal([...env.KV.m.keys()].some((k) => k.startsWith("u:")), false, "aucun compte créé");
+});
+
 console.log("\n" + n + " tests du Worker Host & Go réussis");

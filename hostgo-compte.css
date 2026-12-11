@@ -18,4 +18,19 @@
 #hgh .hgh-actions a.hgh-btn{text-decoration:none}
 .hgc-or{display:flex;align-items:center;gap:12px;margin:14px 0 10px;color:#4a5a73;font-weight:600}
 .hgc-or:before,.hgc-or:after{content:"";flex:1;height:1px;background:#cfd9ea}
-.hgc-google{display:flex;justify-content:center;min-height:44px}
+.hgc-soc{display:grid;gap:10px;justify-items:center;margin:16px 0 4px}
+.hgc-google{display:flex;justify-content:center;min-height:44px;max-width:100%}
+.hgc-soc .hgc-or{width:100%;margin:6px 0 2px}
+.hgc-soc .hgh-err{margin:0;width:100%}
+.hgc-ms{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;width:min(320px,100%);min-height:44px;padding:0 16px;border:1px solid #747775;border-radius:999px;background:#fff;color:#1f1f1f;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.hgc-ms[hidden]{display:none}
+.hgc-ms:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+.hgc-ms svg{flex:none}
+
+/* Téléphone : rien ne doit dépasser de l'écran (textes longs, adresses, cartes) */
+#hgh{overflow-x:clip}
+#hgh .hgh-card,#hgh .hgh-head,#hgh .hgh-wrap{min-width:0;max-width:100%;box-sizing:border-box}
+#hgh p,#hgh h1,#hgh label,#hgh small,#hgh b{overflow-wrap:anywhere}
+#hgh input{max-width:100%;box-sizing:border-box}
+#hgh .hgh-form .hgh-actions{position:static;margin-top:16px;padding:0;border:0;background:none}
+.hgc-google:empty,.hgc-soc .hgh-err:empty{display:none}
