@@ -242,7 +242,7 @@ try {
 }
 ok("hostgo.html : CSP, script externe, sitemap et cache hors ligne", /script-src 'self'/.test(read("hostgo.html")) && !/<script>[^<]/.test(read("hostgo.html")) && /hostgo\.html/.test(read("sitemap.xml")) && /hostgo\.html/.test(read("sw.js")) && /hostgo\.css/.test(read("sw.js")) && /hostgo-teaser\.css/.test(read("sw.js")) && /hostgo-teaser\.css/.test(read("index.html")));
 ok("vitrine Host & Go : modèle d'accueil branché, sans les six profils", /id="hg-tpl"/.test(read("index.html")) && /\["aus-tpl","hg-tpl","f90-tpl","sl-tpl"\]/.test(read("visa-app.js")) && !/Host &amp; Work|Étudiant/.test(read("index.html").split('id="hg-tpl"')[1].split("</template>")[0]));
-ok("Host & Go : deux rôles (Hôte, Voyageur / Worker) puis six thèmes d'échange", /data-role="host"/.test(read("hostgo.html")) && /data-role="traveler-worker"/.test(read("hostgo.html")) && ["family","farm","garden","guesthouse","exchange","pets"].every((id) => read("hostgo.js").includes('id: "' + id + '"')) && !/Étudiant|Professionnel/i.test(read("hostgo.html") + read("hostgo.js")));
+ok("Host & Go : deux rôles (Hôte, Voyageur) puis six thèmes d'échange", /data-role="host"/.test(read("hostgo.html")) && /data-role="traveler-worker"/.test(read("hostgo.html")) && ["family","farm","garden","guesthouse","exchange","pets"].every((id) => read("hostgo.js").includes('id: "' + id + '"')) && !/Étudiant|Professionnel/i.test(read("hostgo.html") + read("hostgo.js")));
 {
   const html = read("hostgo-compte.html"), js = read("hostgo-compte.js");
   const dict = JSON.parse(js.slice(js.indexOf("var T = ") + 8, js.indexOf("[lang];", js.indexOf("var T = "))));

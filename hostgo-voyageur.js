@@ -1,4 +1,4 @@
-/* Host & Go : parcours voyageur / worker (FR/EN/AR) — formules, création de compte (liste d'attente), étapes à venir.
+/* Host & Go : parcours voyageur (FR/EN/AR) — formules, création de compte (liste d'attente), étapes à venir.
    Pas de mot de passe ni de paiement pour l'instant : la demande part par e-mail (route /contact du Worker). Script externe (CSP). */
 (function () {
   "use strict";
@@ -52,7 +52,7 @@
       gpPurpose: "Objectif", gpLangs: "Langues", gpDur: "Durée souhaitée", gpRules: "Règles de la maison", gpNone: "Aucune contrainte particulière", gpPlan: "Formule",
       gpPriv: "Bientôt : à l’ouverture des comptes, ce profil accompagnera chacune de vos demandes. L’hôte pourra accepter, refuser ou vous demander des précisions. Les avis de séjours précédents s’ajouteront après vos premiers séjours.",
       backHome: "Retour à Host & Go", back: "← Retour", join: "Rejoindre →", send: "Envoyer ma demande", fPriv: "Confidentialité", fTerms: "Conditions",
-      eb_pl: "VOYAGEUR / WORKER", h_pl: "Choisissez votre formule", lead_pl: "Rejoignez la communauté Host & Go pour échanger avec des hôtes du monde entier.", solo: "Solo", couple: "Couple / amis",
+      eb_pl: "VOYAGEUR", h_pl: "Choisissez votre formule", lead_pl: "Rejoignez la communauté Host & Go pour échanger avec des hôtes du monde entier.", solo: "Solo", couple: "Couple / amis",
       soloName: "Voyageur solo", coupleName: "Couple / amis", soloFor: "Si vous voyagez seul(e).", coupleFor: "Si vous voyagez à deux.", perYear: "DT par an", featH: "Prévu à l’ouverture (pas encore disponible)",
       feats: ["Prendre contact avec des hôtes et des projets d’accueil", "Échanger avec les hôtes et les voyageurs", "Profils d’hôtes relus par notre équipe avant publication", "Pratiquer une nouvelle langue avec les autres membres", "Assistance par e-mail"],
       payLater: "Host & Go est gratuit à son lancement.",
@@ -112,7 +112,7 @@
       gpPurpose: "Purpose", gpLangs: "Languages", gpDur: "Preferred stay", gpRules: "House rules", gpNone: "No particular constraints", gpPlan: "Plan",
       gpPriv: "Coming soon: once accounts open, this profile will go with each of your requests. The host can accept, decline or ask you for more details. Reviews from previous stays will be added after your first stays.",
       backHome: "Back to Host & Go", back: "← Back", join: "Join →", send: "Send my request", fPriv: "Privacy", fTerms: "Terms",
-      eb_pl: "TRAVELLER / WORKER", h_pl: "Choose your plan", lead_pl: "Join the Host & Go community and connect with hosts around the world.", solo: "Solo", couple: "Couple / friends",
+      eb_pl: "TRAVELLER", h_pl: "Choose your plan", lead_pl: "Join the Host & Go community and connect with hosts around the world.", solo: "Solo", couple: "Couple / friends",
       soloName: "Solo traveller", coupleName: "Couple / friends", soloFor: "If you travel on your own.", coupleFor: "If you travel as a pair.", perYear: "TND per year", featH: "Planned for launch (not available yet)",
       feats: ["Get in touch with hosts and hosting projects", "Exchange with hosts and travellers", "Host profiles reviewed by our team before listing", "Practise a new language with other members", "Support by e-mail"],
       payLater: "Host & Go is free at launch.",
@@ -172,7 +172,7 @@
       gpPurpose: "Motivo", gpLangs: "Idiomas", gpDur: "Estancia preferida", gpRules: "Normas de la casa", gpNone: "Sin ninguna restricción particular", gpPlan: "Plan",
       gpPriv: "Próximamente: cuando se abran las cuentas, este perfil acompañará cada una de sus solicitudes. El anfitrión podrá aceptar, rechazar o pedirle más detalles. Las valoraciones de estancias anteriores se añadirán después de sus primeras estancias.",
       backHome: "Volver a Host & Go", back: "← Volver", join: "Unirme →", send: "Enviar mi solicitud", fPriv: "Privacidad", fTerms: "Condiciones",
-      eb_pl: "VIAJERO / TRABAJADOR", h_pl: "Elija su plan", lead_pl: "Únase a la comunidad Host & Go y conecte con anfitriones de todo el mundo.", solo: "Solo", couple: "Pareja / amigos",
+      eb_pl: "VIAJERO", h_pl: "Elija su plan", lead_pl: "Únase a la comunidad Host & Go y conecte con anfitriones de todo el mundo.", solo: "Solo", couple: "Pareja / amigos",
       soloName: "Viajero solo", coupleName: "Pareja / amigos", soloFor: "Si viaja por su cuenta.", coupleFor: "Si viaja en pareja.", perYear: "TND al año", featH: "Previsto para el lanzamiento (todavía no disponible)",
       feats: ["Contactar con anfitriones y proyectos de acogida", "Intercambiar con anfitriones y viajeros", "Perfiles de anfitriones revisados por nuestro equipo antes de publicarse", "Practicar un idioma nuevo con otros miembros", "Asistencia por correo electrónico"],
       payLater: "Host & Go es gratuito en el lanzamiento.",
@@ -232,7 +232,7 @@
       gpPurpose: "Objetivo", gpLangs: "Idiomas", gpDur: "Duração pretendida", gpRules: "Regras da casa", gpNone: "Sem restrições específicas", gpPlan: "Plano",
       gpPriv: "Em breve: quando as contas abrirem, este perfil acompanhará cada um dos seus pedidos. O anfitrião poderá aceitar, recusar ou pedir-lhe mais informações. As avaliações de estadias anteriores serão adicionadas depois das suas primeiras estadias.",
       backHome: "Voltar ao Host & Go", back: "← Voltar", join: "Aderir →", send: "Enviar o meu pedido", fPriv: "Privacidade", fTerms: "Termos",
-      eb_pl: "VIAJANTE / WORKER", h_pl: "Escolha o seu plano", lead_pl: "Junte-se à comunidade Host & Go e conheça anfitriões de todo o mundo.", solo: "Individual", couple: "Casal / amigos",
+      eb_pl: "VIAJANTE", h_pl: "Escolha o seu plano", lead_pl: "Junte-se à comunidade Host & Go e conheça anfitriões de todo o mundo.", solo: "Individual", couple: "Casal / amigos",
       soloName: "Viajante individual", coupleName: "Casal / amigos", soloFor: "Se viajar sozinho.", coupleFor: "Se viajar acompanhado.", perYear: "TND por ano", featH: "Previsto para a abertura (ainda não disponível)",
       feats: ["Contactar anfitriões e projetos de acolhimento", "Trocar experiências com anfitriões e viajantes", "Perfis dos anfitriões revistos pela nossa equipa antes da publicação", "Praticar um novo idioma com outros membros", "Apoio por e-mail"],
       payLater: "O Host & Go será gratuito no lançamento.",
@@ -292,7 +292,7 @@
       gpPurpose: "الهدف", gpLangs: "اللغات", gpDur: "المدة المرغوبة", gpRules: "قواعد المنزل", gpNone: "لا قيود خاصة", gpPlan: "الاشتراك",
       gpPriv: "قريباً: عند فتح الحسابات سيرافق هذا الملف كل طلباتك. يمكن للمضيف القبول أو الرفض أو طلب توضيحات. وتُضاف تقييمات الإقامات السابقة بعد إقاماتك الأولى.",
       backHome: "العودة إلى Host & Go", back: "رجوع →", join: "← انضم", send: "أرسل طلبي", fPriv: "الخصوصية", fTerms: "الشروط",
-      eb_pl: "مسافر / عامل", h_pl: "اختر نوع سفرك", lead_pl: "انضم إلى مجتمع Host & Go وتواصل مع مضيفين حول العالم.", solo: "فردي", couple: "زوجان / أصدقاء",
+      eb_pl: "مسافر", h_pl: "اختر نوع سفرك", lead_pl: "انضم إلى مجتمع Host & Go وتواصل مع مضيفين حول العالم.", solo: "فردي", couple: "زوجان / أصدقاء",
       soloName: "مسافر فردي", coupleName: "زوجان / أصدقاء", soloFor: "إن كنت تسافر وحدك.", coupleFor: "إن كنتما تسافران معاً.", perYear: "دينار في السنة", featH: "مخطط له عند الافتتاح (غير متاح بعد)",
       feats: ["التواصل مع المضيفين ومشاريع الاستضافة", "التبادل مع المضيفين والمسافرين", "ملفات المضيفين يراجعها فريقنا قبل النشر", "التدرّب على لغة جديدة مع الأعضاء الآخرين", "المساندة عبر البريد الإلكتروني"],
       payLater: "Host & Go مجاني عند الإطلاق.",
@@ -351,7 +351,7 @@
       gpPurpose: "Zweck", gpLangs: "Sprachen", gpDur: "Gewünschte Dauer", gpRules: "Hausregeln", gpNone: "Keine besonderen Einschränkungen", gpPlan: "Tarif",
       gpPriv: "Demnächst: Sobald die Konten freigeschaltet sind, wird dieses Profil jeder Ihrer Anfragen beigefügt. Der Gastgeber kann die Anfrage annehmen, ablehnen oder um weitere Informationen bitten. Bewertungen früherer Aufenthalte werden nach Ihren ersten Aufenthalten hinzugefügt.",
       backHome: "Zurück zu Host & Go", back: "← Zurück", join: "Mitmachen →", send: "Meine Anfrage senden", fPriv: "Datenschutz", fTerms: "Bedingungen",
-      eb_pl: "REISENDER / WORKER", h_pl: "Wählen Sie Ihren Tarif", lead_pl: "Werden Sie Teil der Host & Go-Community und tauschen Sie sich mit Gastgebern aus aller Welt aus.", solo: "Alleinreisende", couple: "Paar / Freunde",
+      eb_pl: "REISENDER", h_pl: "Wählen Sie Ihren Tarif", lead_pl: "Werden Sie Teil der Host & Go-Community und tauschen Sie sich mit Gastgebern aus aller Welt aus.", solo: "Alleinreisende", couple: "Paar / Freunde",
       soloName: "Alleinreisender", coupleName: "Paar / Freunde", soloFor: "Wenn Sie allein reisen.", coupleFor: "Wenn Sie zu zweit reisen.", perYear: "DT pro Jahr", featH: "Für den Start vorgesehen (noch nicht verfügbar)",
       feats: ["Kontaktaufnahme mit Gastgebern und Unterkunftsprojekten", "Austausch mit Gastgebern und Reisenden", "Gastgeberprofile werden vor der Veröffentlichung von unserem Team geprüft", "Mit anderen Mitgliedern eine neue Sprache üben", "E-Mail-Support"],
       payLater: "Host & Go ist zum Start kostenlos.",
@@ -410,7 +410,7 @@
       gpPurpose: "目的", gpLangs: "语言", gpDur: "希望的住宿时间", gpRules: "家庭规则", gpNone: "没有特别限制", gpPlan: "方案",
       gpPriv: "即将推出：账户开放后，这份资料将随每一份申请一起发送给房东。房东可以接受、拒绝，或要求你提供更多信息。你完成首次住宿后，将可以添加以往住宿的评价。",
       backHome: "返回 Host & Go", back: "← 返回", join: "加入 →", send: "发送我的请求", fPriv: "隐私政策", fTerms: "条款",
-      eb_pl: "旅行者 / 交换参与者", h_pl: "选择你的方案", lead_pl: "加入 Host & Go 社区，与世界各地的房东建立联系。", solo: "单人", couple: "情侣 / 朋友",
+      eb_pl: "旅行者", h_pl: "选择你的方案", lead_pl: "加入 Host & Go 社区，与世界各地的房东建立联系。", solo: "单人", couple: "情侣 / 朋友",
       soloName: "独自旅行者", coupleName: "情侣 / 朋友", soloFor: "如果你独自旅行。", coupleFor: "如果你两人同行。", perYear: "每年 TND", featH: "计划在正式开放时推出（目前尚不可用）",
       feats: ["联系房东和接待项目", "与房东和旅行者交流", "所有房东资料在发布前均由我们的团队审核", "与其他成员一起练习新语言", "电子邮件支持"],
       payLater: "Host & Go 在正式开放初期免费使用。",
@@ -431,7 +431,7 @@
   var IDS = ["pl", "pr", "ac"], cur = 0, plan = "solo", done = $("done");
   if (!done) return;
   document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = "Host & Go — " + ({ fr: "Voyageur / Worker", en: "Traveller / Worker", es: "Viajero / trabajador", pt: "Viajante / trabalhador", ar: "مسافر / عامل", de: "Reisender / Worker", zh: "旅行者 / 交换参与者" }[lang]);
+  document.title = "Host & Go — " + ({ fr: "Voyageur", en: "Traveller", es: "Viajero", pt: "Viajante", ar: "مسافر", de: "Reisender", zh: "旅行者" }[lang]);
   document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (T[k] != null) el.textContent = T[k]; });
   var EBL = { pl: T.eb_pl, pr: T.eb_pr, ac: T.eb_ac };
   IDS.forEach(function (id) { var e = $(id).querySelector(".hgh-eyebrow"); e.textContent = T.progress.replace("{n}", IDS.indexOf(id) + 1).replace("{t}", IDS.length).toUpperCase() + " · " + EBL[id]; });
@@ -460,7 +460,7 @@
   }
   [].slice.call(document.querySelectorAll(".hgv-opt")).forEach(function (b) { b.addEventListener("click", function () { plan = b.getAttribute("data-plan"); drawPlan(); }); });
   drawPlan();
-  /* Engagement visa : première chose à cocher en entrant dans l'espace voyageur / worker (bloque la suite tant qu'il n'est pas coché). */
+  /* Engagement visa : première chose à cocher en entrant dans l'espace voyageur (bloque la suite tant qu'il n'est pas coché). */
   var visaAt = "";
   $("visaOk").addEventListener("change", function () { visaAt = this.checked ? new Date().toISOString() : ""; if (this.checked) $("error1").textContent = ""; });
   document.querySelectorAll("[data-go]").forEach(function (b) { b.addEventListener("click", function () {
