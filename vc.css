@@ -1407,7 +1407,7 @@ html[lang="fr"] .f9-ov i[lang="fr"],html[lang="en"]:not([data-pt]):not([data-de]
 .f9-bar i{width:100%}
 .f9-tag i[lang="ar"],.f9-steps i[lang="ar"],.f9-bar i[lang="ar"]{text-align:right;direction:rtl}
 .f9-tag i[lang="ar"],.f9-steps i[lang="ar"]{position:relative;left:0}
-.f9-slot{position:absolute;left:58.3%;top:64%;width:41.7%;height:28.5%;background:linear-gradient(135deg,rgba(14,42,100,.55),rgba(8,26,71,.8));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px 0 0 18px}
+.f9-slot{position:absolute;left:58.3%;top:64%;width:41.7%;height:28.5%;background:linear-gradient(135deg,rgba(14,42,100,.55),rgba(8,26,71,.8));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px 0 0 18px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:4.2cqw;line-height:1.1;letter-spacing:.02em}
 #home .vc-more .vt{color:#d6e2ff}
 
 /* Bandeau Kova : texte en HTML (7 langues) */
