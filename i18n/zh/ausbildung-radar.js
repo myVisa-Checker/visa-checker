@@ -42,7 +42,7 @@ SI.addLang("zh", {
 "la voie n'est pas confirmée par une source officielle": "官方来源尚未确认该途径",
 "ex. 20": "例如：20",
 "Radar de réalisme : votre formation à l'étranger est-elle possible ? | CheckMyVisa": "现实可行性评估：您能否在国外参加职业培训？| CheckMyVisa",
-"Indiquez votre situation : le radar classe 8 pays selon vos chances réelles de suivre une formation professionnelle, avec la source officielle et ce qui manque.": "填写您的个人情况：评估工具将根据您参加职业培训的实际机会，对 8 个国家进行分类，并提供官方信息来源及尚缺少的条件。",
+"Indiquez votre situation : le radar classe 7 pays selon vos chances réelles de suivre une formation professionnelle, avec la source officielle et ce qui manque.": "填写您的个人情况：评估工具将根据您参加职业培训的实际机会，对 7 个国家进行分类，并提供官方信息来源及尚缺少的条件。",
 "à confirmer": "待确认",
 "allemand B1 (niveau en général exigé pour le visa)": "德语 B1（通常是签证要求的语言水平）",
 "Contrat de formation rémunéré avec une entreprise ; pas de preuve de ressources à fournir comme pour un étudiant.": "与企业签订有薪培训合同；无需像学生一样提供资金证明。",

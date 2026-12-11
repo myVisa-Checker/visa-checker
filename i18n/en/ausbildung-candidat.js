@@ -36,5 +36,5 @@ SI.addLang("en", {
  "Afficher la liste des pays": "Show the list of countries",
  "Aucun pays trouvé": "No country found",
  "Choisissez votre destination de formation | CheckMyVisa": "Choose your training destination | CheckMyVisa",
- "Choisissez parmi 8 pays votre destination de formation professionnelle, puis découvrez le fonctionnement, les métiers, les conditions, la durée et la rémunération.": "Choose your vocational training destination from 8 countries, then discover how it works, the occupations, the conditions, the duration and the pay."
+ "Choisissez parmi 7 pays votre destination de formation professionnelle, puis découvrez le fonctionnement, les métiers, les conditions, la durée et la rémunération.": "Choose your vocational training destination from 7 countries, then discover how it works, the occupations, the conditions, the duration and the pay."
 });
