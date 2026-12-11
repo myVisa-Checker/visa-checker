@@ -17,7 +17,7 @@
      GET  /hg/health
      POST /hg/offers                     publier une offre (en attente de modération) -> {id, editToken, status}. Identifiant de demande `sid` obligatoire :
                                          l'offre et le jeton en sont dérivés (nouvel essai après coupure = même offre, jamais de doublon)
-     POST /hg/account/signup             {email, firstName, role: traveller|host, consent, lang} -> e-mail d'activation (202) ; /login {email} -> lien de connexion (202, même réponse si inconnu) ; /verify {token} -> {session, account} ; GET /me ; POST /profile {profile v2} ; POST /logout ; DELETE /hg/account ; POST /google {credential, role?, consent?} (réglages : MAIL_WEBHOOK, MAIL_SECRET, SITE_URL, GOOGLE_CLIENT_ID facultatif)
+     POST /hg/account/signup             {email, firstName, role: traveller|host, consent, lang} -> e-mail d'activation (202) ; /login {email} -> lien de connexion (202, même réponse si inconnu) ; /verify {token} -> {session, account} ; GET /me ; POST /profile {profile v2} ; POST /logout ; DELETE /hg/account ; POST /google {credential, role?, consent?} (réglages : RESEND_API_KEY [secret] + MAIL_FROM [texte, facultatif], ou MAIL_WEBHOOK + MAIL_SECRET ; SITE_URL et GOOGLE_CLIENT_ID facultatifs)
      POST /hg/travellers                 inscrire un voyageur {email, consent} : un e-mail est hôte OU voyageur, jamais les deux (409 role_conflict)
      POST|DELETE /hg/offers/:id/photos[/:n]   (X-Edit-Token) photos : corps binaire jpeg/png/webp, vérifié par signature et structure, métadonnées retirées
      GET  /hg/offers/:id/photos/:n       photo d'une offre approuvée
@@ -358,11 +358,15 @@ const MAILS = {
   de: { activate: ["Aktivieren Sie Ihr Host-&-Go-Konto", "Guten Tag {n},\n\num Ihr Host-&-Go-Konto zu aktivieren, öffnen Sie diesen Link (gültig für {d}, nur einmal verwendbar):\n{l}\n\nWenn Sie diese Anfrage nicht gestellt haben, ignorieren Sie diese Nachricht: Es wird nichts aktiviert.\n\nHost & Go"], login: ["Ihr Anmeldelink für Host & Go", "Guten Tag {n},\n\nzum Anmelden öffnen Sie diesen Link (gültig für {d}, nur einmal verwendbar):\n{l}\n\nWenn Sie ihn nicht angefordert haben, ignorieren Sie diese Nachricht.\n\nHost & Go"], d: { activate: "24 Stunden", login: "15 Minuten" } },
   zh: { activate: ["激活你的 Host & Go 账户", "你好 {n}：\n\n请打开此链接以激活你的 Host & Go 账户（{d}内有效，仅限使用一次）：\n{l}\n\n如果这不是你本人的操作，请忽略此邮件，账户不会被激活。\n\nHost & Go"], login: ["你的 Host & Go 登录链接", "你好 {n}：\n\n请打开此链接登录（{d}内有效，仅限使用一次）：\n{l}\n\n如果不是你本人请求的，请忽略此邮件。\n\nHost & Go"], d: { activate: "24 小时", login: "15 分钟" } },
 };
-const mailOn = (env) => typeof env.MAIL_SEND === "function" || !!env.MAIL_WEBHOOK;
-/* Envoi par un service externe (MAIL_WEBHOOK, secret MAIL_SECRET) : le Worker ne garde aucun accès à une boîte e-mail. */
+const mailOn = (env) => typeof env.MAIL_SEND === "function" || !!env.RESEND_API_KEY || !!env.MAIL_WEBHOOK;
+/* Envoi par un service externe : Resend (RESEND_API_KEY, expéditeur MAIL_FROM sur un domaine vérifié) ou, à défaut, un webhook (MAIL_WEBHOOK, secret MAIL_SECRET). Le Worker ne garde aucun accès à une boîte e-mail. */
 async function sendMail(env, msg) {
   try {
     if (typeof env.MAIL_SEND === "function") return !!(await env.MAIL_SEND(msg));
+    if (env.RESEND_API_KEY) {
+      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + env.RESEND_API_KEY }, body: JSON.stringify({ from: env.MAIL_FROM || "Host & Go <no-reply@checkmyvisa.org>", to: [msg.to], subject: msg.subject, text: msg.text }) });
+      return r.ok;
+    }
     if (!env.MAIL_WEBHOOK) return false;
     const r = await fetch(env.MAIL_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json", ...(env.MAIL_SECRET ? { Authorization: "Bearer " + env.MAIL_SECRET } : {}) }, body: JSON.stringify({ to: msg.to, subject: msg.subject, text: msg.text, data: { kind: "hostgo-account" } }) });
     return r.ok;

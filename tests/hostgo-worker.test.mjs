@@ -658,4 +658,18 @@ await t("Google : un compte e-mail en attente est activé (l'adresse est vérifi
   const r2 = await call(env, "/hg/account/google", { method: "POST", body: { credential: await gToken({ email: "hote73@example.com" }), role: "traveller", consent: true } }); assert.equal(r2.status, 409);
 });
 
+await t("e-mails : envoi par Resend (clé en secret, expéditeur du domaine), échec du service -> 502, jamais de clé dans la réponse", async () => {
+  const env = mkEnv(); env.RESEND_API_KEY = "re_test_secret"; const realFetch = globalThis.fetch, calls = []; let status = 200;
+  globalThis.fetch = async (url, init) => { calls.push({ url: String(url), init }); return new Response('{"id":"x"}', { status }); };
+  try {
+    const body = { email: "lina@example.com", firstName: "Lina", role: "traveller", consent: true, lang: "fr" };
+    const r = await call(env, "/hg/account/signup", { method: "POST", body }); assert.equal(r.status, 202);
+    assert.equal(calls.length, 1); assert.equal(calls[0].url, "https://api.resend.com/emails"); assert.equal(calls[0].init.headers.Authorization, "Bearer re_test_secret");
+    const sent = JSON.parse(calls[0].init.body); assert.deepEqual(sent.to, ["lina@example.com"]); assert.match(sent.from, /@checkmyvisa\.org>$/); assert.match(sent.text, /hostgo-compte\.html#t=[0-9a-f]{48}/); assert.equal(JSON.stringify(r.data).includes("re_test"), false);
+    env.MAIL_FROM = "Host & Go <bonjour@checkmyvisa.org>"; status = 422;
+    const f = await call(env, "/hg/account/signup", { method: "POST", body: { ...body, email: "autre@example.com" } }); assert.equal(f.status, 502); assert.equal(f.data.error, "mail_failed");
+    assert.equal(JSON.parse(calls[1].init.body).from, "Host & Go <bonjour@checkmyvisa.org>");
+  } finally { globalThis.fetch = realFetch; }
+});
+
 console.log("\n" + n + " tests du Worker Host & Go réussis");
