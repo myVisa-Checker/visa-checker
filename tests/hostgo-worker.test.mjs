@@ -556,4 +556,68 @@ await t("types d'aide : les 6 nouveaux (indices 12 à 17) sont acceptés et clas
   const d = (await call(env, "/hg/offers/" + r.data.id)).data.offer; assert.deepEqual(d.cats.sort(), ["exchange", "farm", "guesthouse"]);
 });
 
+/* ---- Comptes sans mot de passe ---- */
+const mailEnv = () => { const env = mkEnv(), sent = []; env.MAIL_SEND = async (m) => { sent.push(m); return true; }; return { env, sent }; };
+const tokenOf = (mail) => { const x = /#t=([0-9a-f]{48})/.exec(mail.text); assert.ok(x, "lien d'activation dans l'e-mail"); return x[1]; };
+const P2 = { version: 2, purpose: 5, languages: [1, 4], levels: [3, 1], duration: 3, destination: "fr", city: "Lyon", travellers: 1, arrival: "", departure: "", flexible: true, skills: [0], facts: [], experience: 0 };
+
+await t("comptes : sans service d'e-mail, l'inscription est refusée proprement (503) et rien n'est enregistré", async () => {
+  const env = mkEnv(); const r = await call(env, "/hg/account/signup", { method: "POST", body: { email: "a@example.com", firstName: "Lina", role: "traveller", consent: true } });
+  assert.equal(r.status, 503); assert.equal(r.data.error, "mail_unavailable"); assert.equal([...env.KV.m.keys()].some((k) => k.startsWith("u:")), false);
+});
+await t("comptes : inscription -> e-mail avec lien -> activation (usage unique) -> session -> profil enregistré sur le compte", async () => {
+  const { env, sent } = mailEnv();
+  const r = await call(env, "/hg/account/signup", { method: "POST", body: { email: "Lina@Example.com", firstName: "Lina", role: "traveller", consent: true, lang: "fr" } });
+  assert.equal(r.status, 202); assert.equal(sent.length, 1); assert.equal(sent[0].to, "lina@example.com"); assert.match(sent[0].text, /Bonjour Lina/);
+  const tk = tokenOf(sent[0]);
+  assert.equal([...env.KV.m.keys()].some((k) => k.includes(tk)), false, "le jeton n'est jamais stocké en clair");
+  const v = await call(env, "/hg/account/verify", { method: "POST", body: { token: tk } });
+  assert.equal(v.status, 200); assert.equal(v.data.account.role, "traveller"); assert.equal(v.data.account.profileDone, false); assert.match(v.data.session, /^[0-9a-f]{48}$/);
+  assert.equal((await call(env, "/hg/account/verify", { method: "POST", body: { token: tk } })).status, 400, "lien à usage unique");
+  const A = { Authorization: "Bearer " + v.data.session };
+  assert.equal((await call(env, "/hg/account/me", { headers: A })).data.account.firstName, "Lina");
+  assert.equal((await call(env, "/hg/account/me")).status, 401);
+  assert.equal((await call(env, "/hg/account/profile", { method: "POST", headers: A, body: { profile: { ...P2, purpose: 99 } } })).status, 400);
+  assert.equal((await call(env, "/hg/account/profile", { method: "POST", headers: A, body: { profile: { ...P2, secret: 1 } } })).status, 400);
+  const sv = await call(env, "/hg/account/profile", { method: "POST", headers: A, body: { profile: P2 } });
+  assert.equal(sv.status, 200); assert.equal(sv.data.account.profileDone, true);
+  assert.equal((await call(env, "/hg/account/me", { headers: A })).data.account.profile.city, "Lyon");
+});
+await t("comptes : connexion par lien (même réponse si l'e-mail est inconnu), limites par e-mail, déconnexion et effacement", async () => {
+  const { env, sent } = mailEnv();
+  await call(env, "/hg/account/signup", { method: "POST", body: { email: "sam@example.com", firstName: "Sam", role: "traveller", consent: true } });
+  await call(env, "/hg/account/verify", { method: "POST", body: { token: tokenOf(sent[0]) } });
+  const n0 = sent.length;
+  const unknown = await call(env, "/hg/account/login", { method: "POST", body: { email: "inconnu@example.com" } });
+  assert.equal(unknown.status, 202); assert.equal(sent.length, n0, "aucun e-mail pour une adresse inconnue");
+  const known = await call(env, "/hg/account/login", { method: "POST", body: { email: "sam@example.com", lang: "fr" } });
+  assert.equal(known.status, 202); assert.deepEqual(known.data, unknown.data, "réponse identique"); assert.equal(sent.length, n0 + 1);
+  const v = await call(env, "/hg/account/verify", { method: "POST", body: { token: tokenOf(sent[n0]) } }); assert.equal(v.status, 200);
+  const A = { Authorization: "Bearer " + v.data.session };
+  const lim = await call(env, "/hg/account/login", { method: "POST", body: { email: "sam@example.com" } }); assert.equal(lim.status, 202);
+  assert.equal((await call(env, "/hg/account/login", { method: "POST", body: { email: "sam@example.com" } })).status, 429, "au plus 3 e-mails par heure et par adresse");
+  assert.equal((await call(env, "/hg/account/logout", { method: "POST", headers: A })).status, 200);
+  assert.equal((await call(env, "/hg/account/me", { headers: A })).status, 401, "session fermée");
+  const e2 = mailEnv(); await call(e2.env, "/hg/account/signup", { method: "POST", body: { email: "z@example.com", firstName: "Zed", role: "traveller", consent: true } });
+  const v2 = await call(e2.env, "/hg/account/verify", { method: "POST", body: { token: tokenOf(e2.sent[0]) } }); const B = { Authorization: "Bearer " + v2.data.session };
+  assert.equal((await call(e2.env, "/hg/account", { method: "DELETE", headers: B })).status, 200);
+  assert.equal((await call(e2.env, "/hg/account/me", { headers: B })).status, 401); assert.equal([...e2.env.KV.m.keys()].some((k) => k.startsWith("u:") || k.startsWith("t:")), false, "plus aucune donnée du compte");
+});
+await t("comptes : un e-mail est hôte OU voyageur ; validations, leurre anti-robot et lien invalide", async () => {
+  const { env, sent } = mailEnv();
+  const h = await publish(env, 71); const hostMail = `hote71@example.com`;
+  assert.equal((await call(env, "/hg/account/signup", { method: "POST", body: { email: hostMail, firstName: "Sami", role: "traveller", consent: true } })).status, 409, "e-mail déjà hôte");
+  await call(env, "/hg/account/signup", { method: "POST", body: { email: "t1@example.com", firstName: "Tia", role: "traveller", consent: true } });
+  await call(env, "/hg/account/verify", { method: "POST", body: { token: tokenOf(sent[0]) } });
+  assert.equal((await call(env, "/hg/account/signup", { method: "POST", body: { email: "t1@example.com", firstName: "Tia", role: "host", consent: true } })).status, 409, "voyageur ne devient pas hôte");
+  const pub = await call(env, "/hg/offers", { method: "POST", body: offer(72, { email: "t1@example.com" }) }); assert.equal(pub.status, 409); assert.equal(pub.data.error, "role_conflict");
+  for (const b of [{ email: "pas-un-mail", firstName: "A", role: "traveller", consent: true }, { email: "b@example.com", firstName: "", role: "traveller", consent: true }, { email: "b@example.com", firstName: "B", role: "admin", consent: true }, { email: "b@example.com", firstName: "B", role: "traveller" }])
+    assert.equal((await call(env, "/hg/account/signup", { method: "POST", body: b })).status, 400, JSON.stringify(b));
+  const n = sent.length; assert.equal((await call(env, "/hg/account/signup", { method: "POST", body: { email: "bot@example.com", firstName: "Bot", role: "traveller", consent: true, hp: "x" } })).status, 202); assert.equal(sent.length, n, "leurre : rien n'est envoyé");
+  for (const tk of ["", "abc", "0".repeat(48), "g".repeat(48)]) assert.equal((await call(env, "/hg/account/verify", { method: "POST", body: { token: tk } })).status, 400);
+  const hs = mailEnv(); await call(hs.env, "/hg/account/signup", { method: "POST", body: { email: "host9@example.com", firstName: "Hana", role: "host", consent: true, lang: "ar" } });
+  assert.match(hs.sent[0].text, /مرحباً Hana/); const vh = await call(hs.env, "/hg/account/verify", { method: "POST", body: { token: tokenOf(hs.sent[0]) } });
+  assert.equal((await call(hs.env, "/hg/account/profile", { method: "POST", headers: { Authorization: "Bearer " + vh.data.session }, body: { profile: P2 } })).status, 400, "profil voyageur refusé à un hôte");
+});
+
 console.log("\n" + n + " tests du Worker Host & Go réussis");

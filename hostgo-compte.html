@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://hostgo.rabehfly.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Host &amp; Go — Mon compte</title>
+<meta name="theme-color" content="#0b2257">
+<link rel="stylesheet" href="./nav.css">
+<link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./brand.css">
+<link rel="stylesheet" href="./hostgo-hote.css">
+<link rel="stylesheet" href="./hostgo-voyageur.css">
+<link rel="stylesheet" href="./hostgo-compte.css">
+<link rel="stylesheet" href="./harmonie.css">
+<script src="./lang-menu.js"></script>
+<script src="./site-i18n.js"></script>
+<script src="./i18n/common.js"></script>
+</head>
+<body>
+<main id="hgh" data-no-i18n>
+  <header class="hgh-top">
+    <a class="hgh-brand" href="./hostgo.html" aria-label="Host &amp; Go"><span class="hgh-mark" aria-hidden="true">⌂</span><span>Host <em>&amp;</em> Go</span></a>
+    <a class="hgh-back-link" href="./hostgo.html" data-i="backHome">Retour à Host &amp; Go</a>
+  </header>
+  <div class="hgh-wrap">
+
+    <section class="hgh-step" id="s-start" aria-labelledby="h-start">
+      <div class="hgh-head"><h1 id="h-start" data-i="hStart"></h1><p data-i="leadStart"></p></div>
+      <div class="hgc-tabs" role="tablist">
+        <button type="button" role="tab" id="tab-new" aria-selected="true" aria-controls="p-new" data-i="tabNew"></button>
+        <button type="button" role="tab" id="tab-in" aria-selected="false" aria-controls="p-in" data-i="tabIn"></button>
+      </div>
+
+      <form class="hgh-card hgh-form" id="p-new" role="tabpanel" aria-labelledby="tab-new" novalidate>
+        <label class="hgh-label" for="firstName" data-i="fName"></label>
+        <input id="firstName" autocomplete="given-name" maxlength="60" required>
+        <label class="hgh-label" for="email" data-i="fEmail"></label>
+        <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="nom@exemple.com" dir="ltr" required>
+        <fieldset class="hgv-fs"><legend class="hgh-label" data-i="roleL"></legend>
+          <div class="hgc-roles">
+            <label class="hgc-role"><input type="radio" name="role" value="traveller" checked><span><b data-i="roleT"></b><small data-i="roleTd"></small></span></label>
+            <label class="hgc-role"><input type="radio" name="role" value="host"><span><b data-i="roleH"></b><small data-i="roleHd"></small></span></label>
+          </div>
+        </fieldset>
+        <div class="hgh-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+        <div class="hgh-checks consent">
+          <label><input type="checkbox" id="terms"><span><span data-i="termsPre"></span> <a href="./conditions.html" target="_blank" rel="noopener" data-i="termsLink"></a> <span data-i="termsMid"></span> <a href="./confidentialite.html" target="_blank" rel="noopener" data-i="privLink"></a>.</span></label>
+        </div>
+        <p class="hgh-note" data-i="noPass"></p>
+        <div class="hgh-actions"><button class="hgh-btn" type="submit" id="btn-new" data-i="btnCreate"></button></div>
+        <p class="hgh-err" id="err-new" role="alert"></p>
+      </form>
+
+      <form class="hgh-card hgh-form" id="p-in" role="tabpanel" aria-labelledby="tab-in" hidden novalidate>
+        <p class="hgh-note" data-i="loginLead"></p>
+        <label class="hgh-label" for="email2" data-i="fEmail"></label>
+        <input id="email2" type="email" autocomplete="email" maxlength="254" placeholder="nom@exemple.com" dir="ltr" required>
+        <div class="hgh-hp" aria-hidden="true"><label>Ne pas remplir<input type="text" id="hp2" tabindex="-1" autocomplete="off"></label></div>
+        <div class="hgh-actions"><button class="hgh-btn" type="submit" id="btn-in" data-i="btnLogin"></button></div>
+        <p class="hgh-err" id="err-in" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="hgh-step" id="s-sent" hidden tabindex="-1" aria-live="polite">
+      <div class="hgh-card hgc-center">
+        <p class="hgc-ico" aria-hidden="true">✉</p>
+        <h1 data-i="sentH"></h1>
+        <p id="sent-p"></p>
+        <p class="hgh-note" data-i="sentNote"></p>
+        <button class="hgh-btn ghost" type="button" id="btn-again" data-i="again"></button>
+      </div>
+    </section>
+
+    <section class="hgh-step" id="s-verify" hidden tabindex="-1" aria-live="polite">
+      <div class="hgh-card hgc-center"><h1 id="verify-h" data-i="verH"></h1><p class="hgh-err" id="err-verify" role="alert"></p><a class="hgh-btn" id="verify-retry" href="./hostgo-compte.html" hidden data-i="tryAgain"></a></div>
+    </section>
+
+    <section class="hgh-step" id="s-space" hidden tabindex="-1" aria-labelledby="h-space">
+      <div class="hgh-head"><p class="hgh-eyebrow" id="space-role"></p><h1 id="h-space"></h1></div>
+      <p class="hgc-ok" id="space-ok" role="status" hidden></p>
+      <div class="hgh-card">
+        <p id="space-state"></p>
+        <div class="hgh-actions" id="space-actions"></div>
+      </div>
+      <div class="hgh-card hgc-small">
+        <button class="hgh-btn ghost" type="button" id="btn-out" data-i="logout"></button>
+        <button class="hgc-link" type="button" id="btn-del" data-i="delAsk"></button>
+        <div id="del-box" hidden><p class="hgh-note" data-i="delWarn"></p><button class="hgh-btn danger" type="button" id="btn-del-ok" data-i="delOk"></button></div>
+      </div>
+      <p class="hgh-err" id="err-space" role="alert"></p>
+    </section>
+  </div>
+  <footer class="hgh-foot"><a href="./?accueil=1">CheckMyVisa</a> · <span>Host &amp; Go</span> · <a href="./confidentialite.html" data-i="fPriv"></a> · <a href="./conditions.html" data-i="fTerms"></a></footer>
+</main>
+<script src="./hostgo-config.js"></script>
+<script src="./hostgo-compte.js"></script>
+<script src="./back.js" defer></script>
+<script src="./update-notice.js" defer></script>
+<script src="./shortcuts.js" defer></script>
+<script src="./totop.js" defer></script>
+</body>
+</html>

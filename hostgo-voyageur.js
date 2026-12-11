@@ -43,6 +43,8 @@
       gpNeeds: "Besoins particuliers",
       gpXp: "Expérience d’échange d’accueil",
       gpFlex: "dates flexibles",
+      leadAcc: "Dernière étape : créez votre compte. Un lien d’activation vous est envoyé par e-mail (aucun mot de passe). Votre profil y sera enregistré.",
+      doneAcc: "Un lien d’activation vient d’être envoyé à votre adresse e-mail. Ouvrez-le pour activer votre compte : votre profil sera enregistré dessus.",
       aboutL: "Quelques mots sur vous (facultatif)", aboutPh: "Ce que vous aimez, ce que vous voulez découvrir, ce que vous pouvez partager…",
       prPriv: "Votre profil ne sera visible que par les hôtes à qui vous enverrez une demande. Vous pourrez le modifier.",
       ePurpose: "Choisissez l’objectif de votre voyage.", eLangs: "Indiquez au moins une langue.",
@@ -101,6 +103,8 @@
       gpNeeds: "Special needs",
       gpXp: "Hosting-exchange experience",
       gpFlex: "flexible dates",
+      leadAcc: "Last step: create your account. An activation link is sent to you by e-mail (no password). Your profile will be saved on it.",
+      doneAcc: "An activation link has just been sent to your e-mail address. Open it to activate your account: your profile will be saved on it.",
       aboutL: "A few words about you (optional)", aboutPh: "What you enjoy, what you want to discover, what you can share…",
       prPriv: "Your profile will only be visible to hosts you send a request to. You can change it later.",
       ePurpose: "Please choose the purpose of your trip.", eLangs: "Please select at least one language.",
@@ -159,6 +163,8 @@
       gpNeeds: "Necesidades particulares",
       gpXp: "Experiencia de intercambio de acogida",
       gpFlex: "fechas flexibles",
+      leadAcc: "Último paso: cree su cuenta. Le enviamos un enlace de activación por correo (sin contraseña). Su perfil se guardará en ella.",
+      doneAcc: "Se acaba de enviar un enlace de activación a su correo electrónico. Ábralo para activar su cuenta: su perfil se guardará en ella.",
       aboutL: "Unas palabras sobre usted (opcional)", aboutPh: "Lo que le gusta, lo que quiere descubrir, lo que puede compartir…",
       prPriv: "Su perfil solo será visible para los anfitriones a los que envíe una solicitud. Podrá modificarlo más tarde.",
       ePurpose: "Elija el motivo de su viaje.", eLangs: "Seleccione al menos un idioma.",
@@ -217,6 +223,8 @@
       gpNeeds: "Necessidades particulares",
       gpXp: "Experiência de intercâmbio de acolhimento",
       gpFlex: "datas flexíveis",
+      leadAcc: "Último passo: crie a sua conta. Enviamos-lhe uma ligação de ativação por e-mail (sem palavra-passe). O seu perfil ficará guardado nela.",
+      doneAcc: "Foi enviada agora uma ligação de ativação para o seu e-mail. Abra-a para ativar a sua conta: o seu perfil ficará guardado nela.",
       aboutL: "Algumas palavras sobre si (opcional)", aboutPh: "O que gosta de fazer, o que gostaria de descobrir e o que pode partilhar…",
       prPriv: "O seu perfil só será visível para os anfitriões a quem enviar um pedido. Poderá alterá-lo mais tarde.",
       ePurpose: "Escolha o objetivo da sua viagem.", eLangs: "Selecione pelo menos um idioma.",
@@ -275,6 +283,8 @@
       gpNeeds: "احتياجات خاصة",
       gpXp: "تجربة تبادل استضافة",
       gpFlex: "مواعيد مرنة",
+      leadAcc: "الخطوة الأخيرة: أنشئ حسابك. نرسل إليك رابط تفعيل بالبريد الإلكتروني (بلا كلمة مرور) وسيُحفظ ملفك فيه.",
+      doneAcc: "أُرسل للتو رابط التفعيل إلى بريدك الإلكتروني. افتحه لتفعيل حسابك: سيُحفظ ملفك فيه.",
       aboutL: "بضع كلمات عنك (اختياري)", aboutPh: "ما تحبه، وما تريد اكتشافه، وما يمكنك مشاركته…",
       prPriv: "لن يرى ملفك إلا المضيفون الذين ترسل إليهم طلباً. ويمكنك تعديله لاحقاً.",
       ePurpose: "اختر هدف رحلتك.", eLangs: "اختر لغة واحدة على الأقل.",
@@ -332,6 +342,8 @@
       gpNeeds: "Besondere Bedürfnisse",
       gpXp: "Erfahrung mit Gastaustausch",
       gpFlex: "flexible Daten",
+      leadAcc: "Letzter Schritt: Erstellen Sie Ihr Konto. Ein Aktivierungslink wird Ihnen per E-Mail gesendet (kein Passwort). Ihr Profil wird darin gespeichert.",
+      doneAcc: "Ein Aktivierungslink wurde soeben an Ihre E-Mail-Adresse gesendet. Öffnen Sie ihn, um Ihr Konto zu aktivieren: Ihr Profil wird darin gespeichert.",
       aboutL: "Ein paar Worte über Sie (optional)", aboutPh: "Was Sie gerne tun, was Sie entdecken möchten, was Sie teilen können…",
       prPriv: "Ihr Profil ist nur für Gastgeber sichtbar, an die Sie eine Anfrage senden. Sie können es jederzeit bearbeiten.",
       ePurpose: "Wählen Sie den Zweck Ihrer Reise aus.", eLangs: "Geben Sie mindestens eine Sprache an.",
@@ -389,6 +401,8 @@
       gpNeeds: "特殊情况",
       gpXp: "接待交换经历",
       gpFlex: "日期灵活",
+      leadAcc: "最后一步：创建账户。我们会通过邮件发送激活链接（无需密码），你的个人资料将保存在账户中。",
+      doneAcc: "激活链接刚刚已发送到你的邮箱。请打开链接激活账户，你的个人资料将保存在账户中。",
       aboutL: "简单介绍一下你自己（选填）", aboutPh: "你的兴趣、想探索的事物，以及你可以分享的内容……",
       prPriv: "你的个人资料只会对你发送申请的房东可见。你可以之后修改。",
       ePurpose: "请选择旅行目的。", eLangs: "请至少选择一种语言。",
@@ -453,6 +467,7 @@
     if (b.getAttribute("data-go") === "prev") { if (cur > 0) show(cur - 1); return; }
     if (cur === 0 && !$("visaOk").checked) { $("error1").textContent = T.eVisa; $("visaOk").focus(); return; }
     if (IDS[cur] === "pr" && !checkProfile()) return;
+    if (IDS[cur] === "pr" && ACC && SESS) { saveToAccount(); return; }
     if (cur < IDS.length - 1) show(cur + 1);
   }); });
 
@@ -488,6 +503,7 @@
   function levelsOf(langs) { return langs.map(function (i) { var x = $("lvls").querySelector('select[data-l="' + i + '"]'); return x && x.value !== "" ? +x.value : -1; }); }
   function paxN() { var n = Math.round(+$("pax").value); return n >= 1 && n <= 12 ? n : (plan === "couple" ? 2 : 1); }
   function paxText(n) { return n === 1 ? T.paxSolo : n === 2 ? T.paxCouple : T.paxGroup.replace("{n}", n); }
+  var ACC = (window.HG_CONFIG || {}).accounts === true, SESS = (function () { try { var o = JSON.parse(localStorage.getItem("hg_acct") || "null"); return o && /^[0-9a-f]{48}$/.test(o.s) ? o.s : ""; } catch (e) { return ""; } })();
   function profile() { var langs = picked($("langs")); return { purpose: $("purpose").value === "" ? -1 : +$("purpose").value, langs: langs, levels: levelsOf(langs), dur: +$("dur").value, dest: window.HGCountries.valid($("dest").value) ? $("dest").value : "", dcity: $("dcity").value.trim().slice(0, 80), pax: paxN(), arr: $("arr").value, dep: $("dep").value, flex: $("flex").checked, skills: picked($("skills")), facts: picked($("facts")), needs: $("needs").value.trim().slice(0, 200), xp: +$("xp").value, about: $("about").value.trim().slice(0, 400) }; }
   function checkProfile() {
     var p = profile(), e = $("error-pr");
@@ -521,12 +537,14 @@
   function profileLines() { var p = profile(); return ["PROFIL INVITÉ :", "Objectif : " + (FR.purposes[p.purpose] || "—"), "Voyageurs : " + (p.pax === 1 ? "solo (1)" : p.pax === 2 ? "couple (2)" : "groupe (" + p.pax + ")"), "Langues : " + p.langs.map(function (i, k) { return FR.langs[i] + " (" + FR.levels[p.levels[k]] + ")"; }).join(", "), "Durée souhaitée : " + FR.durs[p.dur], "Dates : " + (p.arr ? "arrivée " + p.arr + (p.dep ? ", départ " + p.dep : "") : "non précisées") + (p.flex ? " (flexibles)" : ""), "Région ou ville souhaitée : " + (p.dcity || "—"), "Compétences : " + (p.skills.length ? p.skills.map(function (i) { return FR.skills[i]; }).join(", ") : "—"), "Besoins particuliers : " + (p.needs || "—"), "Expérience d’échange d’accueil : " + FR.xp[p.xp], "Habitudes : " + (p.facts.length ? p.facts.map(function (i) { return FR.facts[i]; }).join(", ") : "aucune contrainte particulière"), "Présentation : " + (p.about || "—"), "Pays souhaité : " + (p.dest ? window.HGCountries.name(p.dest, "fr") : "peu importe"), "Code matching : " + matchCode(p)]; }
   /* HostMatch côté voyageur : le code (objectif, langues, durée, habitudes, pays souhaité ; sans nom ni e-mail) reste sur cet appareil 14 jours pour afficher la compatibilité des offres. */
   function saveMatch() { try { localStorage.setItem("hg_match", JSON.stringify({ c: matchCode(profile()), t: Date.now() })); } catch (e) { /* stockage indisponible */ } }
-  function saveGuestProfile() {
+  function guestV2() {
     var p = profile();
-    var safe = { version: 2, purpose: p.purpose, languages: p.langs, levels: p.levels, duration: p.dur,
+    return { version: 2, purpose: p.purpose, languages: p.langs, levels: p.levels, duration: p.dur,
       destination: p.dest || "", city: p.dcity, travellers: p.pax, arrival: p.arr, departure: p.dep, flexible: !!p.flex,
       skills: p.skills, facts: p.facts, needs: p.needs, experience: p.xp, introduction: p.about.slice(0, 400) };
-    try { localStorage.setItem("hg_guest_profile_v1", JSON.stringify(safe)); } catch (e) { /* stockage indisponible */ }
+  }
+  function saveGuestProfile() {
+    try { localStorage.setItem("hg_guest_profile_v1", JSON.stringify(guestV2())); } catch (e) { /* stockage indisponible */ }
   }
   function matchCode(p) { return "hm2.p" + Math.max(0, p.purpose) + ".l" + p.langs.join(",") + ".v" + p.levels.join(",") + ".d" + p.dur + ".f" + p.facts.join(",") + ".c-" + (p.dest || ""); }
 
@@ -556,7 +574,63 @@
     en: { wait: "Checking…", role: "This e-mail address is already used as a Host account. Please use another address for the Traveller role.", rate: "Too many requests. Please wait a little.", net: "Connection failed. Please try again.", srv: "Service temporarily unavailable. Please try again later." },
     es: { wait: "Comprobando…", role: "Esta dirección de correo ya se utiliza como cuenta de anfitrión. Utilice otra dirección para el papel de viajero.", rate: "Demasiadas solicitudes. Espere un poco.", net: "No se ha podido conectar. Inténtelo de nuevo.", srv: "Servicio no disponible momentáneamente. Inténtelo más tarde." },
     ar: { wait: "جارٍ التحقق…", role: "هذا البريد مستخدم كحساب مضيف. استخدم بريداً آخر لدور المسافر.", rate: "طلبات كثيرة. انتظر قليلاً.", net: "تعذّر الاتصال. أعد المحاولة.", srv: "الخدمة غير متاحة مؤقتاً. حاول لاحقاً." }, de: { wait: "Überprüfung…", role: "Diese E-Mail-Adresse wird bereits für ein Gastgeberkonto verwendet. Verwenden Sie für die Rolle als Reisender eine andere Adresse.", rate: "Zu viele Anfragen. Bitte warten Sie einen Moment.", net: "Verbindung nicht möglich. Bitte versuchen Sie es erneut.", srv: "Dienst vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut." }, zh: { wait: "正在核查……", role: "此电子邮箱地址已用于房东账户。请为旅行者身份使用其他地址。", rate: "请求过于频繁。请稍等片刻。", net: "连接失败。请重试。", srv: "服务暂时不可用。请稍后重试。" } }[lang] || {};
+  /* ----- Compte (HG_CONFIG.accounts) : profil enregistré sur le compte, inscription par lien e-mail ----- */
+  var API = String((window.HG_CONFIG || {}).api || "https://hostgo.rabehfly.workers.dev/hg").replace(/\/$/, "");
+  function accApi(path, method, body, session) {
+    var h = { "Content-Type": "application/json" }; if (session) h.Authorization = "Bearer " + session;
+    var ctl = typeof AbortController === "function" ? new AbortController() : null, tm = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+    return fetch(API + path, { method: method, headers: h, body: body ? JSON.stringify(body) : undefined, credentials: "omit", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, d: j }; }); }).catch(function () { return { s: 0, d: {} }; })
+      .then(function (x) { if (tm) clearTimeout(tm); return x; });
+  }
+  function accErr(x) { return x.s === 409 ? AM.role : x.s === 429 ? AM.rate : x.s === 0 ? AM.net : AM.srv; }
+  function setChecks(box, list) { [].slice.call(box.querySelectorAll("input")).forEach(function (c) { c.checked = list.indexOf(+c.value) >= 0; }); }
+  function applyProfile(g) {
+    if (!g || g.version !== 2) return;
+    try {
+      if (g.destination && window.HGCountries.valid(g.destination)) { var d = $("dest"); d.value = g.destination; d.dispatchEvent(new Event("change", { bubbles: true })); }
+      $("dcity").value = g.city || ""; $("purpose").value = String(g.purpose); $("pax").value = String(g.travellers); paxTouched = true;
+      setChecks($("langs"), g.languages || []); drawLevels();
+      [].slice.call($("lvls").querySelectorAll("select")).forEach(function (x) { var k = (g.languages || []).indexOf(+x.getAttribute("data-l")); if (k >= 0) x.value = String(g.levels[k]); });
+      $("dur").value = String(g.duration); $("arr").value = g.arrival || ""; $("dep").value = g.departure || ""; $("flex").checked = !!g.flexible;
+      setChecks($("skills"), g.skills || []); setChecks($("facts"), g.facts || []); $("needs").value = g.needs || ""; $("xp").value = String(g.experience || 0); $("about").value = g.introduction || "";
+    } catch (e) { /* profil illisible : on laisse le formulaire vide */ }
+  }
+  var ACC_NAME = "";
+  if (ACC) {
+    $("lead_ac_el") && ($("lead_ac_el").textContent = T.leadAcc);
+    var leadAc = document.querySelector('[data-i="lead_ac"]'); if (leadAc) leadAc.textContent = T.leadAcc;
+    ["country", "city"].forEach(function (id) { var lab = document.querySelector('label[for="' + id + '"]'); if (lab) lab.hidden = true; $(id).hidden = true; $(id).required = false; });
+    [].slice.call(document.querySelectorAll('[data-i="noAccount"]')).forEach(function (n) { n.hidden = true; });
+    if (SESS) accApi("/account/me", "GET", null, SESS).then(function (x) { if (x.s === 200 && x.d.account) { ACC_NAME = x.d.account.firstName || ""; if (x.d.account.profile) applyProfile(x.d.account.profile); } else if (x.s === 401) { try { localStorage.removeItem("hg_acct"); } catch (e) { /* rien */ } SESS = ""; } });
+  }
+  /* Connecté : le profil va directement sur le compte (pas d'étape « créer le compte »). */
+  function saveToAccount() {
+    var e = $("error-pr"), b = document.querySelector("#pr [data-go=next]"); e.textContent = AM.wait; b.disabled = true;
+    accApi("/account/profile", "POST", { profile: guestV2() }, SESS).then(function (x) {
+      b.disabled = false;
+      if (x.s === 200) { saveMatch(); try { localStorage.removeItem("hg_pending_profile"); } catch (er) { /* rien */ } if (window.hgClearDraft) window.hgClearDraft(); location.href = "./hostgo-compte.html?saved=1"; }
+      else if (x.s === 401) { try { localStorage.removeItem("hg_acct"); } catch (er) { /* rien */ } SESS = ""; e.textContent = ""; show(2); }
+      else e.textContent = x.s === 400 ? T.eFields : accErr(x);
+    });
+  }
   $("finish").addEventListener("click", function () {
+    if (ACC) {
+      var an = $("firstName").value.trim(), am = $("email").value.trim();
+      if (!an || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(am)) return err(T.eFields, !an ? $("firstName") : $("email"));
+      if (!$("terms").checked) return err(T.eTerms, $("terms"));
+      if (!checkProfile()) { show(1); return false; }
+      if (!$("visaOk").checked) { show(0); $("error1").textContent = T.eVisa; $("visaOk").focus(); return false; }
+      var ab = $("finish"); ab.disabled = true; $("error2").textContent = AM.wait;
+      accApi("/account/signup", "POST", { email: am, firstName: an, role: "traveller", consent: true, lang: lang, hp: $("hp").value || "" }).then(function (x) {
+        ab.disabled = false;
+        if (x.s === 202) {
+          try { localStorage.setItem("hg_pending_profile", JSON.stringify(guestV2())); } catch (er) { /* stockage indisponible */ }
+          saveMatch(); $("error2").textContent = ""; $("doneMsg").textContent = T.doneAcc; if (window.hgClearDraft) window.hgClearDraft(); show(IDS.length);
+        } else $("error2").textContent = accErr(x);
+      });
+      return;
+    }
     var name = $("firstName").value.trim(), mail = $("email").value.trim(), country = $("country").value.trim(), city = $("city").value.trim();
     if (!name || !country || !city || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return err(T.eFields, !name ? $("firstName") : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail) ? $("email") : !country ? $("country") : $("city"));
     if (!$("terms").checked) return err(T.eTerms, $("terms"));

@@ -17,6 +17,7 @@
      GET  /hg/health
      POST /hg/offers                     publier une offre (en attente de modération) -> {id, editToken, status}. Identifiant de demande `sid` obligatoire :
                                          l'offre et le jeton en sont dérivés (nouvel essai après coupure = même offre, jamais de doublon)
+     POST /hg/account/signup             {email, firstName, role: traveller|host, consent, lang} -> e-mail d'activation (202) ; /login {email} -> lien de connexion (202, même réponse si inconnu) ; /verify {token} -> {session, account} ; GET /me ; POST /profile {profile v2} ; POST /logout ; DELETE /hg/account (réglages : MAIL_WEBHOOK, MAIL_SECRET, SITE_URL)
      POST /hg/travellers                 inscrire un voyageur {email, consent} : un e-mail est hôte OU voyageur, jamais les deux (409 role_conflict)
      POST|DELETE /hg/offers/:id/photos[/:n]   (X-Edit-Token) photos : corps binaire jpeg/png/webp, vérifié par signature et structure, métadonnées retirées
      GET  /hg/offers/:id/photos/:n       photo d'une offre approuvée
@@ -289,6 +290,70 @@ async function reqMessenger(req, env, url, q, off, role) {
 }
 const reqView = (env, q, off) => ({ id: q.id, name: q.name, message: q.message, mc: q.mc || "", guestProfile: q.guestProfile || null, status: q.status, createdAt: q.createdAt, messenger: reqOpen(env, q, off) });
 
+/* Profil voyageur complet (v2) : niveaux de langue, voyageurs, dates, compétences, besoins, expérience. Tout est déclaratif, rien n'est vérifié. -> { profile } ou { error } */
+function readGuestV2(p) {
+  if (!p || typeof p !== "object" || Array.isArray(p) || p.version !== 2) return { error: "bad_guest_profile" };
+  const list = (value, max, limit) => {
+    if (!Array.isArray(value) || value.length > limit) return null;
+    const out = [];
+    for (const item of value) { const n = int(item, 0, max); if (n === null || out.includes(n)) return null; out.push(n); }
+    return out;
+  };
+  const day = (v) => (v === "" ? "" : typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + "T00:00:00Z")) ? v : null);
+  const purpose = int(p.purpose, 1, 11), duration = int(p.duration, 0, 5), travellers = int(p.travellers, 1, 12), experience = int(p.experience, 0, 1);
+  const languages = list(p.languages, 7, 8), facts = list(p.facts, 3, 4), skills = list(p.skills, 13, 14);
+  const levels = Array.isArray(p.levels) && languages && p.levels.length === languages.length && p.levels.every((n) => int(n, 0, 3) !== null) ? p.levels.slice() : null;
+  const destination = p.destination === "" ? "" : (typeof p.destination === "string" && /^[a-z]{2}$/i.test(p.destination) ? p.destination.toLowerCase() : null);
+  const arrival = day(p.arrival), departure = day(p.departure);
+  const bad = purpose === null || duration === null || travellers === null || experience === null || !languages || !languages.length || !levels || !facts || !skills || destination === null ||
+    arrival === null || departure === null || (arrival && departure && departure <= arrival) || typeof p.flexible !== "boolean" ||
+    (p.city !== undefined && typeof p.city !== "string") || (p.needs !== undefined && typeof p.needs !== "string") || (p.introduction !== undefined && typeof p.introduction !== "string") ||
+    Object.keys(p).some((k) => !["version", "purpose", "languages", "levels", "duration", "destination", "city", "travellers", "arrival", "departure", "flexible", "skills", "facts", "needs", "experience", "introduction"].includes(k));
+  if (bad) return { error: "bad_guest_profile" };
+  const city = str(p.city, 80), needs = str(p.needs, 200), introduction = str(p.introduction, 400);
+  return { profile: { version: 2, purpose, languages, levels, duration, destination, ...(city ? { city } : {}), travellers, arrival, departure, flexible: p.flexible, skills, facts, ...(needs ? { needs } : {}), experience, ...(introduction ? { introduction } : {}) } };
+}
+
+/* ---------- Comptes sans mot de passe : inscription, activation et connexion par lien envoyé par e-mail ---------- */
+const ACCT = { activateMin: 24 * 60, loginMin: 15, sessionDays: 30, recordDays: 400, pendingDays: 7, roles: ["traveller", "host"], langs: ["fr", "en", "ar", "es", "pt", "de", "zh"] };
+/* Textes des e-mails : {n} = prénom, {l} = lien, {d} = durée de validité. Le lien est à usage unique et ne contient aucune donnée personnelle. */
+const MAILS = {
+  fr: { activate: ["Activez votre compte Host & Go", "Bonjour {n},\n\nPour activer votre compte Host & Go, ouvrez ce lien (valable {d}, à usage unique) :\n{l}\n\nSi vous n’êtes pas à l’origine de cette demande, ignorez ce message : rien ne sera activé.\n\nHost & Go"], login: ["Votre lien de connexion Host & Go", "Bonjour {n},\n\nPour vous connecter, ouvrez ce lien (valable {d}, à usage unique) :\n{l}\n\nSi vous n’avez rien demandé, ignorez ce message.\n\nHost & Go"], d: { activate: "24 h", login: "15 minutes" } },
+  en: { activate: ["Activate your Host & Go account", "Hello {n},\n\nTo activate your Host & Go account, open this link (valid for {d}, single use):\n{l}\n\nIf you did not make this request, ignore this message: nothing will be activated.\n\nHost & Go"], login: ["Your Host & Go sign-in link", "Hello {n},\n\nTo sign in, open this link (valid for {d}, single use):\n{l}\n\nIf you did not ask for it, ignore this message.\n\nHost & Go"], d: { activate: "24 hours", login: "15 minutes" } },
+  ar: { activate: ["فعّل حسابك في Host & Go", "مرحباً {n}،\n\nلتفعيل حسابك في Host & Go افتح هذا الرابط (صالح لمدة {d}، يُستعمل مرة واحدة):\n{l}\n\nإن لم تكن أنت صاحب هذا الطلب فتجاهل هذه الرسالة: لن يتم تفعيل أي شيء.\n\nHost & Go"], login: ["رابط الدخول إلى Host & Go", "مرحباً {n}،\n\nللدخول افتح هذا الرابط (صالح لمدة {d}، يُستعمل مرة واحدة):\n{l}\n\nإن لم تطلب ذلك فتجاهل هذه الرسالة.\n\nHost & Go"], d: { activate: "24 ساعة", login: "15 دقيقة" } },
+  es: { activate: ["Active su cuenta de Host & Go", "Hola {n}:\n\nPara activar su cuenta de Host & Go, abra este enlace (válido durante {d}, de un solo uso):\n{l}\n\nSi usted no ha hecho esta solicitud, ignore este mensaje: no se activará nada.\n\nHost & Go"], login: ["Su enlace de acceso a Host & Go", "Hola {n}:\n\nPara iniciar sesión, abra este enlace (válido durante {d}, de un solo uso):\n{l}\n\nSi no lo ha solicitado, ignore este mensaje.\n\nHost & Go"], d: { activate: "24 horas", login: "15 minutos" } },
+  pt: { activate: ["Ative a sua conta Host & Go", "Olá {n},\n\nPara ativar a sua conta Host & Go, abra esta ligação (válida durante {d}, de utilização única):\n{l}\n\nSe não fez este pedido, ignore esta mensagem: nada será ativado.\n\nHost & Go"], login: ["A sua ligação de acesso ao Host & Go", "Olá {n},\n\nPara iniciar sessão, abra esta ligação (válida durante {d}, de utilização única):\n{l}\n\nSe não fez este pedido, ignore esta mensagem.\n\nHost & Go"], d: { activate: "24 horas", login: "15 minutos" } },
+  de: { activate: ["Aktivieren Sie Ihr Host-&-Go-Konto", "Guten Tag {n},\n\num Ihr Host-&-Go-Konto zu aktivieren, öffnen Sie diesen Link (gültig für {d}, nur einmal verwendbar):\n{l}\n\nWenn Sie diese Anfrage nicht gestellt haben, ignorieren Sie diese Nachricht: Es wird nichts aktiviert.\n\nHost & Go"], login: ["Ihr Anmeldelink für Host & Go", "Guten Tag {n},\n\nzum Anmelden öffnen Sie diesen Link (gültig für {d}, nur einmal verwendbar):\n{l}\n\nWenn Sie ihn nicht angefordert haben, ignorieren Sie diese Nachricht.\n\nHost & Go"], d: { activate: "24 Stunden", login: "15 Minuten" } },
+  zh: { activate: ["激活你的 Host & Go 账户", "你好 {n}：\n\n请打开此链接以激活你的 Host & Go 账户（{d}内有效，仅限使用一次）：\n{l}\n\n如果这不是你本人的操作，请忽略此邮件，账户不会被激活。\n\nHost & Go"], login: ["你的 Host & Go 登录链接", "你好 {n}：\n\n请打开此链接登录（{d}内有效，仅限使用一次）：\n{l}\n\n如果不是你本人请求的，请忽略此邮件。\n\nHost & Go"], d: { activate: "24 小时", login: "15 分钟" } },
+};
+const mailOn = (env) => typeof env.MAIL_SEND === "function" || !!env.MAIL_WEBHOOK;
+/* Envoi par un service externe (MAIL_WEBHOOK, secret MAIL_SECRET) : le Worker ne garde aucun accès à une boîte e-mail. */
+async function sendMail(env, msg) {
+  try {
+    if (typeof env.MAIL_SEND === "function") return !!(await env.MAIL_SEND(msg));
+    if (!env.MAIL_WEBHOOK) return false;
+    const r = await fetch(env.MAIL_WEBHOOK, { method: "POST", headers: { "Content-Type": "application/json", ...(env.MAIL_SECRET ? { Authorization: "Bearer " + env.MAIL_SECRET } : {}) }, body: JSON.stringify({ to: msg.to, subject: msg.subject, text: msg.text, data: { kind: "hostgo-account" } }) });
+    return r.ok;
+  } catch (e) { return false; }
+}
+const loadUser = async (env, h) => { try { const raw = await env.KV.get("u:" + h); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } };
+const saveUser = (env, h, u) => env.KV.put("u:" + h, JSON.stringify(u), { expirationTtl: (u.status === "active" ? ACCT.recordDays : ACCT.pendingDays) * 86400 });
+const tokKey = async (env, prefix, token) => prefix + (await sha256(prefix + token + (env.SECRET || "")));
+/* Lien à usage unique : seul son haché est conservé ; il est dans le fragment (#t=) pour ne jamais apparaître dans les journaux d'un serveur. */
+async function sendLink(env, h, kind, user) {
+  const token = rnd(24), minutes = kind === "activate" ? ACCT.activateMin : ACCT.loginMin, t = MAILS[user.lang] || MAILS.fr;
+  await env.KV.put(await tokKey(env, "ml:", token), JSON.stringify({ h, kind, ts: now() }), { expirationTtl: minutes * 60 });
+  const link = String(env.SITE_URL || "https://checkmyvisa.org").replace(/\/$/, "") + "/hostgo-compte.html#t=" + token;
+  const [subject, body] = t[kind];
+  return sendMail(env, { to: user.email, subject, text: body.replace("{n}", user.firstName).replace("{d}", t.d[kind]).replace("{l}", link) });
+}
+async function sessionUser(req, env) {
+  const tk = bearer(req); if (!tk) return null;
+  const raw = await env.KV.get(await tokKey(env, "as:", tk)); if (!raw) return null;
+  try { const s = JSON.parse(raw), u = await loadUser(env, s.h); return u && u.status === "active" ? { h: s.h, u, tk } : null; } catch (e) { return null; }
+}
+const publicUser = (u) => ({ role: u.role, firstName: u.firstName, email: u.email, lang: u.lang, createdAt: u.createdAt, profile: u.profile || null, profileDone: !!u.profile });
+
 async function handle(req, env) {
   const url = new URL(req.url), path = url.pathname.replace(/\/+$/, ""), m = req.method;
   if (m === "OPTIONS") return new Response(null, { status: 204, headers: cors(req, env) });
@@ -395,6 +460,77 @@ async function handle(req, env) {
     await env.KV.put("t:" + h, String(now()), { expirationTtl: RETAIN.traveller * 86400 }); return json(req, env, { ok: true });
   }
 
+  /* ----- Comptes : inscription, activation, connexion par lien, profil ----- */
+  if (path.startsWith("/hg/account")) {
+    if (!mailOn(env) && (path === "/hg/account/signup" || path === "/hg/account/login")) return fail(req, env, 503, "mail_unavailable");
+    if (path === "/hg/account/signup" && m === "POST") {
+      if (!(await limit(env, "acs:" + ip, 10, 3600))) return fail(req, env, 429, "rate");
+      r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body || typeof r.body !== "object" || Array.isArray(r.body)) return fail(req, env, 400, "bad_body");
+      const b = r.body; if (b.hp) return json(req, env, { ok: true }, 202);   /* leurre anti-robot */
+      const email = str(b.email, LIM.email).toLowerCase(), firstName = str(b.firstName, LIM.name), role = String(b.role || ""), lang = ACCT.langs.includes(b.lang) ? b.lang : "fr";
+      if (!emailOk(email)) return fail(req, env, 400, "bad_email"); if (!firstName) return fail(req, env, 400, "bad_name"); if (!ACCT.roles.includes(role)) return fail(req, env, 400, "bad_role"); if (b.consent !== true) return fail(req, env, 400, "consent_required");
+      const h = await emailHashOf(env, email);
+      if (!(await limit(env, "acm:" + h, 3, 3600))) return fail(req, env, 429, "rate");
+      /* un e-mail est hôte OU voyageur, jamais les deux */
+      if ((role === "traveller" && (await env.KV.get("e:" + h))) || (role === "host" && (await env.KV.get("t:" + h)))) return fail(req, env, 409, "role_conflict");
+      const ex = await loadUser(env, h);
+      if (ex && ex.role !== role) return fail(req, env, 409, "role_conflict");
+      let user = ex;
+      if (!ex) { user = { email, firstName, role, lang, status: "pending", createdAt: now(), consentAt: now() }; await saveUser(env, h, user); }
+      else if (ex.status === "pending") { user = { ...ex, firstName, lang }; await saveUser(env, h, user); }
+      /* compte déjà actif : on envoie un lien de connexion, la réponse reste la même (on ne révèle rien) */
+      if (!(await sendLink(env, h, user.status === "active" ? "login" : "activate", user))) return fail(req, env, 502, "mail_failed");
+      return json(req, env, { ok: true }, 202);
+    }
+    if (path === "/hg/account/login" && m === "POST") {
+      if (!(await limit(env, "acl:" + ip, 20, 3600))) return fail(req, env, 429, "rate");
+      r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body || typeof r.body !== "object" || Array.isArray(r.body)) return fail(req, env, 400, "bad_body");
+      const b = r.body; if (b.hp) return json(req, env, { ok: true }, 202);
+      const email = str(b.email, LIM.email).toLowerCase(); if (!emailOk(email)) return fail(req, env, 400, "bad_email");
+      const h = await emailHashOf(env, email);
+      if (!(await limit(env, "acm:" + h, 3, 3600))) return fail(req, env, 429, "rate");
+      const u = await loadUser(env, h);
+      if (u) await sendLink(env, h, u.status === "active" ? "login" : "activate", u);
+      return json(req, env, { ok: true }, 202);      /* même réponse que l'e-mail existe ou non */
+    }
+    if (path === "/hg/account/verify" && m === "POST") {
+      if (!(await limit(env, "acv:" + ip, 30, 3600))) return fail(req, env, 429, "rate");
+      r = await readJson(req); if (!r.body || typeof r.body !== "object") return fail(req, env, 400, "bad_body");
+      const token = String(r.body.token || ""); if (!/^[0-9a-f]{48}$/.test(token)) return fail(req, env, 400, "invalid_link");
+      const key = await tokKey(env, "ml:", token), raw = await env.KV.get(key); if (!raw) return fail(req, env, 400, "invalid_link");
+      await env.KV.delete(key);                       /* usage unique */
+      let rec; try { rec = JSON.parse(raw); } catch (e) { return fail(req, env, 400, "invalid_link"); }
+      const u = await loadUser(env, rec.h); if (!u) return fail(req, env, 400, "invalid_link");
+      if (u.status !== "active") { u.status = "active"; u.activatedAt = now(); if (u.role === "traveller") await env.KV.put("t:" + rec.h, String(now()), { expirationTtl: RETAIN.traveller * 86400 }); }
+      await saveUser(env, rec.h, u);                   /* prolonge la conservation à chaque connexion */
+      const session = rnd(24); await env.KV.put(await tokKey(env, "as:", session), JSON.stringify({ h: rec.h, ts: now() }), { expirationTtl: ACCT.sessionDays * 86400 });
+      return json(req, env, { ok: true, session, account: publicUser(u) });
+    }
+    if (path === "/hg/account/me" && m === "GET") {
+      const s = await sessionUser(req, env); if (!s) return fail(req, env, 401, "unauthorized");
+      return json(req, env, { ok: true, account: publicUser(s.u) });
+    }
+    if (path === "/hg/account/profile" && m === "POST") {
+      const s = await sessionUser(req, env); if (!s) return fail(req, env, 401, "unauthorized");
+      if (s.u.role !== "traveller") return fail(req, env, 400, "wrong_role");
+      if (!(await limit(env, "acp:" + s.h, 60, 3600))) return fail(req, env, 429, "rate");
+      r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+      const g = readGuestV2(r.body.profile); if (g.error) return fail(req, env, 400, "bad_profile");
+      s.u.profile = { ...g.profile, updatedAt: now() }; await saveUser(env, s.h, s.u);
+      return json(req, env, { ok: true, account: publicUser(s.u) });
+    }
+    if (path === "/hg/account/logout" && m === "POST") {
+      const s = await sessionUser(req, env); if (s) await env.KV.delete(await tokKey(env, "as:", s.tk));
+      return json(req, env, { ok: true });
+    }
+    if (path === "/hg/account" && m === "DELETE") {   /* droit à l'effacement : le compte, son profil et le verrou de rôle disparaissent ; les offres d'un hôte se retirent avec son code de gestion */
+      const s = await sessionUser(req, env); if (!s) return fail(req, env, 401, "unauthorized");
+      await env.KV.delete("u:" + s.h); await env.KV.delete("t:" + s.h); await env.KV.delete(await tokKey(env, "as:", s.tk));
+      return json(req, env, { ok: true });
+    }
+    return fail(req, env, 404, "not_found");
+  }
+
   /* ----- Photos ----- */
   let pa = /^\/hg\/offers\/([0-9a-f]{20})\/photos(?:\/([0-9]))?$/.exec(path);
   if (pa && m === "GET" && pa[2] !== undefined) {
@@ -499,26 +635,8 @@ async function handle(req, env) {
       const p = r.body.guestProfile;
       if (!p || typeof p !== "object" || Array.isArray(p) || (p.version !== 1 && p.version !== 2)) return fail(req, env, 400, "bad_guest_profile");
       if (p.version === 2) {
-        /* Profil voyageur complet (v2) : niveaux de langue, voyageurs, dates, compétences, besoins, expérience. Tout est déclaratif, rien n'est vérifié. */
-        const list = (value, max, limit) => {
-          if (!Array.isArray(value) || value.length > limit) return null;
-          const out = [];
-          for (const item of value) { const n = int(item, 0, max); if (n === null || out.includes(n)) return null; out.push(n); }
-          return out;
-        };
-        const day = (v) => (v === "" ? "" : typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + "T00:00:00Z")) ? v : null);
-        const purpose = int(p.purpose, 1, 11), duration = int(p.duration, 0, 5), travellers = int(p.travellers, 1, 12), experience = int(p.experience, 0, 1);
-        const languages = list(p.languages, 7, 8), facts = list(p.facts, 3, 4), skills = list(p.skills, 13, 14);
-        const levels = Array.isArray(p.levels) && languages && p.levels.length === languages.length && p.levels.every((n) => int(n, 0, 3) !== null) ? p.levels.slice() : null;
-        const destination = p.destination === "" ? "" : (typeof p.destination === "string" && /^[a-z]{2}$/i.test(p.destination) ? p.destination.toLowerCase() : null);
-        const arrival = day(p.arrival), departure = day(p.departure);
-        const bad = purpose === null || duration === null || travellers === null || experience === null || !languages || !languages.length || !levels || !facts || !skills || destination === null ||
-          arrival === null || departure === null || (arrival && departure && departure <= arrival) || typeof p.flexible !== "boolean" ||
-          (p.city !== undefined && typeof p.city !== "string") || (p.needs !== undefined && typeof p.needs !== "string") || (p.introduction !== undefined && typeof p.introduction !== "string") ||
-          Object.keys(p).some((k) => !["version", "purpose", "languages", "levels", "duration", "destination", "city", "travellers", "arrival", "departure", "flexible", "skills", "facts", "needs", "experience", "introduction"].includes(k));
-        if (bad) return fail(req, env, 400, "bad_guest_profile");
-        const city = str(p.city, 80), needs = str(p.needs, 200), introduction = str(p.introduction, 400);
-        guestProfile = { version: 2, purpose, languages, levels, duration, destination, ...(city ? { city } : {}), travellers, arrival, departure, flexible: p.flexible, skills, facts, ...(needs ? { needs } : {}), experience, ...(introduction ? { introduction } : {}) };
+        const g = readGuestV2(p); if (g.error) return fail(req, env, 400, "bad_guest_profile");
+        guestProfile = g.profile;
       } else {
       const purpose = int(p.purpose, 1, 6), duration = int(p.duration, 0, 5);
       const pickList = (value, max, limit) => {

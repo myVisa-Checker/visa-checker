@@ -1,0 +1,18 @@
+/* Host & Go : compte (inscription, connexion par lien, espace personnel). S'appuie sur hostgo-hote.css. */
+.hgc-tabs{display:flex;gap:6px;margin:0 0 12px;padding:4px;background:#eef2f8;border-radius:14px}
+.hgc-tabs button{flex:1;min-height:46px;border:0;border-radius:11px;background:transparent;color:#26364f;font:inherit;font-weight:700;cursor:pointer}
+.hgc-tabs button[aria-selected="true"]{background:#0b2c59;color:#fff}
+.hgc-tabs button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+.hgc-roles{display:grid;gap:10px;margin:4px 0 8px}
+.hgc-role{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid #cfd9ea;border-radius:14px;background:#fff;cursor:pointer}
+.hgc-role:has(input:checked){border-color:#0b2c59;box-shadow:0 0 0 2px #0b2c59 inset}
+.hgc-role input{margin-top:4px;flex:none}
+.hgc-role b{display:block;color:#0b2c59}
+.hgc-role small{display:block;color:#4a5a73;margin-top:2px;line-height:1.35}
+.hgc-center{text-align:center}
+.hgc-ico{font-size:2.4rem;margin:0}
+.hgc-ok{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#e8f7ee;color:#0b5a2e;font-weight:600}
+.hgc-small{display:grid;gap:12px;justify-items:start}
+.hgc-link{background:none;border:0;padding:0;color:#8a1f1f;text-decoration:underline;font:inherit;cursor:pointer}
+.hgh-btn.danger{background:#8a1f1f;color:#fff}
+#hgh .hgh-actions a.hgh-btn{text-decoration:none}

@@ -1,3 +1,4 @@
 /* Configuration Host & Go. Worker « hostgo » déployé et vérifié le 30/11/2026 (/hg/health) : les offres passent par l'API et la modération (hostgo-admin.html). Remettre apiEnabled à false pour revenir à l'envoi par e-mail. */
-window.HG_CONFIG = window.HG_CONFIG || { apiEnabled: true, api: "https://hostgo.rabehfly.workers.dev/hg", messenger: false };
+window.HG_CONFIG = window.HG_CONFIG || { apiEnabled: true, api: "https://hostgo.rabehfly.workers.dev/hg", messenger: false, accounts: false };
 /* messenger : passer à true UNIQUEMENT quand le Worker hostgo a ses réglages Kova (KOVA_API_URL, KOVA_HMAC_KEY_ID, KOVA_HMAC_SECRET) et que Kova est en ligne. */
+/* accounts : passer à true UNIQUEMENT quand le Worker hostgo a un service d'envoi d'e-mails (réglage MAIL_WEBHOOK, voir en-tête de worker/hostgo-worker.js) et que le nouveau code est déployé : l'inscription voyageur crée alors un compte activé par lien e-mail (page hostgo-compte.html). */
