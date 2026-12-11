@@ -328,7 +328,7 @@ try {
   // Page d'accueil Ausbildung (deux vignettes + présentation, 4 langues)
   {
     const hh = read("ausbildung-allemagne.html"), hj = read("ausbildung-allemagne.js"), hc = read("ausbildung-allemagne.css");
-    ok("hub Ausbildung : vignettes « candidat / entreprise » avec boutons (nouvelle maquette), sans lettres de langue ; accès au questionnaire", /class="atile"/.test(hh) && !/class="tile"/.test(hh) && !/lang4|sn-lang/.test(hh) && /data-no-switcher/.test(hh) && /data-no-switcher/.test(read("site-i18n.js")) && !/\.tile|\.lang4/.test(hc) && /id="candidats"/.test(hh) && /id="entreprises"/.test(hh) && /href="\.\/ausbildung-candidat\.html"/.test(hh));
+    ok("hub Ausbildung : vignettes « candidat / entreprise » avec boutons (nouvelle maquette), sans lettres de langue ; accès au questionnaire", /class="atile"/.test(hh) && !/class="tile"/.test(hh) && !/lang4|sn-lang/.test(hh) && !/data-no-switcher/.test(hh) && /class="lang-alt"/.test(hh) && !/\.tile|\.lang4/.test(hc) && /id="candidats"/.test(hh) && /id="entreprises"/.test(hh) && /href="\.\/ausbildung-candidat\.html"/.test(hh));
     ok("hub Ausbildung : CSP stricte, aucun script inline, scripts et styles locaux", /script-src 'self'/.test(hh) && !/<script(?![^>]*\bsrc=)[^>]*>/.test(hh) && !/(src|href)="https?:\/\/[^"]*\.(js|css)"/.test(hh));
     const T = new Function("window", hj.replace(/^[\s\S]*?var T = /, "var T = ").replace(/\n  var LANGS[\s\S]*$/, "\nreturn T;"))({});
     const keys = Object.keys(T.fr);
