@@ -27,7 +27,7 @@
     var e = r.data && r.data.error;
     if (r.status === 0) return T.eNet; if (r.status === 429) return T.eRate; if (e === "mail_unavailable") return T.eMail; if (e === "mail_failed") return T.eMailFail;
     if (e === "role_conflict") return role === "host" ? T.eConH : T.eConT; if (e === "invalid_link") return T.eLink;
-    if (e === "bad_email" || e === "bad_name" || e === "bad_role") return T.eFields; if (e === "consent_required") return T.eTerms; return T.eGen;
+    if (e === "bad_email" || e === "bad_name" || e === "bad_role") return T.eFields; if (e === "consent_required") return T.eTerms; return T.eGen + " (" + r.status + (e ? " " + String(e).replace(/[^a-z_]/g, "").slice(0, 30) : "") + ")";
   }
 
   /* Onglets : créer / se connecter */
