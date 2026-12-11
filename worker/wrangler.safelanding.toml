@@ -1,0 +1,27 @@
+name = "safelanding-auth"
+main = "safelanding-auth-worker.js"
+compatibility_date = "2026-11-11"
+
+# Le Worker répond sur le même domaine que le site (cookie de session first-party).
+routes = [
+  { pattern = "checkmyvisa.org/api/sl/*", zone_name = "checkmyvisa.org" },
+  { pattern = "www.checkmyvisa.org/api/sl/*", zone_name = "checkmyvisa.org" }
+]
+
+[vars]
+ALLOWED_ORIGIN = "https://checkmyvisa.org,https://www.checkmyvisa.org"
+SITE_URL = "https://checkmyvisa.org"
+MAIL_FROM = "CheckMyVisa SafeLanding <noreply@checkmyvisa.org>"
+# Identifiant client OAuth Google (public). Vide = bouton Google désactivé côté serveur.
+GOOGLE_CLIENT_ID = ""
+
+# Base D1 : créer « safelanding » puis coller ici son identifiant (database_id).
+[[d1_databases]]
+binding = "DB"
+database_name = "safelanding"
+database_id = "A-REMPLACER"
+
+# Secrets (jamais dans ce fichier) : RESEND_API_KEY, et facultatif TURNSTILE_SECRET.
+
+[triggers]
+crons = ["37 3 * * *"]

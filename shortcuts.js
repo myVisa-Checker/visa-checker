@@ -15,7 +15,7 @@
   }
   var nav = d.createElement("nav"); nav.className = "sc-bar";
   var items = [["🏡", "Host & Go", "hostgo.html"], ["🧭", "First90", "?accueil=1#first90-teaser"],
-    ["🛬", "Safe Landing", "safelanding/web/index.html"], ["🎓", "", "ausbildung-allemagne.html"]];
+    ["🛬", "Safe Landing", "safelanding/"], ["🎓", "", "ausbildung-allemagne.html"]];
   var shown;
   function paint() {
     var l = lang(); if (l === shown) return; shown = l;
