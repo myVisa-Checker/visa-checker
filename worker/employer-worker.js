@@ -210,8 +210,24 @@ function readCandidate(b, partial) {
   if (has("occupations")) o.occupations = pick(b.occupations, OCCUPATIONS, OCCUPATIONS.length);
   if (has("about")) o.about = str(b.about, 1000);
   if (has("cvUrl")) { o.cvUrl = str(b.cvUrl, LIM.url); if (o.cvUrl && !(urlOk(o.cvUrl) && /^https:/.test(o.cvUrl))) return { error: "cvUrl" }; }
+  /* CV complet (tout est facultatif) */
+  if (has("birthDate")) { const d = str(b.birthDate, 10), y = +d.slice(0, 4); if (d && !(/^\d{4}-\d{2}-\d{2}$/.test(d) && y >= 1940 && y <= new Date().getUTCFullYear() - 14 && !isNaN(Date.parse(d)))) return { error: "birthDate" }; o.birthDate = d; }
+  if (has("city")) o.city = str(b.city, 80);
+  if (has("birthPlace")) o.birthPlace = str(b.birthPlace, 80);
+  if (has("address")) o.address = str(b.address, 120);
+  if (has("interests")) o.interests = str(b.interests, 200);
+  if (has("certStatus")) { const c = b.certStatus == null ? "" : b.certStatus; if (!["", "todo", "progress", "recognised"].includes(c)) return { error: "certStatus" }; o.certStatus = c; }
+  if (has("phone")) { const p = str(b.phone, 30); if (p && !/^\+?[0-9 ()./-]{6,30}$/.test(p)) return { error: "phone" }; o.phone = p; }
+  if (has("availability")) { const a = str(b.availability, 7); if (a && !/^\d{4}-(0[1-9]|1[0-2])$/.test(a)) return { error: "availability" }; o.availability = a; }
+  if (has("license")) { const l = b.license == null ? "" : b.license; if (!["", "no", "B", "other"].includes(l)) return { error: "license" }; o.license = l; }
+  if (has("skills")) o.skills = str(b.skills, 300);
+  if (has("langs")) o.langs = rows(b.langs, 6, (r) => { const l = str(r.l, 30), v = CV_LVL.includes(r.v) ? r.v : ""; return l && v ? { l, v } : null; });
+  if (has("edu")) o.edu = rows(b.edu, 5, (r) => { const t = str(r.t, 100); return t ? { t, s: str(r.s, 100), p: str(r.p, 40) } : null; });
+  if (has("exp")) o.exp = rows(b.exp, 5, (r) => { const t = str(r.r, 100); return t ? { r: t, o: str(r.o, 100), p: str(r.p, 40), d: str(r.d, 300) } : null; });
   return { data: o };
 }
+const CV_LVL = ["native", "A1", "A2", "B1", "B2", "C1", "C2"];
+const rows = (a, max, f) => (Array.isArray(a) ? a.slice(0, max).map((r) => (r && typeof r === "object" ? f(r) : null)).filter(Boolean) : []);
 /* Mot de passe candidat : PBKDF2-SHA256 (100 000 itérations, sel aléatoire), jamais stocké en clair. */
 const b64 = (u) => btoa(String.fromCharCode(...u)), unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
 async function pwHash(pw, salt) { const k = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]); return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 100000 }, k, 256)); }
@@ -227,7 +243,8 @@ const saveCand = (env, u) => env.KV.put("u:" + u.id, JSON.stringify(u));
 async function candMe(req, env) { const k = bearer(req); if (!k) return null; const id = await env.KV.get("ck:" + (await candKeyHash(env, k))); return id ? loadCand(env, id) : null; }
 const candView = (u) => { const { kh, eh, pw, sessions, ...rest } = u; return rest; };
 /* Profil transmis à une entreprise qui a reçu la candidature */
-const candForEmployer = (u) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "" } : null);
+const PHONE_OPEN = ["interview", "contract", "visa", "arrived"];
+const candForEmployer = (u, a) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "", birthDate: u.birthDate || "", birthPlace: u.birthPlace || "", city: u.city || "", interests: u.interests || "", certStatus: u.certStatus || "", langs: u.langs || [], edu: u.edu || [], exp: u.exp || [], skills: u.skills || "", license: u.license || "", availability: u.availability || "", phone: a && PHONE_OPEN.includes(a.status) ? u.phone || "" : "", address: a && PHONE_OPEN.includes(a.status) ? u.address || "" : "" } : null);
 const appMeta = (a) => ({ s: a.status, c: a.companyId, u: a.candidateId, f: a.offerId, t: a.updatedAt });
 const saveApp = (env, a) => env.KV.put("a:" + a.id, JSON.stringify(a), { metadata: appMeta(a) });
 /* ---- Messagerie KOVA (candidat <-> entreprise), ouverte seulement après acceptation par l'entreprise ---- */
@@ -397,7 +414,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       const items = [];
       for (const k of await scanApps(env, (x) => x.c === c.id && x.s !== "withdrawn" && (!of || x.f === of))) {
         const a = await loadApp(env, k.name.slice(2)); if (!a) continue;
-        const { candidateId, companyId, kova, ...rest } = a; items.push({ ...rest, messenger: msgOpen(env, a), candidate: candForEmployer(await loadCand(env, a.candidateId)) });
+        const { candidateId, companyId, kova, ...rest } = a; items.push({ ...rest, messenger: msgOpen(env, a), candidate: candForEmployer(await loadCand(env, a.candidateId), a) });
       }
       items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items: items.filter((x) => x.candidate) });
     }

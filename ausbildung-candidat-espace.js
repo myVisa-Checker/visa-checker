@@ -13,7 +13,7 @@
   var GERMAN_L = {none: "aucune notion", A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2"};
   var STEPS = [["received", "Envoyée"], ["interview", "Entretien"], ["contract", "Contrat signé"], ["visa", "Visa"], ["arrived", "Arrivée"]];
   var STATUS_TXT = {received: "📥 Envoyée : l'entreprise l'examine.", interview: "💬 Entretien : l'entreprise souhaite vous rencontrer. Surveillez vos e-mails.", contract: "📝 Contrat de formation signé. Préparez votre visa.", visa: "🛂 Démarches de visa en cours.", arrived: "🎉 Arrivé en Allemagne. Bonne formation !", rejected: "❌ Non retenue. Ne vous découragez pas : postulez à d'autres offres.", withdrawn: "↩ Retirée par vous."};
-  var FIELD = {firstName: "le prénom", lastName: "le nom", email: "l'e-mail", nationality: "la nationalité", country: "le pays où vous vivez", german: "le niveau d'allemand", cvUrl: "le lien du CV (https://…)", password: "le mot de passe (8 caractères minimum)", consent: "l'acceptation des conditions", message: "le message (50 caractères minimum)"};
+  var FIELD = {firstName: "le prénom", lastName: "le nom", email: "l'e-mail", nationality: "la nationalité", country: "le pays où vous vivez", german: "le niveau d'allemand", cvUrl: "le lien du CV (https://…)", birthDate: "la date de naissance", phone: "le téléphone", availability: "la disponibilité", license: "le permis de conduire", certStatus: "la reconnaissance du diplôme", password: "le mot de passe (8 caractères minimum)", consent: "l'acceptation des conditions", message: "le message (50 caractères minimum)"};
   var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", login: "E-mail ou mot de passe incorrect.", email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez.", offer_unavailable: "Cette offre n'est plus disponible.", already_applied: "Vous avez déjà postulé à cette offre.", too_many: "Vous avez déjà 20 candidatures en cours. Retirez-en une pour postuler ailleurs.", closed: "Cette candidature est déjà close.", not_found: "Candidature introuvable."};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -66,10 +66,43 @@
   }
 
   /* ---------- Inscription et profil ---------- */
+  /* CV : champs simples et lignes répétables (langues, formation, expérience) */
+  var CVF = ["birthDate", "birthPlace", "city", "phone", "address", "availability", "license", "certStatus", "skills", "interests"];
+  var LVL = [["native", "Langue maternelle"], ["A1", "A1"], ["A2", "A2"], ["B1", "B1"], ["B2", "B2"], ["C1", "C1"], ["C2", "C2"]];
+  function mkRows(box, specs, max, addLabel) {
+    var list = el("div", "rrows"), add = el("button", "btn secondary", T(addLabel)); add.type = "button"; box.appendChild(list); box.appendChild(add);
+    function line(v) {
+      var r = el("div", "rrow");
+      specs.forEach(function (sp) {
+        var lab = el("label", sp.wide ? "rwide" : "", T(sp.label)), c;
+        if (sp.sel) { c = el("select"); sp.sel.forEach(function (o) { var op = el("option", "", T(o[1])); op.value = o[0]; c.appendChild(op); }); }
+        else if (sp.area) { c = el("textarea"); c.rows = 2; c.maxLength = sp.max; }
+        else { c = el("input"); c.maxLength = sp.max; if (sp.ph) c.placeholder = T(sp.ph); }
+        c.dataset.k = sp.k; c.value = (v && v[sp.k]) || (sp.sel ? sp.sel[0][0] : ""); lab.appendChild(c); r.appendChild(lab);
+      });
+      var rm = el("button", "linkbtn", T("Retirer")); rm.type = "button"; rm.addEventListener("click", function () { list.removeChild(r); add.hidden = false; }); r.appendChild(rm); list.appendChild(r);
+      add.hidden = list.children.length >= max;
+    }
+    add.addEventListener("click", function () { line(null); });
+    return {
+      get: function () { return [].slice.call(list.children).map(function (r) { var o = {}; [].slice.call(r.querySelectorAll("[data-k]")).forEach(function (c) { o[c.dataset.k] = (c.value || "").trim(); }); return o; }).filter(function (o) { return o[specs[0].k]; }); },
+      set: function (arr) { list.textContent = ""; (arr || []).slice(0, max).forEach(line); if (!list.children.length) line(null); add.hidden = list.children.length >= max; }
+    };
+  }
+  var boxes = {
+    langs: mkRows($("rowsLangs"), [{k: "l", label: "Langue", max: 30, ph: "Ex. Arabe, Français, Anglais"}, {k: "v", label: "Niveau", sel: LVL}], 6, "Ajouter une langue"),
+    edu: mkRows($("rowsEdu"), [{k: "t", label: "Diplôme ou formation", max: 100}, {k: "s", label: "Établissement", max: 100}, {k: "p", label: "Période", max: 40, ph: "Ex. 2013 – 2017"}], 5, "Ajouter une formation"),
+    exp: mkRows($("rowsExp"), [{k: "r", label: "Poste ou stage", max: 100}, {k: "o", label: "Entreprise", max: 100}, {k: "p", label: "Période", max: 40, ph: "Ex. 03/2018 – 06/2020"}, {k: "d", label: "Missions principales (3 à 5 points)", max: 300, area: true, wide: true}], 5, "Ajouter une expérience")
+  };
+  boxes.langs.set([]); boxes.edu.set([]); boxes.exp.set([]);
+  /* Le dictionnaire de la page se charge après ce script : attendre qu'il soit prêt avant d'ouvrir un compte déjà connecté (sinon des textes restent en français). */
+  function whenI18n(fn, n) { n = n || 0; if (LG === "fr" || (window.SI && window.SI.tr && window.SI.tr("Bienvenue")) || n > 40) fn(); else setTimeout(function () { whenI18n(fn, n + 1); }, 50); }
   function read(f) {
     var o = {}; ["firstName", "lastName", "email", "nationality", "country", "german", "about", "cvUrl"].forEach(function (k) { o[k] = (f.elements[k].value || "").trim(); });
     o.email = o.email.toLowerCase(); if (o.cvUrl && !/^https?:\/\//i.test(o.cvUrl)) o.cvUrl = "https://" + o.cvUrl;
     o.occupations = [].slice.call(f.querySelectorAll('input[name="occupations"]:checked')).map(function (x) { return x.value; });
+    CVF.forEach(function (k) { o[k] = (f.elements[k].value || "").trim(); });
+    o.langs = boxes.langs.get(); o.edu = boxes.edu.get(); o.exp = boxes.exp.get();
     return o;
   }
   function pwOk(p) { return typeof p === "string" && p.length >= 8 && p.length <= 128; }
@@ -137,6 +170,11 @@
     var dl = $("dInfo"); dl.textContent = "";
     row(dl, T("Nom"), u.firstName + " " + u.lastName); row(dl, T("E-mail"), u.email);
     row(dl, T("Nationalité"), region(u.nationality)); row(dl, T("Pays"), region(u.country)); row(dl, T("Allemand"), T(GERMAN_L[u.german] || "") || u.german);
+    row(dl, T("Ville"), u.city); row(dl, T("Naissance"), [u.birthDate, u.birthPlace].filter(Boolean).join(" · ")); row(dl, T("Téléphone"), u.phone);
+    row(dl, T("Langues"), (u.langs || []).map(function (x) { return x.l + " (" + (x.v === "native" ? T("Langue maternelle") : x.v) + ")"; }).join(", "));
+    row(dl, T("Formation"), (u.edu || []).map(function (x) { return [x.t, x.s, x.p].filter(Boolean).join(", "); }).join(" ; "));
+    row(dl, T("Expérience"), (u.exp || []).map(function (x) { return [x.r, x.o, x.p].filter(Boolean).join(", "); }).join(" ; "));
+    row(dl, T("Compétences"), u.skills);
     row(dl, T("Métiers"), (u.occupations || []).map(function (id) { return OT(occOf(id)); }).join(", "));
     row(dl, "CV", u.cvUrl);
     visaBox(u.nationality);
@@ -146,6 +184,7 @@
   $("bEdit").addEventListener("click", function () {
     if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew");
     ["firstName", "lastName", "email", "nationality", "country", "german", "about", "cvUrl"].forEach(function (k) { f.elements[k].value = current[k] || ""; });
+    CVF.forEach(function (k) { f.elements[k].value = current[k] || ""; }); boxes.langs.set(current.langs); boxes.edu.set(current.edu); boxes.exp.set(current.exp);
     renderOcc(current.occupations || []); f.querySelector(".consent").hidden = true; $("bNew").textContent = "Enregistrer";
     document.querySelector(".etabs").hidden = true; ["pDash", "pApps", "pApply", "pKey"].forEach(function (x) { $(x).hidden = true; }); $("pNew").hidden = false; window.scrollTo(0, 0);
   });
@@ -214,7 +253,7 @@
   $("goNew2").addEventListener("click", function () { tab("key"); window.scrollTo(0, 0); });
   function start() {
     var m = /[?&]offre=([0-9a-f]{20})/.exec(location.search);
-    var go = function () { key = store(true); if (key && /^[0-9a-f]{48}$/.test(key)) open(); else tab("key"); };
+    var go = function () { key = store(true); if (key && /^[0-9a-f]{48}$/.test(key)) whenI18n(open); else tab("key"); };
     if (!m) { go(); return; }
     fetch(API + "/offers/" + m[1]).then(function (r) { return r.json(); }).then(function (d) {
       if (d.ok) { target = d.offer; $("tOffer").textContent = offerLine(target, target.company.name); }

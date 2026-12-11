@@ -216,6 +216,41 @@
   var GERMAN_L = {none: "aucune notion", A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2"};
   function region(code) { try { return new Intl.DisplayNames([LG], {type: "region"}).of(code) || code; } catch (e) { return code; } }
   function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* CV complet du candidat (aperçu pour l'entreprise, imprimable / PDF) */
+  var CERT = {todo: "Diplôme de fin d'études : reconnaissance pas encore demandée", progress: "Diplôme de fin d'études : reconnaissance en cours", recognised: "Diplôme de fin d'études reconnu en Allemagne"};
+  var LIC = {no: "Non", B: "Permis B", other: "Autre permis"};
+  function cvSheet(c) {
+    var d = mk("div", "cvsheet");
+    function sec(title, nodes) { if (!nodes.length) return; var s = mk("section"); s.appendChild(mk("h4", "", title)); nodes.forEach(function (n) { s.appendChild(n); }); d.appendChild(s); }
+    function ln(t) { return mk("p", "", t); }
+    d.appendChild(mk("h3", "", c.firstName + " " + c.lastName));
+    var who = [];
+    if (c.birthDate) who.push(T("Né(e) le ") + new Date(c.birthDate + "T00:00:00").toLocaleDateString(LG === "ar" ? "ar" : LG === "zh" ? "zh-CN" : LG) + (c.birthPlace ? T(" à ") + c.birthPlace : ""));
+    who.push(T("Nationalité : ") + region(c.nationality)); who.push(T("Pays de résidence : ") + region(c.country) + (c.city ? " (" + c.city + ")" : ""));
+    d.appendChild(mk("p", "cvmeta", who.join(" · ")));
+    var ct = ["✉ " + c.email]; if (c.phone) ct.push("☎ " + c.phone); if (c.address) ct.push(c.address);
+    d.appendChild(mk("p", "cvmeta", ct.join(" · ")));
+    if (!c.phone) d.appendChild(mk("p", "cvhint", T("Téléphone et adresse : visibles à partir de l'entretien.")));
+    if (c.availability) d.appendChild(mk("p", "cvmeta", T("Disponible à partir de ") + c.availability));
+    if (c.about) sec(T("Présentation"), [ln(c.about)]);
+    sec(T("Formation"), (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(T(CERT[c.certStatus]))] : []));
+    sec(T("Expérience"), (c.exp || []).map(function (x) { var b = mk("div"); b.appendChild(ln([x.p, x.r, x.o].filter(Boolean).join(" · "))); if (x.d) b.appendChild(mk("p", "cvsub", x.d)); return b; }));
+    var lg = [ln(T("Allemand : ") + (T(GERMAN_L[c.german] || "") || c.german))].concat((c.langs || []).map(function (x) { return ln(x.l + " : " + (x.v === "native" ? T("Langue maternelle") : x.v)); }));
+    sec(T("Langues"), lg);
+    var sk = []; if (c.skills) sk.push(ln(c.skills)); if (c.license) sk.push(ln(T("Permis de conduire : ") + T(LIC[c.license])));
+    sec(T("Compétences"), sk);
+    if (c.interests) sec(T("Centres d'intérêt"), [ln(c.interests)]);
+    d.appendChild(mk("p", "cvhint", T("Profil généré par CheckMyVisa à partir des informations saisies par le candidat. Non vérifié.")));
+    return d;
+  }
+  function printCv(c) {
+    var old = document.getElementById("cvPrint"); if (old) old.remove();
+    var w = mk("div"); w.id = "cvPrint"; w.appendChild(cvSheet(c)); document.body.appendChild(w); document.body.classList.add("printing-cv");
+    var done = function () { document.body.classList.remove("printing-cv"); w.remove(); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done); window.print();
+  }
+  /* Le dictionnaire de la page se charge après ce script : attendre qu'il soit prêt avant d'ouvrir un compte déjà connecté (sinon des textes restent en français). */
+  function whenI18n(fn, n) { n = n || 0; if (LG === "fr" || (window.SI && window.SI.tr && window.SI.tr("Bienvenue")) || n > 40) fn(); else setTimeout(function () { whenI18n(fn, n + 1); }, 50); }
   function loadApps() {
     var box = $("aList"); box.textContent = "";
     api("GET", "/me/applications").then(function (d) {
@@ -231,6 +266,8 @@
         var mail = mk("p"); var a = mk("a", "", "✉ " + c.email); a.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Ihre Bewerbung: " + (occOf(x.offer.occupation).title_de || "Ausbildung")); mail.appendChild(a);
         if (c.cvUrl && /^https:\/\//.test(c.cvUrl)) { mail.appendChild(document.createTextNode(" · ")); var cv = mk("a", "", "Voir le CV"); cv.href = c.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer nofollow"; mail.appendChild(cv); }
         card.appendChild(mail);
+        var cvd = mk("details", "cvbox"); cvd.appendChild(mk("summary", "", "CV complet du candidat")); cvd.appendChild(cvSheet(c));
+        var pb = mk("button", "btn secondary", "Imprimer / enregistrer en PDF"); pb.type = "button"; pb.addEventListener("click", function () { printCv(c); }); cvd.appendChild(pb); card.appendChild(cvd);
         var det = mk("details"); det.appendChild(mk("summary", "", "Message du candidat")); det.appendChild(mk("p", "txt", x.message));
         if (c.about) { det.appendChild(mk("h4", "", "Présentation")); det.appendChild(mk("p", "txt", c.about)); }
         card.appendChild(det);
@@ -276,5 +313,5 @@
   $("tabKey").addEventListener("click", function () { tab("key"); });
 
   if (!ON) { $("eoff").hidden = false; tab("key"); }
-  else { key = store(true); if (/^[0-9a-f]{48}$/.test(key)) open(); else { key = ""; tab("key"); } }
+  else { key = store(true); if (/^[0-9a-f]{48}$/.test(key)) whenI18n(open); else { key = ""; tab("key"); } }
 })();

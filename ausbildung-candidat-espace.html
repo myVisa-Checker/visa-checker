@@ -74,6 +74,30 @@
         </div>
         <label>Niveau d'allemand *<select name="german" required><option value="">Choisir…</option><option value="none">Aucune notion</option><option value="A1">A1 (débutant)</option><option value="A2">A2</option><option value="B1">B1 (souvent demandé)</option><option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option></select></label>
       </fieldset>
+      <fieldset><legend>Contact et situation</legend>
+        <p class="muted">Ces informations composent votre CV. Seules les entreprises auxquelles vous postulez peuvent le voir. Le téléphone et l'adresse ne leur sont montrés qu'à partir de l'entretien.</p>
+        <div class="row2">
+          <label>Date de naissance<input name="birthDate" type="date" min="1940-01-01" autocomplete="bday"></label>
+          <label>Lieu de naissance<input name="birthPlace" maxlength="80"></label>
+        </div>
+        <div class="row2">
+          <label>Ville<input name="city" maxlength="80" autocomplete="address-level2"></label>
+          <label>Téléphone<input name="phone" type="text" inputmode="tel" maxlength="30" autocomplete="tel" placeholder="+216 …"></label>
+        </div>
+        <label>Adresse<input name="address" maxlength="120" autocomplete="street-address"></label>
+        <div class="row2">
+          <label>Disponible à partir de<input name="availability" type="month"></label>
+          <label>Permis de conduire<select name="license"><option value="">Choisir…</option><option value="no">Non</option><option value="B">Permis B</option><option value="other">Autre permis</option></select></label>
+        </div>
+        <label>Diplôme de fin d'études secondaires reconnu en Allemagne ?<select name="certStatus"><option value="">Choisir…</option><option value="todo">Pas encore demandé</option><option value="progress">Reconnaissance en cours</option><option value="recognised">Reconnu</option></select></label>
+      </fieldset>
+      <fieldset><legend>Langues</legend><div id="rowsLangs"></div></fieldset>
+      <fieldset><legend>Formation</legend><div id="rowsEdu"></div></fieldset>
+      <fieldset><legend>Expérience</legend><div id="rowsExp"></div></fieldset>
+      <fieldset><legend>Compétences et centres d'intérêt</legend>
+        <label>Compétences (informatique, outils, bénévolat…)<input name="skills" maxlength="300" placeholder="Ex. soudure, lecture de plans, Word, Excel"></label>
+        <label>Centres d'intérêt (facultatif)<input name="interests" maxlength="200"></label>
+      </fieldset>
       <fieldset><legend>Métiers qui vous intéressent</legend>
         <div class="checks" id="occList"><p class="muted">Chargement des métiers…</p></div>
       </fieldset>

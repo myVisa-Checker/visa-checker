@@ -366,4 +366,26 @@ await t3("Kova : panne de la messagerie => 502 propre, sans fuite", async () => 
   } finally { globalThis.fetch = realFetch; }
 });
 
+await t3("CV complet : champs validés ; téléphone et adresse masqués avant l'entretien", async () => {
+  const env = mkEnv();
+  for (const [x, fld] of [[{ birthDate: "2020-01-01" }, "birthDate"], [{ birthDate: "abc" }, "birthDate"], [{ phone: "<script>" }, "phone"], [{ availability: "2026-13" }, "availability"], [{ license: "X" }, "license"], [{ certStatus: "x" }, "certStatus"]])
+    assert.equal((await call(env, "/emp/candidates", { method: "POST", body: cand(300, x) })).data.field, fld);
+  const full = { birthDate: "1999-05-17", city: "Tunis", phone: "+216 20 000 000", availability: "2027-09", license: "B", skills: "Soudure, lecture de plans",
+    langs: [{ l: "Arabe", v: "native" }, { l: "Allemand", v: "B1" }, { l: "x", v: "Z9" }], birthPlace: "Sfax", address: "12 rue Habib Bourguiba, Tunis", interests: "Football", certStatus: "progress", edu: [{ t: "Baccalauréat technique", s: "Lycée de Tunis", p: "2013 - 2017" }, { t: "" }],
+    exp: [{ r: "Apprenti soudeur", o: "Atelier Sfax", p: "2018 - 2020", d: "Assemblage et soudure." }] };
+  const off = (await call(env, "/emp/candidates", { method: "POST", body: cand(301, full) }));
+  assert.equal(off.status, 201); const key = off.data.accessKey;
+  const me = (await call(env, "/emp/cand/me", { headers: auth(key) })).data.candidate;
+  assert.equal(me.langs.length, 2, "niveau invalide écarté"); assert.equal(me.edu.length, 1); assert.equal(me.exp[0].r, "Apprenti soudeur"); assert.equal(me.phone, "+216 20 000 000");
+  const a = await approvedCompany(env, 302); const o = (await call(env, "/emp/me/offers", { method: "POST", headers: auth(a.accessKey), body: offer() })).data.offer;
+  const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(key), body: { offerId: o.id, message: MSG } })).data.application.id;
+  let c = (await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0].candidate;
+  assert.equal(c.birthDate, "1999-05-17"); assert.equal(c.birthPlace, "Sfax"); assert.equal(c.phone, "", "téléphone masqué"); assert.equal(c.address, "", "adresse masquée"); assert.equal(c.city, "Tunis"); assert.equal(c.langs[1].v, "B1");
+  await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "interview" } });
+  c = (await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0].candidate;
+  assert.equal(c.phone, "+216 20 000 000", "téléphone visible dès l'entretien"); assert.equal(c.address, "12 rue Habib Bourguiba, Tunis");
+  const up = await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(key), body: { skills: "Mécanique", langs: [] } });
+  assert.equal(up.data.candidate.skills, "Mécanique"); assert.equal(up.data.candidate.langs.length, 0);
+});
+
 console.log(`${m3} tests des candidatures réussis`);
