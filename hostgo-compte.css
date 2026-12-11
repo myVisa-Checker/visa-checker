@@ -16,3 +16,6 @@
 .hgc-link{background:none;border:0;padding:0;color:#8a1f1f;text-decoration:underline;font:inherit;cursor:pointer}
 .hgh-btn.danger{background:#8a1f1f;color:#fff}
 #hgh .hgh-actions a.hgh-btn{text-decoration:none}
+.hgc-or{display:flex;align-items:center;gap:12px;margin:14px 0 10px;color:#4a5a73;font-weight:600}
+.hgc-or:before,.hgc-or:after{content:"";flex:1;height:1px;background:#cfd9ea}
+.hgc-google{display:flex;justify-content:center;min-height:44px}

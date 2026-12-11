@@ -17,7 +17,7 @@
      GET  /hg/health
      POST /hg/offers                     publier une offre (en attente de modération) -> {id, editToken, status}. Identifiant de demande `sid` obligatoire :
                                          l'offre et le jeton en sont dérivés (nouvel essai après coupure = même offre, jamais de doublon)
-     POST /hg/account/signup             {email, firstName, role: traveller|host, consent, lang} -> e-mail d'activation (202) ; /login {email} -> lien de connexion (202, même réponse si inconnu) ; /verify {token} -> {session, account} ; GET /me ; POST /profile {profile v2} ; POST /logout ; DELETE /hg/account (réglages : MAIL_WEBHOOK, MAIL_SECRET, SITE_URL)
+     POST /hg/account/signup             {email, firstName, role: traveller|host, consent, lang} -> e-mail d'activation (202) ; /login {email} -> lien de connexion (202, même réponse si inconnu) ; /verify {token} -> {session, account} ; GET /me ; POST /profile {profile v2} ; POST /logout ; DELETE /hg/account ; POST /google {credential, role?, consent?} (réglages : MAIL_WEBHOOK, MAIL_SECRET, SITE_URL, GOOGLE_CLIENT_ID facultatif)
      POST /hg/travellers                 inscrire un voyageur {email, consent} : un e-mail est hôte OU voyageur, jamais les deux (409 role_conflict)
      POST|DELETE /hg/offers/:id/photos[/:n]   (X-Edit-Token) photos : corps binaire jpeg/png/webp, vérifié par signature et structure, métadonnées retirées
      GET  /hg/offers/:id/photos/:n       photo d'une offre approuvée
@@ -314,6 +314,38 @@ function readGuestV2(p) {
   return { profile: { version: 2, purpose, languages, levels, duration, destination, ...(city ? { city } : {}), travellers, arrival, departure, flexible: p.flexible, skills, facts, ...(needs ? { needs } : {}), experience, ...(introduction ? { introduction } : {}) } };
 }
 
+/* ---------- Connexion avec Google : le jeton (JWT RS256) est vérifié ici avec les clés publiques de Google ; aucun code secret n'est nécessaire ---------- */
+const GOOGLE_CLIENT_ID = "158022581063-bhe1bjm1nmq4qv3aj8m1cnf33r1jbsul.apps.googleusercontent.com";   /* identifiant public (réglage GOOGLE_CLIENT_ID pour le remplacer) */
+const b64u = (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(t.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
+const b64uText = (t) => new TextDecoder().decode(b64u(t));
+async function googleKeys(env, refresh) {
+  if (env.GOOGLE_JWKS) { try { return JSON.parse(env.GOOGLE_JWKS).keys; } catch (e) { return null; } }   /* injection pour les tests */
+  if (!refresh) { const c = await env.KV.get("gk:jwks"); if (c) { try { return JSON.parse(c).keys; } catch (e) { /* on retélécharge */ } } }
+  try {
+    const r = await fetch("https://www.googleapis.com/oauth2/v3/certs"); if (!r.ok) return null;
+    const j = await r.json(); if (!j || !Array.isArray(j.keys)) return null;
+    await env.KV.put("gk:jwks", JSON.stringify({ keys: j.keys }), { expirationTtl: 3600 }); return j.keys;
+  } catch (e) { return null; }
+}
+/* -> { email, name } ou null (signature, émetteur, destinataire, date et e-mail vérifié contrôlés) */
+async function readGoogleToken(env, credential) {
+  const cred = String(credential || ""), parts = cred.split("."); if (cred.length > 4096 || parts.length !== 3) return null;
+  let head, pay; try { head = JSON.parse(b64uText(parts[0])); pay = JSON.parse(b64uText(parts[1])); } catch (e) { return null; }
+  if (!head || head.alg !== "RS256" || typeof head.kid !== "string" || !pay) return null;
+  let jwk = null;
+  for (const refresh of [false, true]) { const keys = await googleKeys(env, refresh); jwk = keys && keys.find((k) => k.kid === head.kid && k.kty === "RSA"); if (jwk || env.GOOGLE_JWKS) break; }
+  if (!jwk) return null;
+  try {
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(parts[2]), enc.encode(parts[0] + "." + parts[1])))) return null;
+  } catch (e) { return null; }
+  const t = Math.floor(now() / 1000);
+  if (pay.aud !== (env.GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID) || !["https://accounts.google.com", "accounts.google.com"].includes(pay.iss) || !(pay.exp > t) || (pay.iat && pay.iat > t + 300)) return null;
+  if ((pay.email_verified !== true && pay.email_verified !== "true") || typeof pay.email !== "string") return null;
+  const email = pay.email.trim().toLowerCase(); if (!emailOk(email)) return null;
+  return { email, name: str(pay.given_name || pay.name || "", LIM.name) };
+}
+
 /* ---------- Comptes sans mot de passe : inscription, activation et connexion par lien envoyé par e-mail ---------- */
 const ACCT = { activateMin: 24 * 60, loginMin: 15, sessionDays: 30, recordDays: 400, pendingDays: 7, roles: ["traveller", "host"], langs: ["fr", "en", "ar", "es", "pt", "de", "zh"] };
 /* Textes des e-mails : {n} = prénom, {l} = lien, {d} = durée de validité. Le lien est à usage unique et ne contient aucune donnée personnelle. */
@@ -504,6 +536,22 @@ async function handle(req, env) {
       if (u.status !== "active") { u.status = "active"; u.activatedAt = now(); if (u.role === "traveller") await env.KV.put("t:" + rec.h, String(now()), { expirationTtl: RETAIN.traveller * 86400 }); }
       await saveUser(env, rec.h, u);                   /* prolonge la conservation à chaque connexion */
       const session = rnd(24); await env.KV.put(await tokKey(env, "as:", session), JSON.stringify({ h: rec.h, ts: now() }), { expirationTtl: ACCT.sessionDays * 86400 });
+      return json(req, env, { ok: true, session, account: publicUser(u) });
+    }
+    if (path === "/hg/account/google" && m === "POST") {
+      if (!(await limit(env, "acg:" + ip, 30, 3600))) return fail(req, env, 429, "rate");
+      r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body || typeof r.body !== "object" || Array.isArray(r.body)) return fail(req, env, 400, "bad_body");
+      const b = r.body, g = await readGoogleToken(env, b.credential); if (!g) return fail(req, env, 401, "google_invalid");
+      const h = await emailHashOf(env, g.email), role = String(b.role || ""), lang = ACCT.langs.includes(b.lang) ? b.lang : "fr";
+      let u = await loadUser(env, h);
+      if (!u) {                                        /* première connexion : il faut le rôle choisi et l'accord sur les conditions */
+        if (!ACCT.roles.includes(role) || b.consent !== true) return fail(req, env, 404, "no_account");
+        if ((role === "traveller" && (await env.KV.get("e:" + h))) || (role === "host" && (await env.KV.get("t:" + h)))) return fail(req, env, 409, "role_conflict");
+        u = { email: g.email, firstName: g.name || str(g.email.split("@")[0], LIM.name), role, lang, status: "pending", createdAt: now(), consentAt: now() };
+      } else if (ACCT.roles.includes(role) && role !== u.role) return fail(req, env, 409, "role_conflict");
+      if (u.status !== "active") { u.status = "active"; u.activatedAt = now(); if (u.role === "traveller") await env.KV.put("t:" + h, String(now()), { expirationTtl: RETAIN.traveller * 86400 }); }   /* Google a déjà vérifié l'adresse */
+      await saveUser(env, h, u);
+      const session = rnd(24); await env.KV.put(await tokKey(env, "as:", session), JSON.stringify({ h, ts: now() }), { expirationTtl: ACCT.sessionDays * 86400 });
       return json(req, env, { ok: true, session, account: publicUser(u) });
     }
     if (path === "/hg/account/me" && m === "GET") {

@@ -620,4 +620,42 @@ await t("comptes : un e-mail est hôte OU voyageur ; validations, leurre anti-ro
   assert.equal((await call(hs.env, "/hg/account/profile", { method: "POST", headers: { Authorization: "Bearer " + vh.data.session }, body: { profile: P2 } })).status, 400, "profil voyageur refusé à un hôte");
 });
 
+/* ---- Connexion avec Google (jeton RS256 signé par une clé de test) ---- */
+const GID = "158022581063-bhe1bjm1nmq4qv3aj8m1cnf33r1jbsul.apps.googleusercontent.com";
+const gKeys = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+const gJwk = { ...(await crypto.subtle.exportKey("jwk", gKeys.publicKey)), kid: "k1", alg: "RS256", use: "sig" };
+const b64 = (x) => Buffer.from(x).toString("base64url");
+async function gToken(over = {}, head = {}, key = gKeys.privateKey) {
+  const h = b64(JSON.stringify({ alg: "RS256", kid: "k1", typ: "JWT", ...head })), nowS = Math.floor(Date.now() / 1000);
+  const p = b64(JSON.stringify({ iss: "https://accounts.google.com", aud: GID, exp: nowS + 3600, iat: nowS, email: "gina@gmail.com", email_verified: true, given_name: "Gina", ...over }));
+  const sig = Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(h + "." + p))).toString("base64url");
+  return h + "." + p + "." + sig;
+}
+const gEnv = () => { const env = mkEnv(); env.GOOGLE_JWKS = JSON.stringify({ keys: [gJwk] }); return env; };
+await t("Google : jeton valide -> compte créé et activé sans e-mail ; reconnexion sans rôle ; rôle et conditions exigés à la création", async () => {
+  const env = gEnv(), post = async (b) => call(env, "/hg/account/google", { method: "POST", body: b });
+  assert.equal((await post({ credential: await gToken() })).status, 404, "sans compte : il faut choisir un rôle");
+  assert.equal((await post({ credential: await gToken(), role: "traveller" })).status, 404, "sans accord : refusé");
+  const c = await post({ credential: await gToken(), role: "traveller", consent: true, lang: "fr" });
+  assert.equal(c.status, 200); assert.equal(c.data.account.firstName, "Gina"); assert.equal(c.data.account.role, "traveller"); assert.equal(c.data.account.email, "gina@gmail.com");
+  assert.equal((await call(env, "/hg/account/me", { headers: { Authorization: "Bearer " + c.data.session } })).status, 200);
+  assert.ok(env.KV.m.has("t:" + (await (async () => { const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("e|gina@gmail.com" + env.SECRET)); return Buffer.from(d).toString("hex"); })())), "verrou de rôle posé");
+  const again = await post({ credential: await gToken() }); assert.equal(again.status, 200); assert.equal(again.data.account.role, "traveller");
+  assert.equal((await post({ credential: await gToken(), role: "host" })).status, 409, "un voyageur ne devient pas hôte");
+});
+await t("Google : jetons refusés (mauvaise signature, destinataire, émetteur, expiré, e-mail non vérifié, algorithme, clé inconnue)", async () => {
+  const env = gEnv(), other = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+  const bad = [await gToken({}, {}, other.privateKey), await gToken({ aud: "autre.apps.googleusercontent.com" }), await gToken({ iss: "https://evil.example" }), await gToken({ exp: Math.floor(Date.now() / 1000) - 10 }),
+    await gToken({ email_verified: false }), await gToken({}, { alg: "none" }), await gToken({}, { kid: "inconnu" }), await gToken({ email: "pas-un-mail" }), "a.b.c", "", "x".repeat(5000)];
+  for (const credential of bad) assert.equal((await call(env, "/hg/account/google", { method: "POST", body: { credential, role: "traveller", consent: true } })).status, 401);
+  assert.equal([...env.KV.m.keys()].some((k) => k.startsWith("u:")), false, "aucun compte créé");
+});
+await t("Google : un compte e-mail en attente est activé (l'adresse est vérifiée par Google) ; un e-mail hôte ne peut pas devenir voyageur", async () => {
+  const { env, sent } = mailEnv(); env.GOOGLE_JWKS = JSON.stringify({ keys: [gJwk] });
+  await call(env, "/hg/account/signup", { method: "POST", body: { email: "gina@gmail.com", firstName: "G", role: "traveller", consent: true } });
+  const r = await call(env, "/hg/account/google", { method: "POST", body: { credential: await gToken() } }); assert.equal(r.status, 200); assert.equal(sent.length, 1);
+  const h = await publish(env, 73); assert.ok(h.id);
+  const r2 = await call(env, "/hg/account/google", { method: "POST", body: { credential: await gToken({ email: "hote73@example.com" }), role: "traveller", consent: true } }); assert.equal(r2.status, 409);
+});
+
 console.log("\n" + n + " tests du Worker Host & Go réussis");
