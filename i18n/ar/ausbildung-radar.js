@@ -42,7 +42,7 @@ SI.addLang("ar", {
  "la voie n'est pas confirmée par une source officielle": "الطريق غير مؤكَّد من مصدر رسمي",
  "ex. 20": "مثال: 20",
  "Radar de réalisme : votre formation à l'étranger est-elle possible ? | CheckMyVisa": "رادار الواقعية: هل تكوينك في الخارج ممكن؟ | CheckMyVisa",
- "Indiquez votre situation : le radar classe 6 pays selon vos chances réelles de suivre une formation professionnelle, avec la source officielle et ce qui manque.": "اذكر وضعك: يرتّب الرادار 6 بلدان حسب فرصك الحقيقية في متابعة تكوين مهني، مع المصدر الرسمي وما ينقص.",
+ "Indiquez votre situation : le radar classe 5 pays selon vos chances réelles de suivre une formation professionnelle, avec la source officielle et ce qui manque.": "اذكر وضعك: يرتّب الرادار 5 بلدان حسب فرصك الحقيقية في متابعة تكوين مهني، مع المصدر الرسمي وما ينقص.",
  "à confirmer": "يجب التأكد",
  "allemand B1 (niveau en général exigé pour le visa)": "الألمانية بمستوى B1 (المستوى المطلوب عادةً للتأشيرة)",
  "Contrat de formation rémunéré avec une entreprise ; pas de preuve de ressources à fournir comme pour un étudiant.": "عقد تكوين مدفوع الأجر مع شركة؛ لا إثبات موارد كما هو مطلوب من الطالب.",

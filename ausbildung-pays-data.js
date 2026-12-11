@@ -1,4 +1,4 @@
-/* Ausbildung : les 6 pays (données communes aux pages « choix du pays » et « fiche pays »).
+/* Ausbildung : les 5 pays (données communes aux pages « choix du pays » et « fiche pays »).
    Règle produit : aucune valeur inventée ; un pays dont les informations ne sont pas encore vérifiées sur des sources officielles l'indique. */
 (function (w) {
   "use strict";
@@ -6,7 +6,6 @@
   w.AusPays = [
     {id: "de", name: "Allemagne", system: "Ausbildung", ready: true},
     {id: "fi", name: "Finlande", system: "Ammatillinen koulutus"},
-    {id: "ca", name: "Canada", system: "Formation collégiale et professionnelle"},
     {id: "au", name: "Australie", system: "Vocational Education and Training (VET)"},
     {id: "nz", name: "Nouvelle-Zélande", system: "Vocational and trade training"},
     {id: "jp", name: "Japon", system: "Senmon gakkō"}

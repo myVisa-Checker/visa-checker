@@ -36,5 +36,5 @@ SI.addLang("ar", {
  "Afficher la liste des pays": "عرض قائمة البلدان",
  "Aucun pays trouvé": "لم يُعثر على أي بلد",
  "Choisissez votre destination de formation | CheckMyVisa": "اختر وجهتك للتكوين | CheckMyVisa",
- "Choisissez parmi 6 pays votre destination de formation professionnelle, puis découvrez le fonctionnement, les métiers, les conditions, la durée et la rémunération.": "اختر من بين 6 بلدان وجهتك للتكوين المهني، ثم اطّلع على طريقة العمل والمهن والشروط والمدة والأجر."
+ "Choisissez parmi 5 pays votre destination de formation professionnelle, puis découvrez le fonctionnement, les métiers, les conditions, la durée et la rémunération.": "اختر من بين 5 بلدان وجهتك للتكوين المهني، ثم اطّلع على طريقة العمل والمهن والشروط والمدة والأجر."
 });
