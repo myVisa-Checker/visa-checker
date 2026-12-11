@@ -242,5 +242,10 @@ SI.addLang("pt", {
  "E-mail ou mot de passe incorrect.": "E-mail ou palavra-passe incorretos.",
  "Un compte existe déjà avec cet e-mail. Connectez-vous.": "Já existe uma conta com este e-mail. Inicie sessão.",
  "Formez un apprenti venu de l'étranger. Inscription gratuite.": "Forme um aprendiz vindo do estrangeiro. Registo gratuito.",
- "Votre compte est protégé par votre e-mail et votre mot de passe, que nous ne stockons jamais en clair.": "A sua conta é protegida pelo seu e-mail e palavra-passe, que nunca guardamos em texto simples."
+ "Votre compte est protégé par votre e-mail et votre mot de passe, que nous ne stockons jamais en clair.": "A sua conta é protegida pelo seu e-mail e palavra-passe, que nunca guardamos em texto simples.",
+"Kova, la messagerie sécurisée": "Kova, o serviço de mensagens seguro",
+"Quand vous acceptez une candidature, échangez directement avec le candidat sur CheckMyVisa, dans un espace privé.": "Quando aceitar uma candidatura, fale diretamente com o candidato no CheckMyVisa, num espaço privado.",
+"Ouverte seulement quand vous acceptez la candidature": "Abre-se apenas quando aceita a candidatura",
+"Réservée aux candidats et aux entreprises de la plateforme": "Reservado aos candidatos e às empresas da plataforma",
+"Tout reste au même endroit : plus besoin de chercher vos échanges": "Tudo fica no mesmo sítio: já não precisa de procurar as suas conversas",
 });

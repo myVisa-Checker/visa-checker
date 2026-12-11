@@ -242,5 +242,10 @@ SI.addLang("zh", {
  "E-mail ou mot de passe incorrect.": "电子邮箱或密码不正确。",
  "Un compte existe déjà avec cet e-mail. Connectez-vous.": "此邮箱已有账户，请登录。",
  "Formez un apprenti venu de l'étranger. Inscription gratuite.": "培养一名来自国外的学徒。免费注册。",
- "Votre compte est protégé par votre e-mail et votre mot de passe, que nous ne stockons jamais en clair.": "您的账户由电子邮箱和密码保护，我们绝不以明文保存密码。"
+ "Votre compte est protégé par votre e-mail et votre mot de passe, que nous ne stockons jamais en clair.": "您的账户由电子邮箱和密码保护，我们绝不以明文保存密码。",
+"Kova, la messagerie sécurisée": "Kova，安全通讯",
+"Quand vous acceptez une candidature, échangez directement avec le candidat sur CheckMyVisa, dans un espace privé.": "您接受申请后，可在 CheckMyVisa 的私密空间内直接与申请人交流。",
+"Ouverte seulement quand vous acceptez la candidature": "仅在您接受申请后开启",
+"Réservée aux candidats et aux entreprises de la plateforme": "仅限平台上的申请人和企业使用",
+"Tout reste au même endroit : plus besoin de chercher vos échanges": "所有对话集中在一处，无需再四处查找",
 });

@@ -242,5 +242,10 @@ SI.addLang("ar", {
  "E-mail ou mot de passe incorrect.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
  "Un compte existe déjà avec cet e-mail. Connectez-vous.": "يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول.",
  "Formez un apprenti venu de l'étranger. Inscription gratuite.": "كوّن متدرّباً قادماً من الخارج. التسجيل مجاني.",
- "Votre compte est protégé par votre e-mail et votre mot de passe, que nous ne stockons jamais en clair.": "حسابك محميّ ببريدك الإلكتروني وكلمة مرورك، ولا نخزّن كلمة المرور أبداً كنص صريح."
+ "Votre compte est protégé par votre e-mail et votre mot de passe, que nous ne stockons jamais en clair.": "حسابك محميّ ببريدك الإلكتروني وكلمة مرورك، ولا نخزّن كلمة المرور أبداً كنص صريح.",
+"Kova, la messagerie sécurisée": "Kova، المراسلة الآمنة",
+"Quand vous acceptez une candidature, échangez directement avec le candidat sur CheckMyVisa, dans un espace privé.": "عند قبولك لطلب ما، تواصل مباشرة مع المرشح على CheckMyVisa ضمن مساحة خاصة.",
+"Ouverte seulement quand vous acceptez la candidature": "تُفتح فقط عندما تقبل الطلب",
+"Réservée aux candidats et aux entreprises de la plateforme": "مخصصة للمرشحين والشركات على المنصة فقط",
+"Tout reste au même endroit : plus besoin de chercher vos échanges": "كل شيء في مكان واحد: لا حاجة للبحث عن محادثاتك",
 });

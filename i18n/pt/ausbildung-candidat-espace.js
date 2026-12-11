@@ -156,5 +156,10 @@ SI.addLang("pt", {
  "OU": "OU",
  "Continuer avec Google": "Continuar com o Google",
  "La connexion avec Google sera bientôt disponible.": "O início de sessão com o Google estará disponível em breve.",
- "Créer votre compte": "Crie a sua conta"
+ "Créer votre compte": "Crie a sua conta",
+"Kova, la messagerie sécurisée": "Kova, o serviço de mensagens seguro",
+"Une fois votre candidature acceptée, échangez directement avec l'entreprise sur CheckMyVisa, dans un espace privé.": "Quando a sua candidatura for aceite, fale diretamente com a empresa no CheckMyVisa, num espaço privado.",
+"Ouverte seulement quand l'entreprise accepte votre candidature": "Abre-se apenas quando a empresa aceita a sua candidatura",
+"Réservée aux candidats et aux entreprises de la plateforme": "Reservado aos candidatos e às empresas da plataforma",
+"Tout reste au même endroit : plus besoin de chercher vos échanges": "Tudo fica no mesmo sítio: já não precisa de procurar as suas conversas",
 });

@@ -156,5 +156,10 @@ SI.addLang("ar", {
  "OU": "أو",
  "Continuer avec Google": "المتابعة باستخدام Google",
  "La connexion avec Google sera bientôt disponible.": "تسجيل الدخول عبر Google سيتوفر قريباً.",
- "Créer votre compte": "أنشئ حسابك"
+ "Créer votre compte": "أنشئ حسابك",
+"Kova, la messagerie sécurisée": "Kova، المراسلة الآمنة",
+"Une fois votre candidature acceptée, échangez directement avec l'entreprise sur CheckMyVisa, dans un espace privé.": "بعد قبول طلبك، تواصل مباشرة مع الشركة على CheckMyVisa ضمن مساحة خاصة.",
+"Ouverte seulement quand l'entreprise accepte votre candidature": "تُفتح فقط عندما تقبل الشركة طلبك",
+"Réservée aux candidats et aux entreprises de la plateforme": "مخصصة للمرشحين والشركات على المنصة فقط",
+"Tout reste au même endroit : plus besoin de chercher vos échanges": "كل شيء في مكان واحد: لا حاجة للبحث عن محادثاتك",
 });

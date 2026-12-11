@@ -170,3 +170,13 @@ body.authpg .hub .gbtn{display:flex}
 body.authpg .hub .awtitle{display:block}
 .hub #pNew .eswitch{display:none}
 body.authpg .hub #pNew .eswitch{display:block}
+
+/* Section Kova (messagerie sécurisée) */
+.akova{display:flex;gap:16px;align-items:flex-start;margin:22px 0;padding:18px;border:1px solid #d6e2f5;border-radius:14px;background:#f4f8ff}
+.akova img{flex:none;width:56px;height:56px;border-radius:12px}
+.akova h2{margin:0 0 6px;font-size:1.15rem;color:#10285a}
+.akova p{margin:0 0 8px}
+.akova ul{margin:0;padding:0;list-style:none}
+.akova li{position:relative;padding-inline-start:22px;margin:4px 0;font-size:.95rem}
+.akova li::before{content:"✓";position:absolute;inset-inline-start:0;color:#1a56db;font-weight:700}
+@media(max-width:520px){.akova{flex-direction:column;gap:10px}}

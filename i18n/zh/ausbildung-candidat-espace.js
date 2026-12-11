@@ -156,5 +156,10 @@ SI.addLang("zh", {
  "OU": "或",
  "Continuer avec Google": "使用 Google 继续",
  "La connexion avec Google sera bientôt disponible.": "Google 登录即将推出。",
- "Créer votre compte": "创建您的账户"
+ "Créer votre compte": "创建您的账户",
+"Kova, la messagerie sécurisée": "Kova，安全通讯",
+"Une fois votre candidature acceptée, échangez directement avec l'entreprise sur CheckMyVisa, dans un espace privé.": "您的申请被接受后，可在 CheckMyVisa 的私密空间内直接与企业交流。",
+"Ouverte seulement quand l'entreprise accepte votre candidature": "仅在企业接受您的申请后开启",
+"Réservée aux candidats et aux entreprises de la plateforme": "仅限平台上的申请人和企业使用",
+"Tout reste au même endroit : plus besoin de chercher vos échanges": "所有对话集中在一处，无需再四处查找",
 });
