@@ -22,6 +22,7 @@
         var previous = null;
         try { previous = localStorage.getItem(VERSION_KEY); } catch (e) {}
         if (previous && previous !== data.version) {
+          try { localStorage.setItem(VERSION_KEY, data.version); } catch (e) {}   /* on retient la nouvelle version : après le rechargement, la bannière ne revient pas en boucle */
           show();
           return;
         }
