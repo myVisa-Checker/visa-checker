@@ -8,10 +8,6 @@
   /* route : "ok" voie confirmée par une source officielle ; "unk" non confirmée. eu : pays de l'UE/EEE/Suisse (pas de visa pour un citoyen de l'UE). */
   var C = {
     de: { route: "ok", eu: true, lang: "de", langTxt: "allemand B1 (niveau en général exigé pour le visa)", extra: "Contrat de formation rémunéré avec une entreprise ; pas de preuve de ressources à fournir comme pour un étudiant.", url: "./ausbildung/", src: "Fiches Ausbildung CheckMyVisa (sources officielles datées)" },
-    fi: { route: "ok", eu: true, funds: 800, fundsTxt: "800 € par mois (9 600 € sur le compte pour un an)", extra: "Place confirmée dans un établissement, assurance maladie privée.", url: "https://migri.fi/en/residence-permit-application-for-studies", src: "Migri" },
-    au: { route: "ok", open: true, eu: false, extra: "Visa étudiant 500, formation professionnelle autorisée ; inscription confirmée et assurance OSHC avant la demande ; travail jusqu'à 48 h par quinzaine.", url: "https://www.studyaustralia.gov.au/en_in/plan-your-move/your-guide-to-visas/student-visa-subclass-500.html", src: "Study Australia" },
-    nz: { route: "ok", open: true, eu: false, extra: "20 000 NZD par an de ressources, frais de scolarité payés, assurance ; travail jusqu'à 25 h par semaine.", url: "https://www.immigration.govt.nz/visas/fee-paying-student-visa/", src: "Immigration New Zealand" },
-    jp: { route: "unk", eu: false, extra: "Statut « Étudiant » possible pour un établissement de formation professionnelle ; niveau de japonais et ressources non confirmés.", url: "https://www.studyinjapan.go.jp/en/assets/pdf/life/immigration_procedures.pdf", src: "Study in Japan" }
   };
   function readForm() {
     var langs = {}; [].forEach.call(d.querySelectorAll('input[name="lang"]:checked'), function (c) { langs[c.value] = true; });
@@ -46,7 +42,7 @@
   }
   var VL = { ok: "Réaliste", maybe: "Voie ouverte", gap: "À préparer", unk: "À vérifier" }, ORD = { ok: 0, maybe: 1, gap: 2, unk: 3 }, IC = { ok: "✓", gap: "✗", unk: "?" };
   function render(u) {
-    var res = P.map(function (p) { return evaluate(p.id, u); });
+    var res = P.filter(function (p) { return p.ready; }).map(function (p) { return evaluate(p.id, u); });
     res.sort(function (a, b) { return ORD[a.v] - ORD[b.v] || a.gaps - b.gaps; });
     var list = d.getElementById("rlist"); list.textContent = "";
     res.forEach(function (r) {

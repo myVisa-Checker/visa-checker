@@ -1,4 +1,4 @@
-/* Ausbildung : les 5 pays (données communes aux pages « choix du pays » et « fiche pays »).
+/* Ausbildung : les pays (données communes aux pages « choix du pays » et « fiche pays »).
    Règle produit : aucune valeur inventée ; un pays dont les informations ne sont pas encore vérifiées sur des sources officielles l'indique. */
 (function (w) {
   "use strict";

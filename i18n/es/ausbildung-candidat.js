@@ -36,5 +36,5 @@ SI.addLang("es", {
  "Afficher la liste des pays": "Mostrar la lista de países",
  "Aucun pays trouvé": "Ningún país encontrado",
  "Choisissez votre destination de formation | CheckMyVisa": "Elija su destino de formación | CheckMyVisa",
- "Choisissez parmi 5 pays votre destination de formation professionnelle, puis découvrez le fonctionnement, les métiers, les conditions, la durée et la rémunération.": "Elija entre 5 países su destino de formación profesional y descubra después el funcionamiento, los oficios, las condiciones, la duración y la remuneración."
+ "Choisissez votre destination de formation professionnelle, puis découvrez le fonctionnement, les métiers, les conditions, la durée et la rémunération.": "Elija su destino de formación profesional y descubra después el funcionamiento, los oficios, las condiciones, la duración y la remuneración."
 });
