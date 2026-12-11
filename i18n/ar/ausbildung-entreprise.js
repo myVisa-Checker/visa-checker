@@ -271,4 +271,5 @@ SI.addLang("ar", {
 "Permis de conduire : ": "رخصة القيادة: ",
 "Centres d'intérêt": "الاهتمامات",
 "Profil généré par CheckMyVisa à partir des informations saisies par le candidat. Non vérifié.": "تم إنشاء هذا الملف بواسطة CheckMyVisa اعتماداً على معلومات أدخلها المرشح. غير موثّق.",
+"Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "رسم توضيحي: مثال وهمي لمراسلة Kova الآمنة. ستُضاف وظائفها تدريجياً.",
 });

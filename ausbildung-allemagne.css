@@ -196,3 +196,7 @@ body.authpg .hub #pNew .eswitch{display:block}
 .cvhint{font-size:.82rem;color:#667}
 .cvsub{margin-inline-start:14px!important;font-size:.9rem}
 @media print{body.printing-cv>*:not(#cvPrint){display:none!important}body.printing-cv #cvPrint{display:block!important}#cvPrint .cvsheet{border:0;padding:0}}
+/* Aperçu Kova (pages de connexion et d'inscription) */
+.kovafig{margin:28px auto 8px;max-width:640px;text-align:center}
+.kovafig img{width:100%;height:auto;border-radius:14px;border:1px solid #d6e2f5;box-shadow:0 6px 24px rgba(16,40,90,.10)}
+.kovafig figcaption{margin-top:8px;font-size:.85rem;color:#556}

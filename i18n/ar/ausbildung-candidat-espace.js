@@ -208,4 +208,5 @@ SI.addLang("ar", {
 "la disponibilité": "تاريخ التوفر",
 "le permis de conduire": "رخصة القيادة",
 "la reconnaissance du diplôme": "الاعتراف بالشهادة",
+"Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "رسم توضيحي: مثال وهمي لمراسلة Kova الآمنة. ستُضاف وظائفها تدريجياً.",
 });

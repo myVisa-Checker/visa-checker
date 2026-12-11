@@ -271,4 +271,5 @@ SI.addLang("zh", {
 "Permis de conduire : ": "驾驶执照：",
 "Centres d'intérêt": "兴趣爱好",
 "Profil généré par CheckMyVisa à partir des informations saisies par le candidat. Non vérifié.": "此资料由 CheckMyVisa 根据申请人填写的信息生成，未经核实。",
+"Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "示意图：安全通讯工具 Kova 的虚构示例。功能将陆续添加。",
 });

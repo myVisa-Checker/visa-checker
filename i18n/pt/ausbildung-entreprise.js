@@ -271,4 +271,5 @@ SI.addLang("pt", {
 "Permis de conduire : ": "Carta de condução: ",
 "Centres d'intérêt": "Interesses",
 "Profil généré par CheckMyVisa à partir des informations saisies par le candidat. Non vérifié.": "Perfil gerado pelo CheckMyVisa a partir das informações introduzidas pelo candidato. Não verificado.",
+"Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "Ilustração: exemplo fictício do serviço de mensagens seguro Kova. As suas funções serão adicionadas progressivamente.",
 });

@@ -208,4 +208,5 @@ SI.addLang("es", {
 "la disponibilité": "la disponibilidad",
 "le permis de conduire": "el permiso de conducir",
 "la reconnaissance du diplôme": "el reconocimiento del título",
+"Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "Ilustración: ejemplo ficticio de la mensajería segura Kova. Sus funciones se añadirán progresivamente.",
 });
