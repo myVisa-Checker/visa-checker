@@ -117,3 +117,9 @@ html[dir="rtl"] .hub .flow li+li::before{content:"←"}
 .hub .ast h3{margin:6px 0 4px;font-size:17px;color:#0f2a5c;line-height:1.25}
 .hub .ast p{margin:0;font-size:14px;line-height:1.45;color:#2b3138}
 .hub .ago{margin:0 0 6px}
+.hub .awhy{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.hub .awhy{grid-template-columns:repeat(4,1fr)}}
+.hub .awhy li{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 6px 18px -12px rgba(15,42,92,.4)}
+.hub .awhy .wi{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#eaf2fd;font-size:22px;margin-bottom:8px}
+.hub .awhy h3{margin:0 0 4px;font-size:17px;color:#0f2a5c}
+.hub .awhy p{margin:0;font-size:14.5px;line-height:1.5;color:#2b3138}
