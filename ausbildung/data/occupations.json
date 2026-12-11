@@ -1243,9 +1243,9 @@
   },
   "visa_after": {
    "text": {
-    "fr": "Le titre de séjour couvre la durée de la formation. Après la formation, vous pouvez rester jusqu'à 18 mois pour chercher un emploi.",
-    "en": "The residence permit covers the length of the training. After training you can stay up to 18 months to look for a job.",
-    "ar": "تغطي الإقامة مدة التكوين. وبعد التكوين يمكنك البقاء حتى 18 شهراً للبحث عن عمل."
+    "fr": "Le titre de séjour couvre la durée de la formation. Après la formation, vous pouvez rester jusqu'à 18 mois pour chercher un emploi qualifié ; pour les aides-soignants, 12 mois, prolongeables une fois de 6 mois.",
+    "en": "The residence permit covers the length of the training. After training you can stay up to 18 months to look for qualified employment; for care assistants, 12 months, extendable once by six months.",
+    "ar": "تغطي الإقامة مدة التكوين. وبعد التكوين يمكنك البقاء حتى 18 شهراً للبحث عن عمل مؤهَّل؛ ولمساعدي الرعاية 12 شهراً، قابلة للتمديد مرة واحدة بستة أشهر."
    },
    "source": "mig_visa"
   },
