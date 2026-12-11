@@ -22,7 +22,7 @@ Tant que les étapes ci-dessous ne sont pas faites, les pages s'affichent, mais 
    Ils ne touchent ni à l'enregistrement SPF principal (`-all`), ni au DMARC, ni aux e-mails Zoho.
 4. Une fois le domaine « Verified », ouvrez **API Keys**, cliquez sur **Create API key** avec la permission **Sending access** et copiez la clé (elle commence par `re_`).
 
-## 2. Base D1
+## 2. Base D1 (déjà faite le 11 décembre 2026)
 1. Dans Cloudflare, ouvrez **Workers & Pages > D1 > Create database**, nommez la base `safelanding` et créez-la.
 2. Ouvrez la base, puis l'onglet **Console**. Collez tout le contenu de `worker/safelanding-schema.sql` et exécutez.
 

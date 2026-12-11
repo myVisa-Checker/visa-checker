@@ -15,11 +15,11 @@ MAIL_FROM = "CheckMyVisa SafeLanding <noreply@checkmyvisa.org>"
 # Identifiant client OAuth Google (public). Vide = bouton Google désactivé côté serveur.
 GOOGLE_CLIENT_ID = ""
 
-# Base D1 : créer « safelanding » puis coller ici son identifiant (database_id).
+# Base D1 « safelanding » (créée le 2026-12-11, région Europe de l'Ouest, schéma installé).
 [[d1_databases]]
 binding = "DB"
 database_name = "safelanding"
-database_id = "A-REMPLACER"
+database_id = "4b1945b3-6b21-4be4-995d-b28912cd0d98"
 
 # Secrets (jamais dans ce fichier) : RESEND_API_KEY, et facultatif TURNSTILE_SECRET.
 
