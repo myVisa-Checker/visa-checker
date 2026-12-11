@@ -36,5 +36,5 @@ SI.addLang("zh", {
 "Afficher la liste des pays": "显示国家列表",
 "Aucun pays trouvé": "未找到国家",
 "Choisissez votre destination de formation | CheckMyVisa": "选择您的培训目的地 | CheckMyVisa",
-"Choisissez parmi 7 pays votre destination de formation professionnelle, puis découvrez le fonctionnement, les métiers, les conditions, la durée et la rémunération.": "从 7 个国家中选择您的职业培训目的地，然后了解相关流程、职业类型、申请条件、培训期限及薪酬。"
+"Choisissez parmi 6 pays votre destination de formation professionnelle, puis découvrez le fonctionnement, les métiers, les conditions, la durée et la rémunération.": "从 6 个国家中选择您的职业培训目的地，然后了解相关流程、职业类型、申请条件、培训期限及薪酬。"
 });
