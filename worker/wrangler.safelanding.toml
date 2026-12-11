@@ -13,7 +13,7 @@ ALLOWED_ORIGIN = "https://checkmyvisa.org,https://www.checkmyvisa.org"
 SITE_URL = "https://checkmyvisa.org"
 MAIL_FROM = "CheckMyVisa SafeLanding <noreply@checkmyvisa.org>"
 # Identifiant client OAuth Google (public). Vide = bouton Google désactivé côté serveur.
-GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_ID = "418135835172-kogorsk3964frdu2lehrauadl7fk6bh9.apps.googleusercontent.com"
 
 # Base D1 « safelanding » (créée le 2026-12-11, région Europe de l'Ouest, schéma installé).
 [[d1_databases]]

@@ -5,6 +5,6 @@
                       Ne la remplir qu'en même temps que le secret TURNSTILE_SECRET du Worker. */
 window.SL_CONFIG = {
   api: "/api/sl",
-  googleClientId: "",
+  googleClientId: "418135835172-kogorsk3964frdu2lehrauadl7fk6bh9.apps.googleusercontent.com",
   turnstileSiteKey: ""
 };
