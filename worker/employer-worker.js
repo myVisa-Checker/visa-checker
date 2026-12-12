@@ -96,6 +96,14 @@ const str = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f
 const emailOk = (e) => e.length <= LIM.email && /^[\p{L}\p{N}._+'-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}$/u.test(e);
 /* Verrou des mauvaises clés d'accès : le compteur (rl:<nom>:<ip>) était incrémenté mais jamais testé ; seuil large car plusieurs personnes peuvent partager une adresse IP mobile */
 const BAD_KEY_MAX = 50;
+/* Compte créé par e-mail et mot de passe puis jamais confirmé par Google : la 1re connexion Google (adresse vérifiée par Google) reprend la main. Mot de passe et anciennes clés sont effacés, pour qu'un tiers qui aurait inscrit cette adresse avant son propriétaire n'y garde aucun accès. */
+async function googleClaim(env, x, prefix) {
+  if (x.verified) return;
+  x.verified = true; delete x.pw;
+  for (const s of x.sessions || []) await env.KV.delete(prefix + s);
+  if (x.kh) await env.KV.delete(prefix + x.kh);
+  x.sessions = []; x.kh = "";
+}
 async function keyLocked(env, name, ip) { return (parseInt((await env.KV.get("rl:" + name + ":" + ip)) || "0", 10) || 0) >= BAD_KEY_MAX; }
 function urlOk(u) { try { const x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") && /\./.test(x.hostname) && u.length <= LIM.url; } catch (e) { return false; } }
 const host = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch (e) { return ""; } };
@@ -222,8 +230,8 @@ function hasContact(t) {
 function readCandidate(b, partial, lenient) {
   const o = {}, has = (k) => !partial || b[k] !== undefined;
   const free = (v, max, field) => { const t = str(v, max); return !lenient && hasContact(t) ? { err: field } : { t }; };
-  if (has("firstName")) { o.firstName = str(b.firstName, LIM.first); if (!o.firstName) return { error: "firstName" }; }
-  if (has("lastName")) { o.lastName = str(b.lastName, LIM.last); if (!o.lastName) return { error: "lastName" }; }
+  if (has("firstName")) { o.firstName = str(b.firstName, LIM.first); if (!o.firstName) return { error: "firstName" }; if (!lenient && hasContact(o.firstName)) return { error: "firstName", code: "contact_in_text" }; }
+  if (has("lastName")) { o.lastName = str(b.lastName, LIM.last); if (!o.lastName) return { error: "lastName" }; if (!lenient && hasContact(o.lastName)) return { error: "lastName", code: "contact_in_text" }; }
   if (has("email")) { o.email = str(b.email, LIM.email).toLowerCase(); if (!emailOk(o.email)) return { error: "email" }; }
   /* Pays, nationalité et niveau d'allemand : facultatifs à l'inscription, à compléter ensuite dans l'espace */
   if (has("country")) { o.country = String(b.country == null ? "" : b.country).trim().toUpperCase(); if (o.country && !/^[A-Z]{2}$/.test(o.country)) return { error: "country" }; }
@@ -234,11 +242,11 @@ function readCandidate(b, partial, lenient) {
   if (has("mainOccupation")) { const m = b.mainOccupation == null ? "" : b.mainOccupation; if (m !== "" && !OCCUPATIONS.includes(m)) return { error: "mainOccupation" }; o.mainOccupation = m; }
   if (has("cvLang")) { const l = b.cvLang == null ? "" : b.cvLang; if (!["", "fr", "de", "en"].includes(l)) return { error: "cvLang" }; o.cvLang = l; }
   if (has("about")) { const f = free(b.about, 1000, "about"); if (f.err) return { error: f.err, code: "contact_in_text" }; o.about = f.t; }
-  if (has("cvUrl")) { o.cvUrl = str(b.cvUrl, LIM.url); if (o.cvUrl && !(urlOk(o.cvUrl) && /^https:/.test(o.cvUrl))) return { error: "cvUrl" }; }
+  if (has("cvUrl")) { o.cvUrl = str(b.cvUrl, LIM.url); if (o.cvUrl && !(urlOk(o.cvUrl) && /^https:/.test(o.cvUrl))) return { error: "cvUrl" }; if (!lenient && o.cvUrl && (/[\w.+-]+(?:@|%40)[\w-]+\.[a-z]{2,}|mailto:|tel:/i.test(o.cvUrl) || /[?&#](?:e-?mail|mail|tel|phone|mobile|whatsapp)=/i.test(o.cvUrl))) return { error: "cvUrl", code: "contact_in_text" }; }
   /* CV complet (tout est facultatif) */
   if (has("birthDate")) { const d = str(b.birthDate, 10), y = +d.slice(0, 4); if (d && !(/^\d{4}-\d{2}-\d{2}$/.test(d) && y >= 1940 && y <= new Date().getUTCFullYear() - 14 && !isNaN(Date.parse(d)))) return { error: "birthDate" }; o.birthDate = d; }
-  if (has("city")) o.city = str(b.city, 80);
-  if (has("birthPlace")) o.birthPlace = str(b.birthPlace, 80);
+  if (has("city")) { o.city = str(b.city, 80); if (!lenient && hasContact(o.city)) return { error: "city", code: "contact_in_text" }; }
+  if (has("birthPlace")) { o.birthPlace = str(b.birthPlace, 80); if (!lenient && hasContact(o.birthPlace)) return { error: "birthPlace", code: "contact_in_text" }; }
   if (has("address")) o.address = str(b.address, 120);
   if (has("interests")) { const f = free(b.interests, 200, "interests"); if (f.err) return { error: f.err, code: "contact_in_text" }; o.interests = f.t; }
   if (has("certStatus")) { const c = b.certStatus == null ? "" : b.certStatus; if (!["", "todo", "progress", "recognised"].includes(c)) return { error: "certStatus" }; o.certStatus = c; }
@@ -250,7 +258,9 @@ function readCandidate(b, partial, lenient) {
   if (has("langs")) o.langs = rows(b.langs, 6, (r) => { const l = str(r.l, 30), v = CV_LVL.includes(r.v) ? r.v : ""; return l && v ? { l, v } : null; });
   if (has("edu")) o.edu = rows(b.edu, 5, (r) => { const t = str(r.t, 100); if (!t) return null; const d = { t, s: str(r.s, 100), p: str(r.p, 40) }; /* reconnaissance du diplôme : facultative, ajoutée seulement si fournie */ if (EDU_RECOG.includes(r.recog) && r.recog) d.recog = r.recog; const rr = str(r.recogRef, 80); if (rr) d.recogRef = rr; const rd = str(r.recogDate, 7); if (/^\d{4}-(0[1-9]|1[0-2])$/.test(rd)) d.recogDate = rd; return d; });
   if (has("exp")) o.exp = rows(b.exp, 5, (r) => { const t = str(r.r, 100); return t ? { r: t, o: str(r.o, 100), p: str(r.p, 40), d: str(r.d, 300) } : null; });
-  if (!lenient && has("exp") && o.exp.some((e) => hasContact(e.d) || hasContact(e.r) || hasContact(e.o))) return { error: "exp", code: "contact_in_text" };
+  if (!lenient && has("exp") && o.exp.some((e) => hasContact(e.d) || hasContact(e.r) || hasContact(e.o) || hasContact(e.p))) return { error: "exp", code: "contact_in_text" };
+  if (!lenient && has("edu") && o.edu.some((e) => [e.t, e.s, e.p, e.recogRef].some((x) => x && hasContact(x)))) return { error: "edu", code: "contact_in_text" };
+  if (!lenient && has("langs") && o.langs.some((x) => hasContact(x.l))) return { error: "langs", code: "contact_in_text" };
   return { data: o };
 }
 const EDU_RECOG = ["", "todo", "progress", "recognised", "notneeded"];
@@ -444,11 +454,19 @@ async function handleCandidates(req, env, path, m, ip, url) {
     if (typeof b.sid !== "string" || !/^cand-[0-9a-f]{16}$/.test(b.sid)) return fail(req, env, 400, "sid");
     const v = readCandidate({ occupations: [], about: "", cvUrl: "", ...b }, false); if (v.error) return fail(req, env, 400, v.code || "invalid", { field: v.error });
     if (!pwOk(b.password)) return fail(req, env, 400, "invalid", { field: "password" });
-    const id = (await sha256("uid|" + b.sid + (env.SECRET || ""))).slice(0, 20), accessKey = (await sha256("ukey|" + b.sid + "|" + env.SECRET)).slice(0, 48);
-    if (await loadCand(env, id)) return json(req, env, { ok: true, id, accessKey });
-    const eh = await sha256("ue|" + v.data.email + (env.SECRET || "")), taken = await env.KV.get("ue:" + eh);
+    /* La clé d'accès est aléatoire (jamais déduite du sid). Une relance de la même demande (double clic) doit présenter le même e-mail et le même mot de passe ; elle reçoit alors une nouvelle clé valable. */
+    const id = (await sha256("uid|" + b.sid + (env.SECRET || ""))).slice(0, 20);
+    const eh = await sha256("ue|" + v.data.email + (env.SECRET || "")), existing = await loadCand(env, id);
+    if (existing) {
+      if (existing.eh !== eh || !(await pwCheck(b.password, existing.pw))) return fail(req, env, 409, "email_taken");
+      const k = hex(crypto.getRandomValues(new Uint8Array(24))), kh2 = await candKeyHash(env, k);
+      existing.sessions = [...(existing.sessions || []), kh2]; while (existing.sessions.length > 5) await env.KV.delete("ck:" + existing.sessions.shift());
+      await env.KV.put("ck:" + kh2, id); existing.updatedAt = now(); await saveCand(env, existing);
+      return json(req, env, { ok: true, id, accessKey: k });
+    }
+    const taken = await env.KV.get("ue:" + eh);
     if (taken && taken !== id) return fail(req, env, 409, "email_taken");
-    const kh = await candKeyHash(env, accessKey);
+    const accessKey = hex(crypto.getRandomValues(new Uint8Array(24))), kh = await candKeyHash(env, accessKey);
     await env.KV.put("ue:" + eh, id); await saveCand(env, { id, createdAt: now(), updatedAt: now(), kh, eh, pw: await pwMake(b.password), ...v.data }); await env.KV.put("ck:" + kh, id);
     return json(req, env, { ok: true, id, accessKey }, 201);
   }
@@ -476,9 +494,9 @@ async function handleCandidates(req, env, path, m, ip, url) {
       if (r.body.consent !== true) return fail(req, env, 404, "no_account");
       if (!(await limit(env, "creg:" + ip, 5, 3600))) return fail(req, env, 429, "rate");
       const v = readCandidate({ occupations: [], about: "", cvUrl: "", firstName: g.given, lastName: g.family, email: g.email, country: "", nationality: "", german: "" }, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
-      u = { id: hex(crypto.getRandomValues(new Uint8Array(10))), createdAt: now(), updatedAt: now(), eh, sessions: [], ...v.data };
+      u = { id: hex(crypto.getRandomValues(new Uint8Array(10))), createdAt: now(), updatedAt: now(), eh, sessions: [], verified: true, ...v.data };
       await env.KV.put("ue:" + eh, u.id);
-    }
+    } else await googleClaim(env, u, "ck:");
     const accessKey = hex(crypto.getRandomValues(new Uint8Array(24))), kh = await candKeyHash(env, accessKey);
     u.sessions = [...(u.sessions || []), kh]; while (u.sessions.length > 5) await env.KV.delete("ck:" + u.sessions.shift());
     await env.KV.put("ck:" + kh, u.id); u.updatedAt = now(); await saveCand(env, u);
@@ -668,14 +686,19 @@ async function handle(req, env) {
     if (typeof b.sid !== "string" || !LIM.sid.test(b.sid)) return fail(req, env, 400, "sid");
     const v = readCompany(b, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
     if (!pwOk(b.password)) return fail(req, env, 400, "invalid", { field: "password" });
-    /* Identifiant et clé dérivés de la demande : une relance renvoie exactement le même compte et la même clé. */
+    /* L'identifiant est dérivé de la demande, la clé d'accès est aléatoire. Une relance (double clic) doit présenter le même e-mail et le même mot de passe : même compte, nouvelle clé valable. */
     const id = (await sha256("id|" + b.sid + (env.SECRET || ""))).slice(0, 20);
-    const accessKey = (await sha256("key|" + b.sid + "|" + env.SECRET)).slice(0, 48);
-    const existing = await load(env, id);
-    if (existing) return json(req, env, { ok: true, id, accessKey, status: existing.status }, 200);
-    const eh = await emailHash(env, v.data.email), taken = await env.KV.get("e:" + eh);
+    const eh = await emailHash(env, v.data.email), existing = await load(env, id);
+    if (existing) {
+      if (existing.eh !== eh || !(await pwCheck(b.password, existing.pw))) return fail(req, env, 409, "email_taken");
+      const k = hex(crypto.getRandomValues(new Uint8Array(24))), kh2 = await keyHash(env, k);
+      existing.sessions = [...(existing.sessions || []), kh2]; while (existing.sessions.length > 5) await env.KV.delete("k:" + existing.sessions.shift());
+      await env.KV.put("k:" + kh2, id); existing.updatedAt = now(); await save(env, existing);
+      return json(req, env, { ok: true, id, accessKey: k, status: existing.status }, 200);
+    }
+    const taken = await env.KV.get("e:" + eh);
     if (taken && taken !== id) return fail(req, env, 409, "email_taken");
-    const kh = await keyHash(env, accessKey);
+    const accessKey = hex(crypto.getRandomValues(new Uint8Array(24))), kh = await keyHash(env, accessKey);
     const c = { id, status: "pending", createdAt: now(), updatedAt: now(), kh, eh, pw: await pwMake(b.password), register: "", court: "", sector: "", about: "", role: "", support: [], ...v.data };
     await env.KV.put("e:" + eh, id); await save(env, c); await env.KV.put("k:" + kh, id);
     return json(req, env, { ok: true, id, accessKey, status: c.status }, 201);
@@ -692,9 +715,9 @@ async function handle(req, env) {
       if (r.body.consent !== true) return fail(req, env, 404, "no_account");
       if (!(await limit(env, "reg:" + ip, 5, 3600))) return fail(req, env, 429, "rate");
       const v = readCompany({ name: r.body.name, firstName: g.given, lastName: g.family, email: g.email }, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
-      c = { id: hex(crypto.getRandomValues(new Uint8Array(10))), status: "pending", createdAt: now(), updatedAt: now(), eh, sessions: [], register: "", court: "", sector: "", about: "", role: "", support: [], ...v.data };
+      c = { id: hex(crypto.getRandomValues(new Uint8Array(10))), status: "pending", createdAt: now(), updatedAt: now(), eh, sessions: [], verified: true, register: "", court: "", sector: "", about: "", role: "", support: [], ...v.data };
       await env.KV.put("e:" + eh, c.id);
-    }
+    } else await googleClaim(env, c, "k:");
     const accessKey = hex(crypto.getRandomValues(new Uint8Array(24))), kh = await keyHash(env, accessKey);
     c.sessions = [...(c.sessions || []), kh]; while (c.sessions.length > 5) await env.KV.delete("k:" + c.sessions.shift());
     await env.KV.put("k:" + kh, c.id); c.updatedAt = now(); await save(env, c);

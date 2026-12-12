@@ -53,11 +53,14 @@ await t("entreprise : mot de passe (8 à 128 caractères), haché ; connexion pa
   assert.ok(r.accessKey);
 });
 
-await t("inscription idempotente : même demande = même compte et même clé, aucun doublon", async () => {
+await t("inscription idempotente : même demande (même e-mail et mot de passe) = même compte, nouvelle clé valable, aucun doublon ; sinon refus", async () => {
   const env = mkEnv(); const a = await register(env, 2);
   const b = await call(env, "/emp/companies", { method: "POST", body: company(2) });
-  assert.equal(b.status, 200); assert.equal(b.data.id, a.id); assert.equal(b.data.accessKey, a.accessKey);
+  assert.equal(b.status, 200); assert.equal(b.data.id, a.id); assert.match(b.data.accessKey, /^[0-9a-f]{48}$/); assert.notEqual(b.data.accessKey, a.accessKey, "clé aléatoire, non déduite du sid");
+  assert.equal((await call(env, "/emp/me", { headers: auth(b.data.accessKey) })).status, 200); assert.equal((await call(env, "/emp/me", { headers: auth(a.accessKey) })).status, 200);
   assert.equal([...env.KV.m.keys()].filter((k) => k.startsWith("c:")).length, 1);
+  const bad = await call(env, "/emp/companies", { method: "POST", body: company(2, { password: "Autre-mot-de-passe-1" }) }); assert.equal(bad.status, 409); assert.ok(!bad.data.accessKey, "pas de clé sans le mot de passe");
+  const bad2 = await call(env, "/emp/companies", { method: "POST", body: company(2, { email: "autre@baeckerei-mueller.de" }) }); assert.equal(bad2.status, 409); assert.ok(!bad2.data.accessKey);
 });
 
 await t("inscription : un e-mail = un seul compte", async () => {
@@ -541,7 +544,7 @@ await t3("lot B2 : e-mail masqué avant l'entretien, photo à part, étapes sans
   const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
   const company = async () => JSON.stringify([(await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data, (await call(env, "/emp/me/applications?offer=" + off.id, { headers: auth(a.accessKey) })).data, (await call(env, "/emp/me", { headers: auth(a.accessKey) })).data, (await call(env, "/emp/me/offers", { headers: auth(a.accessKey) })).data, (await call(env, "/emp/offers/" + off.id)).data, (await call(env, "/emp/offers")).data]);
   const patch = (st, key = a.accessKey) => call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(key), body: { status: st } });
-  /* test de fuite : aucune réponse accessible à l'entreprise ne contient e-mail, téléphone, adresse ni photo avant l'entretien */
+  /* test de fuite : aucune réponse accessible à l'entreprise ne contient e-mail, téléphone ni adresse avant l'entretien ; la photo n'est jamais dans les listes, elle est servie à part, à la demande, avec le CV (choix voulu) */
   let all = await company(); for (const x of [EM, PH, AD, "CCCC"]) assert.ok(!all.includes(x), "fuite avant l'entretien : " + x);
   assert.equal((await call(env, `/emp/me/applications/${id}/photo`, { headers: auth(a.accessKey) })).data.photo, P1, "la photo reste disponible à la demande");
   assert.equal((await call(env, `/emp/me/applications/${id}/photo`, { headers: auth("0".repeat(48)) })).status, 401);
@@ -626,6 +629,55 @@ await t3("sécurité : verrou après trop de mauvaises clés d'accès (candidat 
   assert.equal((await call(env, "/emp/me", { headers: auth(a.accessKey), ip: "6.6.6.7" })).status, 200);
   const c2 = []; for (let i = 0; i < 55; i++) c2.push((await call(env, "/emp/cand/me", { headers: auth("b".repeat(48)), ip: "5.5.5.5" })).status);
   assert.equal(c2[54], 429); assert.equal((await call(env, "/emp/cand/me", { headers: auth(u.accessKey), ip: "5.5.5.6" })).status, 200);
+});
+
+
+await t3("sécurité : rejeu de l'inscription candidat = même e-mail et même mot de passe exigés ; clé aléatoire (non déduite du sid)", async () => {
+  const env = mkEnv(); const a = await regCand(env, 950);
+  assert.match(a.accessKey, /^[0-9a-f]{48}$/);
+  const bad = await call(env, "/emp/candidates", { method: "POST", body: cand(950, { password: "un-autre-mot-de-passe" }), ip: "8.1.1.1" }); assert.equal(bad.status, 409); assert.ok(!bad.data.accessKey);
+  const bad2 = await call(env, "/emp/candidates", { method: "POST", body: cand(950, { email: "autre950@example.org" }), ip: "8.1.1.2" }); assert.equal(bad2.status, 409); assert.ok(!bad2.data.accessKey);
+  const ok2 = await call(env, "/emp/candidates", { method: "POST", body: cand(950), ip: "8.1.1.3" }); assert.equal(ok2.status, 200); assert.notEqual(ok2.data.accessKey, a.accessKey);
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth(ok2.data.accessKey) })).status, 200);
+});
+
+const rsa = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+const jwk = { ...(await crypto.subtle.exportKey("jwk", rsa.publicKey)), kid: "k1", alg: "RS256", use: "sig" };
+const b64o = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+async function gToken(email) { const h = b64o({ alg: "RS256", kid: "k1", typ: "JWT" }), p = b64o({ iss: "https://accounts.google.com", aud: "158022581063-bhe1bjm1nmq4qv3aj8m1cnf33r1jbsul.apps.googleusercontent.com", exp: Math.floor(Date.now() / 1000) + 600, iat: Math.floor(Date.now() / 1000), email, email_verified: true, given_name: "Victime", family_name: "Vraie" }); return h + "." + p + "." + Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", rsa.privateKey, new TextEncoder().encode(h + "." + p))).toString("base64url"); }
+
+await t3("sécurité : pré-détournement (candidat) : l'adresse inscrite avant son propriétaire est reprise par sa 1re connexion Google ; mot de passe et clés de l'inscripteur effacés", async () => {
+  const env = mkEnv(); env.GOOGLE_JWKS = JSON.stringify({ keys: [jwk] });
+  const atk = await regCand(env, 960, { email: "victime960@example.org", password: "MotDePasseAttaquant1" });
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth(atk.accessKey) })).status, 200);
+  const g = await call(env, "/emp/cand/google", { method: "POST", body: { credential: await gToken("victime960@example.org") } });
+  assert.equal(g.status, 200); assert.equal(g.data.created, false);
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth(atk.accessKey) })).status, 401, "clé de l'attaquant révoquée");
+  assert.equal((await call(env, "/emp/cand/login", { method: "POST", body: { email: "victime960@example.org", password: "MotDePasseAttaquant1" } })).status, 401, "mot de passe de l'attaquant effacé");
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth(g.data.accessKey) })).status, 200, "la victime garde son accès");
+  const g2 = await call(env, "/emp/cand/google", { method: "POST", body: { credential: await gToken("victime960@example.org") } }); assert.equal(g2.status, 200);
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth(g.data.accessKey) })).status, 200, "ensuite, plus de remise à zéro");
+  const nu = await call(env, "/emp/cand/google", { method: "POST", body: { consent: true, credential: await gToken("nouveau960@example.org") } }); assert.equal(nu.data.created, true);
+  assert.equal((await call(env, "/emp/cand/google", { method: "POST", body: { credential: await gToken("nouveau960@example.org") } })).status, 200);
+});
+
+await t3("sécurité : pré-détournement (entreprise) : même protection pour la connexion Google d'une entreprise", async () => {
+  const env = mkEnv(); env.GOOGLE_JWKS = JSON.stringify({ keys: [jwk] });
+  const atk = await register(env, 970, { email: "rh970@baeckerei-mueller.de" });
+  const g = await call(env, "/emp/google", { method: "POST", body: { credential: await gToken("rh970@baeckerei-mueller.de") } });
+  assert.equal(g.status, 200); assert.equal(g.data.created, false);
+  assert.equal((await call(env, "/emp/me", { headers: auth(atk.accessKey) })).status, 401);
+  assert.equal((await call(env, "/emp/login", { method: "POST", body: { email: "rh970@baeckerei-mueller.de", password: "Motdepasse-2026" } })).status, 401);
+  assert.equal((await call(env, "/emp/me", { headers: auth(g.data.accessKey) })).status, 200);
+});
+
+await t3("sécurité : pas d'e-mail ni de téléphone dans le nom, la ville, le lieu de naissance, les formations, les langues ni le lien du CV ; liens normaux acceptés", async () => {
+  const env = mkEnv(); const u = await regCand(env, 980), P = (body) => call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body });
+  for (const [champ, body] of [["lastName", { lastName: "x@y.de" }], ["firstName", { firstName: "+216 58 986 980" }], ["city", { city: "contact a@b.de" }], ["birthPlace", { birthPlace: "+216 58 986 980" }], ["edu", { edu: [{ t: "tel +216 58 986 980", s: "Lycée", p: "2015" }] }], ["edu", { edu: [{ t: "Bac", s: "a@b.de", p: "2015" }] }], ["langs", { langs: [{ l: "anglais a@b.de", v: "C1" }] }], ["cvUrl", { cvUrl: "https://example.org/cv?mail=a@b.de" }], ["cvUrl", { cvUrl: "https://example.org/cv?tel=+21658986980" }], ["cvUrl", { cvUrl: "https://example.org/mailto:a@b.de" }]]) {
+    const r = await P(body); assert.equal(r.status, 400, champ + " : " + JSON.stringify(body)); assert.equal(r.data.error, "contact_in_text", champ); assert.equal(r.data.field, champ);
+  }
+  for (const body of [{ cvUrl: "https://medium.com/@jean/mon-cv" }, { cvUrl: "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view" }, { city: "Sidi Bouzid", birthPlace: "Kasserine", firstName: "Jean-Pierre", lastName: "O'Brien" }, { edu: [{ t: "Baccalauréat", s: "Lycée Ibn Khaldoun", p: "2014-2017" }], langs: [{ l: "anglais", v: "C1" }] }])
+    assert.equal((await P(body)).status, 200, JSON.stringify(body));
 });
 
 console.log(`${m3} tests des candidatures réussis`);
