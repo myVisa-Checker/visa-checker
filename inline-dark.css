@@ -1,0 +1,19 @@
+@media screen{
+/* Mode sombre — GÉNÉRÉ par tools/gen-dark.mjs (styles écrits dans partenaires.html, hostgo-demandes.html, 404.html). */
+html[data-theme="dark"]{--ink:#e8eefc;--muted:#a9b6cf;--line:#24344f;--bg:#0b1428}
+html[data-theme="dark"] body{color:#e8eefc}
+html[data-theme="dark"] .hero{color:#fff;background:radial-gradient(circle at 90% 10%,#1c3758 0,transparent 35%),linear-gradient(130deg,#10234b,#1d4ed8 68%,#38bdf8)}
+html[data-theme="dark"] .section{background:#151c2e}
+html[data-theme="dark"] .muted{color:#a9b6cf}
+html[data-theme="dark"] .partner{background:#0f2234}
+html[data-theme="dark"] .tag{background:#101e38;color:#a0b8ed}
+html[data-theme="dark"] .item{background:#101b36}
+html[data-theme="dark"] footer.pf-sitefoot{border-top:1px solid #39414b;color:#b9c1cd}
+html[data-theme="dark"] .pf-sitefoot .fl a{color:#d4dcee}
+html[data-theme="dark"] .pf-sitefoot .fl a:hover{color:#8aa3e9}
+html[data-theme="dark"] footer{color:#a9b6cf}
+html[data-theme="dark"] footer a{color:#8fb4ff}
+html[data-theme="dark"] body{background:#151c2e;color:#c3d3f3}
+html[data-theme="dark"] p{color:#bcc3d4}
+html[data-theme="dark"] a{color:#fff}
+}

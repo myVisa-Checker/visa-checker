@@ -247,5 +247,3 @@ body.authpg .hub #pNew .eswitch{display:block}
   html nav.lang-alt{font-size:15px!important}
 }
 
-/* Bouton clair / sombre (pied de page) */
-.cmv-theme-btn{display:inline-block;margin:10px 0 0;padding:10px 16px;min-height:44px;border:1px solid var(--line,#d6e2f7);border-radius:999px;background:transparent;color:inherit;font-weight:600;font-size:15px;line-height:1.2;font-family:inherit;cursor:pointer}

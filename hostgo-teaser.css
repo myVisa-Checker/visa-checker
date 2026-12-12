@@ -12,6 +12,6 @@ html[lang="fr"] .hg-teaser .hg-ov i[lang="fr"],html[lang="en"]:not([data-pt]):no
 .hg-teaser .hg-bar{position:absolute;left:0;right:0;bottom:0;height:16cqw;display:flex;direction:ltr;align-items:center;background:linear-gradient(to bottom,rgba(11,34,87,0) 0,#0b2257 34%,#081a47 100%);pointer-events:none}
 .hg-teaser .hg-lb{flex:1 1 0;min-width:0;padding:0 1.2cqw;text-align:center;font-weight:700;font-size:3.1cqw;line-height:1.15;color:#fff;overflow-wrap:break-word;hyphens:auto}
 .hg-teaser .hg-lb+.hg-lb{border-left:1px solid rgba(255,255,255,.22)}
-.hg-teaser .hg-btn{position:absolute;right:4%;bottom:calc(16cqw + 1.8cqw);padding:1.5cqw 3.2cqw;border-radius:999px;background:#ff8a00;color:#fff;font-weight:800;font-size:3cqw;line-height:1.1;box-shadow:0 3px 10px #0005;white-space:nowrap}
+.hg-teaser .hg-btn{position:absolute;right:4%;bottom:calc(16cqw + 1.8cqw);padding:1.5cqw 3.2cqw;border-radius:999px;background:#ff8a00;color:#1a1206;font-weight:800;font-size:3cqw;line-height:1.1;box-shadow:0 3px 10px #0005;white-space:nowrap}
 .hg-teaser .hg-link img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .hg-teaser .hg-link:focus-visible{outline:3px solid #ffc928;outline-offset:-5px}

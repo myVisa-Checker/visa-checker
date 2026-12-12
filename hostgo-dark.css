@@ -1,0 +1,227 @@
+@media screen{
+/* Mode sombre — GÉNÉRÉ par tools/gen-dark.mjs : ne pas modifier à la main (relancer le script). */
+/* hostgo.css */
+html[data-theme="dark"] #hostgo{background:#151c2e;color:#e8eefc}
+html[data-theme="dark"] .hg-navlinks a:first-child{color:#111}
+html[data-theme="dark"] .hg-sign{color:#111}
+html[data-theme="dark"] .hg-hero:after{background:#151c2e}
+html[data-theme="dark"] .hg-main-cta{color:#111}
+html[data-theme="dark"] .hg-join{background:#151c2e}
+html[data-theme="dark"] .hg-join h2{color:#e8eefc}
+html[data-theme="dark"] .hg-sub{color:#c5d1e3}
+html[data-theme="dark"] .hg-card{border:1px solid #36414f;background:#131f32;color:#e8eefc}
+html[data-theme="dark"] .hg-card small{color:#c2ccdc}
+html[data-theme="dark"] .hg-trust{background:#192230}
+html[data-theme="dark"] .hg-trust>div{color:#c7d7f3}
+html[data-theme="dark"] .hg-trust>div+div{border-left:1px solid #4c515a}
+html[data-theme="dark"] .hg-trust b{color:#b4c9ff}
+html[data-theme="dark"] .hg-roles-label{color:#b8c0cd}
+html[data-theme="dark"] .hg-role{border:2px solid #36414f;background:#131f32;color:#e8eefc}
+html[data-theme="dark"] .hg-role small{color:#c2ccdc}
+html[data-theme="dark"] .hg-role[aria-pressed="true"]{background:#3b3311}
+html[data-theme="dark"] .hg-role[aria-pressed="true"] .hg-role-ico{color:#0b1f42}
+html[data-theme="dark"] .hg-card[aria-pressed="true"] .hg-arrow{color:#0b1f42}
+html[data-theme="dark"] .hg-status{color:#becef3}
+html[data-theme="dark"] .hg-themes{background:#151c2e}
+html[data-theme="dark"] .hg-themes h2{color:#e8eefc}
+html[data-theme="dark"] .hg-theme{border:1px solid #313e53;background:#151c2e}
+html[data-theme="dark"] .hg-theme span{color:#e8eefc}
+html[data-theme="dark"] .hg-theme small{color:#a8b8d6}
+html[data-theme="dark"] .hg-dot{background:#232a37}
+@media(min-width:900px){
+html[data-theme="dark"] .hg-arr{background:#151c2e;color:#e8eefc}
+}
+html[data-theme="dark"] .hg-find,html[data-theme="dark"] .hg-connect{background:#151c2e}
+html[data-theme="dark"] .hg-connect{background:#101e36}
+html[data-theme="dark"] .hg-find h2,html[data-theme="dark"] .hg-connect h2{color:#e8eefc}
+html[data-theme="dark"] .hg-find h2 em,html[data-theme="dark"] .hg-connect h2 em{color:#dbefa7}
+html[data-theme="dark"] .hg-find p,html[data-theme="dark"] .hg-connect p{color:#bdc5d3}
+html[data-theme="dark"] .hg-find h3{color:#b5becb}
+html[data-theme="dark"] .hg-chips a{color:#dff3bc}
+html[data-theme="dark"] .hg-chips a:hover,html[data-theme="dark"] .hg-chips a:focus-visible{background:#323819}
+html[data-theme="dark"] .hg-host{border:1px solid #313e53;background:#151c2e}
+html[data-theme="dark"] .hg-country{color:#bdc5d3}
+html[data-theme="dark"] .hg-hbody h3{color:#e8eefc}
+html[data-theme="dark"] .hg-flag{border:3px solid #2b3650;background:#151c2e}
+html[data-theme="dark"] .hg-find p.hg-avn,html[data-theme="dark"] .hg-connect p.hg-avn{color:#a6e1f2}
+html[data-theme="dark"] .hg-find p.hg-avs,html[data-theme="dark"] .hg-connect p.hg-avs{color:#b5becb}
+html[data-theme="dark"] .hg-find p.hg-demo,html[data-theme="dark"] .hg-connect p.hg-demo{color:#b5becb}
+html[data-theme="dark"] .hg-find .hg-hbody h3{color:#e8eefc}
+html[data-theme="dark"] .hg-hero .hg-role{border:2px solid rgba(43,54,80,0.4)}
+html[data-theme="dark"] .hg-hero .hg-role[aria-pressed="true"]{color:#0b1f42}
+html[data-theme="dark"] .hg-cb{background:#151c2e}
+html[data-theme="dark"] .hg-cb-soon{color:#0b1f42}
+html[data-theme="dark"] .hg-cb .hg-cb-link a.hg-cb-btn{color:#061b3b}
+html[data-theme="dark"] .hg-cb .hg-cb-link a.hg-cb-btn:hover,html[data-theme="dark"] .hg-cb .hg-cb-link a.hg-cb-btn:focus-visible{background:#59491a}
+html[data-theme="dark"] .hg-cb .hg-cb-go a:focus-visible{outline:3px solid #2b3650}
+html[data-theme="dark"] .hg-how{background:#151c2e}
+html[data-theme="dark"] .hg-how h2{color:#e8eefc}
+html[data-theme="dark"] .hg-how h3{color:#e8eefc}
+html[data-theme="dark"] .hg-how-tab{background:#151c2e;color:#9dbcff}
+html[data-theme="dark"] .hg-how-def p{color:#e8eefc}
+html[data-theme="dark"] .hg-how-cta{color:#111}
+html[data-theme="dark"] .hg-how-steps{background:#18202e}
+html[data-theme="dark"] .hg-how-steps b{color:#e8eefc}
+html[data-theme="dark"] .hg-how-steps span{color:#a8b8d6}
+html[data-theme="dark"] .hg-how-ways li{border:1px solid #36414f;background:#151c2e}
+html[data-theme="dark"] .hg-how-ico{background:#3b3311;color:#b4c9ff}
+html[data-theme="dark"] .hg-how-ways b{color:#e8eefc}
+html[data-theme="dark"] .hg-how-ways span{color:#a8b8d6}
+html[data-theme="dark"] .hg-how-faq{border-top:1px solid #36414f}
+html[data-theme="dark"] .hg-how-faq details{border-bottom:1px solid #36414f}
+html[data-theme="dark"] .hg-how-faq summary{color:#e8eefc}
+html[data-theme="dark"] .hg-how-faq summary::after{color:#9dbcff}
+html[data-theme="dark"] .hg-how-faq p{color:#a8b8d6}
+html[data-theme="dark"] .hg-sr>div{background:#151c2e;color:#c7d7f3}
+html[data-theme="dark"] .hg-sr select,html[data-theme="dark"] .hg-sr .hg-csearch{border:1px solid #3a4453;background:#151c2e;color:#c7d7f3}
+html[data-theme="dark"] .hg-sr-cont a{background:#182131;color:#bdd4f3}
+html[data-theme="dark"] .hg-sr-cont a:hover,html[data-theme="dark"] .hg-sr-cont a:focus-visible{background:#192536}
+html[data-theme="dark"] .hg-sr-go{color:#061b3b}
+html[data-theme="dark"] .hg-sr-go:hover,html[data-theme="dark"] .hg-sr-go:focus-visible{background:#59491a}
+html[data-theme="dark"] .hg-hero .hg-roles-row{background:#151c2e}
+html[data-theme="dark"] .hg-hero .hg-role{color:#bdd4f3}
+html[data-theme="dark"] .hg-hero .hg-role:hover{background:#182131}
+html[data-theme="dark"] .hg-sr-alt{color:#bdd4f3}
+@media(max-width:760px){
+html[data-theme="dark"] #hostgo .hg-nav .hg-navlinks{border:1px solid rgba(43,54,80,0.22)}
+html[data-theme="dark"] #hostgo .hg-nav .hg-navlinks a:first-child{color:#111}
+}
+html[data-theme="dark"] .hg-sr>div{border:1px solid rgba(43,54,80,0.22)}
+html[data-theme="dark"] .hg-sr-cont a{border:1px solid rgba(43,54,80,0.28)}
+/* hostgo-hote.css */
+html[data-theme="dark"] #hgh{--ink:#e8eefc;--muted:#a9b6cf;--line:#24344f;--bg:#0b1428;color:#e8eefc}
+html[data-theme="dark"] .hgh-progress span{background:#222936}
+html[data-theme="dark"] .hgh-card .hgh-eyebrow{color:#a9b6cf}
+html[data-theme="dark"] .hgh-art{background:linear-gradient(#55411c,#56371f 60%,#592f25)}
+html[data-theme="dark"] .hgh-art .sun{background:#413813}
+html[data-theme="dark"] .hgh-art .house{background:#151c2e}
+html[data-theme="dark"] .hgh-art .win{background:#162f4d}
+html[data-theme="dark"] .hgh-card{background:#151c2e}
+html[data-theme="dark"] #hgh select,html[data-theme="dark"] #hgh input[type=text],html[data-theme="dark"] #hgh input:not([type]),html[data-theme="dark"] #hgh input[type=email],html[data-theme="dark"] #hgh textarea{border:1px solid #3f4753;background:#151c2e;color:#e8eefc}
+html[data-theme="dark"] .hgh-summary small{color:#a9b6cf}
+html[data-theme="dark"] .hgh-checks label{color:#c7d2e2}
+html[data-theme="dark"] .hgh-checks a,html[data-theme="dark"] .hgh-note a{color:#a0bdf3}
+html[data-theme="dark"] .hgh-note{color:#a9b6cf}
+html[data-theme="dark"] .hgh-head p:last-child{color:#a9b6cf}
+html[data-theme="dark"] .hgh-btn{color:#0b1f42}
+html[data-theme="dark"] .hgh-btn.ghost{background:#151c2e;border:1px solid #3f4753;color:#e8eefc}
+html[data-theme="dark"] .hgh-err{color:#ec9e99}
+html[data-theme="dark"] .hgh-done p{color:#a9b6cf}
+html[data-theme="dark"] .hgh-foot{color:#b8c0cd}
+html[data-theme="dark"] .hgh-count{color:#a9b6cf}
+html[data-theme="dark"] .hgh-tips{border:2px dashed #354f63;background:#102536;color:#c7d2e2}
+html[data-theme="dark"] .hgh-tips svg{stroke:#8ac3e2}
+html[data-theme="dark"] .hgh-tips p{color:#e8eefc}
+html[data-theme="dark"] .hgh-type{background:#151c2e;color:#e8eefc}
+html[data-theme="dark"] .hgh-type.on{background:#3b3311}
+html[data-theme="dark"] a.hgh-btn.ghost{color:#e8eefc}
+html[data-theme="dark"] .hgh-cal-top strong{color:#e8eefc}
+html[data-theme="dark"] .hgh-yr{background:#151c2e;color:#e8eefc}
+html[data-theme="dark"] .hgh-mo{background:#182035;color:#c7d2e2}
+html[data-theme="dark"] .hgh-mo.m1,html[data-theme="dark"] .sw.m1{color:#14210a}
+html[data-theme="dark"] .hgh-mo.m2,html[data-theme="dark"] .sw.m2{color:#3a3300}
+html[data-theme="dark"] .hgh-legend{background:#202327;color:#e8eefc}
+html[data-theme="dark"] .hgh-rm{color:#fff}
+html[data-theme="dark"] .hgh-add{color:#1c2a05}
+html[data-theme="dark"] .hgh-switch{color:#e8eefc}
+html[data-theme="dark"] .hgh-sub{color:#e8eefc}
+html[data-theme="dark"] .hgh-drop{border:2px dashed #3f4654;background:#171f2e}
+html[data-theme="dark"] .hgh-drop p{color:#bdc5d3}
+html[data-theme="dark"] .hgh-drop.over{background:#101e38}
+html[data-theme="dark"] .hgh-photo{border:1px solid #313e53;background:#151c2e}
+html[data-theme="dark"] .hgh-draft{background:#101e36}
+html[data-theme="dark"] .hgh-save{color:#a9b6cf}
+html[data-theme="dark"] .hgh-save button{color:#a0bdf3}
+html[data-theme="dark"] .hgm-msg{color:#a9b6cf}
+html[data-theme="dark"] .hgm-map{background:#1e252e}
+html[data-theme="dark"] .hgm-zoom button{background:#151c2e;color:#e8eefc}
+html[data-theme="dark"] .hgm-attr{background:rgba(21,28,46,0.851);color:#d8d8d8}
+html[data-theme="dark"] .hgm-attr a{color:#97bcf3}
+html[data-theme="dark"] .hgm-priv{color:#a9b6cf}
+html[data-theme="dark"] .hgm-rm{color:#ec9e99}
+html[data-theme="dark"] .hgh-decl-list{color:#c7d2e2}
+html[data-theme="dark"] .hgh-checks .hgh-decl-all{background:#18202e}
+@media(max-width:480px){
+html[data-theme="dark"] .hgo-gc{border:1px solid #40483e;background:#352d0f;color:#d9e4df}
+html[data-theme="dark"] .hgo-gc-cover:before{border:1px solid rgba(43,54,80,0.145)}
+html[data-theme="dark"] .hgo-gc-av{border:4px solid #5a4e22;background:linear-gradient(140deg,#2b3028,#253353);color:#c7d9cf}
+html[data-theme="dark"] .hgo-gc-k{color:#d1c5af}
+html[data-theme="dark"] .hgo-gc-meta{color:#c2c8c4}
+html[data-theme="dark"] .hgo-gc-badge{background:#232b21;color:#baccbf}
+html[data-theme="dark"] .hgo-gc-block{border-top:1px solid #48483e}
+html[data-theme="dark"] .hgo-gc-block h4{color:#d1c5af}
+html[data-theme="dark"] .hgo-gc-text{color:#cfd7d2}
+html[data-theme="dark"] .hgo-gc-dl dt{color:#b9c0bc}
+html[data-theme="dark"] .hgo-gc-tag{background:#272a22;color:#c9d1cc}
+html[data-theme="dark"] .hgo-gc-foot{border-top:1px solid #48483e;color:#b0b5af}
+}
+/* hostgo-admin.css */
+html[data-theme="dark"] #tabs button{background:#151c2e;color:#e8eefc}
+html[data-theme="dark"] .hga-grid dt{color:#a9b6cf}
+html[data-theme="dark"] .hga-warn{background:#3f3312}
+html[data-theme="dark"] .hga-mi .yes{color:#baecd0}
+html[data-theme="dark"] .hga-mi .no{color:#ec9e99}
+/* hostgo-compte.css */
+html[data-theme="dark"] .hgc-tabs{background:#1c232d}
+html[data-theme="dark"] .hgc-tabs button{color:#c7d2e2}
+html[data-theme="dark"] .hgc-role{border:1.5px solid #394251;background:#151c2e}
+html[data-theme="dark"] .hgc-role b{color:#bdd4f3}
+html[data-theme="dark"] .hgc-role small{color:#bac3d1}
+html[data-theme="dark"] .hgc-ok{background:#1c3024;color:#bcf3d5}
+html[data-theme="dark"] .hgc-link{color:#e8abab}
+html[data-theme="dark"] .hgc-or{color:#bac3d1}
+html[data-theme="dark"] .hgc-or:before,html[data-theme="dark"] .hgc-or:after{background:#222935}
+html[data-theme="dark"] .hgc-ms{background:#151c2e;color:#e0e0e0}
+/* hostgo-offres.css */
+html[data-theme="dark"] .hgo-filters label{color:#a9b6cf}
+html[data-theme="dark"] .hgo-filters select{background:#151c2e;color:#e8eefc}
+html[data-theme="dark"] .hgo-state{color:#a9b6cf}
+html[data-theme="dark"] .hgo-item{background:#151c2e}
+html[data-theme="dark"] .hgo-meta{color:#a9b6cf}
+html[data-theme="dark"] .hgo-chips li{background:#182131;color:#8fb4ff}
+html[data-theme="dark"] .hgo-cal li{background:#182131}
+html[data-theme="dark"] .hgo-cal li.s1{background:#1c3323}
+html[data-theme="dark"] .hgo-cal li.s2{background:#3f3312}
+html[data-theme="dark"] .hgo-cal li.s3{background:#172034;color:#c2c2c2}
+html[data-theme="dark"] .hgo-box{background:#0f2035}
+html[data-theme="dark"] .hgo-box input,html[data-theme="dark"] .hgo-box select,html[data-theme="dark"] .hgo-box textarea{background:#151c2e;color:#e8eefc}
+html[data-theme="dark"] .hgo-cover{background:#182131}
+html[data-theme="dark"] .hgo-photo{background:#182131}
+html[data-theme="dark"] .hgo-matchbox a{color:#8fb4ff}
+html[data-theme="dark"] .hgo-match{color:#bcf3d3}
+html[data-theme="dark"] .hgo-match.low{color:#a9b6cf}
+/* hostgo-voyageur.css */
+html[data-theme="dark"] .hgv-toggle{background:#1d232f}
+html[data-theme="dark"] .hgv-opt{color:#e8eefc}
+html[data-theme="dark"] .hgv-opt[aria-pressed="true"]{color:#1b1b1b}
+html[data-theme="dark"] .hgv-plan h2{color:#e8eefc}
+html[data-theme="dark"] .hgv-price{color:#e8eefc}
+html[data-theme="dark"] .hgv-plan h3{color:#e8eefc}
+html[data-theme="dark"] .hgv-feat li{color:#c7d2e2}
+html[data-theme="dark"] .hgv-feat li:before{color:#dbefa7}
+html[data-theme="dark"] .hgv-chosen{background:#3b3311;color:#e8eefc}
+html[data-theme="dark"] .hgv-bar{background:#22272c}
+html[data-theme="dark"] .hgv-bar span{color:#1c2a05}
+html[data-theme="dark"] .hgv-steps .n{border:3px solid #3d434e;color:#e8eefc;background:#151c2e}
+html[data-theme="dark"] .hgv-steps .ok .n{background:#353c19}
+html[data-theme="dark"] .hgv-steps b{color:#e8eefc}
+html[data-theme="dark"] .hgv-steps span.d{color:#b9c2d0}
+html[data-theme="dark"] .hgv-steps .soon{background:#182031;color:#b4c3dc}
+html[data-theme="dark"] .hgv-visa{background:#383110}
+html[data-theme="dark"] .hgv-visa h2{color:#c7d7f3}
+html[data-theme="dark"] .hgv-visa>p{color:#c2cad6}
+html[data-theme="dark"] .hgv-visa .hgh-checks label{color:#c7d7f3}
+html[data-theme="dark"] .hgv-visa .hgh-note a{color:#97bcf3}
+html[data-theme="dark"] .hgv-chip{border:1.5px solid var(--line,#39424e);background:#151c2e;color:#c7d2e2}
+html[data-theme="dark"] .hgv-guest-k{color:#e8c898}
+html[data-theme="dark"] .hgv-guest-top b{color:#c7d7f3}
+html[data-theme="dark"] .hgv-guest-top span:not(.hgv-av){color:#b8c0cd}
+html[data-theme="dark"] .hgv-guest-top .hgv-new{color:#e8c898}
+html[data-theme="dark"] .hgv-gp dt{color:#b8c0cd}
+html[data-theme="dark"] .hgv-gp dd{color:#c7d7f3}
+html[data-theme="dark"] .hgv-gp-about{background:#101e36;color:#c7d2e2}
+html[data-theme="dark"] .hgv-soon{color:#0b1f42}
+html[data-theme="dark"] .hgv-lvl span{color:#bdd4f3}
+html[data-theme="dark"] .hgv-dates label{color:#c7d2e2}
+html[data-theme="dark"] #hgh input[type=number],html[data-theme="dark"] #hgh input[type=date]{border:1px solid #3f4753;background:#151c2e;color:#e8eefc}
+}

@@ -156,3 +156,14 @@ html[dir="rtl"] :where(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,td,th,blockquote,figca
 .lang .cmv-lbtn{border:1px solid #d6dbe1;background:#fff;color:#1e3a8a;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-width:44px;padding:4px 12px}
 :root[data-theme="dark"] .lang .cmv-lbtn,.dark .lang .cmv-lbtn{background:#111827;color:#dbeafe;border-color:#374151}
 .cmv-code{white-space:nowrap}.cmv-lmenu li .cmv-ln{font-size:15px}
+
+/* Bouton clair / sombre (pied de page) */
+.cmv-theme-btn{display:inline-block;margin:10px 0 0;padding:10px 16px;min-height:44px;border:1px solid var(--line,#d6e2f7);border-radius:999px;background:transparent;color:inherit;font-weight:600;font-size:15px;line-height:1.2;font-family:inherit;cursor:pointer}
+
+/* Lisibilité sur téléphone : pas de texte courant sous 14 px (pied de page 15 px, petites étiquettes en capitales 13 px). */
+@media (max-width:719px){
+  html footer.site p,html footer.site .inner,html footer.site .fl a,html footer.pf-sitefoot p,html footer.pf-sitefoot a,html footer>p,html footer.hgh-foot,html footer.hgh-foot a,html nav.legal button{font-size:15px;line-height:1.55}
+  html nav.lang-alt{font-size:15px!important}
+  html .why-copy,html .why-note,html .ag-sub,html .ps-note,html .cf-row small,html .history-empty,html .notice span,html .links a,html .vc-hero-assistants small,html div>small,html .hg-theme small,html .hg-role small,html footer>span,html .fl a,html nav.ps-quick a{font-size:14px;line-height:1.5}
+  html span.tag,html .pg-hero .pg-tag,html .card .tag,html .needs .ag-sub,html .ps-kick,html .why-eyebrow,html .eyebrow span,html .hgh-eyebrow,html .vc-hero-assistant-copy em,html .vc-hero-assistants-head,html .vc-hero-assistant-copy small{font-size:13px}
+}

@@ -11,7 +11,7 @@
     var p = d.createElement("p"); p.className = "vc-back-auto";
     p.style.cssText = "margin:10px 0 6px;font-size:15px;max-width:1040px;padding-inline:16px;box-sizing:border-box";
     var a = d.createElement("a"); a.href = home;
-    a.style.cssText = "display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:#1d4ed8;font-weight:600;text-decoration:underline;text-underline-offset:3px";
+    a.style.cssText = "display:inline-flex;align-items:center;min-height:44px;padding:0 4px;background:none;color:var(--orange,#1d4ed8);font-weight:600;text-decoration:underline;text-underline-offset:3px";
     function label() { var l = (d.documentElement.lang || "fr").slice(0, 2); a.textContent = L[l] || L.fr; p.dir = l === "ar" ? "rtl" : "ltr"; }
     label();
     a.addEventListener("click", function (e) {

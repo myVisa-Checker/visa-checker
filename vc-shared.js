@@ -95,6 +95,7 @@
   }
   function applyTheme() {
     d.documentElement.classList.toggle('dark', VC.theme === 'dark');
+    d.documentElement.setAttribute('data-theme', VC.theme);
     var m = d.querySelector('meta[name="theme-color"]');
     if (m) m.setAttribute('content', VC.theme === 'dark' ? '#0a1330' : '#f4f7fc');
   }
