@@ -34,7 +34,8 @@
      POST   /emp/candidates           inscription {sid, consent, firstName, lastName, email, country, nationality, german, occupations, about, cvUrl} -> {id, accessKey}
      GET|PATCH|DELETE /emp/cand/me    (Bearer clé candidat) profil ; DELETE efface aussi toutes ses candidatures
                                       PATCH : 30 par heure ; champs facultatifs du CV : mainOccupation (parmi occupations), cvLang (fr|de|en), edu[].recog|recogRef|recogDate
-     GET    /emp/cand/me/applications (Bearer clé candidat) ses candidatures avec l'historique des étapes
+     GET    /emp/cand/me/applications (Bearer clé candidat) ses candidatures avec l'historique des étapes ; cvInfo = version du CV envoyé
+     GET|POST /emp/cand/me/cv-versions       5 dernières versions du profil (POST : en ajoute une seulement si le CV a changé) ; POST .../:id/restore (sans effet sur les candidatures)
      POST   /emp/cand/me/applications {offerId, message}   une seule candidature par offre ; offre publique uniquement
      POST   /emp/cand/me/applications/:id/withdraw
      GET    /emp/me/applications?offer=   (Bearer clé entreprise) candidatures reçues, avec le profil du candidat
@@ -289,7 +290,44 @@ async function candMe(req, env) { const k = bearer(req); if (!k) return null; co
 const candView = (u) => { const { kh, eh, pw, sessions, ...rest } = u; return rest; };
 /* Profil transmis à une entreprise qui a reçu la candidature */
 const CONTACT_OPEN = ["interview", "contract", "visa", "arrived"]; /* étapes où les coordonnées (téléphone, adresse ; e-mail à partir du lot suivant) sont transmises */
-const candForEmployer = (u, a) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "", birthDate: u.birthDate || "", birthPlace: u.birthPlace || "", city: u.city || "", interests: u.interests || "", certStatus: u.certStatus || "", langs: u.langs || [], edu: u.edu || [], exp: u.exp || [], skills: u.skills || "", license: u.license || "", availability: u.availability || "", photo: u.photo || "", phone: a && CONTACT_OPEN.includes(a.status) ? u.phone || "" : "", address: a && CONTACT_OPEN.includes(a.status) ? u.address || "" : "" } : null);
+const CV_FIELDS = ["firstName", "lastName", "country", "nationality", "german", "about", "cvUrl", "birthDate", "birthPlace", "city", "interests", "certStatus", "langs", "edu", "exp", "skills", "license", "availability", "occupations", "mainOccupation", "cvLang"];
+/* Contenu du CV vu par l'entreprise : le CV figé à l'envoi (a.cv) s'il existe, sinon le profil en direct (anciennes candidatures).
+   Téléphone et adresse viennent toujours du profil actuel et seulement aux étapes de CONTACT_OPEN ; jamais dans le CV figé. */
+const candForEmployer = (u, a, photo) => {
+  if (!u) return null;
+  const s = a && a.cv && a.cv.d ? a.cv.d : u, open = !!(a && CONTACT_OPEN.includes(a.status));
+  return { firstName: s.firstName, lastName: s.lastName, email: u.email, country: s.country, nationality: s.nationality, german: s.german, about: s.about || "", cvUrl: s.cvUrl || "", birthDate: s.birthDate || "", birthPlace: s.birthPlace || "", city: s.city || "", interests: s.interests || "", certStatus: s.certStatus || "", langs: s.langs || [], edu: s.edu || [], exp: s.exp || [], skills: s.skills || "", license: s.license || "", availability: s.availability || "", occupations: s.occupations || [], mainOccupation: s.mainOccupation || "", cvLang: s.cvLang || "",
+    photo: s === u ? u.photo || "" : photo || "", cvAt: s === u ? 0 : a.cv.at, phone: open ? u.phone || "" : "", address: open ? u.address || "" : "" };
+};
+/* ---- CV figé par candidature, versions du profil (5 au plus) et photos : stockage borné ----
+   Clés : cv:<candidat> = versions ; ph:<candidat>:<empreinte> = photo (une seule copie, référencée par les versions et les candidatures). */
+const MAX_CV_VERSIONS = 5;
+const phKey = (cid, ref) => "ph:" + cid + ":" + ref;
+async function cvCapture(env, u) {
+  const d = {}; for (const k of CV_FIELDS) if (u[k] !== undefined) d[k] = u[k];
+  let photoRef = ""; if (u.photo) { photoRef = (await sha256("ph|" + u.photo)).slice(0, 16); if (!(await env.KV.get(phKey(u.id, photoRef)))) await env.KV.put(phKey(u.id, photoRef), u.photo); }
+  return { d, photoRef, hash: (await sha256("cv|" + JSON.stringify(d) + "|" + photoRef)).slice(0, 16) };
+}
+async function loadVersions(env, id) { const raw = await env.KV.get("cv:" + id); try { const o = raw ? JSON.parse(raw) : null; return o && Array.isArray(o.items) ? o.items : []; } catch (e) { return []; } }
+/* Supprime les photos que ni une version ni une candidature de ce candidat ne référence */
+async function gcPhotos(env, cid) {
+  const keep = new Set(); for (const it of await loadVersions(env, cid)) if (it.photoRef) keep.add(it.photoRef);
+  for (const k of await scanApps(env, (x) => x.u === cid)) { const a = await loadApp(env, k.name.slice(2)); if (a && a.cv && a.cv.photoRef) keep.add(a.cv.photoRef); }
+  let cursor; do { const r = await env.KV.list({ prefix: "ph:" + cid + ":", cursor }); for (const k of r.keys) if (!keep.has(k.name.split(":")[2])) await env.KV.delete(k.name); cursor = r.list_complete ? null : r.cursor; } while (cursor);
+}
+/* Enregistre le profil comme nouvelle version, seulement s'il a changé depuis la dernière */
+async function addVersion(env, u) {
+  const cap = await cvCapture(env, u), items = await loadVersions(env, u.id);
+  if (items[0] && items[0].hash === cap.hash) return { created: false, id: cap.hash };
+  const next = [{ id: cap.hash, at: now(), hash: cap.hash, photoRef: cap.photoRef, d: cap.d }, ...items.filter((x) => x.id !== cap.hash)].slice(0, MAX_CV_VERSIONS);
+  await env.KV.put("cv:" + u.id, JSON.stringify({ items: next })); await gcPhotos(env, u.id);
+  return { created: true, id: cap.hash };
+}
+async function removeCvData(env, cid) { await env.KV.delete("cv:" + cid); let cursor; do { const r = await env.KV.list({ prefix: "ph:" + cid + ":", cursor }); for (const k of r.keys) await env.KV.delete(k.name); cursor = r.list_complete ? null : r.cursor; } while (cursor); }
+async function candForApp(env, a) {
+  const u = await loadCand(env, a.candidateId); if (!u) return null;
+  return candForEmployer(u, a, a.cv && a.cv.photoRef ? await env.KV.get(phKey(a.candidateId, a.cv.photoRef)) : "");
+}
 const appMeta = (a) => ({ s: a.status, c: a.companyId, u: a.candidateId, f: a.offerId, t: a.updatedAt });
 const saveApp = (env, a) => env.KV.put("a:" + a.id, JSON.stringify(a), { metadata: appMeta(a) });
 /* ---- Messagerie KOVA (candidat <-> entreprise), ouverte seulement après acceptation par l'entreprise ---- */
@@ -357,8 +395,9 @@ async function scanApps(env, filter) {
 }
 function step(a, status, by) { a.status = status; a.updatedAt = now(); (a.history = a.history || []).push({ ts: now(), status, by }); a.history = a.history.slice(-30); }
 async function purgeApps(env) {
-  let deleted = 0; const lim = now() - RETAIN.closedApps * 86400000;
-  for (const k of await scanApps(env, (x) => (x.s === "rejected" || x.s === "withdrawn") && x.t < lim)) { await env.KV.delete(k.name); deleted++; }
+  let deleted = 0; const lim = now() - RETAIN.closedApps * 86400000, cids = new Set();
+  for (const k of await scanApps(env, (x) => (x.s === "rejected" || x.s === "withdrawn") && x.t < lim)) { await env.KV.delete(k.name); deleted++; if (k.metadata && k.metadata.u) cids.add(k.metadata.u); }
+  for (const x of cids) await gcPhotos(env, x);
   return { deleted };
 }
 
@@ -411,6 +450,28 @@ async function handleCandidates(req, env, path, m, ip, url) {
     await env.KV.put("ck:" + kh, u.id); u.updatedAt = now(); await saveCand(env, u);
     return json(req, env, { ok: true, accessKey, created: !uid });
   }
+  const cvr = /^\/emp\/cand\/me\/cv-versions(?:\/([0-9a-f]{16})\/(restore))?$/.exec(path);
+  if (cvr) {
+    if (!(await limit(env, "cme:" + ip, 120, 900))) return fail(req, env, 429, "rate");
+    const u = await candMe(req, env); if (!u) { await limit(env, "cmebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (!cvr[1] && m === "GET") return json(req, env, { ok: true, items: (await loadVersions(env, u.id)).map((x) => ({ id: x.id, at: x.at, lang: (x.d && x.d.cvLang) || "", photo: !!x.photoRef, occupations: (x.d && x.d.occupations) || [] })), max: MAX_CV_VERSIONS });
+    if (!cvr[1] && m === "POST") {
+      if (!(await limit(env, "cvv:" + u.id, 20, 3600))) return fail(req, env, 429, "rate");
+      const r = await addVersion(env, u); return json(req, env, { ok: true, ...r }, r.created ? 201 : 200);
+    }
+    if (cvr[1] && m === "POST") {
+      if (!(await limit(env, "cvv:" + u.id, 20, 3600))) return fail(req, env, 429, "rate");
+      const it = (await loadVersions(env, u.id)).find((x) => x.id === cvr[1]); if (!it) return fail(req, env, 404, "not_found");
+      const photo = it.photoRef ? (await env.KV.get(phKey(u.id, it.photoRef))) || "" : "";
+      await addVersion(env, u); /* le profil actuel est gardé avant d'être remplacé */
+      const d = { ...it.d, photo }; delete d.firstName; delete d.lastName; /* l'identité n'est pas restaurée */
+      const v = readCandidate(d, true); if (v.error) return fail(req, env, 409, "version_invalid", { field: v.error });
+      for (const k of CV_FIELDS) if (k !== "firstName" && k !== "lastName") u[k] = k in v.data ? v.data[k] : (Array.isArray(u[k]) ? [] : "");
+      u.photo = v.data.photo || ""; if (u.mainOccupation && !(u.occupations || []).includes(u.mainOccupation)) u.mainOccupation = "";
+      u.updatedAt = now(); await saveCand(env, u); return json(req, env, { ok: true, candidate: candView(u) });
+    }
+    return fail(req, env, 405, "method");
+  }
   const ca = /^\/emp\/cand\/me(?:\/applications(?:\/([0-9a-f]{20})\/(withdraw|messenger))?)?$/.exec(path);
   if (ca) {
     if (!(await limit(env, "cme:" + ip, 120, 900))) return fail(req, env, 429, "rate");
@@ -420,6 +481,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       if (m === "DELETE") {
         for (const k of await scanApps(env, (x) => x.u === u.id)) { await kovaClose(env, await loadApp(env, k.name.slice(2))); await env.KV.delete(k.name); }
         for (const x of u.sessions || []) await env.KV.delete("ck:" + x);
+        await removeCvData(env, u.id);
         await env.KV.delete("u:" + u.id); await env.KV.delete("ck:" + u.kh); await env.KV.delete("ue:" + u.eh);
         return json(req, env, { ok: true, deleted: true });
       }
@@ -441,7 +503,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       return fail(req, env, 405, "method");
     }
     if (!ca[1] && m === "GET") {
-      const items = []; for (const k of await scanApps(env, (x) => x.u === u.id)) { const a = await loadApp(env, k.name.slice(2)); if (a) { const { candidateId, companyId, kova, ...rest } = a; items.push({ ...rest, messenger: msgOpen(env, a) }); } }
+      const items = []; for (const k of await scanApps(env, (x) => x.u === u.id)) { const a = await loadApp(env, k.name.slice(2)); if (a) { const { candidateId, companyId, kova, cv, ...rest } = a; items.push({ ...rest, cvInfo: cv ? { v: cv.v, at: cv.at, lang: (cv.d && cv.d.cvLang) || "" } : null, messenger: msgOpen(env, a) }); } }
       items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items });
     }
     if (!ca[1] && m === "POST") {
@@ -455,10 +517,11 @@ async function handleCandidates(req, env, path, m, ip, url) {
       if (mine.some((k) => k.metadata.f === f.id && k.metadata.s !== "withdrawn")) return fail(req, env, 409, "already_applied");
       if (mine.filter((k) => !["rejected", "withdrawn", "arrived"].includes(k.metadata.s)).length >= MAX_ACTIVE_APPS) return fail(req, env, 409, "too_many");
       const id = (await sha256("a|" + u.id + "|" + f.id + "|" + now())).slice(0, 20);
-      const a = { id, candidateId: u.id, companyId: c.id, offerId: f.id, createdAt: now(), message, history: [],
+      await addVersion(env, u); const cap = await cvCapture(env, u); /* le CV envoyé est figé : une modification ou restauration ultérieure du profil ne le change pas */
+      const a = { id, candidateId: u.id, companyId: c.id, offerId: f.id, createdAt: now(), message, history: [], cv: { v: 1, at: now(), hash: cap.hash, photoRef: cap.photoRef, d: cap.d },
         offer: { occupation: f.occupation, city: f.city, start: f.start, companyName: c.name, website: c.website } };
       step(a, "received", "candidate"); await saveApp(env, a);
-      const { candidateId, companyId, kova, ...out } = a; return json(req, env, { ok: true, application: { ...out, messenger: false } }, 201);
+      const { candidateId, companyId, kova, cv, ...out } = a; return json(req, env, { ok: true, application: { ...out, cvInfo: { v: cv.v, at: cv.at, lang: cv.d.cvLang || "" }, messenger: false } }, 201);
     }
     if (ca[2] === "withdraw" && m === "POST") {
       const a = await loadApp(env, ca[1]); if (!a || a.candidateId !== u.id) return fail(req, env, 404, "not_found");
@@ -482,7 +545,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       const items = [];
       for (const k of await scanApps(env, (x) => x.c === c.id && x.s !== "withdrawn" && (!of || x.f === of))) {
         const a = await loadApp(env, k.name.slice(2)); if (!a) continue;
-        const { candidateId, companyId, kova, ...rest } = a; items.push({ ...rest, messenger: msgOpen(env, a), candidate: candForEmployer(await loadCand(env, a.candidateId), a) });
+        const { candidateId, companyId, kova, cv, ...rest } = a; items.push({ ...rest, messenger: msgOpen(env, a), candidate: await candForApp(env, a) });
       }
       items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items: items.filter((x) => x.candidate) });
     }
@@ -616,7 +679,7 @@ async function handle(req, env) {
     const c = await me(req, env);
     if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
     if (m === "GET") return json(req, env, { ok: true, company: ownView(c) });
-    if (m === "DELETE") { await removeOffersOf(env, c.id); for (const k of await scanApps(env, (x) => x.c === c.id)) { await kovaClose(env, await loadApp(env, k.name.slice(2))); await env.KV.delete(k.name); } await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
+    if (m === "DELETE") { await removeOffersOf(env, c.id); const cids = new Set(); for (const k of await scanApps(env, (x) => x.c === c.id)) { await kovaClose(env, await loadApp(env, k.name.slice(2))); await env.KV.delete(k.name); if (k.metadata && k.metadata.u) cids.add(k.metadata.u); } for (const x of cids) await gcPhotos(env, x); await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
     if (m === "PATCH") {
       r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
       const v = readCompany(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });

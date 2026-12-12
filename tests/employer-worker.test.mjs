@@ -484,4 +484,50 @@ await t3("lot A : métier principal, langue du CV, reconnaissance du diplôme, l
   assert.equal((await call(env, "/emp/cand/me", { headers: auth(u2.accessKey) })).data.candidate.about, "x29");
 });
 
+await t3("lot B1 : CV figé par candidature, versions (5), photo stockée une fois, nettoyage, anciennes candidatures", async () => {
+  const env = mkEnv(); const { a, off, u } = await setup(env, 340);
+  const P1 = "data:image/jpeg;base64," + "A".repeat(3000), P2 = "data:image/jpeg;base64," + "B".repeat(3000);
+  const PH = "+216 71 111 222", AD = "5 rue du Test, Tunis";
+  const cm = (b, m = "PATCH") => call(env, "/emp/cand/me", { method: m, headers: auth(u.accessKey), body: b });
+  const kv = (pre) => [...env.KV.m.keys()].filter((k) => k.startsWith(pre));
+  assert.equal((await cm({ about: "Version un", skills: "Soudure", phone: PH, address: AD, photo: P1, occupations: ["fachinformatiker"], mainOccupation: "fachinformatiker", cvLang: "de" })).status, 200);
+  const ap = await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } });
+  assert.equal(ap.status, 201); assert.ok(!("cv" in ap.data.application), "CV brut non renvoyé au candidat"); assert.equal(ap.data.application.cvInfo.v, 1); assert.equal(ap.data.application.cvInfo.lang, "de");
+  const id = ap.data.application.id;
+  /* le CV figé ne contient ni e-mail, ni téléphone, ni adresse */
+  const stored = JSON.parse(env.KV.m.get("a:" + id).v); assert.equal(stored.cv.d.about, "Version un");
+  const flat = JSON.stringify(stored.cv); for (const x of [PH, AD, "@example"]) assert.ok(!flat.includes(x), "fuite dans le CV figé : " + x);
+  /* la photo n'est stockée qu'une fois, hors de la candidature */
+  assert.ok(!flat.includes("AAAA"), "photo hors candidature"); assert.equal(kv("ph:").length, 1);
+  /* le profil change : la candidature existante ne change pas */
+  await cm({ about: "Version deux", skills: "Autre", photo: P2, mainOccupation: "" });
+  const list = async () => (await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0];
+  let it = await list(); assert.equal(it.candidate.about, "Version un"); assert.equal(it.candidate.skills, "Soudure"); assert.equal(it.candidate.photo, P1); assert.equal(it.candidate.mainOccupation, "fachinformatiker"); assert.ok(!("cv" in it), "CV brut non renvoyé à l'entreprise");
+  assert.equal(it.candidate.phone, "", "coordonnées masquées avant l'entretien"); assert.equal(it.candidate.address, "");
+  /* après l'entretien : coordonnées lues dans le profil actuel, contenu toujours figé */
+  await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "interview" } });
+  await cm({ phone: "+216 99 999 999" }); it = await list(); assert.equal(it.candidate.phone, "+216 99 999 999"); assert.equal(it.candidate.about, "Version un");
+  /* versions : une seule par contenu, 5 au plus, la plus ancienne sort */
+  let v = await call(env, "/emp/cand/me/cv-versions", { headers: auth(u.accessKey) }); assert.equal(v.data.items.length, 1, "version créée à l'envoi"); assert.equal(v.data.max, 5);
+  assert.equal((await call(env, "/emp/cand/me/cv-versions", { method: "POST", headers: auth(u.accessKey) })).status, 201);
+  assert.equal((await call(env, "/emp/cand/me/cv-versions", { method: "POST", headers: auth(u.accessKey) })).data.created, false, "contenu inchangé : pas de doublon");
+  for (let i = 0; i < 6; i++) { await cm({ about: "Texte " + i }); assert.equal((await call(env, "/emp/cand/me/cv-versions", { method: "POST", headers: auth(u.accessKey) })).data.created, true); }
+  v = await call(env, "/emp/cand/me/cv-versions", { headers: auth(u.accessKey) }); assert.equal(v.data.items.length, 5);
+  assert.ok(kv("ph:").length <= 2, "photos : 2 au plus (P1 reste référencée par la candidature, P2 par les versions)"); assert.ok(kv("ph:").length >= 2);
+  /* restauration : le profil change, la candidature jamais */
+  const target = v.data.items[v.data.items.length - 1].id; const before = (await call(env, "/emp/cand/me", { headers: auth(u.accessKey) })).data.candidate.about;
+  const rs = await call(env, `/emp/cand/me/cv-versions/${target}/restore`, { method: "POST", headers: auth(u.accessKey) }); assert.equal(rs.status, 200); assert.notEqual(rs.data.candidate.about, before);
+  assert.equal(rs.data.candidate.firstName, "Amina", "identité conservée"); assert.equal(rs.data.candidate.email.includes("@"), true);
+  it = await list(); assert.equal(it.candidate.about, "Version un", "candidature intacte après restauration");
+  assert.equal((await call(env, `/emp/cand/me/cv-versions/${"0".repeat(16)}/restore`, { method: "POST", headers: auth(u.accessKey) })).status, 404);
+  assert.equal((await call(env, "/emp/cand/me/cv-versions", { headers: auth("0".repeat(48)) })).status, 401);
+  /* ancienne candidature sans CV figé : repli sur le profil en direct */
+  const raw = JSON.parse(env.KV.m.get("a:" + id).v); delete raw.cv; env.KV.m.set("a:" + id, { v: JSON.stringify(raw), metadata: env.KV.m.get("a:" + id).metadata });
+  it = await list(); assert.equal(it.candidate.about, (await call(env, "/emp/cand/me", { headers: auth(u.accessKey) })).data.candidate.about, "repli sur le profil"); assert.equal((await call(env, "/emp/cand/me/applications", { headers: auth(u.accessKey) })).data.items[0].cvInfo, null);
+  /* nettoyage : plus aucune candidature ne référence P1 → supprimée à la prochaine version ; suppression du compte efface tout */
+  await cm({ about: "Dernier" }); await call(env, "/emp/cand/me/cv-versions", { method: "POST", headers: auth(u.accessKey) });
+  assert.equal(kv("ph:").length, 1, "photo orpheline supprimée");
+  await cm({}, "DELETE"); assert.equal(kv("ph:").length, 0); assert.equal(kv("cv:").length, 0); assert.equal(kv("u:").length, 0);
+});
+
 console.log(`${m3} tests des candidatures réussis`);
