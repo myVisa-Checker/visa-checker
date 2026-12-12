@@ -237,3 +237,11 @@ body.authpg .hub #pNew .eswitch{display:block}
 .mlist{list-style:none;padding:0;margin:8px 0}.mitem{border:1px solid #d6e2f5;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}.mitem p{margin:4px 0}.mscore{font-weight:700;color:#10285a}
 .letterbox{margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:end}.letterbox p{flex-basis:100%;margin:0}
 .histbox{margin:14px 0;padding:8px 12px;border:1px solid #d6e2f5;border-radius:10px}.histbox summary{cursor:pointer;font-weight:700;color:#10285a}
+
+/* Lisibilité sur téléphone : aucun texte courant sous 14 px (étiquettes en capitales : 13 px). Limité aux pages Ausbildung. */
+@media (max-width:719px){
+  footer.site p,footer.site .fl a,footer.site .inner,.kovafig figcaption,.emp small,.emp .radar small,.hub small{font-size:14px;line-height:1.5}
+  .hub .cc small{font-size:13px}
+  html .pg-hero .pg-tag{font-size:13px}
+  nav.lang-alt{font-size:14px!important}
+}
