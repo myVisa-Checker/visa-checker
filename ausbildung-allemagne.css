@@ -224,3 +224,8 @@ body.authpg .hub #pNew .eswitch{display:block}
 .cvsheet .cvphoto{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 0 8px;border:2px solid #d6e2f5}
 
 .hub .gbox{display:flex;justify-content:center;margin:6px 0 10px;min-height:44px}
+
+.photocrop{margin:10px 0;padding:12px;border:1px solid #d6e2f5;border-radius:10px;background:#f7faff;max-width:340px}
+.photocrop canvas{display:block;width:100%;max-width:280px;aspect-ratio:1;border:2px solid #1d4f9f;border-radius:8px;touch-action:none;cursor:grab;background:#fff}
+.photocrop canvas:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.photocrop input[type=range]{width:100%}

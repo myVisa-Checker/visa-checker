@@ -279,7 +279,7 @@
     else if (!c.phone) d.appendChild(mk("p", "cvhint", T("Téléphone et adresse : visibles à partir de l'entretien.")));
     if (c.availability) d.appendChild(mk("p", "cvmeta", L("available") + c.availability));
     if (c.about) sec(L("about"), [ln(c.about)]);
-    sec(L("education"), (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(L("cert", c.certStatus))] : []));
+    sec(L("education"), (c.edu || []).map(function (x) { return ln(CvLabels.eduLine(lang, x)); }).concat(c.certStatus ? [ln(L("cert", c.certStatus))] : []));
     sec(L("experience"), (c.exp || []).map(function (x) { var b = mk("div"); b.appendChild(ln([x.p, x.r, x.o].filter(Boolean).join(" · "))); if (x.d) b.appendChild(mk("p", "cvsub", x.d)); return b; }));
     var lg = [ln(L("german") + CvLabels.level(lang, c.german))].concat((c.langs || []).map(function (x) { return ln(x.l + " : " + (x.v === "native" ? L("native") : x.v)); }));
     sec(L("languages"), lg);

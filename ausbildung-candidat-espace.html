@@ -77,6 +77,13 @@
       <fieldset class="profonly"><legend>Contact et situation</legend>
         <p class="muted">Ces informations composent votre CV. Seules les entreprises auxquelles vous postulez peuvent le voir. Le téléphone et l'adresse ne leur sont montrés qu'à partir de l'entretien.</p>
         <div class="photobox"><img id="photoPrev" alt="" width="84" height="84" hidden><div><label class="photolab">Photo (facultative)<input type="file" id="photoIn" accept="image/*"></label><small>Redimensionnée sur votre appareil. Visible seulement par les entreprises auxquelles vous postulez.</small> <button type="button" class="linkbtn" id="photoDel" hidden>Retirer la photo</button></div></div>
+        <div id="photoCrop" class="photocrop" hidden role="group" aria-labelledby="pcTitle">
+          <p id="pcTitle"><strong>Recadrer la photo</strong></p>
+          <p class="muted" id="pcHelp">Faites glisser l'image, ou utilisez les flèches du clavier. Zoom : curseur ou touches + et −.</p>
+          <canvas id="pcCanvas" width="280" height="280" tabindex="0" role="img" aria-label="Aperçu du cadrage de la photo" aria-describedby="pcHelp"></canvas>
+          <label>Zoom<input type="range" id="pcZoom" min="1" max="3" step="0.05" value="1"></label>
+          <p><button type="button" class="btn" id="pcOk">Valider le cadrage</button> <button type="button" class="btn secondary" id="pcCancel">Annuler</button></p>
+        </div>
         <div class="row2">
           <label>Date de naissance<input name="birthDate" type="date" min="1940-01-01" autocomplete="bday"></label>
           <label>Lieu de naissance<input name="birthPlace" maxlength="80"></label>
@@ -93,7 +100,10 @@
         <label>Diplôme de fin d'études secondaires reconnu en Allemagne ?<select name="certStatus"><option value="">Choisir…</option><option value="todo">Pas encore demandé</option><option value="progress">Reconnaissance en cours</option><option value="recognised">Reconnu</option></select></label>
       </fieldset>
       <fieldset class="profonly"><legend>Langues</legend><div id="rowsLangs"></div></fieldset>
-      <fieldset class="profonly"><legend>Formation</legend><div id="rowsEdu"></div></fieldset>
+      <fieldset class="profonly"><legend>Formation</legend><p class="muted">Pour faire reconnaître un diplôme :
+        <a href="https://www.anerkennung-in-deutschland.de/" target="_blank" rel="noopener noreferrer">Portail officiel de la Fédération (Anerkennung in Deutschland)</a> ·
+        <a href="https://www.kmk.org/zab/zentralstelle-fuer-auslaendisches-bildungswesen/ueber-die-zab.html" target="_blank" rel="noopener noreferrer">ZAB : évaluation des diplômes étrangers (KMK)</a>.
+        Information générale, pas un avis juridique : les démarches dépendent de votre diplôme et du Land.</p><div id="rowsEdu"></div></fieldset>
       <fieldset class="profonly"><legend>Expérience</legend><div id="rowsExp"></div></fieldset>
       <fieldset class="profonly"><legend>Compétences et centres d'intérêt</legend>
         <label>Compétences (informatique, outils, bénévolat…)<input name="skills" maxlength="300" placeholder="Ex. soudure, lecture de plans, Word, Excel"></label>

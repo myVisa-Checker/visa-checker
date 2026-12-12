@@ -22,4 +22,11 @@ t("dates, pays et niveaux dans la langue du CV", () => {
   assert.equal(L.level("de", "none"), "keine Kenntnisse"); assert.equal(L.level("en", "B1"), "B1"); assert.equal(L.level("fr", ""), "");
 });
 t("clé inconnue : chaîne vide, jamais undefined", () => { assert.equal(L.t("de", "inconnue"), ""); assert.equal(L.t("de", "cert", "x"), ""); assert.equal(L.t("zz", "contact"), "Kontakt"); });
+t("ligne de formation : reconnaissance, référence et date dans la langue du CV", () => {
+  const x = { t: "Bac", s: "Lycée", p: "2015", recog: "recognised", recogRef: "AB-12", recogDate: "2026-03" };
+  assert.equal(L.eduLine("de", x), "2015 · Bac · Lycée — Anerkennung: anerkannt, Az.: AB-12, 2026-03");
+  assert.equal(L.eduLine("en", { t: "Bac", recog: "progress" }), "Bac — Recognition: in progress");
+  assert.equal(L.eduLine("fr", { t: "Bac", recog: "notneeded" }), "Bac — Reconnaissance : non nécessaire");
+  assert.equal(L.eduLine("fr", { t: "Bac", s: "Lycée", p: "2015" }), "2015 · Bac · Lycée", "sans reconnaissance : ligne historique inchangée");
+});
 console.log(`${n} tests des libellés du CV réussis`);

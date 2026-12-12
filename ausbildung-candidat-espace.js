@@ -100,7 +100,7 @@
   }
   var boxes = {
     langs: mkRows($("rowsLangs"), [{k: "l", label: "Langue", max: 30, ph: "Ex. Arabe, Français, Anglais"}, {k: "v", label: "Niveau", sel: LVL}], 6, "Ajouter une langue"),
-    edu: mkRows($("rowsEdu"), [{k: "t", label: "Diplôme ou formation", max: 100}, {k: "s", label: "Établissement", max: 100}, {k: "p", label: "Période", max: 40, ph: "Ex. 2013 – 2017"}], 5, "Ajouter une formation"),
+    edu: mkRows($("rowsEdu"), [{k: "t", label: "Diplôme ou formation", max: 100}, {k: "s", label: "Établissement", max: 100}, {k: "p", label: "Période", max: 40, ph: "Ex. 2013 – 2017"}, {k: "recog", label: "Reconnaissance du diplôme en Allemagne", sel: [["", "Non précisée"], ["todo", "Pas encore demandée"], ["progress", "En cours"], ["recognised", "Reconnu"], ["notneeded", "Non nécessaire"]]}, {k: "recogRef", label: "Référence du dossier (facultatif)", max: 80}, {k: "recogDate", label: "Date de décision (AAAA-MM)", max: 7, ph: "Ex. 2026-03"}], 5, "Ajouter une formation"),
     exp: mkRows($("rowsExp"), [{k: "r", label: "Poste ou stage", max: 100}, {k: "o", label: "Entreprise", max: 100}, {k: "p", label: "Période", max: 40, ph: "Ex. 03/2018 – 06/2020"}, {k: "d", label: "Missions principales (3 à 5 points)", max: 300, area: true, wide: true}], 5, "Ajouter une expérience")
   };
   boxes.langs.set([]); boxes.edu.set([]); boxes.exp.set([]);
@@ -224,16 +224,52 @@
   var photoData = "";
   function setPhoto(v) { photoData = v || ""; var im = $("photoPrev"); im.hidden = !photoData; if (photoData) im.src = photoData; $("photoDel").hidden = !photoData; }
   $("photoDel").addEventListener("click", function () { setPhoto(""); $("photoIn").value = ""; });
+  /* Recadrage : l'image se déplace sous un cadre carré (souris, doigt ou flèches) et se zoome (curseur ou + / −) ; le résultat est un JPEG 320×320 */
+  var crop = {img: null, zoom: 1, ox: 0, oy: 0}, CV_S = 280;
+  function cropBase() { return CV_S / Math.min(crop.img.width, crop.img.height); }
+  function cropClamp() {
+    var k = cropBase() * crop.zoom, w = crop.img.width * k, h = crop.img.height * k;
+    crop.ox = Math.min(0, Math.max(CV_S - w, crop.ox)); crop.oy = Math.min(0, Math.max(CV_S - h, crop.oy));
+  }
+  function cropDraw(c, S) {
+    var x = c.getContext("2d"), k = cropBase() * crop.zoom * (S / CV_S);
+    x.fillStyle = "#fff"; x.fillRect(0, 0, S, S); x.drawImage(crop.img, crop.ox * (S / CV_S), crop.oy * (S / CV_S), crop.img.width * k, crop.img.height * k);
+  }
+  function cropRender() { cropClamp(); cropDraw($("pcCanvas"), CV_S); }
+  function cropZoom(z, cx, cy) {
+    z = Math.min(3, Math.max(1, z)); var old = cropBase() * crop.zoom; cx = cx == null ? CV_S / 2 : cx; cy = cy == null ? CV_S / 2 : cy;
+    var px = (cx - crop.ox) / old, py = (cy - crop.oy) / old; crop.zoom = z; var k = cropBase() * z; crop.ox = cx - px * k; crop.oy = cy - py * k; $("pcZoom").value = z; cropRender();
+  }
+  function cropOpen(img) {
+    crop.img = img; crop.zoom = 1; var k = cropBase(); crop.ox = (CV_S - img.width * k) / 2; crop.oy = (CV_S - img.height * k) / 2; $("pcZoom").value = 1;
+    $("photoCrop").hidden = false; cropRender(); $("pcCanvas").focus();
+  }
+  function cropClose() { $("photoCrop").hidden = true; crop.img = null; $("photoIn").value = ""; }
+  (function () {
+    var cv = $("pcCanvas"), drag = null;
+    cv.addEventListener("pointerdown", function (e) { drag = {x: e.clientX, y: e.clientY, ox: crop.ox, oy: crop.oy}; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* ignoré */ } });
+    cv.addEventListener("pointermove", function (e) { if (!drag || !crop.img) return; var r = cv.getBoundingClientRect(), f = CV_S / r.width; crop.ox = drag.ox + (e.clientX - drag.x) * f; crop.oy = drag.oy + (e.clientY - drag.y) * f; cropRender(); });
+    ["pointerup", "pointercancel"].forEach(function (n) { cv.addEventListener(n, function () { drag = null; }); });
+    cv.addEventListener("wheel", function (e) { if (!crop.img) return; e.preventDefault(); var r = cv.getBoundingClientRect(); cropZoom(crop.zoom + (e.deltaY < 0 ? 0.1 : -0.1), (e.clientX - r.left) * CV_S / r.width, (e.clientY - r.top) * CV_S / r.height); }, {passive: false});
+    cv.addEventListener("keydown", function (e) {
+      if (!crop.img) return; var st = e.shiftKey ? 20 : 6, h = true;
+      if (e.key === "ArrowLeft") crop.ox += st; else if (e.key === "ArrowRight") crop.ox -= st; else if (e.key === "ArrowUp") crop.oy += st; else if (e.key === "ArrowDown") crop.oy -= st;
+      else if (e.key === "+" || e.key === "=") cropZoom(crop.zoom + 0.1); else if (e.key === "-" || e.key === "_") cropZoom(crop.zoom - 0.1); else if (e.key === "Escape") { cropClose(); return; } else h = false;
+      if (h) { e.preventDefault(); cropRender(); }
+    });
+    $("pcZoom").addEventListener("input", function () { cropZoom(+this.value); });
+    $("pcCancel").addEventListener("click", cropClose);
+    $("pcOk").addEventListener("click", function () {
+      if (!crop.img) return; var S = 320, c = document.createElement("canvas"); c.width = S; c.height = S; cropDraw(c, S);
+      var q = 0.85, d = c.toDataURL("image/jpeg", q); while (d.length > 55000 && q > 0.4) { q -= 0.1; d = c.toDataURL("image/jpeg", q); }
+      if (d.length > 55000) { err("errNew", T("Photo trop lourde. Choisissez-en une autre.")); return; }
+      err("errNew", ""); setPhoto(d); cropClose(); $("photoDel").focus();
+    });
+  })();
   $("photoIn").addEventListener("change", function (e) {
     var f = e.target.files && e.target.files[0]; if (!f || !/^image\//.test(f.type)) return;
     var rd = new FileReader(), img = new Image();
-    img.onload = function () {
-      var S = 320, c = document.createElement("canvas"); c.width = S; c.height = S; var x = c.getContext("2d"), m = Math.min(img.width, img.height);
-      x.fillStyle = "#fff"; x.fillRect(0, 0, S, S); x.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
-      var q = 0.85, d = c.toDataURL("image/jpeg", q); while (d.length > 55000 && q > 0.4) { q -= 0.1; d = c.toDataURL("image/jpeg", q); }
-      if (d.length > 55000) { err("errNew", T("Photo trop lourde. Choisissez-en une autre.")); return; }
-      err("errNew", ""); setPhoto(d);
-    };
+    img.onload = function () { if (img.width < 40 || img.height < 40) { err("errNew", T("Photo illisible. Choisissez-en une autre.")); return; } err("errNew", ""); cropOpen(img); };
     img.onerror = function () { err("errNew", T("Photo illisible. Choisissez-en une autre.")); };
     rd.onerror = img.onerror; rd.onload = function () { img.src = rd.result; }; rd.readAsDataURL(f);
   });
@@ -264,7 +300,7 @@
     if (who.length) main.appendChild(el("p", "cvsub", who.join(" · ")));
     main.appendChild(el("p", "cvgoal", L("goal")));
     if (c.about) sec(main, L("about"), [ln(c.about)]);
-    sec(main, L("education"), (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(L("cert", c.certStatus))] : []));
+    sec(main, L("education"), (c.edu || []).map(function (x) { return ln(CL.eduLine(lang, x)); }).concat(c.certStatus ? [ln(L("cert", c.certStatus))] : []));
     sec(main, L("experience"), (c.exp || []).map(function (x) { var b = el("div"); b.appendChild(ln([x.p, x.r, x.o].filter(Boolean).join(" · "))); if (x.d) b.appendChild(el("p", "cvtask", x.d)); return b; }));
     d.appendChild(side); d.appendChild(main); return d;
   }
