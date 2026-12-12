@@ -384,10 +384,28 @@
     STEPS.forEach(function (s, i) { var li = el("li", i < idx ? "done" : i === idx ? "now" : "", T(s[1])); if (i === idx) li.setAttribute("aria-current", "step"); ol.appendChild(li); });
     return ol;
   }
+  /* Offres qui correspondent au profil : offres publiques des métiers du candidat (6 au plus), classées localement */
+  var REASON = {occ_main: "Votre métier principal", occ_second: "L'un de vos métiers secondaires", occ_other: "Autre métier que les vôtres", german_ok: "Niveau d'allemand suffisant", german_1: "Niveau d'allemand : un niveau en dessous", german_2: "Niveau d'allemand : deux niveaux ou plus en dessous", avail_ok: "Disponible à temps", avail_late: "Disponible avec un léger retard", avail_far: "Disponible trop tard", cert_ok: "Diplôme reconnu", cert_progress: "Reconnaissance du diplôme en cours", cert_todo: "Reconnaissance du diplôme à demander"};
+  var matchSeq = 0;
+  function loadMatch(applied) {
+    var sec = $("dMatch"), seq = ++matchSeq, u = current; if (!u || !window.CandMatch) { sec.hidden = true; return; }
+    var occs = (u.occupations || []).slice(0, 6), urls = occs.length ? occs.map(function (o) { return API + "/offers?occupation=" + encodeURIComponent(o); }) : [API + "/offers"];
+    Promise.all(urls.map(function (x) { return fetch(x).then(function (r) { return r.json(); }).then(function (d) { return d.ok ? d.items || [] : []; }).catch(function () { return []; }); })).then(function (lists) {
+      if (seq !== matchSeq) return; var seen = {}, all = []; lists.forEach(function (l) { l.forEach(function (o) { if (!seen[o.id]) { seen[o.id] = 1; all.push(o); } }); });
+      var top = window.CandMatch.rank(u, all, applied).slice(0, 5), ol = $("dMatchL"); ol.textContent = ""; sec.hidden = !top.length;
+      top.forEach(function (r) {
+        var li = el("li", "mitem"), o = r.offer, why = r.items.filter(function (i) { return REASON[i.code]; }).map(function (i) { return T(REASON[i.code]); });
+        li.appendChild(el("strong", "", offerLine(o, o.company.name))); li.appendChild(el("span", "mscore", r.score === null ? "" : " — " + r.score + " %"));
+        if (why.length) li.appendChild(el("p", "muted", why.join(" · ")));
+        var a = el("a", "btn secondary", T("Voir l'offre et postuler")); a.href = "./ausbildung-candidat-espace.html?offre=" + o.id; li.appendChild(a); ol.appendChild(li);
+      });
+    });
+  }
   function loadApps(justSent) {
     var box = $("aList"); box.textContent = T("Chargement…");
     api("GET", "/cand/me/applications").then(function (d) {
       box.textContent = ""; if (!d.ok) { box.appendChild(el("p", "eerr", msgOf(d))); return; }
+      loadMatch((d.items || []).filter(function (x) { return x.status !== "withdrawn"; }).map(function (x) { return x.offerId || (x.offer && x.offer.id); }).filter(Boolean));
       if (justSent) box.appendChild(el("p", "okmsg", "Candidature envoyée ✓ L'entreprise vous répondra par e-mail."));
       if (!d.items.length) { var p = el("p", "muted", "Aucune candidature pour le moment. "); var a = el("a", "", "Voir les offres"); a.href = "./ausbildung-offres.html"; p.appendChild(a); box.appendChild(p); return; }
       d.items.forEach(function (x) {

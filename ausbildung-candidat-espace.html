@@ -180,6 +180,11 @@
     <p class="muted" id="dTodo" hidden>Complétez votre profil (nationalité, pays, niveau d'allemand, CV) avant de postuler : cliquez sur « Modifier mon profil ».</p>
     <dl class="fl" id="dInfo"></dl>
     <div class="vcase" id="dVisa"></div>
+    <section id="dMatch" aria-labelledby="dMatchT" hidden>
+      <h3 id="dMatchT">Offres qui correspondent à votre profil</h3>
+      <p class="muted">Classement indicatif d'après vos métiers, votre niveau d'allemand, votre disponibilité et la reconnaissance de votre diplôme. Il ne mesure ni vos chances d'embauche ni l'obtention d'un visa.</p>
+      <ol id="dMatchL" class="mlist"></ol>
+    </section>
     <div class="ebtns">
       <a class="btn" href="./ausbildung-offres.html" id="bBrowse">Voir les offres</a>
       <button type="button" class="btn secondary" id="bEdit">Modifier mon profil</button>
@@ -241,6 +246,8 @@
 <script src="./ausbildung-entreprise-config.js"></script>
 <script src="./ausbildung-google.js"></script>
 <script src="./ausbildung-cv-labels.js"></script>
+<script src="./ausbildung-entreprise-match.js"></script>
+<script src="./ausbildung-candidat-match.js"></script>
 <script src="./ausbildung-candidat-espace.js"></script>
 <script src="./ausbildung-parcours.js"></script>
 <script src="./update-notice.js" defer></script>
