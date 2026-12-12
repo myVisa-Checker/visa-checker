@@ -310,4 +310,11 @@ SI.addLang("de", {
  ": l'orientation des candidats, métier par métier.": ": die Orientierung der Bewerber, Beruf für Beruf.",
  "Berufsbildungsgesetz (BBiG)": "Berufsbildungsgesetz (BBiG)",
  "Handwerk (ZDH)": "Handwerk (ZDH)",
+ "Compléter les informations de l'entreprise": "Unternehmensangaben vervollständigen",
+ "Complétez les informations de l'entreprise (forme juridique, chambre, adresse, site internet, métiers) : cliquez sur « Modifier le profil ». Elles sont nécessaires à la vérification et pour publier une offre.": "Vervollständigen Sie die Unternehmensangaben (Rechtsform, Kammer, Adresse, Website, Berufe): Klicken Sie auf „Profil bearbeiten“. Sie sind für die Prüfung und zum Veröffentlichen eines Angebots nötig.",
+ "Complétez d'abord les informations de l'entreprise (« Modifier le profil »).": "Bitte zuerst die Unternehmensangaben vervollständigen („Profil bearbeiten“).",
+ "La connexion avec Google a échoué. Réessayez.": "Die Anmeldung mit Google ist fehlgeschlagen. Bitte erneut versuchen.",
+ "Cochez d'abord l'acceptation des conditions.": "Bitte zuerst die Nutzungsbedingungen akzeptieren.",
+ "Saisissez d'abord le nom de l'entreprise.": "Bitte zuerst den Firmennamen eingeben.",
+ "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.": "Kein Konto mit dieser Google-Adresse. Klicken Sie auf „Registrieren“, geben Sie den Firmennamen ein, akzeptieren Sie die Bedingungen und versuchen Sie es erneut.",
 });

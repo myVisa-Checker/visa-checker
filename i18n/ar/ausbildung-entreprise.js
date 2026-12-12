@@ -310,4 +310,11 @@ SI.addLang("ar", {
  ": l'orientation des candidats, métier par métier.": ": توجيه المرشحين، مهنة بمهنة.",
  "Berufsbildungsgesetz (BBiG)": "Berufsbildungsgesetz (BBiG)",
  "Handwerk (ZDH)": "Handwerk (ZDH)",
+ "Compléter les informations de l'entreprise": "أكمل معلومات الشركة",
+ "Complétez les informations de l'entreprise (forme juridique, chambre, adresse, site internet, métiers) : cliquez sur « Modifier le profil ». Elles sont nécessaires à la vérification et pour publier une offre.": "أكمل معلومات الشركة (الشكل القانوني والغرفة والعنوان والموقع والمهن): انقر على «تعديل الملف». وهي لازمة للتحقق ولنشر عرض.",
+ "Complétez d'abord les informations de l'entreprise (« Modifier le profil »).": "أكمل أولًا معلومات الشركة («تعديل الملف»).",
+ "La connexion avec Google a échoué. Réessayez.": "فشل تسجيل الدخول عبر Google. حاول مرة أخرى.",
+ "Cochez d'abord l'acceptation des conditions.": "ضع أولًا علامة قبول الشروط.",
+ "Saisissez d'abord le nom de l'entreprise.": "أدخل أولًا اسم الشركة.",
+ "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.": "لا يوجد حساب بعنوان Google هذا. انقر على «التسجيل» وأدخل اسم الشركة وضع علامة على الشروط ثم أعد المحاولة.",
 });

@@ -250,4 +250,7 @@ SI.addLang("ar", {
 "Diplôme de fin d'études : reconnaissance pas encore demandée": "شهادة إتمام الدراسة: لم يُطلب الاعتراف بعد",
 "Diplôme de fin d'études : reconnaissance en cours": "شهادة إتمام الدراسة: الاعتراف قيد الإجراء",
 "Diplôme de fin d'études reconnu en Allemagne": "شهادة إتمام الدراسة معترف بها في ألمانيا",
+ "La connexion avec Google a échoué. Réessayez.": "فشل تسجيل الدخول عبر Google. حاول مرة أخرى.",
+ "Cochez d'abord l'acceptation des conditions.": "ضع أولًا علامة قبول الشروط.",
+ "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "لا يوجد حساب بعنوان Google هذا. انقر على «التسجيل» وضع علامة على الشروط ثم أعد المحاولة.",
 });

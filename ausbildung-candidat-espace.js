@@ -151,7 +151,17 @@
     if (!ON) { err("errOld", "Les comptes candidats ouvrent bientôt."); return; }
     key = v; if (e.target.elements.remember.checked) store(false, key); err("errOld", ""); open();
   });
-  [].forEach.call(document.querySelectorAll(".gbtn"), function (b) { b.addEventListener("click", function () { var m = b.parentNode.querySelector(".gerr"); m.textContent = T("La connexion avec Google sera bientôt disponible."); m.hidden = false; }); });
+  /* Connexion ou inscription avec Google : l'adresse est vérifiée par Google ; l'inscription demande l'acceptation des conditions. */
+  window.AusGoogle.start(function (cred) {
+    var isNew = !$("pNew").hidden, f = $("fNew"), m = (isNew ? $("pNew") : $("pKey")).querySelector(".gerr"), say = function (t) { m.textContent = t; m.hidden = !t; };
+    say(""); if (!cred) { say(T("La connexion avec Google a échoué. Réessayez.")); return; }
+    var body = {credential: cred};
+    if (isNew) { if (!f.elements.consent.checked) { say(T("Cochez d'abord l'acceptation des conditions.")); return; } body.consent = true; }
+    api("POST", "/cand/google", body).then(function (d) {
+      if (!d.ok) { say(d.error === "no_account" ? T("Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.") : d.error === "google_invalid" ? T("La connexion avec Google a échoué. Réessayez.") : msgOf(d)); return; }
+      key = d.accessKey; store(false, key); open();
+    });
+  });
   [].forEach.call(document.querySelectorAll(".pweye"), function (b) { b.addEventListener("click", function () { var i = b.parentNode.querySelector("input"); i.type = i.type === "password" ? "text" : "password"; }); });
   function kovaLogo() { var i = document.createElement("img"); i.src = "images/kova-logo-64.png"; i.alt = ""; i.width = 22; i.height = 22; return i; }
   function openMessenger(path, btn, note) {

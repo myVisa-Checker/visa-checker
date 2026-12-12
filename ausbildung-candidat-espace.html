@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://visa-employers.rabehfly.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://visa-employers.rabehfly.workers.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mon espace candidat Ausbildung | CheckMyVisa</title>
 <meta name="description" content="Créez gratuitement votre compte candidat, postulez aux offres d'Ausbildung d'entreprises vérifiées et suivez vos candidatures jusqu'à votre arrivée en Allemagne.">
@@ -220,6 +220,7 @@
   </div>
 </footer>
 <script src="./ausbildung-entreprise-config.js"></script>
+<script src="./ausbildung-google.js"></script>
 <script src="./ausbildung-candidat-espace.js"></script>
 <script src="./ausbildung-parcours.js"></script>
 <script src="./update-notice.js" defer></script>

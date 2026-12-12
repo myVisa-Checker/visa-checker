@@ -109,3 +109,4 @@
 .emp .radar li.ok::before{content:"✓ ";color:#166534;font-weight:700}.emp .radar li.gap::before{content:"✗ ";color:#b91c1c;font-weight:700}.emp .radar li.unk::before{content:"? ";color:#92400e;font-weight:700}
 .emp .radar small{display:block;color:#64748b;margin-top:6px}
 .emp .asort{margin:8px 0}
+#fNew.signup .profonly{display:none}

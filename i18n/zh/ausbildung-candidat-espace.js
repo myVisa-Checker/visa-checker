@@ -250,4 +250,7 @@ SI.addLang("zh", {
 "Diplôme de fin d'études : reconnaissance pas encore demandée": "毕业证书：尚未申请认可",
 "Diplôme de fin d'études : reconnaissance en cours": "毕业证书：认可办理中",
 "Diplôme de fin d'études reconnu en Allemagne": "毕业证书已获德国认可",
+ "La connexion avec Google a échoué. Réessayez.": "Google 登录失败，请重试。",
+ "Cochez d'abord l'acceptation des conditions.": "请先勾选同意使用条款。",
+ "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "此 Google 地址没有账号。请点击“注册”，勾选条款后重试。",
 });

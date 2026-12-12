@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://visa-employers.rabehfly.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://visa-employers.rabehfly.workers.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Espace entreprise Ausbildung | CheckMyVisa</title>
 <meta name="description" content="Entreprises allemandes : inscrivez-vous gratuitement pour former un apprenti venu de l'étranger. Entreprise vérifiée, candidats sans frais.">
@@ -65,10 +65,10 @@
     <p class="eor">OU</p>
     <button type="button" class="gbtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuer avec Google</span></button>
     <p class="eerr gerr" role="alert" hidden></p>
-    <form id="fNew" class="eform" novalidate>
+    <form id="fNew" class="eform signup" novalidate>
       <fieldset><legend>L'entreprise</legend>
         <label>Nom de l'entreprise *<input name="name" required maxlength="120" autocomplete="organization"></label>
-        <div class="row2">
+        <div class="row2 profonly">
           <label>Forme juridique *<select name="legal" required>
             <option value="">Choisir…</option><option value="gmbh">GmbH</option><option value="ug">UG (haftungsbeschränkt)</option><option value="ag">AG</option><option value="ek">e.K. (entrepreneur inscrit)</option><option value="gbr">GbR</option><option value="kg">KG</option><option value="ohg">OHG</option><option value="gmbh_co_kg">GmbH &amp; Co. KG</option><option value="eg">eG (coopérative)</option><option value="public">Organisme public</option><option value="other">Autre</option>
           </select></label>
@@ -76,23 +76,23 @@
             <option value="">Choisir…</option><option value="ihk">IHK (commerce et industrie)</option><option value="hwk">HWK (chambre des métiers)</option><option value="medical">Chambre des médecins ou des dentistes</option><option value="none">Aucune (ex. soins infirmiers)</option><option value="other">Autre</option>
           </select></label>
         </div>
-        <div class="row2">
+        <div class="row2 profonly">
           <label>Numéro au registre du commerce<input name="register" maxlength="40" placeholder="HRB 12345"><small>Facultatif pour les artisans non inscrits.</small></label>
           <label>Tribunal du registre<input name="court" maxlength="80" placeholder="Amtsgericht München"></label>
         </div>
-        <label>Rue et numéro *<input name="street" required maxlength="120" autocomplete="street-address"></label>
-        <div class="row2">
+        <label class="profonly">Rue et numéro *<input name="street" required maxlength="120" autocomplete="street-address"></label>
+        <div class="row2 profonly">
           <label>Code postal *<input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></label>
           <label>Ville *<input name="city" required maxlength="80" autocomplete="address-level2"></label>
         </div>
-        <label>Site internet *<input name="website" type="url" required maxlength="200" placeholder="https://www.exemple.de" autocomplete="url"></label>
-        <label>Secteur d'activité<input name="sector" maxlength="80" placeholder="Ex. boulangerie, hôpital, garage"></label>
-        <label>Présentation courte<textarea name="about" maxlength="600" rows="3"></textarea></label>
+        <label class="profonly">Site internet *<input name="website" type="url" required maxlength="200" placeholder="https://www.exemple.de" autocomplete="url"></label>
+        <label class="profonly">Secteur d'activité<input name="sector" maxlength="80" placeholder="Ex. boulangerie, hôpital, garage"></label>
+        <label class="profonly">Présentation courte<textarea name="about" maxlength="600" rows="3"></textarea></label>
       </fieldset>
-      <fieldset><legend>Métiers que vous formez *</legend>
+      <fieldset class="profonly"><legend>Métiers que vous formez *</legend>
         <div class="checks" id="occList"><p class="muted">Chargement des métiers…</p></div>
       </fieldset>
-      <fieldset><legend>Aides proposées à l'apprenti</legend>
+      <fieldset class="profonly"><legend>Aides proposées à l'apprenti</legend>
         <div class="checks">
           <label class="ck"><input type="checkbox" name="support" value="housing"> Aide au logement</label>
           <label class="ck"><input type="checkbox" name="support" value="language"> Cours d'allemand</label>
@@ -106,7 +106,7 @@
           <label>Prénom *<input name="firstName" required maxlength="60" autocomplete="given-name"></label>
           <label>Nom *<input name="lastName" required maxlength="60" autocomplete="family-name"></label>
         </div>
-        <label>Fonction<input name="role" maxlength="80" placeholder="Ex. responsable de la formation"></label>
+        <label class="profonly">Fonction<input name="role" maxlength="80" placeholder="Ex. responsable de la formation"></label>
         <label>E-mail professionnel *<input name="email" type="email" required maxlength="254" autocomplete="email"><small>De préférence sur le domaine de votre site : la vérification va plus vite.</small></label>
         <label id="pwLab">Mot de passe * (8 caractères minimum)<span class="pwrow"><input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password"><button type="button" class="pweye" aria-label="Afficher le mot de passe">👁</button></span></label>
       </fieldset>
@@ -155,6 +155,7 @@
     <h2 id="dName"></h2>
     <p class="estatus" id="dStatus"></p>
     <p class="edec" id="dDecision" hidden></p>
+    <p class="muted" id="dTodo" hidden>Complétez les informations de l'entreprise (forme juridique, chambre, adresse, site internet, métiers) : cliquez sur « Modifier le profil ». Elles sont nécessaires à la vérification et pour publier une offre.</p>
     <div class="esteps2" id="dSteps"><h3>Premiers pas</h3><ol id="dStepList"></ol></div>
     <dl class="fl" id="dInfo"></dl>
     <div class="ebtns">
@@ -256,6 +257,7 @@
   </div>
 </footer>
 <script src="./ausbildung-entreprise-config.js"></script>
+<script src="./ausbildung-google.js"></script>
 <script src="./ausbildung-entreprise-match.js"></script>
 <script src="./ausbildung-entreprise.js"></script>
 <script src="./update-notice.js" defer></script>

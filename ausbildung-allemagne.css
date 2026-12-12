@@ -222,3 +222,5 @@ body.authpg .hub #pNew .eswitch{display:block}
 @media(max-width:560px){.cvdoc{grid-template-columns:1fr}}
 @media print{@page{size:A4;margin:0}#cvPrint .cvdoc{border:0;border-radius:0;margin:0;min-height:297mm;grid-template-columns:70mm 1fr}}
 .cvsheet .cvphoto{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 0 8px;border:2px solid #d6e2f5}
+
+.hub .gbox{display:flex;justify-content:center;margin:6px 0 10px;min-height:44px}

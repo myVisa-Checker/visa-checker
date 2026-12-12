@@ -16,6 +16,8 @@
      GET    /emp/health
      POST   /emp/companies            inscription {sid, consent, company…, contact…} -> {id, accessKey, status}
                                       `sid` (identifiant de demande) rend l'envoi idempotent : relance ou double clic = même compte, même clé
+     POST   /emp/google               {credential, consent?, name?} connexion ou inscription entreprise avec Google (jeton vérifié ici) -> {accessKey, created} ; 404 no_account sans consent
+     POST   /emp/cand/google          {credential, consent?} idem pour un candidat
      GET    /emp/me                   (Bearer clé) profil et statut de vérification
      PATCH  /emp/me                   (Bearer clé) modifier le profil
      DELETE /emp/me                   (Bearer clé) supprimer le compte et ses données
@@ -96,17 +98,19 @@ const pick = (a, allowed, max) => (Array.isArray(a) ? [...new Set(a.filter((x) =
 function readCompany(b, partial) {
   const o = {}, has = (k) => !partial || b[k] !== undefined;
   if (has("name")) { o.name = str(b.name, LIM.name); if (o.name.length < 2) return { error: "name" }; }
-  if (has("legal")) { if (!LEGAL.includes(b.legal)) return { error: "legal" }; o.legal = b.legal; }
+  /* À l'inscription, seuls le nom, le contact, l'e-mail et le mot de passe sont demandés : le reste se complète ensuite dans l'espace (vide admis seulement à la création). */
+  const late = (k) => !partial && (b[k] === undefined || b[k] === "" || (Array.isArray(b[k]) && !b[k].length));
+  if (has("legal")) { if (late("legal")) o.legal = ""; else { if (!LEGAL.includes(b.legal)) return { error: "legal" }; o.legal = b.legal; } }
   if (has("register")) { o.register = str(b.register, LIM.reg).toUpperCase(); if (o.register && !/^(HRA|HRB|GNR|PR|VR)\s?\d{1,7}(\s?[A-Z]{1,3})?$/.test(o.register)) return { error: "register" }; }
   if (has("court")) o.court = str(b.court, LIM.court);
-  if (has("chamber")) { if (!CHAMBERS.includes(b.chamber)) return { error: "chamber" }; o.chamber = b.chamber; }
-  if (has("street")) { o.street = str(b.street, LIM.street); if (o.street.length < 3) return { error: "street" }; }
-  if (has("zip")) { o.zip = str(b.zip, 5); if (!LIM.zip.test(o.zip)) return { error: "zip" }; }
-  if (has("city")) { o.city = str(b.city, LIM.city); if (o.city.length < 2) return { error: "city" }; }
-  if (has("website")) { o.website = str(b.website, LIM.url); if (!urlOk(o.website)) return { error: "website" }; }
+  if (has("chamber")) { if (late("chamber")) o.chamber = ""; else { if (!CHAMBERS.includes(b.chamber)) return { error: "chamber" }; o.chamber = b.chamber; } }
+  if (has("street")) { o.street = str(b.street, LIM.street); if (!(late("street") && !o.street) && o.street.length < 3) return { error: "street" }; }
+  if (has("zip")) { o.zip = str(b.zip, 5); if (!(late("zip") && !o.zip) && !LIM.zip.test(o.zip)) return { error: "zip" }; }
+  if (has("city")) { o.city = str(b.city, LIM.city); if (!(late("city") && !o.city) && o.city.length < 2) return { error: "city" }; }
+  if (has("website")) { o.website = str(b.website, LIM.url); if (!(late("website") && !o.website) && !urlOk(o.website)) return { error: "website" }; }
   if (has("sector")) o.sector = str(b.sector, LIM.sector);
   if (has("about")) o.about = str(b.about, LIM.about);
-  if (has("occupations")) { o.occupations = pick(b.occupations, OCCUPATIONS, OCCUPATIONS.length); if (!o.occupations.length) return { error: "occupations" }; }
+  if (has("occupations")) { o.occupations = pick(b.occupations, OCCUPATIONS, OCCUPATIONS.length); if (!o.occupations.length && !late("occupations")) return { error: "occupations" }; }
   if (has("support")) o.support = pick(b.support, SUPPORT, SUPPORT.length);
   if (has("firstName")) { o.firstName = str(b.firstName, LIM.first); if (o.firstName.length < 1) return { error: "firstName" }; }
   if (has("lastName")) { o.lastName = str(b.lastName, LIM.last); if (o.lastName.length < 1) return { error: "lastName" }; }
@@ -240,6 +244,39 @@ async function pwCheck(pw, rec) {
   const b = unb64(rec.h); let d = a.length ^ b.length; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0;
 }
 const pwOk = (p) => typeof p === "string" && p.length >= 8 && p.length <= 128;
+/* ---------- Connexion avec Google : le jeton (JWT RS256) est vérifié ici avec les clés publiques de Google ; aucun code secret n'est utilisé ---------- */
+const GOOGLE_CLIENT_ID = "158022581063-bhe1bjm1nmq4qv3aj8m1cnf33r1jbsul.apps.googleusercontent.com";   /* identifiant public (réglage GOOGLE_CLIENT_ID pour le remplacer) */
+const b64u = (t) => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(t.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
+const b64uText = (t) => new TextDecoder().decode(b64u(t));
+/* Clés publiques de Google (JWKS), gardées 1 h en KV ; env.GOOGLE_JWKS permet de les injecter pour les tests. */
+async function googleKeys(env, refresh) {
+  if (env.GOOGLE_JWKS) { try { return JSON.parse(env.GOOGLE_JWKS).keys; } catch (e) { return null; } }
+  if (!refresh) { const hit = await env.KV.get("gk:jwks"); if (hit) { try { return JSON.parse(hit).keys; } catch (e) { /* on retélécharge */ } } }
+  try {
+    const r = await fetch("https://www.googleapis.com/oauth2/v3/certs"); if (!r.ok) return null;
+    const j = await r.json(); if (!j || !Array.isArray(j.keys)) return null;
+    await env.KV.put("gk:jwks", JSON.stringify({ keys: j.keys }), { expirationTtl: 3600 }); return j.keys;
+  } catch (e) { return null; }
+}
+/* -> { email, given, family } ou null (signature, émetteur, destinataire, date et e-mail vérifié contrôlés) */
+async function readGoogleToken(env, credential) {
+  const cred = String(credential || ""), parts = cred.split("."); if (cred.length > 4096 || parts.length !== 3) return null;
+  let head, pay; try { head = JSON.parse(b64uText(parts[0])); pay = JSON.parse(b64uText(parts[1])); } catch (e) { return null; }
+  if (!head || head.alg !== "RS256" || typeof head.kid !== "string" || !pay || typeof pay !== "object") return null;
+  let jwk = null;
+  for (const refresh of [false, true]) { const keys = await googleKeys(env, refresh); jwk = keys && keys.find((k) => k.kid === head.kid && k.kty === "RSA"); if (jwk || env.GOOGLE_JWKS) break; }
+  if (!jwk) return null;
+  try {
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    if (!(await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(parts[2]), enc.encode(parts[0] + "." + parts[1])))) return null;
+  } catch (e) { return null; }
+  const t = Math.floor(now() / 1000);
+  if (pay.aud !== (env.GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID) || !["https://accounts.google.com", "accounts.google.com"].includes(pay.iss) || !(pay.exp > t) || (pay.iat && pay.iat > t + 300)) return null;
+  if ((pay.email_verified !== true && pay.email_verified !== "true") || typeof pay.email !== "string") return null;
+  const email = pay.email.trim().toLowerCase(); if (!emailOk(email)) return null;
+  const local = email.split("@")[0];
+  return { email, given: str(pay.given_name || pay.name || local, LIM.first), family: str(pay.family_name || "", LIM.last) || "-" };
+}
 const candKeyHash = (env, k) => sha256("ck|" + k + (env.SECRET || ""));
 async function loadCand(env, id) { if (!/^[0-9a-f]{20}$/.test(id)) return null; const raw = await env.KV.get("u:" + id); try { return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
 const saveCand = (env, u) => env.KV.put("u:" + u.id, JSON.stringify(u));
@@ -350,6 +387,24 @@ async function handleCandidates(req, env, path, m, ip, url) {
     u.sessions = [...(u.sessions || []), kh]; while (u.sessions.length > 5) await env.KV.delete("ck:" + u.sessions.shift());
     await env.KV.put("ck:" + kh, u.id); u.updatedAt = now(); await saveCand(env, u);
     return json(req, env, { ok: true, accessKey });
+  }
+  if (path === "/emp/cand/google" && m === "POST") {
+    if (!(await limit(env, "cgoo:" + ip, 20, 900))) return fail(req, env, 429, "rate");
+    r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+    const g = await readGoogleToken(env, r.body.credential); if (!g) return fail(req, env, 401, "google_invalid");
+    const eh = await sha256("ue|" + g.email + (env.SECRET || "")), uid = await env.KV.get("ue:" + eh);
+    let u = uid ? await loadCand(env, uid) : null;
+    if (!u) {
+      if (r.body.consent !== true) return fail(req, env, 404, "no_account");
+      if (!(await limit(env, "creg:" + ip, 5, 3600))) return fail(req, env, 429, "rate");
+      const v = readCandidate({ occupations: [], about: "", cvUrl: "", firstName: g.given, lastName: g.family, email: g.email, country: "", nationality: "", german: "" }, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+      u = { id: hex(crypto.getRandomValues(new Uint8Array(10))), createdAt: now(), updatedAt: now(), eh, sessions: [], ...v.data };
+      await env.KV.put("ue:" + eh, u.id);
+    }
+    const accessKey = hex(crypto.getRandomValues(new Uint8Array(24))), kh = await candKeyHash(env, accessKey);
+    u.sessions = [...(u.sessions || []), kh]; while (u.sessions.length > 5) await env.KV.delete("ck:" + u.sessions.shift());
+    await env.KV.put("ck:" + kh, u.id); u.updatedAt = now(); await saveCand(env, u);
+    return json(req, env, { ok: true, accessKey, created: !uid });
   }
   const ca = /^\/emp\/cand\/me(?:\/applications(?:\/([0-9a-f]{20})\/(withdraw|messenger))?)?$/.exec(path);
   if (ca) {
@@ -509,6 +564,26 @@ async function handle(req, env) {
     return json(req, env, { ok: true, id, accessKey, status: c.status }, 201);
   }
 
+  /* ----- Entreprise : connexion ou inscription avec Google (adresse vérifiée par Google). L'inscription demande le nom de l'entreprise et l'acceptation des conditions. ----- */
+  if (path === "/emp/google" && m === "POST") {
+    if (!(await limit(env, "cgoo2:" + ip, 20, 900))) return fail(req, env, 429, "rate");
+    r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+    const g = await readGoogleToken(env, r.body.credential); if (!g) return fail(req, env, 401, "google_invalid");
+    const eh = await emailHash(env, g.email), cid = await env.KV.get("e:" + eh);
+    let c = cid ? await load(env, cid) : null;
+    if (!c) {
+      if (r.body.consent !== true) return fail(req, env, 404, "no_account");
+      if (!(await limit(env, "reg:" + ip, 5, 3600))) return fail(req, env, 429, "rate");
+      const v = readCompany({ name: r.body.name, firstName: g.given, lastName: g.family, email: g.email }, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+      c = { id: hex(crypto.getRandomValues(new Uint8Array(10))), status: "pending", createdAt: now(), updatedAt: now(), eh, sessions: [], register: "", court: "", sector: "", about: "", role: "", support: [], ...v.data };
+      await env.KV.put("e:" + eh, c.id);
+    }
+    const accessKey = hex(crypto.getRandomValues(new Uint8Array(24))), kh = await keyHash(env, accessKey);
+    c.sessions = [...(c.sessions || []), kh]; while (c.sessions.length > 5) await env.KV.delete("k:" + c.sessions.shift());
+    await env.KV.put("k:" + kh, c.id); c.updatedAt = now(); await save(env, c);
+    return json(req, env, { ok: true, accessKey, created: !cid });
+  }
+
   /* ----- Connexion de l'entreprise par e-mail et mot de passe ----- */
   if (path === "/emp/login" && m === "POST") {
     if (!(await limit(env, "clogin:" + ip, 20, 900))) return fail(req, env, 429, "rate");
@@ -559,6 +634,7 @@ async function handle(req, env) {
     }
     if (!mo[1] && m === "POST") {
       if (c.status !== "approved") return fail(req, env, 403, "not_verified");
+      if (!(c.legal && c.chamber && c.street && c.zip && c.city && c.website && (c.occupations || []).length)) return fail(req, env, 403, "company_incomplete");
       if (!(await limit(env, "offer:" + c.id, 20, 86400))) return fail(req, env, 429, "rate");
       if ((await scanOffers(env, (x) => x.c === c.id)).length >= MAX_OFFERS) return fail(req, env, 409, "too_many");
       r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");

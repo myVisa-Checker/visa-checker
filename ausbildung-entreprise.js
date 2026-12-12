@@ -57,12 +57,12 @@
   }
   function pwOk(p) { return typeof p === "string" && p.length >= 8 && p.length <= 128; }
   function check(o, f) {
-    var req = ["name", "legal", "chamber", "street", "zip", "city", "website", "firstName", "lastName", "email"];
+    var req = editing ? ["name", "legal", "chamber", "street", "zip", "city", "website", "firstName", "lastName", "email"] : ["name", "firstName", "lastName", "email"];
     for (var i = 0; i < req.length; i++) if (!o[req[i]]) return req[i];
-    if (!/^\d{5}$/.test(o.zip)) return "zip";
+    if (editing && !/^\d{5}$/.test(o.zip)) return "zip";
     if (o.register && !/^(HRA|HRB|GNR|PR|VR)\s?\d{1,7}(\s?[A-Z]{1,3})?$/i.test(o.register)) return "register";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) return "email";
-    if (!o.occupations.length) return "occupations";
+    if (editing && !o.occupations.length) return "occupations";
     if (!editing && !pwOk(f.elements.password.value)) return "password";
     if (!editing && !f.elements.consent.checked) return "consent";
     return "";
@@ -79,7 +79,7 @@
     p.then(function (d) {
       $("bNew").disabled = false;
       if (!d.ok) { err("errNew", msgOf(d)); return; }
-      if (editing) { editing = false; dash(d.company, d.recheck); return; }
+      if (editing) { editing = false; f.classList.add("signup"); dash(d.company, d.recheck); return; }
       key = d.accessKey; store(false, key); f.elements.password.value = ""; open();
     });
   });
@@ -107,7 +107,21 @@
     key = v; if (e.target.elements.remember.checked) store(false, key); err("errOld", ""); open();
   });
   [].forEach.call(document.querySelectorAll(".pweye"), function (b) { b.addEventListener("click", function () { var i = b.parentNode.querySelector("input"); i.type = i.type === "password" ? "text" : "password"; }); });
-  [].forEach.call(document.querySelectorAll(".gbtn"), function (b) { b.addEventListener("click", function () { var m = b.parentNode.querySelector(".gerr"); m.textContent = T("La connexion avec Google sera bientôt disponible."); m.hidden = false; }); });
+  /* Connexion ou inscription avec Google : l'adresse est vérifiée par Google ; l'inscription demande le nom de l'entreprise et l'acceptation des conditions. */
+  window.AusGoogle.start(function (cred) {
+    var isNew = !$("pNew").hidden, f = $("fNew"), m = (isNew ? $("pNew") : $("pKey")).querySelector(".gerr"), say = function (t) { m.textContent = t; m.hidden = !t; };
+    say(""); if (!cred) { say(T("La connexion avec Google a échoué. Réessayez.")); return; }
+    var body = {credential: cred};
+    if (isNew) {
+      if (!(f.elements.name.value || "").trim()) { say(T("Saisissez d'abord le nom de l'entreprise.")); f.elements.name.focus(); return; }
+      if (!f.elements.consent.checked) { say(T("Cochez d'abord l'acceptation des conditions.")); return; }
+      body.consent = true; body.name = f.elements.name.value.trim();
+    }
+    api("POST", "/google", body).then(function (d) {
+      if (!d.ok) { say(d.error === "no_account" ? T("Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.") : d.error === "google_invalid" ? T("La connexion avec Google a échoué. Réessayez.") : msgOf(d)); return; }
+      key = d.accessKey; store(false, key); open();
+    });
+  });
   $("goSignup").addEventListener("click", function () { tab("new"); window.scrollTo(0, 0); });
   $("goLogin").addEventListener("click", function () { tab("key"); window.scrollTo(0, 0); });
   $("goOld").addEventListener("click", function () { tab("old"); window.scrollTo(0, 0); });
@@ -125,18 +139,20 @@
     $("dDecision").hidden = !c.decision; $("dDecision").textContent = c.decision ? T("Motif : ") + c.decision : "";
     var dl = $("dInfo"); dl.textContent = "";
     row(dl, T("Forme juridique"), T(LEGAL[c.legal])); row(dl, T("Registre"), [c.register, c.court].filter(Boolean).join(", "));
-    row(dl, T("Chambre"), T(CHAMBER[c.chamber])); row(dl, T("Adresse"), c.street + ", " + c.zip + " " + c.city); row(dl, T("Site"), c.website);
+    row(dl, T("Chambre"), T(CHAMBER[c.chamber])); row(dl, T("Adresse"), c.street ? c.street + ", " + c.zip + " " + c.city : ""); row(dl, T("Site"), c.website);
     row(dl, T("Métiers"), (c.occupations || []).map(function (id) { var o = occ.filter(function (x) { return x.id === id; })[0]; return o ? OT(o) : id; }).join(", "));
     row(dl, T("Aides"), (c.support || []).map(function (s) { return T(SUPPORT[s]); }).join(", "));
     row(dl, T("Contact"), [c.firstName + " " + c.lastName, c.role, c.email].filter(Boolean).join(" · "));
+    $("dTodo").hidden = companyComplete(c);
     offersInit(c);
   }
 
+  function companyComplete(c) { return !!(c.legal && c.chamber && c.street && c.zip && c.city && c.website && (c.occupations || []).length); }
   /* ---------- Premiers pas ---------- */
   var cnt = {offers: 0, apps: 0, msg: false}, offerById = {}, sortByMatch = false;
   function renderSteps() {
     var ol = $("dStepList"); if (!ol || !current) return; ol.textContent = "";
-    [[current.status === "approved", "Entreprise vérifiée par notre équipe"], [cnt.offers > 0, "Publier votre première offre"], [cnt.apps > 0, "Recevoir une première candidature"], [cnt.msg, "Écrire au candidat avec Kova"]].forEach(function (s) {
+    [[companyComplete(current), "Compléter les informations de l'entreprise"], [current.status === "approved", "Entreprise vérifiée par notre équipe"], [cnt.offers > 0, "Publier votre première offre"], [cnt.apps > 0, "Recevoir une première candidature"], [cnt.msg, "Écrire au candidat avec Kova"]].forEach(function (s) {
       var li = mk("li", s[0] ? "done" : ""); li.appendChild(mk("b", "", s[0] ? "✓" : "○")); li.appendChild(document.createTextNode(T(s[1]))); ol.appendChild(li);
     });
   }
@@ -206,7 +222,7 @@
   function omsg(d) {
     if (d.error === "invalid" && d.field === "pay_min") return T("L'indemnité est inférieure au minimum légal (") + (d.min || []).map(function (x, i) { return T("année ") + (i + 1) + " : " + x + " €"; }).join(", ") + T("). Si une convention collective s'applique, cochez la case correspondante.");
     if (d.error === "invalid") return T("Vérifiez ") + T(OFIELD[d.field] || "le formulaire") + ".";
-    return {not_verified: "Votre entreprise doit d'abord être vérifiée.", too_many: "Vous avez atteint le nombre maximal d'offres (30).", hidden: "Cette offre a été masquée par l'équipe."}[d.error] || msgOf(d);
+    return {not_verified: "Votre entreprise doit d'abord être vérifiée.", company_incomplete: "Complétez d'abord les informations de l'entreprise (« Modifier le profil »).", too_many: "Vous avez atteint le nombre maximal d'offres (30).", hidden: "Cette offre a été masquée par l'équipe."}[d.error] || msgOf(d);
   }
   function openOffer(x) {
     editOffer = x || null; var f = $("fOffer"); f.reset(); f.hidden = false; $("bNewOffer").hidden = true; err("errOffer", "");
@@ -331,7 +347,7 @@
     });
   }
   $("bEdit").addEventListener("click", function () {
-    if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew");
+    if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew"); f.classList.remove("signup");
     ["name", "legal", "register", "court", "chamber", "street", "zip", "city", "website", "sector", "about", "firstName", "lastName", "role", "email"].forEach(function (k) { f.elements[k].value = current[k] || ""; });
     renderOcc(current.occupations || []);
     [].forEach.call(f.querySelectorAll('input[name="support"]'), function (x) { x.checked = (current.support || []).indexOf(x.value) >= 0; });

@@ -310,4 +310,11 @@ SI.addLang("zh", {
  ": l'orientation des candidats, métier par métier.": "：为候选人提供的逐个职业指引。",
  "Berufsbildungsgesetz (BBiG)": "Berufsbildungsgesetz (BBiG)",
  "Handwerk (ZDH)": "Handwerk (ZDH)",
+ "Compléter les informations de l'entreprise": "补充企业信息",
+ "Complétez les informations de l'entreprise (forme juridique, chambre, adresse, site internet, métiers) : cliquez sur « Modifier le profil ». Elles sont nécessaires à la vérification et pour publier une offre.": "请补充企业信息（法律形式、行业协会、地址、网站、培训职业）：点击“修改资料”。这是核实和发布职位所必需的。",
+ "Complétez d'abord les informations de l'entreprise (« Modifier le profil »).": "请先补充企业信息（“修改资料”）。",
+ "La connexion avec Google a échoué. Réessayez.": "Google 登录失败，请重试。",
+ "Cochez d'abord l'acceptation des conditions.": "请先勾选同意使用条款。",
+ "Saisissez d'abord le nom de l'entreprise.": "请先填写企业名称。",
+ "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.": "此 Google 地址没有账号。请点击“注册”，填写企业名称并勾选条款后重试。",
 });

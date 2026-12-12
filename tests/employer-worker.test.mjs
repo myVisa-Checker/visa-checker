@@ -400,4 +400,55 @@ await t3("photo du profil : JPEG redimensionnée seulement, taille limitée, vis
   assert.equal((await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { photo: "" } })).data.candidate.photo, "");
 });
 
+await t3("inscription entreprise minimale : nom, contact, e-mail, mot de passe ; le reste se complète ensuite ; offre refusée tant que le profil est incomplet", async () => {
+  const env = mkEnv(), min = { sid: sid(900), consent: true, name: "Beruf Zukunft GmbH", firstName: "Jean", lastName: "Dupont", email: "jean900@beruf-zukunft.de", password: "Motdepasse-2026" };
+  const r = await call(env, "/emp/companies", { method: "POST", body: min }); assert.equal(r.status, 201, JSON.stringify(r.data));
+  const key = r.data.accessKey, me = await call(env, "/emp/me", { headers: auth(key) });
+  assert.equal(me.data.company.legal, ""); assert.equal(me.data.company.street, ""); assert.deepEqual(me.data.company.occupations, []);
+  /* une valeur fournie mais fausse reste refusée */
+  assert.equal((await call(env, "/emp/companies", { method: "POST", body: { ...min, sid: sid(901), email: "x901@beruf-zukunft.de", legal: "nimportequoi" } })).data.field, "legal");
+  assert.equal((await call(env, "/emp/companies", { method: "POST", body: { ...min, sid: sid(902), email: "x902@beruf-zukunft.de", zip: "12" } })).data.field, "zip");
+  /* en modification, les champs restent obligatoires */
+  assert.equal((await call(env, "/emp/me", { method: "PATCH", headers: auth(key), body: { legal: "" } })).data.field, "legal");
+  /* vérifiée mais incomplète : pas d'offre */
+  assert.equal((await call(env, `/emp/admin/companies/${r.data.id}/approve`, { method: "POST", headers: ADMIN, body: {} })).status, 200);
+  const o = await call(env, "/emp/me/offers", { method: "POST", headers: auth(key), body: offer() });
+  assert.equal(o.status, 403); assert.equal(o.data.error, "company_incomplete");
+  /* profil complété : l'offre passe */
+  const full = { legal: "gmbh", chamber: "ihk", street: "Hauptstraße 5", zip: "80331", city: "München", website: "https://www.beruf-zukunft.de", occupations: ["baecker"] };
+  const p = await call(env, "/emp/me", { method: "PATCH", headers: auth(key), body: full }); assert.equal(p.status, 200, JSON.stringify(p.data));
+  assert.equal(p.data.company.street, "Hauptstraße 5");
+});
+
+await t3("Google : jeton vérifié (signature, destinataire, émetteur, date, e-mail vérifié) ; connexion ou inscription candidat et entreprise ; refus sans consentement", async () => {
+  const kp = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+  const jwk = { ...(await crypto.subtle.exportKey("jwk", kp.publicKey)), kid: "k1", alg: "RS256", use: "sig" };
+  const b64 = (o) => Buffer.from(typeof o === "string" ? o : JSON.stringify(o)).toString("base64url");
+  const AUD = "158022581063-bhe1bjm1nmq4qv3aj8m1cnf33r1jbsul.apps.googleusercontent.com";
+  const tok = async (c = {}, kid = "k1", key = kp.privateKey) => { const h = b64({ alg: "RS256", kid, typ: "JWT" }), p = b64({ iss: "https://accounts.google.com", aud: AUD, exp: Math.floor(Date.now() / 1000) + 600, iat: Math.floor(Date.now() / 1000), email: "lea.google@gmail.com", email_verified: true, given_name: "Léa", family_name: "Ben Salah", ...c }); const sig = Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(h + "." + p))).toString("base64url"); return h + "." + p + "." + sig; };
+  const env = { ...mkEnv(), GOOGLE_JWKS: JSON.stringify({ keys: [jwk] }) };
+  const go = (path, body) => call(env, path, { method: "POST", body });
+  /* jetons invalides */
+  for (const bad of [await tok({ aud: "autre" }), await tok({ iss: "https://evil.example" }), await tok({ exp: Math.floor(Date.now() / 1000) - 10 }), await tok({ email_verified: false }), await tok({}, "inconnue"), (await tok()).slice(0, -4) + "AAAA", "n.importe.quoi", ""]) {
+    const r = await go("/emp/cand/google", { credential: bad, consent: true }); assert.equal(r.status, 401); assert.equal(r.data.error, "google_invalid");
+  }
+  /* candidat : compte inconnu sans consentement => 404 ; avec consentement => créé ; ensuite connexion directe */
+  assert.equal((await go("/emp/cand/google", { credential: await tok() })).data.error, "no_account");
+  const c1 = await go("/emp/cand/google", { credential: await tok(), consent: true }); assert.equal(c1.status, 200); assert.equal(c1.data.created, true); assert.match(c1.data.accessKey, /^[0-9a-f]{48}$/);
+  const me = await call(env, "/emp/cand/me", { headers: auth(c1.data.accessKey) }); assert.equal(me.data.candidate.email, "lea.google@gmail.com"); assert.equal(me.data.candidate.firstName, "Léa"); assert.equal(me.data.candidate.lastName, "Ben Salah"); assert.ok(!("pw" in me.data.candidate));
+  const c2 = await go("/emp/cand/google", { credential: await tok() }); assert.equal(c2.status, 200); assert.equal(c2.data.created, false); assert.notEqual(c2.data.accessKey, c1.data.accessKey);
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth(c2.data.accessKey) })).status, 200);
+  /* pas de connexion par mot de passe sur un compte Google */
+  assert.equal((await call(env, "/emp/cand/login", { method: "POST", body: { email: "lea.google@gmail.com", password: "Motdepasse-2026" } })).status, 401);
+  /* entreprise : nom obligatoire à l'inscription */
+  const e0 = await go("/emp/google", { credential: await tok({ email: "rh@beruf-zukunft.de" }) }); assert.equal(e0.data.error, "no_account");
+  assert.equal((await go("/emp/google", { credential: await tok({ email: "rh@beruf-zukunft.de" }), consent: true })).data.field, "name");
+  const e1 = await go("/emp/google", { credential: await tok({ email: "rh@beruf-zukunft.de" }), consent: true, name: "Beruf Zukunft GmbH" }); assert.equal(e1.status, 200); assert.equal(e1.data.created, true);
+  const em = await call(env, "/emp/me", { headers: auth(e1.data.accessKey) }); assert.equal(em.data.company.name, "Beruf Zukunft GmbH"); assert.equal(em.data.company.status, "pending"); assert.equal(em.data.company.email, "rh@beruf-zukunft.de");
+  const e2 = await go("/emp/google", { credential: await tok({ email: "rh@beruf-zukunft.de" }) }); assert.equal(e2.data.created, false);
+  assert.equal((await call(env, "/emp/me", { headers: auth(e2.data.accessKey) })).data.company.name, "Beruf Zukunft GmbH");
+  /* un compte candidat et un compte entreprise restent séparés */
+  assert.equal((await go("/emp/google", { credential: await tok() })).data.error, "no_account");
+});
+
 console.log(`${m3} tests des candidatures réussis`);

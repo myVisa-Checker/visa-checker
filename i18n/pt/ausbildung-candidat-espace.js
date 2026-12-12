@@ -250,4 +250,7 @@ SI.addLang("pt", {
 "Diplôme de fin d'études : reconnaissance pas encore demandée": "Diploma de fim de estudos: reconhecimento ainda não pedido",
 "Diplôme de fin d'études : reconnaissance en cours": "Diploma de fim de estudos: reconhecimento em curso",
 "Diplôme de fin d'études reconnu en Allemagne": "Diploma de fim de estudos reconhecido na Alemanha",
+ "La connexion avec Google a échoué. Réessayez.": "A ligação com o Google falhou. Tente novamente.",
+ "Cochez d'abord l'acceptation des conditions.": "Primeiro marque a aceitação das condições.",
+ "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "Não existe conta com este endereço Google. Clique em «Registar», marque as condições e tente novamente.",
 });

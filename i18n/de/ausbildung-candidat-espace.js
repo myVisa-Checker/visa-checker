@@ -250,4 +250,7 @@ SI.addLang("de", {
 "Diplôme de fin d'études : reconnaissance pas encore demandée": "Schulabschluss: Anerkennung noch nicht beantragt",
 "Diplôme de fin d'études : reconnaissance en cours": "Schulabschluss: Anerkennung läuft",
 "Diplôme de fin d'études reconnu en Allemagne": "Schulabschluss in Deutschland anerkannt",
+ "La connexion avec Google a échoué. Réessayez.": "Die Anmeldung mit Google ist fehlgeschlagen. Bitte erneut versuchen.",
+ "Cochez d'abord l'acceptation des conditions.": "Bitte zuerst die Nutzungsbedingungen akzeptieren.",
+ "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "Kein Konto mit dieser Google-Adresse. Klicken Sie auf „Registrieren“, akzeptieren Sie die Bedingungen und versuchen Sie es erneut.",
 });
