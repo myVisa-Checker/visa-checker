@@ -26,6 +26,7 @@ const run = (name, args) => {
 
 const unit = ["matcher", "i18n", "data"];
 for (const u of unit) run(`unitaire ausbildung/${u}`, [`ausbildung/tests/${u}.test.js`]);
+run("unitaire radar de compatibilité entreprise", ["tests/emp-match.test.mjs"]);
 run("pages par langue à jour", ["tools/build-langs.mjs", "--check"]);
 run("pages de contenu par langue à jour", ["tools/prerender-pages.mjs", "--check"]);
 run("intégration tests/run.mjs", ["tests/run.mjs"]);

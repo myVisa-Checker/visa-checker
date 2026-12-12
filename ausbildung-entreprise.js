@@ -132,6 +132,31 @@
     offersInit(c);
   }
 
+  /* ---------- Premiers pas ---------- */
+  var cnt = {offers: 0, apps: 0, msg: false}, offerById = {}, sortByMatch = false;
+  function renderSteps() {
+    var ol = $("dStepList"); if (!ol || !current) return; ol.textContent = "";
+    [[current.status === "approved", "Entreprise vérifiée par notre équipe"], [cnt.offers > 0, "Publier votre première offre"], [cnt.apps > 0, "Recevoir une première candidature"], [cnt.msg, "Écrire au candidat avec Kova"]].forEach(function (s) {
+      var li = mk("li", s[0] ? "done" : ""); li.appendChild(mk("b", "", s[0] ? "✓" : "○")); li.appendChild(document.createTextNode(T(s[1]))); ol.appendChild(li);
+    });
+  }
+  /* ---------- Radar de compatibilité (candidat ↔ offre) ---------- */
+  var RTXT = {
+    german_ok: "Allemand : niveau demandé atteint", german_1: "Allemand : un niveau en dessous de celui demandé", german_2: "Allemand : niveau nettement inférieur à celui demandé", german_unk: "Allemand : niveau non précisé",
+    avail_ok: "Disponibilité : compatible avec la date de début", avail_late: "Disponibilité : quelques mois après la date de début", avail_far: "Disponibilité : bien après la date de début", avail_unk: "Disponibilité : non indiquée",
+    cert_ok: "Diplôme : reconnu en Allemagne", cert_progress: "Diplôme : reconnaissance en cours", cert_todo: "Diplôme : reconnaissance pas encore demandée", cert_unk: "Diplôme : reconnaissance non précisée"
+  };
+  var RVERD = {high: "Très compatible", good: "Compatible", discuss: "À discuter", low: "Peu compatible", unknown: "Données insuffisantes"};
+  function radarCard(m) {
+    var d = mk("div", "radar"), h = mk("h4", "", T("Radar de compatibilité"));
+    h.appendChild(mk("span", "rv " + m.verdict, T(RVERD[m.verdict]) + (m.score === null ? "" : " · " + m.score + " %"))); d.appendChild(h);
+    if (m.score !== null) { var bar = mk("div", "rbar"), fill = mk("i"); fill.style.width = m.score + "%"; bar.appendChild(fill); d.appendChild(bar); }
+    var ul = mk("ul");
+    m.items.forEach(function (i) { ul.appendChild(mk("li", i.v, i.code === "filled" ? T("Profil complété : ") + i.n + "/5" : T(RTXT[i.code]))); });
+    d.appendChild(ul);
+    d.appendChild(mk("small", "", T("Indicatif : calculé à partir du profil déclaré par le candidat et de votre offre. La décision vous appartient.")));
+    return d;
+  }
   /* ---------- Offres de formation ---------- */
   var editOffer = null;
   function occOf(id) { return occ.filter(function (x) { return x.id === id; })[0] || {id: id, title_fr: id, title_de: "", duration_months: 36}; }
@@ -160,6 +185,7 @@
   function loadOffers() {
     api("GET", "/me/offers").then(function (d) {
       var box = $("oList"); box.textContent = ""; if (!d.ok) return;
+      cnt.offers = d.items.length; renderSteps();
       if (!d.items.length) { var p = document.createElement("p"); p.className = "muted"; p.textContent = "Aucune offre pour le moment."; box.appendChild(p); return; }
       d.items.forEach(function (x) {
         var card = document.createElement("article"); card.className = "ocard";
@@ -254,9 +280,15 @@
   function whenI18n(fn, n) { n = n || 0; if (LG === "fr" || (window.SI && window.SI.tr && window.SI.tr("Bienvenue")) || n > 40) fn(); else setTimeout(function () { whenI18n(fn, n + 1); }, 50); }
   function loadApps() {
     var box = $("aList"); box.textContent = "";
-    api("GET", "/me/applications").then(function (d) {
-      box.textContent = ""; if (!d.ok) return;
+    Promise.all([api("GET", "/me/offers"), api("GET", "/me/applications")]).then(function (rs) {
+      var d = rs[1]; box.textContent = ""; if (!d.ok) return;
+      offerById = {}; if (rs[0].ok) rs[0].items.forEach(function (o) { offerById[o.id] = o; });
+      cnt.apps = d.items.length; cnt.msg = d.items.some(function (x) { return x.messenger; }); renderSteps();
       if (!d.items.length) { box.appendChild(mk("p", "muted", "Aucune candidature pour le moment.")); return; }
+      d.items.forEach(function (x) { var of = offerById[x.offerId]; x.match = of ? window.EmpMatch.match(x.candidate, of) : null; });
+      if (sortByMatch) d.items.sort(function (a, b) { return ((b.match && b.match.score) || -1) - ((a.match && a.match.score) || -1); });
+      var sb = mk("button", "btn secondary asort", sortByMatch ? "Trier par date" : "Trier par compatibilité"); sb.type = "button";
+      sb.addEventListener("click", function () { sortByMatch = !sortByMatch; loadApps(); }); box.appendChild(sb);
       d.items.forEach(function (x) {
         var c = x.candidate, card = mk("article", "ocard acand");
         card.appendChild(mk("h3", "", c.firstName + " " + c.lastName));
@@ -264,6 +296,7 @@
         var dl = mk("dl", "fl");
         row(dl, "Nationalité", region(c.nationality)); row(dl, "Pays de résidence", region(c.country)); row(dl, "Allemand", T(GERMAN_L[c.german] || "") || c.german);
         card.appendChild(dl);
+        if (x.match) card.appendChild(radarCard(x.match));
         var mail = mk("p"); var a = mk("a", "", "✉ " + c.email); a.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Ihre Bewerbung: " + (occOf(x.offer.occupation).title_de || "Ausbildung")); mail.appendChild(a);
         if (c.cvUrl && /^https:\/\//.test(c.cvUrl)) { mail.appendChild(document.createTextNode(" · ")); var cv = mk("a", "", "Voir le CV"); cv.href = c.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer nofollow"; mail.appendChild(cv); }
         card.appendChild(mail);
