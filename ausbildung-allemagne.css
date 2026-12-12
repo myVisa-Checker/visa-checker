@@ -238,10 +238,11 @@ body.authpg .hub #pNew .eswitch{display:block}
 .letterbox{margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:end}.letterbox p{flex-basis:100%;margin:0}
 .histbox{margin:14px 0;padding:8px 12px;border:1px solid #d6e2f5;border-radius:10px}.histbox summary{cursor:pointer;font-weight:700;color:#10285a}
 
-/* Lisibilité sur téléphone : aucun texte courant sous 14 px (étiquettes en capitales : 13 px). Limité aux pages Ausbildung. */
+/* Lisibilité sur téléphone : texte de contenu à 16 px, pied de page et petites notes à 15 px, étiquettes à 14 px. Limité aux pages Ausbildung ("html" relève la priorité sur les règles de page). */
 @media (max-width:719px){
-  footer.site p,footer.site .fl a,footer.site .inner,.kovafig figcaption,.emp small,.emp .radar small,.hub small{font-size:14px;line-height:1.5}
-  .hub .cc small{font-size:13px}
-  html .pg-hero .pg-tag{font-size:13px}
-  nav.lang-alt{font-size:14px!important}
+  html main li,html main p.note,html main p.muted,html main label,html main small,html main .muted,html .hub p,html .hub li,html .hub .note,html .hub .engage li,html .hub .awhy p,html .emp p,html .emp li,html .emp label,html .emp .muted,html .emp .esteps span{font-size:16px;line-height:1.55}
+  html footer.site p,html footer.site .fl a,html footer.site .inner,html .kovafig figcaption,html .emp small,html .emp .radar small,html .hub small{font-size:15px;line-height:1.55}
+  html .hub .cc small,html .hub .cc b{font-size:14px;line-height:1.25}
+  html .pg-hero .pg-tag{font-size:14px}
+  html nav.lang-alt{font-size:15px!important}
 }
