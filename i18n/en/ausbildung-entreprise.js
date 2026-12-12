@@ -58,7 +58,7 @@ SI.addLang("en", {
  "Publier l'offre": "Publish the offer",
  "Annuler": "Cancel",
  "Candidatures reçues": "Applications received",
- "Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Pour lui répondre, écrivez-lui directement par e-mail.": "Candidates who apply with their CheckMyVisa account appear here. Indicate the stage each application has reached: the candidate sees it in their area. To reply to them, write to them directly by e-mail.",
+ "Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Passez la candidature à l'étape « entretien » : la conversation sécurisée Kova s'ouvre et les coordonnées du candidat deviennent visibles.": "Candidates who apply with their CheckMyVisa account appear here. Indicate the stage each application has reached: the candidate sees it in their area. Move the application to the “interview” stage: the secure Kova conversation opens and the candidate's contact details become visible.",
  "Bon à savoir avant de vous inscrire": "Good to know before registering",
  "Votre entreprise est vérifiée par notre équipe avant d'être visible : registre du commerce, site internet, e-mail professionnel.": "Your company is verified by our team before being visible: trade register, website, professional e-mail.",
  "Si vous modifiez le nom de l'entreprise, son numéro au registre, son site ou l'e-mail, l'entreprise repasse en vérification.": "If you change the company name, its register number, its website or the e-mail, the company goes back to verification.",

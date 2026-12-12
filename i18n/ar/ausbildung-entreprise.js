@@ -58,7 +58,7 @@ SI.addLang("ar", {
  "Publier l'offre": "نشر العرض",
  "Annuler": "إلغاء",
  "Candidatures reçues": "الطلبات المستلمة",
- "Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Pour lui répondre, écrivez-lui directement par e-mail.": "المترشحون الذين يتقدّمون بحساب CheckMyVisa يظهرون هنا. حدّد المرحلة التي بلغها كل طلب: يراها المترشح في فضائه. وللرد عليه، راسله مباشرة بالبريد الإلكتروني.",
+ "Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Passez la candidature à l'étape « entretien » : la conversation sécurisée Kova s'ouvre et les coordonnées du candidat deviennent visibles.": "يظهر هنا المرشحون الذين يتقدمون بحساب CheckMyVisa. حدّد المرحلة التي بلغها كل طلب: يراها المرشح في مساحته. انقل الطلب إلى مرحلة «المقابلة»: تُفتح محادثة Kova الآمنة وتصبح بيانات الاتصال بالمرشح مرئية.",
  "Bon à savoir avant de vous inscrire": "للعلم قبل التسجيل",
  "Votre entreprise est vérifiée par notre équipe avant d'être visible : registre du commerce, site internet, e-mail professionnel.": "يتحقق فريقنا من شركتك قبل أن تصبح مرئية: السجل التجاري والموقع الإلكتروني والبريد المهني.",
  "Si vous modifiez le nom de l'entreprise, son numéro au registre, son site ou l'e-mail, l'entreprise repasse en vérification.": "إذا غيّرت اسم الشركة أو رقمها في السجل أو موقعها أو بريدها الإلكتروني، تعود الشركة إلى مرحلة التحقق.",

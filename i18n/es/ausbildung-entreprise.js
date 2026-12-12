@@ -58,7 +58,7 @@ SI.addLang("es", {
  "Publier l'offre": "Publicar la oferta",
  "Annuler": "Cancelar",
  "Candidatures reçues": "Candidaturas recibidas",
- "Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Pour lui répondre, écrivez-lui directement par e-mail.": "Los candidatos que se presentan con su cuenta de CheckMyVisa aparecen aquí. Indique en qué etapa está cada candidatura: el candidato la ve en su espacio. Para responderle, escríbale directamente por correo electrónico.",
+ "Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Passez la candidature à l'étape « entretien » : la conversation sécurisée Kova s'ouvre et les coordonnées du candidat deviennent visibles.": "Los candidatos que se postulan con su cuenta de CheckMyVisa aparecen aquí. Indique la etapa en que está cada candidatura: el candidato la ve en su espacio. Pase la candidatura a la etapa «entrevista»: se abre la conversación segura de Kova y los datos de contacto del candidato pasan a ser visibles.",
  "Bon à savoir avant de vous inscrire": "Conviene saber antes de registrarse",
  "Votre entreprise est vérifiée par notre équipe avant d'être visible : registre du commerce, site internet, e-mail professionnel.": "Nuestro equipo verifica su empresa antes de que sea visible: registro mercantil, sitio web, correo profesional.",
  "Si vous modifiez le nom de l'entreprise, son numéro au registre, son site ou l'e-mail, l'entreprise repasse en vérification.": "Si modifica el nombre de la empresa, su número de registro, su sitio o el correo, la empresa vuelve a verificación.",

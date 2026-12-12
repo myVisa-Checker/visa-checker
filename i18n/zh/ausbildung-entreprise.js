@@ -169,7 +169,7 @@ SI.addLang("zh", {
 "Publier l'offre": "发布职位",
 "Annuler": "取消",
 "Candidatures reçues": "收到的申请",
-"Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Pour lui répondre, écrivez-lui directement par e-mail.": "使用 CheckMyVisa 账户申请的候选人将显示在这里。请注明每份申请目前所处的阶段：候选人可以在自己的空间中查看。若要回复候选人，请直接向其发送电子邮件。",
+"Les candidats qui postulent avec leur compte CheckMyVisa apparaissent ici. Indiquez l'étape où en est chaque candidature : le candidat la voit dans son espace. Passez la candidature à l'étape « entretien » : la conversation sécurisée Kova s'ouvre et les coordonnées du candidat deviennent visibles.": "使用 CheckMyVisa 账户申请的求职者会显示在这里。请标明每份申请所处的阶段：求职者会在自己的空间看到。将申请推进到“面试”阶段：Kova 安全对话随即开启，求职者的联系方式变为可见。",
 "Bon à savoir avant de vous inscrire": "注册前须知",
 "Votre entreprise est vérifiée par notre équipe avant d'être visible : registre du commerce, site internet, e-mail professionnel.": "我们的团队会在您的企业公开显示之前进行核实：商业登记信息、网站和企业电子邮箱。",
 "Si vous modifiez le nom de l'entreprise, son numéro au registre, son site ou l'e-mail, l'entreprise repasse en vérification.": "如果您修改企业名称、商业登记号码、网站或电子邮箱，企业将重新进入核实流程。",
