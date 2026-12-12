@@ -160,10 +160,9 @@ html[dir="rtl"] :where(p,li,dd,dt,h1,h2,h3,h4,h5,h6,label,td,th,blockquote,figca
 /* Bouton clair / sombre (pied de page) */
 .cmv-theme-btn{display:inline-block;margin:10px 0 0;padding:10px 16px;min-height:44px;border:1px solid var(--line,#d6e2f7);border-radius:999px;background:transparent;color:inherit;font-weight:600;font-size:15px;line-height:1.2;font-family:inherit;cursor:pointer}
 
-/* Lisibilité sur téléphone : pas de texte courant sous 14 px (pied de page 15 px, petites étiquettes en capitales 13 px). */
+/* Lisibilité sur téléphone : tout le texte courant au moins à 16 px (comme dans une conversation) ; ce qui est déjà plus grand n'est pas touché. Les titres gardent leur taille ; étiquettes en capitales (14 px), icônes, logos et menu du haut restent compacts. */
 @media (max-width:719px){
-  html footer.site p,html footer.site .inner,html footer.site .fl a,html footer.pf-sitefoot p,html footer.pf-sitefoot a,html footer>p,html footer.hgh-foot,html footer.hgh-foot a,html nav.legal button{font-size:15px;line-height:1.55}
-  html nav.lang-alt{font-size:15px!important}
-  html .why-copy,html .why-note,html .ag-sub,html .ps-note,html .cf-row small,html .history-empty,html .notice span,html .links a,html .vc-hero-assistants small,html div>small,html .hg-theme small,html .hg-role small,html footer>span,html .fl a,html nav.ps-quick a{font-size:14px;line-height:1.5}
-  html span.tag,html .pg-hero .pg-tag,html .card .tag,html .needs .ag-sub,html .ps-kick,html .why-eyebrow,html .eyebrow span,html .hgh-eyebrow,html .vc-hero-assistant-copy em,html .vc-hero-assistants-head,html .vc-hero-assistant-copy small{font-size:13px}
+  html body :is(p,li,td,th,dd,dt,label,small,figcaption,summary,blockquote,legend,a,span,button,div,footer,nav.crumbs):not(h1 *,h2 *,h3 *,h4 *,h5 *,h6 *,header:not(.pg-hero) *,svg *,.cmv-code,.cmv-lbtn *,[class*="f9-"],[class*="kv-"] *,[class*="eyebrow"],[class*="-tag"],.tag,.ps-kick,.cmv-ln,.cmv-lc,[class*="icon"],[class*="logo"],.wi,.vc-ia,.evtxt > b,.pweye,.hg-navlinks *,.hg-trust *,.ewsub,.lead,.hgh-brand *,.menu,.eform .btn,.gbtn *,.cbtn,.hg-roles-label,.hg-cb-sub,.hg-how-def p,.ask span,.fname,.sd-choice *,.vc-hero-assistant-copy em,.vc-hero-assistant-copy small):not(:has(> :is(div,p,ul,ol,table,section,h1,h2,h3,h4,h5,h6))){font-size:max(16px,1em)!important}
+  html body :is(.eyebrow,[class*="eyebrow"],.tag,[class*="-tag"],.ps-kick,.why-eyebrow,.vc-hero-assistant-copy em,.vc-hero-assistant-copy small):not(h1 *,h2 *,h3 *,h4 *,h5 *,h6 *){font-size:14px!important}
+  html nav.lang-alt,html nav.lang-alt a{font-size:16px!important}
 }

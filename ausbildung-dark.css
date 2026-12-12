@@ -183,4 +183,15 @@ html[data-theme="dark"] .hub .rcrit .i-ok{color:#aeeec6}
 html[data-theme="dark"] .hub .rcrit .i-gap{color:#ea9797}
 html[data-theme="dark"] .hub .rcrit .i-unk{color:#b1b9c5}
 html[data-theme="dark"] .cvdoc{color:#1f2328}
+html[data-theme="dark"] body .cvdoc .cvmain :is(p,li,div,span,small,a,b,i,em,strong){color:#1f2328}
+html[data-theme="dark"] body .cvdoc .cvmain h1,html[data-theme="dark"] body .cvdoc .cvmain h2{color:#10285a}
+html[data-theme="dark"] body .cvdoc .cvmain .cvsub,html[data-theme="dark"] body .cvdoc .cvmain .cvtask{color:#445}
+html[data-theme="dark"] body .cvdoc .cvmain .cvgoal{color:#1a56db}
+html[data-theme="dark"] body .cvdoc .cvside :is(p,li,div,span,small,a,b,i,em,strong){color:#fff}
+html[data-theme="dark"] body .cvdoc .cvside h2{color:#a9c1f5}
+html[data-theme="dark"] .cvsheet{color:#1f2328}
+html[data-theme="dark"] body .cvsheet :is(h3,p,div,li,span,small,a,b,i,em,strong){color:#1f2328}
+html[data-theme="dark"] body .cvsheet h4{color:#10285a}
+html[data-theme="dark"] body .cvsheet p.cvmeta{color:#334}
+html[data-theme="dark"] body .cvsheet p.cvhint{color:#667}
 }

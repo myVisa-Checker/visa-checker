@@ -95,7 +95,14 @@ for (const [outFile, files] of Object.entries(BUNDLES)) {
   if (outFile === "site-dark.css") css += `${PFX}{color-scheme:dark;--text:#e8eefc}\n`;
   for (const f of files) { CUR_FILE = f; const g = gen(parseBlocks(fs.readFileSync(f, "utf8"))); if (g) css += `/* ${f} */\n${g}` }
   if (outFile === "site-dark.css") css += `/* Ajustements manuels : images et champs de formulaire */\n${PFX} img:not([src$=".svg"]){filter:brightness(.92)}\n${PFX} input,${PFX} select,${PFX} textarea{color-scheme:dark}\n${PFX} th{background:var(--accent-soft,#102a63);color:var(--ink,#e8f0ff)}\n${PFX}{--orange:#8fb4ff;--orange-dark:#c3d6ff;--orange-soft:#102a63}\n${PFX} .cta{background:#1d4ed8;color:#fff}\n${PFX} .cta h2{color:#fff}\n${PFX} .vc-mute{color:#9fb0cf}\n`;
-  if (outFile === "ausbildung-dark.css") css += `${PFX} .cvdoc{color:#1f2328}\n`;
+  if (outFile === "ausbildung-dark.css") {
+    /* Feuille de CV : reste blanche et lisible (les règles sombres des pages ne doivent pas éclaircir son texte) */
+    const T = "p,li,div,span,small,a,b,i,em,strong", D = `${PFX} body .cvdoc`;
+    css += `${PFX} .cvdoc{color:#1f2328}\n${D} .cvmain :is(${T}){color:#1f2328}\n${D} .cvmain h1,${D} .cvmain h2{color:#10285a}\n${D} .cvmain .cvsub,${D} .cvmain .cvtask{color:#445}\n${D} .cvmain .cvgoal{color:#1a56db}\n${D} .cvside :is(${T}){color:#fff}\n${D} .cvside h2{color:#a9c1f5}\n`
+    /* Aperçu du CV côté entreprise (.cvsheet) */
+    const S = `${PFX} body .cvsheet`;
+    css += `${PFX} .cvsheet{color:#1f2328}\n${S} :is(h3,p,div,li,span,small,a,b,i,em,strong){color:#1f2328}\n${S} h4{color:#10285a}\n${S} p.cvmeta{color:#334}\n${S} p.cvhint{color:#667}\n`;
+  }
   css += "}\n"; /* uniquement à l'écran : l'impression et le PDF restent clairs */
   fs.writeFileSync(outFile, css);
   console.log(outFile, ":", css.length, "octets");
