@@ -12,7 +12,7 @@ SI.addLang("de", {
 "Votre candidature": "Ihre Bewerbung",
 "Créez votre compte ou connectez-vous avec votre clé pour envoyer votre candidature.": "Erstellen Sie Ihr Konto oder melden Sie sich mit Ihrem Zugangsschlüssel an, um Ihre Bewerbung zu senden.",
 "Créer mon compte": "Konto erstellen",
-"J'ai déjà une clé d'accès": "Ich habe bereits einen Zugangsschlüssel",
+"Clé d'accès (secours)": "Zugangsschlüssel (Notfall)",
 "Vous": "Sie",
 "Les entreprises auxquelles vous postulez vous répondent à cette adresse.": "Die Ausbildungsbetriebe, bei denen Sie sich bewerben, antworten Ihnen an diese Adresse.",
 "Choisir…": "Auswählen…",

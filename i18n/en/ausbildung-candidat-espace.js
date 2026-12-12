@@ -12,7 +12,7 @@ SI.addLang("en", {
  "Votre candidature": "Your application",
  "Créez votre compte ou connectez-vous avec votre clé pour envoyer votre candidature.": "Create your account or sign in with your key to send your application.",
  "Créer mon compte": "Create my account",
- "J'ai déjà une clé d'accès": "I already have an access key",
+ "Clé d'accès (secours)": "Access key (backup)",
  "Vous": "You",
  "Les entreprises auxquelles vous postulez vous répondent à cette adresse.": "The companies you apply to will reply to this address.",
  "Choisir…": "Choose…",

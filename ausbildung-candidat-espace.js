@@ -161,12 +161,20 @@
     if (!ON) { err("errOld", "Les comptes candidats ouvrent bientôt."); return; }
     key = v; if (e.target.elements.remember.checked) store(false, key); err("errOld", ""); open();
   });
+  /* Case des conditions non cochée : le message s'affiche à côté de la case (et non en haut de page), on y amène l'écran. */
+  function consentWarn(f) {
+    var box = f.querySelector(".consent"), m = $("errConsent");
+    if (!m) { m = document.createElement("p"); m.id = "errConsent"; m.className = "eerr"; m.setAttribute("role", "alert"); box.parentNode.insertBefore(m, box.nextSibling); }
+    m.textContent = T("Cochez d'abord l'acceptation des conditions."); m.hidden = false;
+    box.scrollIntoView({block: "center"}); f.elements.consent.focus();
+    f.elements.consent.addEventListener("change", function () { m.hidden = true; }, {once: true});
+  }
   /* Connexion ou inscription avec Google : l'adresse est vérifiée par Google ; l'inscription demande l'acceptation des conditions. */
   window.AusGoogle.start(function (cred) {
     var isNew = !$("pNew").hidden, f = $("fNew"), m = (isNew ? $("pNew") : $("pKey")).querySelector(".gerr"), say = function (t) { m.textContent = t; m.hidden = !t; };
     say(""); if (!cred) { say(T("La connexion avec Google a échoué. Réessayez.")); return; }
     var body = {credential: cred};
-    if (isNew) { if (!f.elements.consent.checked) { say(T("Cochez d'abord l'acceptation des conditions.")); return; } body.consent = true; }
+    if (isNew) { if (!f.elements.consent.checked) { say(""); consentWarn(f); return; } body.consent = true; }
     api("POST", "/cand/google", body).then(function (d) {
       if (!d.ok) { say(d.error === "no_account" ? T("Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.") : d.error === "google_invalid" ? T("La connexion avec Google a échoué. Réessayez.") : msgOf(d)); return; }
       key = d.accessKey; store(false, key); open();

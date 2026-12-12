@@ -12,7 +12,7 @@ SI.addLang("ar", {
  "Votre candidature": "طلبك",
  "Créez votre compte ou connectez-vous avec votre clé pour envoyer votre candidature.": "أنشئ حسابك أو سجّل الدخول بمفتاحك لإرسال طلبك.",
  "Créer mon compte": "إنشاء حسابي",
- "J'ai déjà une clé d'accès": "لدي مفتاح دخول بالفعل",
+ "Clé d'accès (secours)": "مفتاح الدخول (احتياطي)",
  "Vous": "أنت",
  "Les entreprises auxquelles vous postulez vous répondent à cette adresse.": "الشركات التي تتقدّم إليها سترد عليك على هذا العنوان.",
  "Choisir…": "اختر…",

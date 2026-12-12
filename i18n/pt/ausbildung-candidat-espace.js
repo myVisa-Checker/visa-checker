@@ -12,7 +12,7 @@ SI.addLang("pt", {
  "Votre candidature": "A sua candidatura",
  "Créez votre compte ou connectez-vous avec votre clé pour envoyer votre candidature.": "Crie a sua conta ou inicie sessão com a sua chave para enviar a candidatura.",
  "Créer mon compte": "Criar a minha conta",
- "J'ai déjà une clé d'accès": "Já tenho uma chave de acesso",
+ "Clé d'accès (secours)": "Chave de acesso (reserva)",
  "Vous": "Você",
  "Les entreprises auxquelles vous postulez vous répondent à cette adresse.": "As empresas a que se candidata responderão para este endereço.",
  "Choisir…": "Escolher…",

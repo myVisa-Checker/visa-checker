@@ -12,7 +12,7 @@ SI.addLang("zh", {
 "Votre candidature": "您的申请",
 "Créez votre compte ou connectez-vous avec votre clé pour envoyer votre candidature.": "创建账户或使用您的访问密钥登录，以提交申请。",
 "Créer mon compte": "创建我的账户",
-"J'ai déjà une clé d'accès": "我已经有访问密钥",
+"Clé d'accès (secours)": "访问密钥（备用）",
 "Vous": "您",
 "Les entreprises auxquelles vous postulez vous répondent à cette adresse.": "您申请的企业将通过此地址回复您。",
 "Choisir…": "请选择…",
