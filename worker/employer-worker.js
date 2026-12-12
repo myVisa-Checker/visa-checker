@@ -33,6 +33,7 @@
    Compte candidat et candidatures (étape 3) — gratuit pour le candidat :
      POST   /emp/candidates           inscription {sid, consent, firstName, lastName, email, country, nationality, german, occupations, about, cvUrl} -> {id, accessKey}
      GET|PATCH|DELETE /emp/cand/me    (Bearer clé candidat) profil ; DELETE efface aussi toutes ses candidatures
+                                      PATCH : 30 par heure ; champs facultatifs du CV : mainOccupation (parmi occupations), cvLang (fr|de|en), edu[].recog|recogRef|recogDate
      GET    /emp/cand/me/applications (Bearer clé candidat) ses candidatures avec l'historique des étapes
      POST   /emp/cand/me/applications {offerId, message}   une seule candidature par offre ; offre publique uniquement
      POST   /emp/cand/me/applications/:id/withdraw
@@ -214,6 +215,9 @@ function readCandidate(b, partial) {
   if (has("nationality")) { o.nationality = String(b.nationality == null ? "" : b.nationality).trim().toUpperCase(); if (o.nationality && !/^[A-Z]{2}$/.test(o.nationality)) return { error: "nationality" }; }
   if (has("german")) { const g = b.german == null ? "" : b.german; if (g !== "" && !CAND_GERMAN.includes(g)) return { error: "german" }; o.german = g; }
   if (has("occupations")) o.occupations = pick(b.occupations, OCCUPATIONS, OCCUPATIONS.length);
+  /* Métier principal (parmi les métiers choisis ; les autres sont secondaires) et langue du CV : facultatifs */
+  if (has("mainOccupation")) { const m = b.mainOccupation == null ? "" : b.mainOccupation; if (m !== "" && !OCCUPATIONS.includes(m)) return { error: "mainOccupation" }; o.mainOccupation = m; }
+  if (has("cvLang")) { const l = b.cvLang == null ? "" : b.cvLang; if (!["", "fr", "de", "en"].includes(l)) return { error: "cvLang" }; o.cvLang = l; }
   if (has("about")) o.about = str(b.about, 1000);
   if (has("cvUrl")) { o.cvUrl = str(b.cvUrl, LIM.url); if (o.cvUrl && !(urlOk(o.cvUrl) && /^https:/.test(o.cvUrl))) return { error: "cvUrl" }; }
   /* CV complet (tout est facultatif) */
@@ -229,10 +233,11 @@ function readCandidate(b, partial) {
   if (has("skills")) o.skills = str(b.skills, 300);
   if (has("photo")) { const ph = typeof b.photo === "string" ? b.photo : ""; if (ph && !(ph.length <= 60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(ph))) return { error: "photo" }; o.photo = ph; }
   if (has("langs")) o.langs = rows(b.langs, 6, (r) => { const l = str(r.l, 30), v = CV_LVL.includes(r.v) ? r.v : ""; return l && v ? { l, v } : null; });
-  if (has("edu")) o.edu = rows(b.edu, 5, (r) => { const t = str(r.t, 100); return t ? { t, s: str(r.s, 100), p: str(r.p, 40) } : null; });
+  if (has("edu")) o.edu = rows(b.edu, 5, (r) => { const t = str(r.t, 100); if (!t) return null; const d = { t, s: str(r.s, 100), p: str(r.p, 40) }; /* reconnaissance du diplôme : facultative, ajoutée seulement si fournie */ if (EDU_RECOG.includes(r.recog) && r.recog) d.recog = r.recog; const rr = str(r.recogRef, 80); if (rr) d.recogRef = rr; const rd = str(r.recogDate, 7); if (/^\d{4}-(0[1-9]|1[0-2])$/.test(rd)) d.recogDate = rd; return d; });
   if (has("exp")) o.exp = rows(b.exp, 5, (r) => { const t = str(r.r, 100); return t ? { r: t, o: str(r.o, 100), p: str(r.p, 40), d: str(r.d, 300) } : null; });
   return { data: o };
 }
+const EDU_RECOG = ["", "todo", "progress", "recognised", "notneeded"];
 const CV_LVL = ["native", "A1", "A2", "B1", "B2", "C1", "C2"];
 const rows = (a, max, f) => (Array.isArray(a) ? a.slice(0, max).map((r) => (r && typeof r === "object" ? f(r) : null)).filter(Boolean) : []);
 /* Mot de passe candidat : PBKDF2-SHA256 (100 000 itérations, sel aléatoire), jamais stocké en clair. */
@@ -283,8 +288,8 @@ const saveCand = (env, u) => env.KV.put("u:" + u.id, JSON.stringify(u));
 async function candMe(req, env) { const k = bearer(req); if (!k) return null; const id = await env.KV.get("ck:" + (await candKeyHash(env, k))); return id ? loadCand(env, id) : null; }
 const candView = (u) => { const { kh, eh, pw, sessions, ...rest } = u; return rest; };
 /* Profil transmis à une entreprise qui a reçu la candidature */
-const PHONE_OPEN = ["interview", "contract", "visa", "arrived"];
-const candForEmployer = (u, a) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "", birthDate: u.birthDate || "", birthPlace: u.birthPlace || "", city: u.city || "", interests: u.interests || "", certStatus: u.certStatus || "", langs: u.langs || [], edu: u.edu || [], exp: u.exp || [], skills: u.skills || "", license: u.license || "", availability: u.availability || "", photo: u.photo || "", phone: a && PHONE_OPEN.includes(a.status) ? u.phone || "" : "", address: a && PHONE_OPEN.includes(a.status) ? u.address || "" : "" } : null);
+const CONTACT_OPEN = ["interview", "contract", "visa", "arrived"]; /* étapes où les coordonnées (téléphone, adresse ; e-mail à partir du lot suivant) sont transmises */
+const candForEmployer = (u, a) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "", birthDate: u.birthDate || "", birthPlace: u.birthPlace || "", city: u.city || "", interests: u.interests || "", certStatus: u.certStatus || "", langs: u.langs || [], edu: u.edu || [], exp: u.exp || [], skills: u.skills || "", license: u.license || "", availability: u.availability || "", photo: u.photo || "", phone: a && CONTACT_OPEN.includes(a.status) ? u.phone || "" : "", address: a && CONTACT_OPEN.includes(a.status) ? u.address || "" : "" } : null);
 const appMeta = (a) => ({ s: a.status, c: a.companyId, u: a.candidateId, f: a.offerId, t: a.updatedAt });
 const saveApp = (env, a) => env.KV.put("a:" + a.id, JSON.stringify(a), { metadata: appMeta(a) });
 /* ---- Messagerie KOVA (candidat <-> entreprise), ouverte seulement après acceptation par l'entreprise ---- */
@@ -421,12 +426,17 @@ async function handleCandidates(req, env, path, m, ip, url) {
       if (m === "PATCH") {
         r = await readJson(req, MAX_BODY_PROFILE); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
         const v = readCandidate(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+        /* Contrôles avant tout effet : limite de débit, puis métier principal demandé = parmi les métiers (envoyés ou déjà enregistrés) */
+        if (!(await limit(env, "cpatch:" + u.id, 30, 3600))) return fail(req, env, 429, "rate");
+        if (v.data.mainOccupation && !(v.data.occupations || u.occupations || []).includes(v.data.mainOccupation)) return fail(req, env, 400, "invalid", { field: "mainOccupation" });
         if (v.data.email && v.data.email !== u.email) {
           const eh = await sha256("ue|" + v.data.email + (env.SECRET || "")), taken = await env.KV.get("ue:" + eh);
           if (taken && taken !== u.id) return fail(req, env, 409, "email_taken");
           await env.KV.delete("ue:" + u.eh); await env.KV.put("ue:" + eh, u.id); u.eh = eh;
         }
-        Object.assign(u, v.data); u.updatedAt = now(); await saveCand(env, u); return json(req, env, { ok: true, candidate: candView(u) });
+        Object.assign(u, v.data);
+        if (u.mainOccupation && !(u.occupations || []).includes(u.mainOccupation)) u.mainOccupation = ""; /* liste réduite : le principal retiré s'efface */
+        u.updatedAt = now(); await saveCand(env, u); return json(req, env, { ok: true, candidate: candView(u) });
       }
       return fail(req, env, 405, "method");
     }

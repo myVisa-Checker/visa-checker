@@ -451,4 +451,37 @@ await t3("Google : jeton vérifié (signature, destinataire, émetteur, date, e-
   assert.equal((await go("/emp/google", { credential: await tok() })).data.error, "no_account");
 });
 
+await t3("lot A : métier principal, langue du CV, reconnaissance du diplôme, limite de débit ; anciens profils inchangés", async () => {
+  const env = mkEnv(); const u = await regCand(env, 31);
+  const patch = (b, key = u.accessKey) => call(env, "/emp/cand/me", { method: "PATCH", headers: auth(key), body: b });
+  const me = async () => (await call(env, "/emp/cand/me", { headers: auth(u.accessKey) })).data.candidate;
+  /* ancien profil : aucun des nouveaux champs n'est obligatoire */
+  const m0 = await me(); assert.ok(!m0.mainOccupation && !m0.cvLang, "champs absents sur un profil existant");
+  assert.equal((await patch({ german: "B1" })).status, 200);
+  /* langue du CV */
+  assert.equal((await patch({ cvLang: "it" })).data.field, "cvLang");
+  for (const l of ["de", "en", "fr", ""]) assert.equal((await patch({ cvLang: l })).data.candidate.cvLang, l);
+  /* métier principal : doit être un métier du catalogue ET parmi les métiers choisis */
+  assert.equal((await patch({ occupations: ["fachinformatiker", "industriemechaniker"], mainOccupation: "fachinformatiker" })).data.candidate.mainOccupation, "fachinformatiker");
+  assert.equal((await patch({ mainOccupation: "inconnu" })).data.field, "mainOccupation");
+  assert.equal((await patch({ mainOccupation: "kfz_mechatroniker" })).data.field, "mainOccupation", "hors métiers choisis");
+  assert.equal((await patch({ mainOccupation: "industriemechaniker" })).data.candidate.mainOccupation, "industriemechaniker");
+  assert.equal((await me()).mainOccupation, "industriemechaniker");
+  /* liste réduite : le principal retiré s'efface, les métiers restants sont conservés */
+  const r = await patch({ occupations: ["fachinformatiker"] }); assert.equal(r.data.candidate.mainOccupation, ""); assert.deepEqual(r.data.candidate.occupations, ["fachinformatiker"]);
+  /* un refus ne modifie rien */
+  assert.equal((await patch({ about: "ne doit pas passer", mainOccupation: "kfz_mechatroniker" })).status, 400); assert.notEqual((await me()).about, "ne doit pas passer");
+  /* reconnaissance du diplôme dans la formation ; champs facultatifs, valeurs contrôlées */
+  const e = await patch({ edu: [{ t: "Baccalauréat", s: "Lycée", p: "2015", recog: "progress", recogRef: "ZAB-123", recogDate: "2026-05" }, { t: "Licence", recog: "invalide", recogDate: "2026-13" }, { t: "Sans champs" }] });
+  assert.equal(e.status, 200); const ed = e.data.candidate.edu;
+  assert.deepEqual(ed[0], { t: "Baccalauréat", s: "Lycée", p: "2015", recog: "progress", recogRef: "ZAB-123", recogDate: "2026-05" });
+  assert.deepEqual(ed[1], { t: "Licence", s: "", p: "" }, "valeurs invalides ignorées");
+  assert.deepEqual(ed[2], { t: "Sans champs", s: "", p: "" }, "ancienne forme conservée");
+  /* limite de débit du PATCH : 30 par heure et par candidat, sans effet de bord au refus */
+  const u2 = await regCand(env, 32); let last;
+  for (let i = 0; i < 31; i++) last = await patch({ about: "x" + i }, u2.accessKey);
+  assert.equal(last.status, 429); assert.equal(last.data.error, "rate");
+  assert.equal((await call(env, "/emp/cand/me", { headers: auth(u2.accessKey) })).data.candidate.about, "x29");
+});
+
 console.log(`${m3} tests des candidatures réussis`);
