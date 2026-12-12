@@ -22,7 +22,7 @@
   function show(id) {
     ["pNew", "pKey", "pOld", "pKeyShow", "pDash", "pApps", "pApply", "pCheck", "pCv"].forEach(function (x) { $(x).hidden = x !== id && !(x === "pApps" && id === "pDash") && !(x === "pApply" && id === "pDash" && target); });
     document.querySelector(".etabs").hidden = true; document.body.classList.toggle("authpg", ["pNew", "pKey", "pOld"].indexOf(id) >= 0 && !editing);
-    $("pTarget").hidden = !$("tOffer").textContent || id === "pDash";
+    $("pTarget").hidden = !$("tOffer").textContent || id === "pDash" || !!key;
   }
   function tab(which) { $("tabNew").setAttribute("aria-selected", String(which === "new")); $("tabKey").setAttribute("aria-selected", String(which !== "new")); show(which === "new" ? "pNew" : which === "old" ? "pOld" : "pKey") }
   function err(id, msg) { $(id).textContent = msg || ""; $(id).hidden = !msg; if (msg) $(id).scrollIntoView({block: "center", behavior: "smooth"}); }
@@ -383,7 +383,7 @@
     api("POST", "/cand/me/applications", {offerId: target.id, message: msg}).then(function (d) {
       $("bApply").disabled = false;
       if (!d.ok) { err("errApply", msgOf(d)); return; }
-      target = null; history.replaceState(null, "", location.pathname); $("pApply").hidden = true; loadApps(true);
+      target = null; history.replaceState(null, "", location.pathname); $("pApply").hidden = true; loadApps(true, d.application);
     });
   });
   $("bApplyCancel").addEventListener("click", function () { target = null; history.replaceState(null, "", location.pathname); $("pApply").hidden = true; });
@@ -439,10 +439,12 @@
       });
     });
   }
-  function loadApps(justSent) {
+  function loadApps(justSent, sent) {
     var box = $("aList"); box.textContent = T("Chargement…");
     api("GET", "/cand/me/applications").then(function (d) {
       box.textContent = ""; if (!d.ok) { box.appendChild(el("p", "eerr", msgOf(d))); return; }
+      /* la liste serveur peut mettre jusqu'à une minute à montrer une candidature toute neuve : on affiche celle que le serveur vient de confirmer */
+      d.items = d.items || []; if (sent && sent.id && !d.items.some(function (x) { return x.id === sent.id; })) d.items.unshift(sent);
       loadMatch((d.items || []).filter(function (x) { return x.status !== "withdrawn"; }).map(function (x) { return x.offerId || (x.offer && x.offer.id); }).filter(Boolean));
       if (justSent) box.appendChild(el("p", "okmsg", "Candidature envoyée ✓ L'entreprise peut voir votre CV. Suivez sa réponse ici."));
       if (!d.items.length) { var p = el("p", "muted", "Aucune candidature pour le moment. "); var a = el("a", "", "Voir les offres"); a.href = "./ausbildung-offres.html"; p.appendChild(a); box.appendChild(p); return; }
