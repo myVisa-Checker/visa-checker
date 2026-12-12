@@ -76,6 +76,7 @@
       </fieldset>
       <fieldset class="profonly"><legend>Contact et situation</legend>
         <p class="muted">Ces informations composent votre CV. Seules les entreprises auxquelles vous postulez peuvent le voir. Le téléphone et l'adresse ne leur sont montrés qu'à partir de l'entretien.</p>
+        <div class="photobox"><img id="photoPrev" alt="" width="84" height="84" hidden><div><label class="photolab">Photo (facultative)<input type="file" id="photoIn" accept="image/*"></label><small>Redimensionnée sur votre appareil. Visible seulement par les entreprises auxquelles vous postulez.</small> <button type="button" class="linkbtn" id="photoDel" hidden>Retirer la photo</button></div></div>
         <div class="row2">
           <label>Date de naissance<input name="birthDate" type="date" min="1940-01-01" autocomplete="bday"></label>
           <label>Lieu de naissance<input name="birthPlace" maxlength="80"></label>
@@ -108,6 +109,7 @@
       <label class="ck consent"><input type="checkbox" name="consent" required> J'accepte les <a href="./conditions.html">conditions d'utilisation</a> et la <a href="./confidentialite.html">politique de confidentialité</a>. Je comprends que mon profil est transmis uniquement aux entreprises auxquelles je postule. *</label>
       <p class="eerr" id="errNew" role="alert" hidden></p>
       <button class="btn" type="submit" id="bNew">Créer mon compte</button>
+      <button class="btn secondary profonly" type="button" id="bGenCv">Vérifier et générer mon CV</button>
     </form>
       <figure class="kovafig"><img src="./images/kova-apercu-640.webp" srcset="./images/kova-apercu-640.webp 640w, ./images/kova-apercu-1200.webp 1200w" sizes="(min-width:760px) 640px, 92vw" width="1200" height="800" alt="Kova" loading="lazy"><figcaption>Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.</figcaption></figure>
   </section>
@@ -165,6 +167,7 @@
     <div class="ebtns">
       <a class="btn" href="./ausbildung-offres.html" id="bBrowse">Voir les offres</a>
       <button type="button" class="btn secondary" id="bEdit">Modifier mon profil</button>
+      <button type="button" class="btn secondary" id="bCv">Mon CV</button>
       <button type="button" class="btn secondary" id="bOut">Se déconnecter</button>
       <button type="button" class="btn danger" id="bDel">Supprimer mon compte</button>
     </div>
@@ -173,6 +176,23 @@
     <h2 id="ap1" data-t="how.h">Le parcours expliqué en 4 grandes étapes</h2>
     <ol class="asteps"><li class="ast"><img src="./images/aus-step1.webp" width="360" height="360" alt="" loading="lazy"><div><span class="an">1</span><h3 data-t="s1.h">Choisir son métier</h3><p data-t="s1.p">Découvrir les métiers proposés, les secteurs et les conditions d'accès.</p></div></li><li class="ast"><img src="./images/aus-step2.webp" width="360" height="360" alt="" loading="lazy"><div><span class="an">2</span><h3 data-t="s2.h">Trouver une entreprise formatrice</h3><p data-t="s2.p">Comprendre les candidatures, les entretiens et le contrat d'apprentissage.</p></div></li><li class="ast"><img src="./images/aus-step3.webp" width="360" height="360" alt="" loading="lazy"><div><span class="an">3</span><h3 data-t="s3.h">Préparer son dossier</h3><p data-t="s3.p">CV, lettre de motivation, diplômes, traduction et démarches administratives.</p></div></li><li class="ast"><img src="./images/aus-step4.webp" width="360" height="360" alt="" loading="lazy"><div><span class="an">4</span><h3 data-t="s4.h">Visa et départ</h3><p data-t="s4.p">Comprendre les démarches consulaires, le visa et la préparation au départ.</p></div></li></ol>
   </section>
+  </section>
+
+  <section id="pCheck" class="edash" hidden>
+    <h2>Vérifier mon CV</h2>
+    <p class="muted">Contrôlez vos informations avant de générer votre CV.</p>
+    <ul class="chk" id="chkList"></ul>
+    <p class="eerr" id="errCheck" role="alert" hidden></p>
+    <div class="ebtns"><button type="button" class="btn" id="bCvGo">Générer mon CV</button><button type="button" class="btn secondary" id="bCvFix">Corriger mon profil</button></div>
+  </section>
+
+  <section id="pCv" class="edash" hidden>
+    <h2>Mon CV</h2>
+    <div id="cvOut"></div>
+    <div class="ebtns"><button type="button" class="btn" id="bCvPdf">Télécharger en PDF</button></div>
+    <p class="muted">Envoyez-le à une entreprise par Kova, par e-mail ou comme vous le souhaitez.</p>
+    <h3>Et maintenant ?</h3>
+    <div class="ebtns"><a class="btn" href="./ausbildung/">Choisir mon métier</a><a class="btn secondary" href="./ausbildung-offres.html">Chercher les entreprises</a><button type="button" class="btn secondary" id="bCvBack">Retour à mon espace</button></div>
   </section>
 
   <section id="pApps" class="edash" hidden>

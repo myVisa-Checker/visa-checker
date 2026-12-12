@@ -223,6 +223,7 @@
     var d = mk("div", "cvsheet");
     function sec(title, nodes) { if (!nodes.length) return; var s = mk("section"); s.appendChild(mk("h4", "", title)); nodes.forEach(function (n) { s.appendChild(n); }); d.appendChild(s); }
     function ln(t) { return mk("p", "", t); }
+    if (c.photo) { var ph = mk("img", "cvphoto"); ph.src = c.photo; ph.alt = ""; ph.width = 96; ph.height = 96; d.appendChild(ph); }
     d.appendChild(mk("h3", "", c.firstName + " " + c.lastName));
     var who = [];
     if (c.birthDate) who.push(T("Né(e) le ") + new Date(c.birthDate + "T00:00:00").toLocaleDateString(LG === "ar" ? "ar" : LG === "zh" ? "zh-CN" : LG) + (c.birthPlace ? T(" à ") + c.birthPlace : ""));

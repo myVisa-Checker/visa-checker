@@ -68,6 +68,7 @@ const APP_STATUSES = ["received", "interview", "contract", "visa", "arrived", "r
 const CAND_GERMAN = ["none", "A1", "A2", "B1", "B2", "C1", "C2"];
 const MAX_ACTIVE_APPS = 20;
 const MAX_BODY = 12000;
+const MAX_BODY_PROFILE = 70000; /* mise à jour du profil : CV complet et photo (JPEG redimensionnée, 60 000 caractères au plus) */
 const LIMO = { desc: 1500, req: 800, city: 80 };
 const LIM = { sid: /^emp-[0-9a-f]{16}$/, name: 120, reg: 40, court: 80, street: 120, zip: /^\d{5}$/, city: 80, url: 200, sector: 80, first: 60, last: 60, role: 80, email: 254, note: 300, about: 600 };
 
@@ -131,9 +132,9 @@ async function limit(env, key, max, windowSec) {
   const k = "rl:" + key, n = parseInt((await env.KV.get(k)) || "0", 10) || 0;
   if (n >= max) return false; await env.KV.put(k, String(n + 1), { expirationTtl: Math.max(60, windowSec) }); return true;
 }
-async function readJson(req) {
-  const len = parseInt(req.headers.get("Content-Length") || "0", 10); if (len > MAX_BODY) return { tooBig: true };
-  const text = await req.text(); if (text.length > MAX_BODY) return { tooBig: true };
+async function readJson(req, max = MAX_BODY) {
+  const len = parseInt(req.headers.get("Content-Length") || "0", 10); if (len > max) return { tooBig: true };
+  const text = await req.text(); if (text.length > max) return { tooBig: true };
   try { const b = JSON.parse(text || "{}"); return b && typeof b === "object" && !Array.isArray(b) ? { body: b } : { bad: true }; } catch (e) { return { bad: true }; }
 }
 async function isAdmin(req, env) {
@@ -222,6 +223,7 @@ function readCandidate(b, partial) {
   if (has("availability")) { const a = str(b.availability, 7); if (a && !/^\d{4}-(0[1-9]|1[0-2])$/.test(a)) return { error: "availability" }; o.availability = a; }
   if (has("license")) { const l = b.license == null ? "" : b.license; if (!["", "no", "B", "other"].includes(l)) return { error: "license" }; o.license = l; }
   if (has("skills")) o.skills = str(b.skills, 300);
+  if (has("photo")) { const ph = typeof b.photo === "string" ? b.photo : ""; if (ph && !(ph.length <= 60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(ph))) return { error: "photo" }; o.photo = ph; }
   if (has("langs")) o.langs = rows(b.langs, 6, (r) => { const l = str(r.l, 30), v = CV_LVL.includes(r.v) ? r.v : ""; return l && v ? { l, v } : null; });
   if (has("edu")) o.edu = rows(b.edu, 5, (r) => { const t = str(r.t, 100); return t ? { t, s: str(r.s, 100), p: str(r.p, 40) } : null; });
   if (has("exp")) o.exp = rows(b.exp, 5, (r) => { const t = str(r.r, 100); return t ? { r: t, o: str(r.o, 100), p: str(r.p, 40), d: str(r.d, 300) } : null; });
@@ -245,7 +247,7 @@ async function candMe(req, env) { const k = bearer(req); if (!k) return null; co
 const candView = (u) => { const { kh, eh, pw, sessions, ...rest } = u; return rest; };
 /* Profil transmis à une entreprise qui a reçu la candidature */
 const PHONE_OPEN = ["interview", "contract", "visa", "arrived"];
-const candForEmployer = (u, a) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "", birthDate: u.birthDate || "", birthPlace: u.birthPlace || "", city: u.city || "", interests: u.interests || "", certStatus: u.certStatus || "", langs: u.langs || [], edu: u.edu || [], exp: u.exp || [], skills: u.skills || "", license: u.license || "", availability: u.availability || "", phone: a && PHONE_OPEN.includes(a.status) ? u.phone || "" : "", address: a && PHONE_OPEN.includes(a.status) ? u.address || "" : "" } : null);
+const candForEmployer = (u, a) => (u ? { firstName: u.firstName, lastName: u.lastName, email: u.email, country: u.country, nationality: u.nationality, german: u.german, about: u.about || "", cvUrl: u.cvUrl || "", birthDate: u.birthDate || "", birthPlace: u.birthPlace || "", city: u.city || "", interests: u.interests || "", certStatus: u.certStatus || "", langs: u.langs || [], edu: u.edu || [], exp: u.exp || [], skills: u.skills || "", license: u.license || "", availability: u.availability || "", photo: u.photo || "", phone: a && PHONE_OPEN.includes(a.status) ? u.phone || "" : "", address: a && PHONE_OPEN.includes(a.status) ? u.address || "" : "" } : null);
 const appMeta = (a) => ({ s: a.status, c: a.companyId, u: a.candidateId, f: a.offerId, t: a.updatedAt });
 const saveApp = (env, a) => env.KV.put("a:" + a.id, JSON.stringify(a), { metadata: appMeta(a) });
 /* ---- Messagerie KOVA (candidat <-> entreprise), ouverte seulement après acceptation par l'entreprise ---- */
@@ -362,7 +364,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
         return json(req, env, { ok: true, deleted: true });
       }
       if (m === "PATCH") {
-        r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
+        r = await readJson(req, MAX_BODY_PROFILE); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
         const v = readCandidate(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
         if (v.data.email && v.data.email !== u.email) {
           const eh = await sha256("ue|" + v.data.email + (env.SECRET || "")), taken = await env.KV.get("ue:" + eh);

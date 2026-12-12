@@ -202,3 +202,23 @@ body.authpg .hub #pNew .eswitch{display:block}
 .kovafig figcaption{margin-top:8px;font-size:.85rem;color:#556}
 /* Inscription minimale : le reste du profil se remplit ensuite dans l'espace */
 #fNew.signup .profonly{display:none}
+
+/* Photo, vérification et CV généré */
+.photobox{display:flex;gap:14px;align-items:center;margin:10px 0}
+.photobox img{border-radius:50%;object-fit:cover;border:2px solid #d6e2f5;width:84px;height:84px}
+.photolab{display:block}
+.chk{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px}
+.chk .ok{color:#14702e}.chk .ko{color:#b3261e;font-weight:600}.chk .tip{color:#556}
+.cvdoc{display:grid;grid-template-columns:minmax(150px,32%) 1fr;border:1px solid #d6e2f5;border-radius:12px;overflow:hidden;background:#fff;margin:12px 0;font-size:.92rem;line-height:1.45}
+.cvside{background:#12306b;color:#fff;padding:18px 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cvside h3{margin:16px 0 4px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#a9c1f5}
+.cvside p{margin:2px 0;overflow-wrap:anywhere}
+.cvphoto{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #fff;margin:0 auto 6px}
+.cvmain{padding:18px 18px}
+.cvmain h1{margin:0 0 4px;font-size:1.6rem;color:#10285a}
+.cvmain h3{margin:16px 0 4px;padding-bottom:3px;border-bottom:2px solid #d6e2f5;font-size:.95rem;color:#10285a}
+.cvmain p{margin:3px 0}
+.cvsub{color:#445}.cvgoal{color:#1a56db;font-weight:600}.cvtask{margin-inline-start:12px!important;font-size:.88rem;color:#445}
+@media(max-width:560px){.cvdoc{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:0}#cvPrint .cvdoc{border:0;border-radius:0;margin:0;min-height:297mm;grid-template-columns:70mm 1fr}}
+.cvsheet .cvphoto{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 0 8px;border:2px solid #d6e2f5}

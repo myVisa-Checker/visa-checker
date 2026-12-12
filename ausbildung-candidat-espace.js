@@ -13,14 +13,14 @@
   var GERMAN_L = {none: "aucune notion", A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2"};
   var STEPS = [["received", "Envoyée"], ["interview", "Entretien"], ["contract", "Contrat signé"], ["visa", "Visa"], ["arrived", "Arrivée"]];
   var STATUS_TXT = {received: "📥 Envoyée : l'entreprise l'examine.", interview: "💬 Entretien : l'entreprise souhaite vous rencontrer. Surveillez vos e-mails.", contract: "📝 Contrat de formation signé. Préparez votre visa.", visa: "🛂 Démarches de visa en cours.", arrived: "🎉 Arrivé en Allemagne. Bonne formation !", rejected: "❌ Non retenue. Ne vous découragez pas : postulez à d'autres offres.", withdrawn: "↩ Retirée par vous."};
-  var FIELD = {firstName: "le prénom", lastName: "le nom", email: "l'e-mail", nationality: "la nationalité", country: "le pays où vous vivez", german: "le niveau d'allemand", cvUrl: "le lien du CV (https://…)", birthDate: "la date de naissance", phone: "le téléphone", availability: "la disponibilité", license: "le permis de conduire", certStatus: "la reconnaissance du diplôme", password: "le mot de passe (8 caractères minimum)", consent: "l'acceptation des conditions", message: "le message (50 caractères minimum)"};
+  var FIELD = {firstName: "le prénom", lastName: "le nom", email: "l'e-mail", nationality: "la nationalité", country: "le pays où vous vivez", german: "le niveau d'allemand", cvUrl: "le lien du CV (https://…)", birthDate: "la date de naissance", photo: "la photo", phone: "le téléphone", availability: "la disponibilité", license: "le permis de conduire", certStatus: "la reconnaissance du diplôme", password: "le mot de passe (8 caractères minimum)", consent: "l'acceptation des conditions", message: "le message (50 caractères minimum)"};
   var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", login: "E-mail ou mot de passe incorrect.", email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez.", offer_unavailable: "Cette offre n'est plus disponible.", already_applied: "Vous avez déjà postulé à cette offre.", too_many: "Vous avez déjà 20 candidatures en cours. Retirez-en une pour postuler ailleurs.", closed: "Cette candidature est déjà close.", not_found: "Candidature introuvable."};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function region(code) { try { return new Intl.DisplayNames([LG], {type: "region"}).of(code) || code; } catch (e) { return code; } }
   function store(get, val) { try { if (get) return localStorage.getItem(LS) || ""; if (val) localStorage.setItem(LS, val); else localStorage.removeItem(LS); } catch (e) { /* stockage indisponible */ } return ""; }
   function show(id) {
-    ["pNew", "pKey", "pOld", "pKeyShow", "pDash", "pApps", "pApply"].forEach(function (x) { $(x).hidden = x !== id && !(x === "pApps" && id === "pDash") && !(x === "pApply" && id === "pDash" && target); });
+    ["pNew", "pKey", "pOld", "pKeyShow", "pDash", "pApps", "pApply", "pCheck", "pCv"].forEach(function (x) { $(x).hidden = x !== id && !(x === "pApps" && id === "pDash") && !(x === "pApply" && id === "pDash" && target); });
     document.querySelector(".etabs").hidden = true; document.body.classList.toggle("authpg", ["pNew", "pKey", "pOld"].indexOf(id) >= 0 && !editing);
     $("pTarget").hidden = !$("tOffer").textContent || id === "pDash";
   }
@@ -102,7 +102,7 @@
     o.email = o.email.toLowerCase(); if (o.cvUrl && !/^https?:\/\//i.test(o.cvUrl)) o.cvUrl = "https://" + o.cvUrl;
     o.occupations = [].slice.call(f.querySelectorAll('input[name="occupations"]:checked')).map(function (x) { return x.value; });
     CVF.forEach(function (k) { o[k] = (f.elements[k].value || "").trim(); });
-    o.langs = boxes.langs.get(); o.edu = boxes.edu.get(); o.exp = boxes.exp.get();
+    o.langs = boxes.langs.get(); o.edu = boxes.edu.get(); o.exp = boxes.exp.get(); o.photo = photoData;
     return o;
   }
   function pwOk(p) { return typeof p === "string" && p.length >= 8 && p.length <= 128; }
@@ -182,10 +182,89 @@
     if (target) { $("apOffer").textContent = offerLine(target, target.company.name); $("fApply").reset(); err("errApply", ""); }
     loadApps();
   }
+  /* Photo : recadrée en carré et réduite sur l'appareil (JPEG), jamais envoyée en grand format */
+  var photoData = "";
+  function setPhoto(v) { photoData = v || ""; var im = $("photoPrev"); im.hidden = !photoData; if (photoData) im.src = photoData; $("photoDel").hidden = !photoData; }
+  $("photoDel").addEventListener("click", function () { setPhoto(""); $("photoIn").value = ""; });
+  $("photoIn").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f || !/^image\//.test(f.type)) return;
+    var rd = new FileReader(), img = new Image();
+    img.onload = function () {
+      var S = 320, c = document.createElement("canvas"); c.width = S; c.height = S; var x = c.getContext("2d"), m = Math.min(img.width, img.height);
+      x.fillStyle = "#fff"; x.fillRect(0, 0, S, S); x.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+      var q = 0.85, d = c.toDataURL("image/jpeg", q); while (d.length > 55000 && q > 0.4) { q -= 0.1; d = c.toDataURL("image/jpeg", q); }
+      if (d.length > 55000) { err("errNew", T("Photo trop lourde. Choisissez-en une autre.")); return; }
+      err("errNew", ""); setPhoto(d);
+    };
+    img.onerror = function () { err("errNew", T("Photo illisible. Choisissez-en une autre.")); };
+    rd.onerror = img.onerror; rd.onload = function () { img.src = rd.result; }; rd.readAsDataURL(f);
+  });
+
+  /* Vérification puis génération du CV (aperçu et PDF) */
+  var cvSrc = "dash", cvForm = null;
+  var CERT = {todo: "Diplôme de fin d'études : reconnaissance pas encore demandée", progress: "Diplôme de fin d'études : reconnaissance en cours", recognised: "Diplôme de fin d'études reconnu en Allemagne"};
+  var LIC = {no: "Non", B: "Permis B", other: "Autre permis"};
+  function cvData(src) { return src === "form" ? Object.assign({}, current || {}, read($("fNew"))) : current; }
+  function cvDoc(c) {
+    var d = el("div", "cvdoc"), side = el("aside", "cvside"), main = el("div", "cvmain");
+    function sec(box, title, nodes) { if (!nodes.length) return; var s = el("section"); s.appendChild(el("h3", "", T(title))); nodes.forEach(function (n) { s.appendChild(n); }); box.appendChild(s); }
+    function ln(t) { return el("p", "", t); }
+    if (c.photo) { var im = el("img", "cvphoto"); im.src = c.photo; im.alt = ""; im.width = 120; im.height = 120; side.appendChild(im); }
+    var ct = [ln(c.email)]; if (c.phone) ct.push(ln(c.phone)); if (c.address) ct.push(ln(c.address)); if (c.city) ct.push(ln(c.city + (c.country ? ", " + region(c.country) : "")));
+    sec(side, "Contact", ct);
+    var lg = []; if (c.german) lg.push(ln(T("Allemand : ") + (T(GERMAN_L[c.german] || "") || c.german))); (c.langs || []).forEach(function (x) { lg.push(ln(x.l + " : " + (x.v === "native" ? T("Langue maternelle") : x.v))); });
+    sec(side, "Langues", lg);
+    var sk = []; if (c.skills) sk.push(ln(c.skills)); if (c.license) sk.push(ln(T("Permis de conduire : ") + T(LIC[c.license])));
+    sec(side, "Compétences", sk);
+    if (c.interests) sec(side, "Centres d'intérêt", [ln(c.interests)]);
+    main.appendChild(el("h1", "", c.firstName + " " + c.lastName));
+    var who = []; if (c.birthDate) who.push(T("Né(e) le ") + new Date(c.birthDate + "T00:00:00").toLocaleDateString(LG === "ar" ? "ar" : LG === "zh" ? "zh-CN" : LG) + (c.birthPlace ? T(" à ") + c.birthPlace : ""));
+    if (c.nationality) who.push(T("Nationalité : ") + region(c.nationality)); if (c.availability) who.push(T("Disponible à partir de ") + c.availability);
+    if (who.length) main.appendChild(el("p", "cvsub", who.join(" · ")));
+    main.appendChild(el("p", "cvgoal", T("Candidature pour une formation en alternance (Ausbildung) en Allemagne")));
+    if (c.about) sec(main, "Présentation", [ln(c.about)]);
+    sec(main, "Formation", (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(T(CERT[c.certStatus]))] : []));
+    sec(main, "Expérience", (c.exp || []).map(function (x) { var b = el("div"); b.appendChild(ln([x.p, x.r, x.o].filter(Boolean).join(" · "))); if (x.d) b.appendChild(el("p", "cvtask", x.d)); return b; }));
+    d.appendChild(side); d.appendChild(main); return d;
+  }
+  function openCheck(src) {
+    cvSrc = src; var c = cvData(src), ul = $("chkList"); ul.textContent = ""; err("errCheck", "");
+    var items = [
+      ["Prénom, nom et e-mail", !!(c.firstName && c.lastName && c.email), true], ["Nationalité", !!c.nationality, true], ["Pays où vous vivez", !!c.country, true], ["Niveau d'allemand", !!c.german, true],
+      ["Date et lieu de naissance", !!(c.birthDate && c.birthPlace), false], ["Ville et téléphone", !!(c.city && c.phone), false], ["Au moins une langue", !!(c.langs && c.langs.length), false],
+      ["Au moins une formation", !!(c.edu && c.edu.length), false], ["Au moins une expérience ou un stage", !!(c.exp && c.exp.length), false], ["Compétences", !!c.skills, false], ["Photo (facultative)", !!c.photo, false]
+    ], ok = true;
+    items.forEach(function (it) {
+      var li = el("li", it[1] ? "ok" : it[2] ? "ko" : "tip", (it[1] ? "✓ " : it[2] ? "✗ " : "○ ") + T(it[0]) + (it[1] ? "" : it[2] ? " — " + T("obligatoire") : " — " + T("conseillé")));
+      if (!it[1] && it[2]) ok = false; ul.appendChild(li);
+    });
+    $("bCvGo").disabled = !ok; show("pCheck"); window.scrollTo(0, 0);
+  }
+  function renderCv(c) { $("cvOut").textContent = ""; $("cvOut").appendChild(cvDoc(c)); show("pCv"); window.scrollTo(0, 0); }
+  $("bGenCv").addEventListener("click", function () { openCheck("form"); });
+  $("bCv").addEventListener("click", function () { openCheck("dash"); });
+  $("bCvFix").addEventListener("click", function () { if (cvSrc === "form") show("pNew"); else $("bEdit").click(); });
+  $("bCvBack").addEventListener("click", function () { dash(current); });
+  $("bCvGo").addEventListener("click", function () {
+    if (cvSrc === "dash") { renderCv(current); return; }
+    var f = $("fNew"), o = read(f); $("bCvGo").disabled = true; err("errCheck", "");
+    api("PATCH", "/cand/me", o).then(function (d) {
+      $("bCvGo").disabled = false;
+      if (!d.ok) { err("errCheck", msgOf(d)); return; }
+      current = d.candidate; editing = false; f.classList.add("signup"); $("bNew").textContent = "Créer mon compte"; renderCv(current);
+    });
+  });
+  $("bCvPdf").addEventListener("click", function () {
+    var old = $("cvPrint"); if (old) old.remove();
+    var w = el("div"); w.id = "cvPrint"; w.appendChild(cvDoc(current)); document.body.appendChild(w); document.body.classList.add("printing-cv");
+    var done = function () { document.body.classList.remove("printing-cv"); w.remove(); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done); window.print();
+  });
+
   $("bEdit").addEventListener("click", function () {
     if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew"); f.classList.remove("signup");
     ["firstName", "lastName", "email", "nationality", "country", "german", "about", "cvUrl"].forEach(function (k) { f.elements[k].value = current[k] || ""; });
-    CVF.forEach(function (k) { f.elements[k].value = current[k] || ""; }); boxes.langs.set(current.langs); boxes.edu.set(current.edu); boxes.exp.set(current.exp);
+    CVF.forEach(function (k) { f.elements[k].value = current[k] || ""; }); boxes.langs.set(current.langs); boxes.edu.set(current.edu); boxes.exp.set(current.exp); setPhoto(current.photo || "");
     renderOcc(current.occupations || []); f.querySelector(".consent").hidden = true; $("bNew").textContent = "Enregistrer";
     document.querySelector(".etabs").hidden = true; ["pDash", "pApps", "pApply", "pKey"].forEach(function (x) { $(x).hidden = true; }); $("pNew").hidden = false; window.scrollTo(0, 0);
   });

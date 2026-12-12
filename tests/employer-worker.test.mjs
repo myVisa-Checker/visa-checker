@@ -388,4 +388,16 @@ await t3("CV complet : champs validés ; téléphone et adresse masqués avant l
   assert.equal(up.data.candidate.skills, "Mécanique"); assert.equal(up.data.candidate.langs.length, 0);
 });
 
+await t3("photo du profil : JPEG redimensionnée seulement, taille limitée, visible par l'entreprise saisie ; retrait possible", async () => {
+  const env = mkEnv(); const { a, off, u } = await setup(env, 320);
+  const jpg = "data:image/jpeg;base64," + "A".repeat(2000);
+  for (const bad of ["data:image/png;base64,AAAA", "data:image/jpeg;base64,<script>", "data:image/jpeg;base64," + "A".repeat(61000), "http://x/y.jpg"])
+    assert.equal((await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { photo: bad } })).data.field, "photo");
+  assert.equal((await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { photo: "data:image/jpeg;base64," + "A".repeat(71000) } })).status, 413, "corps trop gros");
+  assert.equal((await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { photo: jpg } })).data.candidate.photo, jpg);
+  await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } });
+  assert.equal((await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0].candidate.photo, jpg);
+  assert.equal((await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { photo: "" } })).data.candidate.photo, "");
+});
+
 console.log(`${m3} tests des candidatures réussis`);
