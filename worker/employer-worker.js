@@ -366,6 +366,20 @@ async function kovaCall(env, path, payload) {
   return data;
 }
 const kovaId = (a) => "ausb-" + a.id;
+/* ---- Préparation : CV joint à la candidature via Kova (DÉSACTIVÉ). Le contrat réel de l'API Kova pour les pièces jointes n'est pas connu :
+   rien n'est envoyé, aucune route n'est ajoutée, aucun appel réseau n'est fait. Seul le contenu qui serait transmis est défini ici (kovaPackage) :
+   le CV figé de la candidature, SANS e-mail, téléphone ni adresse (ils ne sortent qu'à partir de l'entretien). */
+const kovaCvOn = (env) => env.KOVA_CV_ATTACH === "1"; /* absent = désactivé */
+function kovaPackage(a) {
+  if (!a || !a.cv) return null;
+  const d = a.cv.d || {}, safe = {}; for (const k of CV_FIELDS) if (k in d && !["email", "phone", "address", "photo"].includes(k)) safe[k] = d[k];
+  return { v: 1, agreementId: kovaId(a), applicationId: a.id, cvHash: a.cv.hash, cvAt: a.cv.at, cvLang: d.cvLang || "", hasPhoto: !!a.cv.photoRef, cv: safe };
+}
+async function kovaAttachCv(env, a) {
+  if (!kovaCvOn(env)) return { sent: false, reason: "disabled" };
+  if (!kovaOn(env)) return { sent: false, reason: "kova_not_configured" };
+  return { sent: false, reason: "contract_missing" }; /* à écrire quand le contrat de l'API Kova sera fourni ; ne jamais deviner le format */
+}
 /* Ferme la conversation (refus, retrait, arrivée, suppression de compte) ; sans effet si elle n'a jamais été ouverte */
 async function kovaClose(env, a) {
   if (!kovaOn(env) || !a || !a.kova) return;
@@ -535,7 +549,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       await addVersion(env, u); const cap = await cvCapture(env, u); /* le CV envoyé est figé : une modification ou restauration ultérieure du profil ne le change pas */
       const a = { id, candidateId: u.id, companyId: c.id, offerId: f.id, createdAt: now(), message, history: [], cv: { v: 1, at: now(), hash: cap.hash, photoRef: cap.photoRef, d: cap.d },
         offer: { occupation: f.occupation, city: f.city, start: f.start, companyName: c.name, website: c.website } };
-      step(a, "received", "candidate"); await saveApp(env, a);
+      step(a, "received", "candidate"); await saveApp(env, a); await kovaAttachCv(env, a);
       const { candidateId, companyId, kova, cv, ...out } = a; return json(req, env, { ok: true, application: { ...out, cvInfo: { v: cv.v, at: cv.at, lang: cv.d.cvLang || "" }, messenger: false } }, 201);
     }
     if (ca[2] === "withdraw" && m === "POST") {
@@ -778,4 +792,4 @@ export default {
   },
   async scheduled(event, env, ctx) { ctx.waitUntil(Promise.all([purge(env), purgeApps(env)]).then((r) => console.log("employers purge", JSON.stringify(r)))); }
 };
-export { OCCUPATIONS, DURATION, MIN_PAY, LEGAL, CHAMBERS, SUPPORT, checks, readCompany, minPay };
+export { kovaPackage, kovaAttachCv, OCCUPATIONS, DURATION, MIN_PAY, LEGAL, CHAMBERS, SUPPORT, checks, readCompany, minPay };

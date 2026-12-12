@@ -588,4 +588,23 @@ await t3("lot B3 : pas d'e-mail ni de téléphone dans les textes libres", async
   const s2 = await call(env, "/emp/candidates", { method: "POST", body: cand(361, { about: "voir moi@example.org" }) }); assert.equal(s2.status, 400); assert.equal(s2.data.error, "contact_in_text");
 });
 
+await t3("lot K : préparation Kova pour le CV — désactivée, aucun envoi, aucune coordonnée dans le paquet", async () => {
+  const W = await import("../worker/employer-worker.js");
+  const env = mkEnv(); const { off, u } = await setup(env, 370);
+  await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { email: "sentinelle370@example.org", phone: "+216 71 370 370", address: "370 rue Sentinelle", photo: "data:image/jpeg;base64," + "D".repeat(500), about: "Profil" } });
+  const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+  const a = JSON.parse(env.KV.m.get("a:" + id).v), pkg = W.kovaPackage(a), flat = JSON.stringify(pkg);
+  assert.equal(pkg.cvHash, a.cv.hash); assert.equal(pkg.applicationId, id); assert.equal(pkg.hasPhoto, true);
+  for (const x of ["sentinelle370", "+216", "rue Sentinelle", "DDDD", "@"]) assert.ok(!flat.includes(x), "fuite dans le paquet Kova : " + x);
+  assert.equal(W.kovaPackage(null), null); assert.equal(W.kovaPackage({ id: "x" }), null);
+  /* désactivé par défaut ; même activé, rien n'est envoyé tant que le contrat Kova est inconnu */
+  const real = globalThis.fetch; let net = 0; globalThis.fetch = async () => { net++; throw new Error("réseau interdit"); };
+  try {
+    assert.deepEqual(await W.kovaAttachCv({}, a), { sent: false, reason: "disabled" });
+    assert.deepEqual(await W.kovaAttachCv({ KOVA_CV_ATTACH: "1" }, a), { sent: false, reason: "kova_not_configured" });
+    assert.deepEqual(await W.kovaAttachCv({ KOVA_CV_ATTACH: "1", KOVA_API_URL: "https://k.example", KOVA_HMAC_KEY_ID: "k", KOVA_HMAC_SECRET: "s" }, a), { sent: false, reason: "contract_missing" });
+  } finally { globalThis.fetch = real; }
+  assert.equal(net, 0, "aucun appel réseau");
+});
+
 console.log(`${m3} tests des candidatures réussis`);
