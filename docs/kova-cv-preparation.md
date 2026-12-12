@@ -1,22 +1,26 @@
-# Kova : CV joint à la candidature (lot K) — état : BLOQUÉ, architecture préparée et désactivée
+# Kova et le CV (lot K) — limitation volontaire de l'intégration
 
-## Décision de RT
-Le CV peut accompagner la candidature dès son envoi, **sans ouvrir prématurément la messagerie Kova**. Rien ne doit être développé sur les pièces jointes tant que le contrat réel de l'API Kova n'est pas disponible : seule une architecture compatible, **désactivée par défaut**, est préparée.
+**Décision de RT (12/12/2026, voie 2) :** aucun envoi automatique du CV vers Kova. L'architecture de Kova est conservée telle quelle : pas de modification de son code, pas de nouvelle route, pas de déploiement Kova.
 
-## Ce qui est en place (Worker `visa-employers`)
-- `kovaCvOn(env)` : vrai seulement si le réglage `KOVA_CV_ATTACH` vaut `"1"` (absent = désactivé).
-- `kovaPackage(application)` : définit **ce qui serait transmis** : le CV figé de la candidature (`a.cv`), version, date, langue, empreinte, présence d'une photo. **Sans e-mail, téléphone, adresse ni photo** (ils ne sortent qu'à partir de l'entretien, étape `interview`).
-- `kovaAttachCv(env, application)` : appelée après la création d'une candidature. Retourne `{sent:false, reason}` : `disabled` (défaut), `kova_not_configured`, ou `contract_missing` (réglage activé mais contrat inconnu). **Aucun appel réseau, aucune route, aucun stockage.**
-- Tests (`tests/employer-worker.test.mjs`, « lot K ») : le paquet ne contient aucune coordonnée ; aucun appel réseau, même avec le réglage activé.
+## Ce que fait le produit
+1. **À la candidature**, l'entreprise voit le CV figé de la candidature **dans CheckMyVisa** (langue choisie par le candidat, photo à la demande). E-mail, téléphone et adresse restent masqués jusqu'à l'étape entretien.
+2. **À l'entretien**, la messagerie Kova s'ouvre (invitation signée existante). Le candidat peut alors **joindre lui-même son PDF** dans la conversation (les PDF sont acceptés par Kova, 25 Mo maximum).
+3. Le CV n'est **jamais** envoyé automatiquement vers Kova. Les textes affichés au candidat le disent explicitement.
 
-## Ce qui manque (à fournir par RT / l'équipe Kova avant tout développement)
-1. Endpoint et méthode pour attacher un document à un accord (`agreementId`), ou format du paquet (JSON direct, fichier, URL signée).
-2. Format du document attendu (JSON structuré, PDF généré côté serveur, autre) et types de contenu acceptés.
-3. Taille maximale, nombre de pièces, durée de conservation côté Kova, règles de suppression/RGPD.
-4. Signature : mêmes en-têtes HMAC (`x-kova-key-id`, `x-kova-timestamp`, `x-kova-nonce`, `x-kova-signature`) ou non ; chaîne signée pour une requête avec fichier.
-5. Idempotence (une candidature = un envoi), codes d'erreur et comportement si l'accord n'existe pas encore (la messagerie n'est ouverte qu'à l'entretien).
-6. Qui peut lire la pièce côté Kova avant l'ouverture de la messagerie.
-7. Décision de produit : le CV part-il avec la candidature (déjà visible côté entreprise dans CheckMyVisa) ou seulement à l'étape entretien ?
+## Pourquoi (contrat Kova lu dans le code fourni, archive « Kova-corrige.zip »)
+- Voie signée (HMAC) pour CheckMyVisa : uniquement `POST /v1/integrations/checkmyvisa/invitations` et `POST /v1/integrations/checkmyvisa/agreements/:id/close`.
+- Pièces jointes : routes de **session utilisateur** (`POST /v1/conversations/:id/attachments`, `POST /v1/attachments/:id/complete`, `GET /v1/attachments/:id/url`), dans une conversation, par un participant connecté. Aucune route signée pour qu'un Worker dépose un fichier.
+- La conversation n'existe qu'à partir de l'invitation, donc à l'étape entretien.
 
-## Quand le contrat sera fourni
-Écrire le corps de `kovaAttachCv` (après le contrôle `contract_missing`), ajouter un test avec un faux serveur Kova, activer `KOVA_CV_ATTACH=1` seulement après validation. Ne rien deviner du format.
+## Ce qui reste dans le Worker (inerte, non supprimé)
+- `kovaPackage(candidature)` : descriptif du CV figé **sans** e-mail, téléphone, adresse ni photo (testé).
+- `kovaAttachCv(env, candidature)` : désactivé par défaut (`KOVA_CV_ATTACH` absent) ; même activé, retourne `{sent:false, reason:"not_supported_by_kova"}`. Aucun appel réseau, aucune route (testé avec `fetch` interdit).
+- Ils ne créent aucun envoi ni aucun lien ; ils servent seulement de point d'extension si Kova ajoute un jour une route signée pour les pièces jointes.
+
+## Si Kova évolue un jour
+Il faudrait une route signée côté Kova (dépôt d'un fichier dans une conversation, idempotence, signature, taille, conservation) **et** trancher la question produit : la conversation n'existant qu'à l'entretien, un CV « à la candidature » exigerait de la créer plus tôt, ce qui contredit la décision actuelle. Rien de cela n'est développé.
+
+## Vérifications faites
+- Test Worker : la candidature est visible de l'entreprise avec le CV (sans coordonnées), `messenger:false` à l'étape « reçue ».
+- Test Worker : le paquet ne contient aucune coordonnée ; aucun appel réseau, même réglage activé.
+- Textes : « Envoyez-le à une entreprise par Kova, par e-mail… » (qui suggérait un envoi via Kova) et « L'entreprise vous répondra par e-mail » (faux depuis le masquage de l'e-mail) remplacés en 7 langues.

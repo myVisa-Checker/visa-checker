@@ -590,19 +590,22 @@ await t3("lot B3 : pas d'e-mail ni de téléphone dans les textes libres", async
 
 await t3("lot K : préparation Kova pour le CV — désactivée, aucun envoi, aucune coordonnée dans le paquet", async () => {
   const W = await import("../worker/employer-worker.js");
-  const env = mkEnv(); const { off, u } = await setup(env, 370);
+  const env = mkEnv(); const { a: co, off, u } = await setup(env, 370);
   await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { email: "sentinelle370@example.org", phone: "+216 71 370 370", address: "370 rue Sentinelle", photo: "data:image/jpeg;base64," + "D".repeat(500), about: "Profil" } });
   const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+  /* le CV reste accessible à l'entreprise dans CheckMyVisa dès la candidature (sans coordonnées) */
+  const seen = (await call(env, "/emp/me/applications", { headers: auth(co.accessKey) })).data.items.find((x) => x.id === id);
+  assert.ok(seen, "candidature visible par l'entreprise"); assert.equal(seen.candidate.about, "Profil"); assert.equal(seen.candidate.firstName, "Amina"); assert.equal(seen.candidate.email, ""); assert.equal(seen.candidate.phone, ""); assert.equal(seen.candidate.hasPhoto, true); assert.equal(seen.messenger, false, "messagerie Kova non ouverte à ce stade");
   const a = JSON.parse(env.KV.m.get("a:" + id).v), pkg = W.kovaPackage(a), flat = JSON.stringify(pkg);
   assert.equal(pkg.cvHash, a.cv.hash); assert.equal(pkg.applicationId, id); assert.equal(pkg.hasPhoto, true);
   for (const x of ["sentinelle370", "+216", "rue Sentinelle", "DDDD", "@"]) assert.ok(!flat.includes(x), "fuite dans le paquet Kova : " + x);
   assert.equal(W.kovaPackage(null), null); assert.equal(W.kovaPackage({ id: "x" }), null);
-  /* désactivé par défaut ; même activé, rien n'est envoyé tant que le contrat Kova est inconnu */
+  /* désactivé par défaut ; même activé, rien n'est envoyé : Kova n'a pas de route signée pour les pièces jointes (limitation volontaire) */
   const real = globalThis.fetch; let net = 0; globalThis.fetch = async () => { net++; throw new Error("réseau interdit"); };
   try {
     assert.deepEqual(await W.kovaAttachCv({}, a), { sent: false, reason: "disabled" });
     assert.deepEqual(await W.kovaAttachCv({ KOVA_CV_ATTACH: "1" }, a), { sent: false, reason: "kova_not_configured" });
-    assert.deepEqual(await W.kovaAttachCv({ KOVA_CV_ATTACH: "1", KOVA_API_URL: "https://k.example", KOVA_HMAC_KEY_ID: "k", KOVA_HMAC_SECRET: "s" }, a), { sent: false, reason: "contract_missing" });
+    assert.deepEqual(await W.kovaAttachCv({ KOVA_CV_ATTACH: "1", KOVA_API_URL: "https://k.example", KOVA_HMAC_KEY_ID: "k", KOVA_HMAC_SECRET: "s" }, a), { sent: false, reason: "not_supported_by_kova" });
   } finally { globalThis.fetch = real; }
   assert.equal(net, 0, "aucun appel réseau");
 });

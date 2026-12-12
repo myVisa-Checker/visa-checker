@@ -444,7 +444,7 @@
     api("GET", "/cand/me/applications").then(function (d) {
       box.textContent = ""; if (!d.ok) { box.appendChild(el("p", "eerr", msgOf(d))); return; }
       loadMatch((d.items || []).filter(function (x) { return x.status !== "withdrawn"; }).map(function (x) { return x.offerId || (x.offer && x.offer.id); }).filter(Boolean));
-      if (justSent) box.appendChild(el("p", "okmsg", "Candidature envoyée ✓ L'entreprise vous répondra par e-mail."));
+      if (justSent) box.appendChild(el("p", "okmsg", "Candidature envoyée ✓ L'entreprise peut voir votre CV. Suivez sa réponse ici."));
       if (!d.items.length) { var p = el("p", "muted", "Aucune candidature pour le moment. "); var a = el("a", "", "Voir les offres"); a.href = "./ausbildung-offres.html"; p.appendChild(a); box.appendChild(p); return; }
       d.items.forEach(function (x) {
         var card = el("article", "ocard");

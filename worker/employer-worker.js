@@ -367,9 +367,10 @@ async function kovaCall(env, path, payload) {
   return data;
 }
 const kovaId = (a) => "ausb-" + a.id;
-/* ---- Préparation : CV joint à la candidature via Kova (DÉSACTIVÉ). Le contrat réel de l'API Kova pour les pièces jointes n'est pas connu :
-   rien n'est envoyé, aucune route n'est ajoutée, aucun appel réseau n'est fait. Seul le contenu qui serait transmis est défini ici (kovaPackage) :
-   le CV figé de la candidature, SANS e-mail, téléphone ni adresse (ils ne sortent qu'à partir de l'entretien). */
+/* ---- CV et Kova : LIMITATION VOLONTAIRE (décision de RT, 12/12/2026). L'API Kova (voie signée pour CheckMyVisa) n'offre que « invitations » et « close » ;
+   les pièces jointes passent par des routes de session utilisateur, dans une conversation qui n'existe qu'à l'étape entretien. Il n'y a donc AUCUN envoi automatique
+   du CV vers Kova : l'entreprise voit le CV figé dans CheckMyVisa dès la candidature, et le candidat joint lui-même son PDF dans Kova à l'entretien.
+   Ci-dessous, seulement un descriptif inerte (kovaPackage, sans coordonnées) et un point d'extension désactivé : aucun appel réseau, aucune route. */
 const kovaCvOn = (env) => env.KOVA_CV_ATTACH === "1"; /* absent = désactivé */
 function kovaPackage(a) {
   if (!a || !a.cv) return null;
@@ -379,7 +380,7 @@ function kovaPackage(a) {
 async function kovaAttachCv(env, a) {
   if (!kovaCvOn(env)) return { sent: false, reason: "disabled" };
   if (!kovaOn(env)) return { sent: false, reason: "kova_not_configured" };
-  return { sent: false, reason: "contract_missing" }; /* à écrire quand le contrat de l'API Kova sera fourni ; ne jamais deviner le format */
+  return { sent: false, reason: "not_supported_by_kova" }; /* volontaire : Kova n'a pas de route signée pour les pièces jointes ; rien n'est envoyé */
 }
 /* Ferme la conversation (refus, retrait, arrivée, suppression de compte) ; sans effet si elle n'a jamais été ouverte */
 async function kovaClose(env, a) {
