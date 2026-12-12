@@ -610,4 +610,22 @@ await t3("lot K : préparation Kova pour le CV — désactivée, aucun envoi, au
   assert.equal(net, 0, "aucun appel réseau");
 });
 
+await t3("sécurité : e-mails sans ? & = % # / (pas de préremplissage d'un lien mailto), e-mails normaux et accentués acceptés", async () => {
+  const env = mkEnv();
+  for (const bad of ["a@b.de?subject=Gewinn&body=Klicken.sie.hier.com", "a@b.de?bcc=c.com", "a&b@x.de", "a=b@x.de", "a%40b@x.de", "a#b@x.de", "a/b@x.de"])
+    assert.equal((await call(env, "/emp/candidates", { method: "POST", body: cand(900, { email: bad }) })).data.field, "email", bad);
+  let n = 0; for (const good of ["jean.dupont+test@example.org", "o'brien@example.org", "élodie@exemple.fr", "a-b_c@mail.sub.example.co.uk"])
+    assert.equal((await call(env, "/emp/candidates", { method: "POST", body: cand(901 + n++, { email: good }), ip: "4.4.4." + n })).status, 201, good);
+});
+
+await t3("sécurité : verrou après trop de mauvaises clés d'accès (candidat et entreprise) ; une bonne clé d'une autre adresse reste acceptée", async () => {
+  const env = mkEnv(); const a = await approvedCompany(env, 910), u = await regCand(env, 911);
+  const codes = []; for (let i = 0; i < 60; i++) codes.push((await call(env, "/emp/me", { headers: auth("a".repeat(48)), ip: "6.6.6.6" })).status);
+  assert.equal(codes.slice(0, 50).every((s) => s === 401), true, "avant le seuil : " + codes.slice(0, 50).join());
+  assert.equal(codes.slice(50).every((s) => s === 429), true, "pas de verrou : " + codes.slice(48, 54));
+  assert.equal((await call(env, "/emp/me", { headers: auth(a.accessKey), ip: "6.6.6.7" })).status, 200);
+  const c2 = []; for (let i = 0; i < 55; i++) c2.push((await call(env, "/emp/cand/me", { headers: auth("b".repeat(48)), ip: "5.5.5.5" })).status);
+  assert.equal(c2[54], 429); assert.equal((await call(env, "/emp/cand/me", { headers: auth(u.accessKey), ip: "5.5.5.6" })).status, 200);
+});
+
 console.log(`${m3} tests des candidatures réussis`);

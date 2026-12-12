@@ -92,7 +92,11 @@ const fail = (req, env, status, error, extra = {}) => json(req, env, { ok: false
 
 /* ---------- Lecture et contrôle des champs ---------- */
 const str = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max) : "");
-const emailOk = (e) => e.length <= LIM.email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+/* E-mail : lettres, chiffres et . _ + ' - seulement (pas de ? & = % # / : ils permettraient de préremplir l'objet ou le texte d'un lien mailto:) */
+const emailOk = (e) => e.length <= LIM.email && /^[\p{L}\p{N}._+'-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}$/u.test(e);
+/* Verrou des mauvaises clés d'accès : le compteur (rl:<nom>:<ip>) était incrémenté mais jamais testé ; seuil large car plusieurs personnes peuvent partager une adresse IP mobile */
+const BAD_KEY_MAX = 50;
+async function keyLocked(env, name, ip) { return (parseInt((await env.KV.get("rl:" + name + ":" + ip)) || "0", 10) || 0) >= BAD_KEY_MAX; }
 function urlOk(u) { try { const x = new URL(u); return (x.protocol === "https:" || x.protocol === "http:") && /\./.test(x.hostname) && u.length <= LIM.url; } catch (e) { return false; } }
 const host = (u) => { try { return new URL(u).hostname.toLowerCase().replace(/^www\./, ""); } catch (e) { return ""; } };
 const pick = (a, allowed, max) => (Array.isArray(a) ? [...new Set(a.filter((x) => allowed.includes(x)))].slice(0, max) : []);
@@ -483,7 +487,8 @@ async function handleCandidates(req, env, path, m, ip, url) {
   const cvr = /^\/emp\/cand\/me\/cv-versions(?:\/([0-9a-f]{16})\/(restore))?$/.exec(path);
   if (cvr) {
     if (!(await limit(env, "cme:" + ip, 120, 900))) return fail(req, env, 429, "rate");
-    const u = await candMe(req, env); if (!u) { await limit(env, "cmebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (await keyLocked(env, "cmebad", ip)) return fail(req, env, 429, "locked");
+    const u = await candMe(req, env); if (!u) { await limit(env, "cmebad:" + ip, BAD_KEY_MAX, 900); return fail(req, env, 401, "key"); }
     if (!cvr[1] && m === "GET") return json(req, env, { ok: true, items: (await loadVersions(env, u.id)).map((x) => ({ id: x.id, at: x.at, lang: (x.d && x.d.cvLang) || "", photo: !!x.photoRef, occupations: (x.d && x.d.occupations) || [] })), max: MAX_CV_VERSIONS });
     if (!cvr[1] && m === "POST") {
       if (!(await limit(env, "cvv:" + u.id, 20, 3600))) return fail(req, env, 429, "rate");
@@ -505,7 +510,8 @@ async function handleCandidates(req, env, path, m, ip, url) {
   const ca = /^\/emp\/cand\/me(?:\/applications(?:\/([0-9a-f]{20})\/(withdraw|messenger))?)?$/.exec(path);
   if (ca) {
     if (!(await limit(env, "cme:" + ip, 120, 900))) return fail(req, env, 429, "rate");
-    const u = await candMe(req, env); if (!u) { await limit(env, "cmebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (await keyLocked(env, "cmebad", ip)) return fail(req, env, 429, "locked");
+    const u = await candMe(req, env); if (!u) { await limit(env, "cmebad:" + ip, BAD_KEY_MAX, 900); return fail(req, env, 401, "key"); }
     if (path === "/emp/cand/me") {
       if (m === "GET") return json(req, env, { ok: true, candidate: candView(u) });
       if (m === "DELETE") {
@@ -570,7 +576,8 @@ async function handleCandidates(req, env, path, m, ip, url) {
   const ea = /^\/emp\/me\/applications(?:\/([0-9a-f]{20})(\/messenger|\/photo)?)?$/.exec(path);
   if (ea) {
     if (!(await limit(env, "me:" + ip, 120, 900))) return fail(req, env, 429, "rate");
-    const c = await me(req, env); if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (await keyLocked(env, "mebad", ip)) return fail(req, env, 429, "locked");
+    const c = await me(req, env); if (!c) { await limit(env, "mebad:" + ip, BAD_KEY_MAX, 900); return fail(req, env, 401, "key"); }
     if (!ea[1] && m === "GET") {
       const of = url.searchParams.get("offer") || "";
       const items = [];
@@ -713,8 +720,9 @@ async function handle(req, env) {
   /* ----- Espace de l'entreprise (clé d'accès) ----- */
   if (path === "/emp/me") {
     if (!(await limit(env, "me:" + ip, 120, 900))) return fail(req, env, 429, "rate");
+    if (await keyLocked(env, "mebad", ip)) return fail(req, env, 429, "locked");
     const c = await me(req, env);
-    if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (!c) { await limit(env, "mebad:" + ip, BAD_KEY_MAX, 900); return fail(req, env, 401, "key"); }
     if (m === "GET") return json(req, env, { ok: true, company: ownView(c) });
     if (m === "DELETE") { await removeOffersOf(env, c.id); const cids = new Set(); for (const k of await scanApps(env, (x) => x.c === c.id)) { await kovaClose(env, await loadApp(env, k.name.slice(2))); await env.KV.delete(k.name); if (k.metadata && k.metadata.u) cids.add(k.metadata.u); } for (const x of cids) await gcPhotos(env, x); await remove(env, c); return json(req, env, { ok: true, deleted: true }); }
     if (m === "PATCH") {
@@ -737,7 +745,8 @@ async function handle(req, env) {
   const mo = /^\/emp\/me\/offers(?:\/([0-9a-f]{20}))?$/.exec(path);
   if (mo) {
     if (!(await limit(env, "me:" + ip, 120, 900))) return fail(req, env, 429, "rate");
-    const c = await me(req, env); if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
+    if (await keyLocked(env, "mebad", ip)) return fail(req, env, 429, "locked");
+    const c = await me(req, env); if (!c) { await limit(env, "mebad:" + ip, BAD_KEY_MAX, 900); return fail(req, env, 401, "key"); }
     if (!mo[1] && m === "GET") {
       const items = []; for (const k of await scanOffers(env, (x) => x.c === c.id)) { const f = await loadOffer(env, k.name.slice(2)); if (f) { const { notes, ...rest } = f; items.push({ ...rest, decision: f.status === "hidden" ? (notes || []).slice(-1)[0]?.note || "" : "" }); } }
       items.sort((a, b) => b.createdAt - a.createdAt); return json(req, env, { ok: true, items, companyStatus: c.status });

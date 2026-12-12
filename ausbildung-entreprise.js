@@ -317,7 +317,7 @@
         card.appendChild(dl);
         if (x.match) card.appendChild(radarCard(x.match));
         var mail = mk("p");
-        if (c.email) { var a = mk("a", "", "✉ " + c.email); a.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Ihre Bewerbung: " + (occOf(x.offer.occupation).title_de || "Ausbildung")); mail.appendChild(a); }
+        if (c.email) { var a = mk("a", "", "✉ " + c.email); a.href = "mailto:" + encodeURIComponent(c.email).replace(/%40/g, "@") + "?subject=" + encodeURIComponent("Ihre Bewerbung: " + (occOf(x.offer.occupation).title_de || "Ausbildung")); mail.appendChild(a); }
         else mail.appendChild(mk("span", "muted", "E-mail, téléphone et adresse : visibles à partir de l'entretien."));
         if (c.cvUrl && /^https:\/\//.test(c.cvUrl)) { if (mail.firstChild) mail.appendChild(document.createTextNode(" · ")); var cv = mk("a", "", "Voir le CV"); cv.href = c.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer nofollow"; mail.appendChild(cv); }
         card.appendChild(mail);
