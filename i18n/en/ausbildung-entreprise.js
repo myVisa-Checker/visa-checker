@@ -317,4 +317,6 @@ SI.addLang("en", {
  "Cochez d'abord l'acceptation des conditions.": "First tick the acceptance of the terms.",
  "Saisissez d'abord le nom de l'entreprise.": "First enter the company name.",
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.": "No account with this Google address. Click \"Sign up\", enter the company name, tick the terms, then try again.",
+ "E-mail, téléphone et adresse : visibles à partir de l'entretien.": "E-mail, phone and address: visible from the interview stage.",
+ "Cette étape n'est pas possible : suivez l'ordre (entretien, contrat, visa, arrivée) ou indiquez « Non retenue ».": "This step is not possible: follow the order (interview, contract, visa, arrival) or mark \"Not selected\".",
 });

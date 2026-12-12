@@ -317,4 +317,6 @@ SI.addLang("es", {
  "Cochez d'abord l'acceptation des conditions.": "Primero marque la aceptación de las condiciones.",
  "Saisissez d'abord le nom de l'entreprise.": "Primero escriba el nombre de la empresa.",
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.": "No hay ninguna cuenta con esta dirección de Google. Haga clic en «Registrarse», escriba el nombre de la empresa, marque las condiciones y vuelva a intentarlo.",
+ "E-mail, téléphone et adresse : visibles à partir de l'entretien.": "Correo electrónico, teléfono y dirección: visibles a partir de la entrevista.",
+ "Cette étape n'est pas possible : suivez l'ordre (entretien, contrat, visa, arrivée) ou indiquez « Non retenue ».": "Este paso no es posible: siga el orden (entrevista, contrato, visado, llegada) o indique «No seleccionada».",
 });

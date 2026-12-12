@@ -317,4 +317,6 @@ SI.addLang("zh", {
  "Cochez d'abord l'acceptation des conditions.": "请先勾选同意使用条款。",
  "Saisissez d'abord le nom de l'entreprise.": "请先填写企业名称。",
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.": "此 Google 地址没有账号。请点击“注册”，填写企业名称并勾选条款后重试。",
+ "E-mail, téléphone et adresse : visibles à partir de l'entretien.": "电子邮件、电话和地址：面试阶段起可见。",
+ "Cette étape n'est pas possible : suivez l'ordre (entretien, contrat, visa, arrivée) ou indiquez « Non retenue ».": "此步骤不可用：请按顺序（面试、合同、签证、抵达）操作，或选择“未录用”。",
 });

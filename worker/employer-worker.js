@@ -38,7 +38,8 @@
      GET|POST /emp/cand/me/cv-versions       5 dernières versions du profil (POST : en ajoute une seulement si le CV a changé) ; POST .../:id/restore (sans effet sur les candidatures)
      POST   /emp/cand/me/applications {offerId, message}   une seule candidature par offre ; offre publique uniquement
      POST   /emp/cand/me/applications/:id/withdraw
-     GET    /emp/me/applications?offer=   (Bearer clé entreprise) candidatures reçues, avec le profil du candidat
+     GET    /emp/me/applications?offer=   (Bearer clé entreprise) candidatures reçues, avec le CV du candidat (sans photo ; e-mail, téléphone et adresse dès l'entretien)
+     GET    /emp/me/applications/:id/photo (Bearer clé entreprise) photo du CV de cette candidature {ok, photo}
      PATCH  /emp/me/applications/:id      (Bearer clé entreprise) {status: received|interview|contract|visa|arrived|rejected}
    Messagerie KOVA (facultative, inactive tant que KOVA_API_URL / KOVA_HMAC_KEY_ID / KOVA_HMAC_SECRET ne sont pas réglés) :
      GET    /emp/cand/me/applications/:id/messenger   (Bearer clé candidat)    -> {ok, url} lien d'invitation à usage unique
@@ -289,15 +290,17 @@ const saveCand = (env, u) => env.KV.put("u:" + u.id, JSON.stringify(u));
 async function candMe(req, env) { const k = bearer(req); if (!k) return null; const id = await env.KV.get("ck:" + (await candKeyHash(env, k))); return id ? loadCand(env, id) : null; }
 const candView = (u) => { const { kh, eh, pw, sessions, ...rest } = u; return rest; };
 /* Profil transmis à une entreprise qui a reçu la candidature */
-const CONTACT_OPEN = ["interview", "contract", "visa", "arrived"]; /* étapes où les coordonnées (téléphone, adresse ; e-mail à partir du lot suivant) sont transmises */
+const CONTACT_OPEN = ["interview", "contract", "visa", "arrived"]; /* étapes où les coordonnées (e-mail, téléphone, adresse) sont transmises ; avant, tout passe par la messagerie Kova */
+/* Étapes autorisées : on ne saute pas l'entretien (sinon une entreprise débloquerait les coordonnées sans entretien) ; « refusé » et « arrivé » sont finales */
+const NEXT_STATUS = { received: ["interview", "rejected"], interview: ["contract", "rejected"], contract: ["visa", "rejected"], visa: ["arrived", "rejected"], arrived: [], rejected: [] };
 const CV_FIELDS = ["firstName", "lastName", "country", "nationality", "german", "about", "cvUrl", "birthDate", "birthPlace", "city", "interests", "certStatus", "langs", "edu", "exp", "skills", "license", "availability", "occupations", "mainOccupation", "cvLang"];
 /* Contenu du CV vu par l'entreprise : le CV figé à l'envoi (a.cv) s'il existe, sinon le profil en direct (anciennes candidatures).
    Téléphone et adresse viennent toujours du profil actuel et seulement aux étapes de CONTACT_OPEN ; jamais dans le CV figé. */
-const candForEmployer = (u, a, photo) => {
+const candForEmployer = (u, a) => {
   if (!u) return null;
   const s = a && a.cv && a.cv.d ? a.cv.d : u, open = !!(a && CONTACT_OPEN.includes(a.status));
-  return { firstName: s.firstName, lastName: s.lastName, email: u.email, country: s.country, nationality: s.nationality, german: s.german, about: s.about || "", cvUrl: s.cvUrl || "", birthDate: s.birthDate || "", birthPlace: s.birthPlace || "", city: s.city || "", interests: s.interests || "", certStatus: s.certStatus || "", langs: s.langs || [], edu: s.edu || [], exp: s.exp || [], skills: s.skills || "", license: s.license || "", availability: s.availability || "", occupations: s.occupations || [], mainOccupation: s.mainOccupation || "", cvLang: s.cvLang || "",
-    photo: s === u ? u.photo || "" : photo || "", cvAt: s === u ? 0 : a.cv.at, phone: open ? u.phone || "" : "", address: open ? u.address || "" : "" };
+  return { firstName: s.firstName, lastName: s.lastName, email: open ? u.email : "", country: s.country, nationality: s.nationality, german: s.german, about: s.about || "", cvUrl: s.cvUrl || "", birthDate: s.birthDate || "", birthPlace: s.birthPlace || "", city: s.city || "", interests: s.interests || "", certStatus: s.certStatus || "", langs: s.langs || [], edu: s.edu || [], exp: s.exp || [], skills: s.skills || "", license: s.license || "", availability: s.availability || "", occupations: s.occupations || [], mainOccupation: s.mainOccupation || "", cvLang: s.cvLang || "",
+    photo: "", hasPhoto: s === u ? !!u.photo : !!(a.cv && a.cv.photoRef), cvAt: s === u ? 0 : a.cv.at, phone: open ? u.phone || "" : "", address: open ? u.address || "" : "" };
 };
 /* ---- CV figé par candidature, versions du profil (5 au plus) et photos : stockage borné ----
    Clés : cv:<candidat> = versions ; ph:<candidat>:<empreinte> = photo (une seule copie, référencée par les versions et les candidatures). */
@@ -324,9 +327,11 @@ async function addVersion(env, u) {
   return { created: true, id: cap.hash };
 }
 async function removeCvData(env, cid) { await env.KV.delete("cv:" + cid); let cursor; do { const r = await env.KV.list({ prefix: "ph:" + cid + ":", cursor }); for (const k of r.keys) await env.KV.delete(k.name); cursor = r.list_complete ? null : r.cursor; } while (cursor); }
-async function candForApp(env, a) {
-  const u = await loadCand(env, a.candidateId); if (!u) return null;
-  return candForEmployer(u, a, a.cv && a.cv.photoRef ? await env.KV.get(phKey(a.candidateId, a.cv.photoRef)) : "");
+async function candForApp(env, a) { const u = await loadCand(env, a.candidateId); return u ? candForEmployer(u, a) : null; }
+/* Photo d'une candidature, servie à part (les listes restent légères) : celle du CV figé, sinon celle du profil pour les anciennes candidatures */
+async function photoForApp(env, a) {
+  if (a.cv) return a.cv.photoRef ? (await env.KV.get(phKey(a.candidateId, a.cv.photoRef))) || "" : "";
+  const u = await loadCand(env, a.candidateId); return (u && u.photo) || "";
 }
 const appMeta = (a) => ({ s: a.status, c: a.companyId, u: a.candidateId, f: a.offerId, t: a.updatedAt });
 const saveApp = (env, a) => env.KV.put("a:" + a.id, JSON.stringify(a), { metadata: appMeta(a) });
@@ -536,7 +541,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
     return fail(req, env, 405, "method");
   }
   /* Candidatures reçues par l'entreprise */
-  const ea = /^\/emp\/me\/applications(?:\/([0-9a-f]{20})(\/messenger)?)?$/.exec(path);
+  const ea = /^\/emp\/me\/applications(?:\/([0-9a-f]{20})(\/messenger|\/photo)?)?$/.exec(path);
   if (ea) {
     if (!(await limit(env, "me:" + ip, 120, 900))) return fail(req, env, 429, "rate");
     const c = await me(req, env); if (!c) { await limit(env, "mebad:" + ip, 20, 900); return fail(req, env, 401, "key"); }
@@ -549,7 +554,12 @@ async function handleCandidates(req, env, path, m, ip, url) {
       }
       items.sort((x, y) => y.createdAt - x.createdAt); return json(req, env, { ok: true, items: items.filter((x) => x.candidate) });
     }
-    if (ea[2] && m === "GET") {
+    if (ea[2] === "/photo" && m === "GET") {
+      if (!(await limit(env, "ph:" + c.id, 300, 900))) return fail(req, env, 429, "rate");
+      const a = await loadApp(env, ea[1]); if (!a || a.companyId !== c.id || a.status === "withdrawn") return fail(req, env, 404, "not_found");
+      const photo = await photoForApp(env, a); return photo ? json(req, env, { ok: true, photo }) : fail(req, env, 404, "no_photo");
+    }
+    if (ea[2] === "/messenger" && m === "GET") {
       if (!(await limit(env, "kv:" + c.id, 30, 3600))) return fail(req, env, 429, "rate");
       const a = await loadApp(env, ea[1]); if (!a || a.companyId !== c.id || a.status === "withdrawn") return fail(req, env, 404, "not_found");
       return messengerRoute(req, env, a, "company", safeLang(url));
@@ -558,6 +568,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       const a = await loadApp(env, ea[1]); if (!a || a.companyId !== c.id || a.status === "withdrawn") return fail(req, env, 404, "not_found");
       r = await readJson(req); const st = r.body && r.body.status;
       if (!APP_STATUSES.includes(st) || st === "withdrawn") return fail(req, env, 400, "bad_status");
+      if (st !== a.status && !(NEXT_STATUS[a.status] || []).includes(st)) return fail(req, env, 409, "bad_transition");
       if (st !== a.status) { step(a, st, "company"); await saveApp(env, a); if (!MSG_STATUSES.includes(st)) await kovaClose(env, a); }
       return json(req, env, { ok: true, status: a.status, messenger: msgOpen(env, a) });
     }

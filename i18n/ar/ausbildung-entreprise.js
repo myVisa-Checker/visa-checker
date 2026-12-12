@@ -317,4 +317,6 @@ SI.addLang("ar", {
  "Cochez d'abord l'acceptation des conditions.": "ضع أولًا علامة قبول الشروط.",
  "Saisissez d'abord le nom de l'entreprise.": "أدخل أولًا اسم الشركة.",
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.": "لا يوجد حساب بعنوان Google هذا. انقر على «التسجيل» وأدخل اسم الشركة وضع علامة على الشروط ثم أعد المحاولة.",
+ "E-mail, téléphone et adresse : visibles à partir de l'entretien.": "البريد الإلكتروني والهاتف والعنوان: يظهر ابتداءً من المقابلة.",
+ "Cette étape n'est pas possible : suivez l'ordre (entretien, contrat, visa, arrivée) ou indiquez « Non retenue ».": "هذه الخطوة غير ممكنة: اتبع الترتيب (المقابلة، العقد، التأشيرة، الوصول) أو اختر «غير مقبول».",
 });

@@ -282,11 +282,13 @@ await t3("entreprise : voit le profil du candidat, change l'étape ; le candidat
   const env = mkEnv(); const { a, off, u } = await setup(env, 210); const b = await approvedCompany(env, 211);
   const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
   const l = await call(env, "/emp/me/applications", { headers: auth(a.accessKey) }); const it = l.data.items[0];
-  assert.equal(it.candidate.email, "amina210@example.org"); assert.equal(it.message, MSG); assert.ok(!("candidateId" in it));
+  assert.equal(it.candidate.email, "", "e-mail masqué avant l'entretien"); assert.equal(it.message, MSG); assert.ok(!("candidateId" in it));
   assert.equal((await call(env, "/emp/me/applications", { headers: auth(b.accessKey) })).data.items.length, 0, "autre entreprise");
   assert.equal((await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(b.accessKey), body: { status: "interview" } })).status, 404);
   assert.equal((await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "withdrawn" } })).status, 400);
+  assert.equal((await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "arrived" } })).data.error, "bad_transition", "pas de saut d'étape");
   for (const st of ["interview", "contract", "visa"]) assert.equal((await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: st } })).data.status, st);
+  assert.equal((await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0].candidate.email, "amina210@example.org", "e-mail visible dès l'entretien");
   const mine = (await call(env, "/emp/cand/me/applications", { headers: auth(u.accessKey) })).data.items[0];
   assert.equal(mine.status, "visa"); assert.deepEqual(mine.history.map((h) => h.status), ["received", "interview", "contract", "visa"]);
 });
@@ -336,7 +338,7 @@ await t3("Kova : désactivée sans réglages ; ouverte seulement dès l'acceptat
     assert.equal((await call(env, "/emp/cand/me/applications", { headers: auth(u.accessKey) })).data.items[0].messenger, true);
     const c1 = await call(env, `/emp/cand/me/applications/${id}/messenger`, { headers: auth(u.accessKey) });
     assert.equal(c1.status, 200); assert.match(c1.data.url, /^https:\/\/kova\.test\/invite#candidate/);
-    const inv = calls[0]; assert.equal(inv.body.module, "ausbildung"); assert.deepEqual(inv.body.participants.map((p) => p.role).sort(), ["candidate", "company"]);
+    const inv = calls[0]; assert.ok(!/@|\+216|rue /.test(JSON.stringify(inv.body)), "aucune coordonnée du candidat envoyée à Kova"); assert.equal(inv.body.module, "ausbildung"); assert.deepEqual(inv.body.participants.map((p) => p.role).sort(), ["candidate", "company"]);
     assert.ok(inv.o.headers["x-kova-signature"] && inv.o.headers["x-kova-key-id"] === "k1" && /^[0-9a-f]{32}$/.test(inv.o.headers["x-kova-nonce"]));
     const c2 = await call(env, "/emp/me/applications/" + id + "/messenger", { headers: auth(a.accessKey) });
     assert.match(c2.data.url, /#company/); assert.equal(calls.length, 1, "le lien de l'entreprise vient du stock, sans révoquer");
@@ -396,7 +398,9 @@ await t3("photo du profil : JPEG redimensionnée seulement, taille limitée, vis
   assert.equal((await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { photo: "data:image/jpeg;base64," + "A".repeat(71000) } })).status, 413, "corps trop gros");
   assert.equal((await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { photo: jpg } })).data.candidate.photo, jpg);
   await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } });
-  assert.equal((await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0].candidate.photo, jpg);
+  const li = (await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0];
+  assert.equal(li.candidate.photo, "", "la liste ne contient pas la photo"); assert.equal(li.candidate.hasPhoto, true);
+  assert.equal((await call(env, `/emp/me/applications/${li.id}/photo`, { headers: auth(a.accessKey) })).data.photo, jpg, "photo servie à part");
   assert.equal((await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { photo: "" } })).data.candidate.photo, "");
 });
 
@@ -502,7 +506,7 @@ await t3("lot B1 : CV figé par candidature, versions (5), photo stockée une fo
   /* le profil change : la candidature existante ne change pas */
   await cm({ about: "Version deux", skills: "Autre", photo: P2, mainOccupation: "" });
   const list = async () => (await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0];
-  let it = await list(); assert.equal(it.candidate.about, "Version un"); assert.equal(it.candidate.skills, "Soudure"); assert.equal(it.candidate.photo, P1); assert.equal(it.candidate.mainOccupation, "fachinformatiker"); assert.ok(!("cv" in it), "CV brut non renvoyé à l'entreprise");
+  let it = await list(); assert.equal(it.candidate.about, "Version un"); assert.equal(it.candidate.skills, "Soudure"); assert.equal(it.candidate.hasPhoto, true); assert.equal((await call(env, `/emp/me/applications/${id}/photo`, { headers: auth(a.accessKey) })).data.photo, P1, "photo du CV figé"); assert.equal(it.candidate.mainOccupation, "fachinformatiker"); assert.ok(!("cv" in it), "CV brut non renvoyé à l'entreprise");
   assert.equal(it.candidate.phone, "", "coordonnées masquées avant l'entretien"); assert.equal(it.candidate.address, "");
   /* après l'entretien : coordonnées lues dans le profil actuel, contenu toujours figé */
   await call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(a.accessKey), body: { status: "interview" } });
@@ -528,6 +532,37 @@ await t3("lot B1 : CV figé par candidature, versions (5), photo stockée une fo
   await cm({ about: "Dernier" }); await call(env, "/emp/cand/me/cv-versions", { method: "POST", headers: auth(u.accessKey) });
   assert.equal(kv("ph:").length, 1, "photo orpheline supprimée");
   await cm({}, "DELETE"); assert.equal(kv("ph:").length, 0); assert.equal(kv("cv:").length, 0); assert.equal(kv("u:").length, 0);
+});
+
+await t3("lot B2 : e-mail masqué avant l'entretien, photo à part, étapes sans saut, rien ne fuit avant l'étape autorisée", async () => {
+  const env = mkEnv(); const { a, off, u } = await setup(env, 350);
+  const EM = "sentinelle350@example.org", PH = "+216 71 350 350", AD = "350 rue Sentinelle", P1 = "data:image/jpeg;base64," + "C".repeat(3000);
+  await call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: { email: EM, phone: PH, address: AD, photo: P1 } });
+  const id = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+  const company = async () => JSON.stringify([(await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data, (await call(env, "/emp/me/applications?offer=" + off.id, { headers: auth(a.accessKey) })).data, (await call(env, "/emp/me", { headers: auth(a.accessKey) })).data, (await call(env, "/emp/me/offers", { headers: auth(a.accessKey) })).data, (await call(env, "/emp/offers/" + off.id)).data, (await call(env, "/emp/offers")).data]);
+  const patch = (st, key = a.accessKey) => call(env, "/emp/me/applications/" + id, { method: "PATCH", headers: auth(key), body: { status: st } });
+  /* test de fuite : aucune réponse accessible à l'entreprise ne contient e-mail, téléphone, adresse ni photo avant l'entretien */
+  let all = await company(); for (const x of [EM, PH, AD, "CCCC"]) assert.ok(!all.includes(x), "fuite avant l'entretien : " + x);
+  assert.equal((await call(env, `/emp/me/applications/${id}/photo`, { headers: auth(a.accessKey) })).data.photo, P1, "la photo reste disponible à la demande");
+  assert.equal((await call(env, `/emp/me/applications/${id}/photo`, { headers: auth("0".repeat(48)) })).status, 401);
+  const b = await approvedCompany(env, 351); assert.equal((await call(env, `/emp/me/applications/${id}/photo`, { headers: auth(b.accessKey) })).status, 404, "autre entreprise");
+  /* pas de saut : impossible d'aller de « reçue » à « arrivé » pour débloquer les coordonnées */
+  for (const st of ["contract", "visa", "arrived"]) { const r = await patch(st); assert.equal(r.status, 409); assert.equal(r.data.error, "bad_transition"); }
+  all = await company(); for (const x of [EM, PH, AD]) assert.ok(!all.includes(x), "fuite après tentative de saut : " + x);
+  assert.equal((await patch("bogus")).status, 400);
+  /* entretien : coordonnées visibles */
+  assert.equal((await patch("interview")).data.status, "interview");
+  const c = (await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0].candidate; assert.equal(c.email, EM); assert.equal(c.phone, PH); assert.equal(c.address, AD);
+  assert.equal((await patch("interview")).status, 200, "même étape : sans effet");
+  assert.equal((await patch("received")).data.error, "bad_transition", "pas de retour en arrière");
+  /* refus : final, coordonnées de nouveau masquées */
+  assert.equal((await patch("rejected")).data.status, "rejected");
+  const r2 = (await call(env, "/emp/me/applications", { headers: auth(a.accessKey) })).data.items[0].candidate; assert.equal(r2.email, ""); assert.equal(r2.phone, ""); assert.equal(r2.address, "");
+  assert.equal((await patch("interview")).data.error, "bad_transition", "refus définitif");
+  /* chaîne complète, et « arrivé » est final */
+  const u2 = await regCand(env, 352); const id2 = (await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u2.accessKey), body: { offerId: off.id, message: MSG } })).data.application.id;
+  for (const st of ["interview", "contract", "visa", "arrived"]) assert.equal((await call(env, "/emp/me/applications/" + id2, { method: "PATCH", headers: auth(a.accessKey), body: { status: st } })).status, 200, st);
+  assert.equal((await call(env, "/emp/me/applications/" + id2, { method: "PATCH", headers: auth(a.accessKey), body: { status: "rejected" } })).data.error, "bad_transition");
 });
 
 console.log(`${m3} tests des candidatures réussis`);

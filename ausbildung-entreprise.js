@@ -20,7 +20,7 @@
   var OFIELD = {occupation: "le métier", start: "la date de début (pas dans le passé)", places: "le nombre de places (1 à 50)", german: "le niveau d'allemand", city: "le lieu", pay: "l'indemnité de chaque année", pay_order: "l'indemnité : elle ne peut pas baisser d'une année à l'autre", description: "la description (30 caractères minimum)", applyUrl: "le lien pour candidater (https://…)", applyEmail: "l'e-mail pour candidater", apply: "le lien ou l'e-mail pour candidater"};
   var OSTATUS = {published: "🟢 En ligne", closed: "⚪ Fermée", hidden: "⛔ Masquée par l'équipe"};
   var FIELD = {password: "le mot de passe (8 caractères minimum)", name: "le nom de l'entreprise", legal: "la forme juridique", register: "le numéro au registre (ex. HRB 12345)", chamber: "la chambre compétente", street: "la rue", zip: "le code postal (5 chiffres)", city: "la ville", website: "le site internet (https://…)", occupations: "au moins un métier", firstName: "le prénom", lastName: "le nom", email: "l'e-mail", consent: "l'acceptation des conditions"};
-  var ERR = {messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", login: "E-mail ou mot de passe incorrect.", email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez."};
+  var ERR = {bad_transition: "Cette étape n'est pas possible : suivez l'ordre (entretien, contrat, visa, arrivée) ou indiquez « Non retenue ».", messenger_closed: "La messagerie n'est pas ouverte pour cette candidature.", messenger_unavailable: "La messagerie est momentanément indisponible. Réessayez plus tard.", login: "E-mail ou mot de passe incorrect.", email_taken: "Un compte existe déjà avec cet e-mail. Connectez-vous.", rate: "Trop d'essais. Réessayez dans un moment.", key: "Clé d'accès inconnue. Vérifiez-la, sans espace.", too_big: "Texte trop long.", origin: "Requête refusée.", not_configured: "Service indisponible pour le moment.", network: "Connexion impossible. Vérifiez votre connexion internet et réessayez."};
 
   function store(get, val) { try { if (get) return localStorage.getItem(LS) || ""; if (val) localStorage.setItem(LS, val); else localStorage.removeItem(LS); } catch (e) { /* stockage indisponible */ } return ""; }
   function show(id) { ["pNew", "pKey", "pOld", "pKeyShow", "pDash", "pOffers", "pApps"].forEach(function (x) { $(x).hidden = x !== id && !((x === "pOffers" || x === "pApps") && id === "pDash"); }); document.querySelector(".etabs").hidden = true; document.body.classList.toggle("authpg", ["pNew", "pKey", "pOld"].indexOf(id) >= 0 && !editing); }
@@ -254,6 +254,7 @@
     });
   });
   /* ---------- Candidatures reçues ---------- */
+  var NEXT_STEPS = {received: ["interview", "rejected"], interview: ["contract", "rejected"], contract: ["visa", "rejected"], visa: ["arrived", "rejected"], arrived: [], rejected: []};
   var ASTEPS = [["received", "📥 Reçue"], ["interview", "💬 Entretien"], ["contract", "📝 Contrat signé"], ["visa", "🛂 Démarches de visa"], ["arrived", "🎉 Arrivé en Allemagne"], ["rejected", "❌ Non retenue"]];
   var GERMAN_L = {none: "aucune notion", A1: "A1", A2: "A2", B1: "B1", B2: "B2", C1: "C1", C2: "C2"};
   function region(code) { try { return new Intl.DisplayNames([LG], {type: "region"}).of(code) || code; } catch (e) { return code; } }
@@ -271,9 +272,11 @@
     if (c.birthDate) who.push(T("Né(e) le ") + new Date(c.birthDate + "T00:00:00").toLocaleDateString(LG === "ar" ? "ar" : LG === "zh" ? "zh-CN" : LG) + (c.birthPlace ? T(" à ") + c.birthPlace : ""));
     who.push(T("Nationalité : ") + region(c.nationality)); who.push(T("Pays de résidence : ") + region(c.country) + (c.city ? " (" + c.city + ")" : ""));
     d.appendChild(mk("p", "cvmeta", who.join(" · ")));
-    var ct = ["✉ " + c.email]; if (c.phone) ct.push("☎ " + c.phone); if (c.address) ct.push(c.address);
-    d.appendChild(mk("p", "cvmeta", ct.join(" · ")));
-    if (!c.phone) d.appendChild(mk("p", "cvhint", T("Téléphone et adresse : visibles à partir de l'entretien.")));
+    /* E-mail, téléphone et adresse n'arrivent qu'à partir de l'entretien : l'absence d'une coordonnée n'est jamais affichée comme « undefined » */
+    var ct = []; if (c.email) ct.push("✉ " + c.email); if (c.phone) ct.push("☎ " + c.phone); if (c.address) ct.push(c.address);
+    if (ct.length) d.appendChild(mk("p", "cvmeta", ct.join(" · ")));
+    if (!c.email) d.appendChild(mk("p", "cvhint", T("E-mail, téléphone et adresse : visibles à partir de l'entretien.")));
+    else if (!c.phone) d.appendChild(mk("p", "cvhint", T("Téléphone et adresse : visibles à partir de l'entretien.")));
     if (c.availability) d.appendChild(mk("p", "cvmeta", T("Disponible à partir de ") + c.availability));
     if (c.about) sec(T("Présentation"), [ln(c.about)]);
     sec(T("Formation"), (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(T(CERT[c.certStatus]))] : []));
@@ -313,24 +316,29 @@
         row(dl, "Nationalité", region(c.nationality)); row(dl, "Pays de résidence", region(c.country)); row(dl, "Allemand", T(GERMAN_L[c.german] || "") || c.german);
         card.appendChild(dl);
         if (x.match) card.appendChild(radarCard(x.match));
-        var mail = mk("p"); var a = mk("a", "", "✉ " + c.email); a.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Ihre Bewerbung: " + (occOf(x.offer.occupation).title_de || "Ausbildung")); mail.appendChild(a);
-        if (c.cvUrl && /^https:\/\//.test(c.cvUrl)) { mail.appendChild(document.createTextNode(" · ")); var cv = mk("a", "", "Voir le CV"); cv.href = c.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer nofollow"; mail.appendChild(cv); }
+        var mail = mk("p");
+        if (c.email) { var a = mk("a", "", "✉ " + c.email); a.href = "mailto:" + c.email + "?subject=" + encodeURIComponent("Ihre Bewerbung: " + (occOf(x.offer.occupation).title_de || "Ausbildung")); mail.appendChild(a); }
+        else mail.appendChild(mk("span", "muted", "E-mail, téléphone et adresse : visibles à partir de l'entretien."));
+        if (c.cvUrl && /^https:\/\//.test(c.cvUrl)) { if (mail.firstChild) mail.appendChild(document.createTextNode(" · ")); var cv = mk("a", "", "Voir le CV"); cv.href = c.cvUrl; cv.target = "_blank"; cv.rel = "noopener noreferrer nofollow"; mail.appendChild(cv); }
         card.appendChild(mail);
-        var cvd = mk("details", "cvbox"); cvd.appendChild(mk("summary", "", "CV complet du candidat")); cvd.appendChild(cvSheet(c));
+        var cvd = mk("details", "cvbox"); cvd.appendChild(mk("summary", "", "CV complet du candidat")); var sheet = cvSheet(c); cvd.appendChild(sheet);
+        /* Photo à la demande : la liste ne la contient pas (réponses légères) ; chargée une fois, puis placée en tête du CV */
+        if (!c.photo && c.hasPhoto) api("GET", "/me/applications/" + encodeURIComponent(x.id) + "/photo").then(function (pr) { if (pr && pr.ok && /^data:image\/jpeg;base64,/.test(pr.photo || "")) { c.photo = pr.photo; var im = mk("img", "cvphoto"); im.src = pr.photo; im.alt = ""; im.width = 96; im.height = 96; sheet.insertBefore(im, sheet.firstChild); } });
         var pb = mk("button", "btn secondary", "Imprimer / enregistrer en PDF"); pb.type = "button"; pb.addEventListener("click", function () { printCv(c); }); cvd.appendChild(pb); card.appendChild(cvd);
         var det = mk("details"); det.appendChild(mk("summary", "", "Message du candidat")); det.appendChild(mk("p", "txt", x.message));
         if (c.about) { det.appendChild(mk("h4", "", "Présentation")); det.appendChild(mk("p", "txt", c.about)); }
         card.appendChild(det);
         var lab = mk("label", "", "Étape de la candidature"), sel = mk("select");
-        ASTEPS.forEach(function (s) { var op = mk("option", "", s[1]); op.value = s[0]; sel.appendChild(op); });
-        sel.value = x.status; lab.appendChild(sel); card.appendChild(lab);
+        /* Seules l'étape actuelle et les suivantes autorisées sont proposées (le Worker refuse les sauts) */
+        function fillSteps() { sel.textContent = ""; ASTEPS.forEach(function (s) { if (s[0] !== x.status && (NEXT_STEPS[x.status] || []).indexOf(s[0]) < 0) return; var op = mk("option", "", s[1]); op.value = s[0]; sel.appendChild(op); }); sel.value = x.status; sel.disabled = !(NEXT_STEPS[x.status] || []).length; }
+        fillSteps(); lab.appendChild(sel); card.appendChild(lab);
         var ok = mk("p", "muted"); ok.setAttribute("aria-live", "polite"); card.appendChild(ok);
         var mw = mk("p", "muted"), mbtn = mk("button", "btn kovabtn", "Écrire au candidat (messagerie sécurisée Kova)"), mnote = mk("span", "muted"); mbtn.type = "button"; mbtn.insertBefore(kovaLogo(), mbtn.firstChild); mw.hidden = !x.messenger;
         mbtn.addEventListener("click", function () { openMessenger("/me/applications/" + x.id + "/messenger", mbtn, mnote); });
         mw.appendChild(mbtn); mw.appendChild(mnote); card.appendChild(mw);
         sel.addEventListener("change", function () {
           sel.disabled = true; ok.textContent = "";
-          api("PATCH", "/me/applications/" + x.id, {status: sel.value}).then(function (r) { sel.disabled = false; if (r.ok) ok.textContent = "Étape enregistrée ✓ Le candidat la voit dans son espace."; else { sel.value = x.status; ok.textContent = msgOf(r); } if (r.ok) { x.status = r.status; mw.hidden = !r.messenger; } });
+          api("PATCH", "/me/applications/" + x.id, {status: sel.value}).then(function (r) { sel.disabled = false; if (r.ok) ok.textContent = "Étape enregistrée ✓ Le candidat la voit dans son espace."; else { sel.value = x.status; ok.textContent = msgOf(r); } if (r.ok) { x.status = r.status; mw.hidden = !r.messenger; fillSteps(); } });
         });
         box.appendChild(card);
       });

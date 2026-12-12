@@ -317,4 +317,6 @@ SI.addLang("de", {
  "Cochez d'abord l'acceptation des conditions.": "Bitte zuerst die Nutzungsbedingungen akzeptieren.",
  "Saisissez d'abord le nom de l'entreprise.": "Bitte zuerst den Firmennamen eingeben.",
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », saisissez le nom de l'entreprise, cochez les conditions, puis recommencez.": "Kein Konto mit dieser Google-Adresse. Klicken Sie auf „Registrieren“, geben Sie den Firmennamen ein, akzeptieren Sie die Bedingungen und versuchen Sie es erneut.",
+ "E-mail, téléphone et adresse : visibles à partir de l'entretien.": "E-Mail, Telefon und Adresse: ab dem Vorstellungsgespräch sichtbar.",
+ "Cette étape n'est pas possible : suivez l'ordre (entretien, contrat, visa, arrivée) ou indiquez « Non retenue ».": "Dieser Schritt ist nicht möglich: Bitte die Reihenfolge einhalten (Vorstellungsgespräch, Vertrag, Visum, Ankunft) oder „Nicht berücksichtigt“ wählen.",
 });
