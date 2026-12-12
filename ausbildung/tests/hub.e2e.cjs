@@ -24,7 +24,7 @@ const EXPECT = {
       assert.equal(await p.getAttribute("#hub", "dir"), lang === "ar" ? "rtl" : "ltr", tag + " : sens de lecture");
       assert.equal(await p.getAttribute("#hub", "lang"), lang);
       const hrefs = await p.$$eval(".atile a.btn", (e) => e.map((a) => a.getAttribute("href")));
-      assert.deepEqual(hrefs, ["./ausbildung-candidat.html", "./ausbildung-entreprise.html"], tag + " : boutons des vignettes");
+      assert.deepEqual(hrefs, ["./ausbildung-candidat-espace.html", "./ausbildung-entreprise.html"], tag + " : boutons des vignettes");
       const box = await p.$$eval(".atile", (e) => e.map((x) => { const r = x.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
       assert.equal(box[0][0], box[1][0], tag + " : vignettes de même largeur " + JSON.stringify(box));
       if (w >= 1280) assert.equal(box[0][1], box[1][1], tag + " : vignettes de même hauteur sur PC " + JSON.stringify(box));

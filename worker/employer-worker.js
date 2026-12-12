@@ -210,7 +210,8 @@ async function removeOffersOf(env, companyId) { for (const k of await scanOffers
 /* Coordonnées dans un texte libre : e-mail, ou numéro de téléphone (au moins 9 chiffres, séparateurs simples) ; une suite d'années (2019-2021-2022) n'en est pas un.
    Avant l'étape d'entretien, les échanges passent par Kova : on ne laisse pas passer les coordonnées par un texte libre. */
 function hasContact(t) {
-  t = String(t || ""); if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(t) || /\b[\w.-]+\s*(?:\[at\]|\(at\))\s*[\w.-]+/i.test(t)) return true;
+  t = String(t || ""); /* les gardes évitent un coût quadratique des expressions sur les textes longs sans @ ni [at] */
+  if ((t.includes("@") && /[^\s@]@[^\s@]+\.[a-z]{2,}/i.test(t)) || (/\[at\]|\(at\)/i.test(t) && /[\w.-]\s*(?:\[at\]|\(at\))\s*[\w-]/i.test(t))) return true;
   const m = t.match(/\+?\(?\d(?:[ .\-/()]?\d){8,}/g) || [];
   return m.some((x) => !x.replace(/[^\d]+/g, " ").trim().split(" ").every((g) => /^(19|20)\d{2}$/.test(g)));
 }
