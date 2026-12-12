@@ -317,9 +317,17 @@
     });
     $("bCvGo").disabled = !ok; show("pCheck"); window.scrollTo(0, 0);
   }
-  function renderCv(c) { cvLangNow = CL.pick(c.cvLang, LG); $("cvLangSel").value = cvLangNow; $("cvOut").textContent = ""; $("cvOut").appendChild(cvDoc(c, cvLangNow)); show("pCv"); window.scrollTo(0, 0); }
+  /* Nombre de pages A4 : le CV est mesuré dans une copie hors écran à la largeur d'une page (210 mm), avec la mise en page d'impression */
+  function cvPages(c, lang) {
+    var m = el("div", "cvmeasure"); m.setAttribute("aria-hidden", "true"); m.appendChild(cvDoc(c, lang)); document.body.appendChild(m);
+    var r = m.getBoundingClientRect(), pages = r.width ? Math.max(1, Math.ceil(r.height / (r.width * 297 / 210) - 0.02)) : 1; m.remove(); return pages;
+  }
+  function cvWarn(c, lang) { var n = cvPages(c, lang), w = $("cvPageWarn"); w.textContent = n > 2 ? T("Votre CV dépasse deux pages A4. Raccourcissez les textes : une candidature d'Ausbildung est lue en quelques minutes.") : n > 1 ? T("Votre CV dépasse une page A4. C'est accepté, mais un CV d'Ausbildung tient en général sur 1 ou 2 pages : raccourcissez les textes si possible.") : ""; w.hidden = n < 2; }
+  /* Nom du fichier PDF : le navigateur reprend le titre de la page, « CV_Nom_Prénom » sans accents ni espaces */
+  function cvTitle(c) { return "CV_" + [c.lastName, c.firstName].filter(Boolean).join("_").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, ""); }
+  function renderCv(c) { cvLangNow = CL.pick(c.cvLang, LG); $("cvLangSel").value = cvLangNow; $("cvOut").textContent = ""; $("cvOut").appendChild(cvDoc(c, cvLangNow)); cvWarn(c, cvLangNow); show("pCv"); window.scrollTo(0, 0); }
   $("cvLangSel").addEventListener("change", function () {
-    cvLangNow = CL.norm(this.value) || cvLangNow; $("cvOut").textContent = ""; $("cvOut").appendChild(cvDoc(current, cvLangNow));
+    cvLangNow = CL.norm(this.value) || cvLangNow; $("cvOut").textContent = ""; $("cvOut").appendChild(cvDoc(current, cvLangNow)); cvWarn(current, cvLangNow);
     if (current && current.cvLang !== cvLangNow) api("PATCH", "/cand/me", {cvLang: cvLangNow}).then(function (d) { if (d.ok) current = d.candidate; }); /* mémorisée : le CV envoyé aux entreprises suit ce choix */
   });
   $("bGenCv").addEventListener("click", function () { openCheck("form"); });
@@ -337,8 +345,9 @@
   });
   $("bCvPdf").addEventListener("click", function () {
     var old = $("cvPrint"); if (old) old.remove();
-    var w = el("div"); w.id = "cvPrint"; w.lang = cvLangNow; w.setAttribute("data-no-i18n", ""); w.appendChild(cvDoc(current, cvLangNow)); document.body.appendChild(w); document.body.classList.add("printing-cv");
-    var done = function () { document.body.classList.remove("printing-cv"); w.remove(); window.removeEventListener("afterprint", done); };
+    var w = el("div"); w.id = "cvPrint"; w.lang = cvLangNow; w.setAttribute("data-no-i18n", ""); w.appendChild(cvDoc(current, cvLangNow)); w.firstChild.style.minHeight = (cvPages(current, cvLangNow) * 273) + "mm"; /* la colonne colorée couvre toutes les pages */ document.body.appendChild(w); document.body.classList.add("printing-cv");
+    var title = document.title; document.title = cvTitle(current);
+    var done = function () { document.body.classList.remove("printing-cv"); w.remove(); document.title = title; window.removeEventListener("afterprint", done); };
     window.addEventListener("afterprint", done); window.print();
   });
 

@@ -281,4 +281,6 @@ SI.addLang("de", {
  "Aperçu du cadrage de la photo": "Vorschau des Fotoausschnitts",
  "Zoom": "Zoom",
  "Valider le cadrage": "Ausschnitt übernehmen",
+ "Votre CV dépasse une page A4. C'est accepté, mais un CV d'Ausbildung tient en général sur 1 ou 2 pages : raccourcissez les textes si possible.": "Ihr Lebenslauf ist länger als eine A4-Seite. Das ist zulässig, aber ein Ausbildungs-Lebenslauf umfasst meist 1 bis 2 Seiten: kürzen Sie die Texte, wenn möglich.",
+ "Votre CV dépasse deux pages A4. Raccourcissez les textes : une candidature d'Ausbildung est lue en quelques minutes.": "Ihr Lebenslauf ist länger als zwei A4-Seiten. Kürzen Sie die Texte: Eine Ausbildungsbewerbung wird in wenigen Minuten gelesen.",
 });

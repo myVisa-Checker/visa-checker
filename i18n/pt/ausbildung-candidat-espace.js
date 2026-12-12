@@ -281,4 +281,6 @@ SI.addLang("pt", {
  "Aperçu du cadrage de la photo": "Pré-visualização do recorte da foto",
  "Zoom": "Zoom",
  "Valider le cadrage": "Confirmar o recorte",
+ "Votre CV dépasse une page A4. C'est accepté, mais un CV d'Ausbildung tient en général sur 1 ou 2 pages : raccourcissez les textes si possible.": "O seu CV excede uma página A4. É aceite, mas um CV de Ausbildung costuma ter 1 ou 2 páginas: encurte os textos se possível.",
+ "Votre CV dépasse deux pages A4. Raccourcissez les textes : une candidature d'Ausbildung est lue en quelques minutes.": "O seu CV excede duas páginas A4. Encurte os textos: uma candidatura de Ausbildung é lida em poucos minutos.",
 });

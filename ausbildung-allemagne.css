@@ -220,7 +220,7 @@ body.authpg .hub #pNew .eswitch{display:block}
 .cvmain p{margin:3px 0}
 .cvsub{color:#445}.cvgoal{color:#1a56db;font-weight:600}.cvtask{margin-inline-start:12px!important;font-size:.88rem;color:#445}
 @media(max-width:560px){.cvdoc{grid-template-columns:1fr}}
-@media print{@page{size:A4;margin:0}#cvPrint .cvdoc{border:0;border-radius:0;margin:0;min-height:297mm;grid-template-columns:70mm 1fr}}
+@media print{@page{size:A4;margin:12mm 0}body.printing-cv{background:#fff!important}#cvPrint .cvdoc{border:0;border-radius:0;margin:0;min-height:273mm;grid-template-columns:70mm 1fr}}
 .cvsheet .cvphoto{display:block;width:96px;height:96px;border-radius:50%;object-fit:cover;margin:0 0 8px;border:2px solid #d6e2f5}
 
 .hub .gbox{display:flex;justify-content:center;margin:6px 0 10px;min-height:44px}
@@ -229,3 +229,8 @@ body.authpg .hub #pNew .eswitch{display:block}
 .photocrop canvas{display:block;width:100%;max-width:280px;aspect-ratio:1;border:2px solid #1d4f9f;border-radius:8px;touch-action:none;cursor:grab;background:#fff}
 .photocrop canvas:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
 .photocrop input[type=range]{width:100%}
+
+/* Mesure hors écran (nombre de pages) : même grille que l'impression */
+.cvmeasure{position:absolute;left:-10000px;top:0;width:210mm;visibility:hidden}.cvmeasure .cvdoc{margin:0;border:0;border-radius:0;grid-template-columns:70mm 1fr}
+/* PDF : pas de titre orphelin, blocs d'expérience entiers, marges conservées sur la 2e page */
+@media print{#cvPrint .cvside,#cvPrint .cvmain{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:6mm 9mm}#cvPrint h1,#cvPrint h2{break-after:avoid;page-break-after:avoid}#cvPrint section>div,#cvPrint section>p,#cvPrint .cvphoto{break-inside:avoid;page-break-inside:avoid}#cvPrint p{orphans:3;widows:3}#cvPrint .cvdoc{color:#000}#cvPrint .cvside{color:#fff}}

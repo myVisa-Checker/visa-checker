@@ -281,4 +281,6 @@ SI.addLang("ar", {
  "Aperçu du cadrage de la photo": "معاينة اقتصاص الصورة",
  "Zoom": "تكبير",
  "Valider le cadrage": "تأكيد الاقتصاص",
+ "Votre CV dépasse une page A4. C'est accepté, mais un CV d'Ausbildung tient en général sur 1 ou 2 pages : raccourcissez les textes si possible.": "سيرتك الذاتية أطول من صفحة A4 واحدة. هذا مقبول، لكن سيرة الـ Ausbildung تتسع عادة لصفحة أو صفحتين: اختصر النصوص إن أمكن.",
+ "Votre CV dépasse deux pages A4. Raccourcissez les textes : une candidature d'Ausbildung est lue en quelques minutes.": "سيرتك الذاتية أطول من صفحتين A4. اختصر النصوص: يُقرأ طلب الـ Ausbildung في بضع دقائق.",
 });

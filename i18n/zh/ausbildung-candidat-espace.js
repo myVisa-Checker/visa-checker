@@ -281,4 +281,6 @@ SI.addLang("zh", {
  "Aperçu du cadrage de la photo": "照片裁剪预览",
  "Zoom": "缩放",
  "Valider le cadrage": "确认裁剪",
+ "Votre CV dépasse une page A4. C'est accepté, mais un CV d'Ausbildung tient en général sur 1 ou 2 pages : raccourcissez les textes si possible.": "您的简历超过一页 A4。这是可以接受的，但职业培训（Ausbildung）的简历通常为 1 至 2 页：如可能请精简文字。",
+ "Votre CV dépasse deux pages A4. Raccourcissez les textes : une candidature d'Ausbildung est lue en quelques minutes.": "您的简历超过两页 A4。请精简文字：职业培训申请通常只会被阅读几分钟。",
 });
