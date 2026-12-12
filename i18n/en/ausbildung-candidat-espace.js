@@ -298,4 +298,9 @@ SI.addLang("en", {
  "Reconnaissance du diplôme en cours": "Diploma recognition in progress",
  "Reconnaissance du diplôme à demander": "Diploma recognition still to be requested",
  "Voir l'offre et postuler": "View the offer and apply",
+ "Langue de la lettre": "Letter language",
+ "Générer une lettre type": "Generate a template letter",
+ "La lettre est écrite avec les informations de votre profil et de l'offre. Relisez-la et modifiez-la avant d'envoyer.": "The letter is written from the details of your profile and the offer. Read it and edit it before sending.",
+ "Votre message contient déjà du texte : videz le champ pour générer une lettre type.": "Your message already contains text: empty the field to generate a template letter.",
+ "Lettre générée. Relisez-la, complétez-la avec vos propres mots, puis envoyez.": "Letter generated. Read it, add your own words, then send.",
 });

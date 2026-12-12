@@ -298,4 +298,9 @@ SI.addLang("es", {
  "Reconnaissance du diplôme en cours": "Reconocimiento del título en curso",
  "Reconnaissance du diplôme à demander": "Reconocimiento del título por solicitar",
  "Voir l'offre et postuler": "Ver la oferta y postular",
+ "Langue de la lettre": "Idioma de la carta",
+ "Générer une lettre type": "Generar una carta tipo",
+ "La lettre est écrite avec les informations de votre profil et de l'offre. Relisez-la et modifiez-la avant d'envoyer.": "La carta se redacta con los datos de su perfil y de la oferta. Léala y modifíquela antes de enviar.",
+ "Votre message contient déjà du texte : videz le champ pour générer une lettre type.": "Su mensaje ya contiene texto: vacíe el campo para generar una carta tipo.",
+ "Lettre générée. Relisez-la, complétez-la avec vos propres mots, puis envoyez.": "Carta generada. Léala, complétela con sus propias palabras y envíela.",
 });

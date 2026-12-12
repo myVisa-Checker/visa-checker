@@ -365,6 +365,17 @@
   });
 
   /* ---------- Candidature ---------- */
+  /* Lettre de motivation type : écrite dans le champ du message ; remplace seulement un champ vide ou encore intact (jamais le texte du candidat) */
+  var lastLetter = "";
+  $("bLetter").addEventListener("click", function () {
+    var ta = $("fApply").elements.message, msg = $("letterMsg"), cur = ta.value.trim();
+    if (!current || !target || !window.CoverLetter) return;
+    if (cur && cur !== lastLetter) { msg.textContent = T("Votre message contient déjà du texte : videz le champ pour générer une lettre type."); return; }
+    var lang = $("letterLang").value, job = occOf(target.occupation);
+    var country = ""; try { country = current.country ? new Intl.DisplayNames([lang], {type: "region"}).of(current.country) : ""; } catch (x) { /* ignoré */ }
+    lastLetter = window.CoverLetter.build(lang, current, target, {job: job["title_" + lang] || job.title_de || job.title_fr || "", country: country});
+    ta.value = lastLetter; msg.textContent = T("Lettre générée. Relisez-la, complétez-la avec vos propres mots, puis envoyez."); ta.focus();
+  });
   $("fApply").addEventListener("submit", function (e) {
     e.preventDefault(); var msg = (e.target.elements.message.value || "").trim();
     if (msg.length < 50) { err("errApply", T("Vérifiez ") + T(FIELD.message) + "."); return; }

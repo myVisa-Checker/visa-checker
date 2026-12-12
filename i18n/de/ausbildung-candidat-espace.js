@@ -298,4 +298,9 @@ SI.addLang("de", {
  "Reconnaissance du diplôme en cours": "Anerkennung des Abschlusses in Bearbeitung",
  "Reconnaissance du diplôme à demander": "Anerkennung des Abschlusses noch zu beantragen",
  "Voir l'offre et postuler": "Angebot ansehen und bewerben",
+ "Langue de la lettre": "Sprache des Anschreibens",
+ "Générer une lettre type": "Anschreiben vorschlagen",
+ "La lettre est écrite avec les informations de votre profil et de l'offre. Relisez-la et modifiez-la avant d'envoyer.": "Das Anschreiben wird aus den Angaben Ihres Profils und des Angebots erstellt. Lesen und ändern Sie es vor dem Senden.",
+ "Votre message contient déjà du texte : videz le champ pour générer une lettre type.": "Ihre Nachricht enthält bereits Text: Leeren Sie das Feld, um ein Anschreiben vorzuschlagen.",
+ "Lettre générée. Relisez-la, complétez-la avec vos propres mots, puis envoyez.": "Anschreiben erstellt. Lesen Sie es, ergänzen Sie es mit eigenen Worten und senden Sie es dann.",
 });

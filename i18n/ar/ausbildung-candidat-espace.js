@@ -298,4 +298,9 @@ SI.addLang("ar", {
  "Reconnaissance du diplôme en cours": "الاعتراف بالشهادة قيد المعالجة",
  "Reconnaissance du diplôme à demander": "الاعتراف بالشهادة لم يُطلب بعد",
  "Voir l'offre et postuler": "عرض العرض والتقديم",
+ "Langue de la lettre": "لغة الرسالة",
+ "Générer une lettre type": "إنشاء رسالة نموذجية",
+ "La lettre est écrite avec les informations de votre profil et de l'offre. Relisez-la et modifiez-la avant d'envoyer.": "تُكتب الرسالة من بيانات ملفك والعرض. اقرأها وعدّلها قبل الإرسال.",
+ "Votre message contient déjà du texte : videz le champ pour générer une lettre type.": "رسالتك تحتوي على نص بالفعل: أفرغ الحقل لإنشاء رسالة نموذجية.",
+ "Lettre générée. Relisez-la, complétez-la avec vos propres mots, puis envoyez.": "تم إنشاء الرسالة. اقرأها وأضف كلماتك ثم أرسلها.",
 });

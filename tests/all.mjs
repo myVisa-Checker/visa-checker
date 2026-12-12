@@ -29,6 +29,7 @@ for (const u of unit) run(`unitaire ausbildung/${u}`, [`ausbildung/tests/${u}.te
 run("unitaire radar de compatibilité entreprise", ["tests/emp-match.test.mjs"]);
 run("unitaire libellés du CV (fr, de, en)", ["tests/cv-labels.test.mjs"]);
 run("unitaire correspondance candidat / offres", ["tests/cand-match.test.mjs"]);
+run("unitaire lettre de motivation", ["tests/cover-letter.test.mjs"]);
 run("pages par langue à jour", ["tools/build-langs.mjs", "--check"]);
 run("pages de contenu par langue à jour", ["tools/prerender-pages.mjs", "--check"]);
 run("intégration tests/run.mjs", ["tests/run.mjs"]);

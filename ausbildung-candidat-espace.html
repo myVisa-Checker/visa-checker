@@ -166,6 +166,11 @@
     <p id="apOffer"></p>
     <form id="fApply" class="eform" novalidate>
       <p class="muted">N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.</p>
+      <div class="letterbox">
+        <label>Langue de la lettre<select id="letterLang"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option></select></label>
+        <button type="button" class="btn secondary" id="bLetter">Générer une lettre type</button>
+        <p class="muted" id="letterMsg" role="status">La lettre est écrite avec les informations de votre profil et de l'offre. Relisez-la et modifiez-la avant d'envoyer.</p>
+      </div>
       <label>Votre message à l'entreprise *<textarea name="message" maxlength="2000" rows="6" required placeholder="Présentez-vous et dites pourquoi ce métier et cette entreprise vous intéressent."></textarea><small>50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.</small></label>
       <p class="muted">L'entreprise recevra ce message avec votre profil : nom, nationalité, pays, niveau d'allemand, présentation et CV. Votre e-mail, votre téléphone et votre adresse ne lui sont transmis qu'à partir de l'entretien ; avant, vous échangez par Kova.</p>
       <p class="eerr" id="errApply" role="alert" hidden></p>
@@ -248,6 +253,7 @@
 <script src="./ausbildung-cv-labels.js"></script>
 <script src="./ausbildung-entreprise-match.js"></script>
 <script src="./ausbildung-candidat-match.js"></script>
+<script src="./ausbildung-candidat-lettre.js"></script>
 <script src="./ausbildung-candidat-espace.js"></script>
 <script src="./ausbildung-parcours.js"></script>
 <script src="./update-notice.js" defer></script>

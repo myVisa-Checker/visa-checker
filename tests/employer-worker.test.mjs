@@ -579,6 +579,9 @@ await t3("lot B3 : pas d'e-mail ni de téléphone dans les textes libres", async
   let r = await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG2 + " Mon e-mail : moi@example.org" } }); assert.equal(r.status, 400); assert.equal(r.data.error, "contact_in_text"); assert.equal(r.data.field, "message");
   r = await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG2 + " Appelez +216 20 000 000" } }); assert.equal(r.status, 400);
   r = await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG2 } }); assert.equal(r.status, 201);
+  /* la lettre type générée par le client ne déclenche jamais le refus des coordonnées */
+  const CLm = (await import("node:module")).createRequire(import.meta.url)("../ausbildung-candidat-lettre.js");
+  for (const l of ["de", "en", "fr"]) assert.equal((await patch({ about: CLm.build(l, { firstName: "Amina", lastName: "Ben Ali", german: "B1", edu: [{ t: "Bac", s: "Lycée", p: "2013 – 2017" }], exp: [{ r: "Stagiaire", o: "Atelier" }], skills: "Soudure", certStatus: "progress", availability: "2027-01" }, { occupation: "x", city: "Berlin", start: "2027-09", company: { name: "Muster GmbH" } }, { job: "Fachinformatiker", country: "Tunesien" }) })).status, 200, "lettre " + l);
   /* le téléphone et l'e-mail restent permis dans leurs propres champs */
   assert.equal((await patch({ phone: "+216 71 360 360" })).status, 200);
   /* inscription avec e-mail dans « about » : refusée */

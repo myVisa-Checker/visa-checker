@@ -298,4 +298,9 @@ SI.addLang("zh", {
  "Reconnaissance du diplôme en cours": "学历认可办理中",
  "Reconnaissance du diplôme à demander": "学历认可尚待申请",
  "Voir l'offre et postuler": "查看职位并申请",
+ "Langue de la lettre": "信件语言",
+ "Générer une lettre type": "生成模板信",
+ "La lettre est écrite avec les informations de votre profil et de l'offre. Relisez-la et modifiez-la avant d'envoyer.": "信件根据您的资料和职位信息生成。发送前请阅读并修改。",
+ "Votre message contient déjà du texte : videz le champ pour générer une lettre type.": "您的留言已有内容：请清空后再生成模板信。",
+ "Lettre générée. Relisez-la, complétez-la avec vos propres mots, puis envoyez.": "信件已生成。请阅读、补充您自己的话后再发送。",
 });
