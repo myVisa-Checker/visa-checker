@@ -204,9 +204,10 @@ function readCandidate(b, partial) {
   if (has("firstName")) { o.firstName = str(b.firstName, LIM.first); if (!o.firstName) return { error: "firstName" }; }
   if (has("lastName")) { o.lastName = str(b.lastName, LIM.last); if (!o.lastName) return { error: "lastName" }; }
   if (has("email")) { o.email = str(b.email, LIM.email).toLowerCase(); if (!emailOk(o.email)) return { error: "email" }; }
-  if (has("country")) { o.country = String(b.country == null ? "" : b.country).trim().toUpperCase(); if (!/^[A-Z]{2}$/.test(o.country)) return { error: "country" }; }
-  if (has("nationality")) { o.nationality = String(b.nationality == null ? "" : b.nationality).trim().toUpperCase(); if (!/^[A-Z]{2}$/.test(o.nationality)) return { error: "nationality" }; }
-  if (has("german")) { if (!CAND_GERMAN.includes(b.german)) return { error: "german" }; o.german = b.german; }
+  /* Pays, nationalité et niveau d'allemand : facultatifs à l'inscription, à compléter ensuite dans l'espace */
+  if (has("country")) { o.country = String(b.country == null ? "" : b.country).trim().toUpperCase(); if (o.country && !/^[A-Z]{2}$/.test(o.country)) return { error: "country" }; }
+  if (has("nationality")) { o.nationality = String(b.nationality == null ? "" : b.nationality).trim().toUpperCase(); if (o.nationality && !/^[A-Z]{2}$/.test(o.nationality)) return { error: "nationality" }; }
+  if (has("german")) { const g = b.german == null ? "" : b.german; if (g !== "" && !CAND_GERMAN.includes(g)) return { error: "german" }; o.german = g; }
   if (has("occupations")) o.occupations = pick(b.occupations, OCCUPATIONS, OCCUPATIONS.length);
   if (has("about")) o.about = str(b.about, 1000);
   if (has("cvUrl")) { o.cvUrl = str(b.cvUrl, LIM.url); if (o.cvUrl && !(urlOk(o.cvUrl) && /^https:/.test(o.cvUrl))) return { error: "cvUrl" }; }

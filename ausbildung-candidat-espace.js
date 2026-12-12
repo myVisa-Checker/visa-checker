@@ -107,7 +107,7 @@
   }
   function pwOk(p) { return typeof p === "string" && p.length >= 8 && p.length <= 128; }
   function check(o, f) {
-    var req = ["firstName", "lastName", "email", "nationality", "country", "german"];
+    var req = editing ? ["firstName", "lastName", "email", "nationality", "country", "german"] : ["firstName", "lastName", "email"];
     for (var i = 0; i < req.length; i++) if (!o[req[i]]) return req[i];
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) return "email";
     if (o.cvUrl && !/^https:\/\/[^\s]+\.[^\s]+/.test(o.cvUrl)) return "cvUrl";
@@ -126,7 +126,7 @@
     p.then(function (d) {
       $("bNew").disabled = false;
       if (!d.ok) { err("errNew", msgOf(d)); return; }
-      if (editing) { editing = false; $("bNew").textContent = "Créer mon compte"; dash(d.candidate); return; }
+      if (editing) { editing = false; f.classList.add("signup"); $("bNew").textContent = "Créer mon compte"; dash(d.candidate); return; }
       key = d.accessKey; store(false, key); f.elements.password.value = ""; open();
     });
   });
@@ -177,12 +177,13 @@
     row(dl, T("Compétences"), u.skills);
     row(dl, T("Métiers"), (u.occupations || []).map(function (id) { return OT(occOf(id)); }).join(", "));
     row(dl, "CV", u.cvUrl);
-    visaBox(u.nationality);
+    $("dTodo").hidden = !!(u.nationality && u.country && u.german);
+    if (u.nationality) visaBox(u.nationality); else $("dVisa").textContent = "";
     if (target) { $("apOffer").textContent = offerLine(target, target.company.name); $("fApply").reset(); err("errApply", ""); }
     loadApps();
   }
   $("bEdit").addEventListener("click", function () {
-    if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew");
+    if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew"); f.classList.remove("signup");
     ["firstName", "lastName", "email", "nationality", "country", "german", "about", "cvUrl"].forEach(function (k) { f.elements[k].value = current[k] || ""; });
     CVF.forEach(function (k) { f.elements[k].value = current[k] || ""; }); boxes.langs.set(current.langs); boxes.edu.set(current.edu); boxes.exp.set(current.exp);
     renderOcc(current.occupations || []); f.querySelector(".consent").hidden = true; $("bNew").textContent = "Enregistrer";

@@ -209,4 +209,5 @@ SI.addLang("en", {
 "le permis de conduire": "the driving licence",
 "la reconnaissance du diplôme": "the diploma recognition",
 "Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "Illustration: fictional example of the Kova secure messenger. Its features will be added gradually.",
+"Complétez votre profil (nationalité, pays, niveau d'allemand, CV) avant de postuler : cliquez sur « Modifier mon profil ».": "Complete your profile (nationality, country, German level, CV) before applying: click “Edit my profile”.",
 });

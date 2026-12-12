@@ -209,4 +209,5 @@ SI.addLang("zh", {
 "le permis de conduire": "驾驶执照",
 "la reconnaissance du diplôme": "文凭认可",
 "Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "示意图：安全通讯工具 Kova 的虚构示例。功能将陆续添加。",
+"Complétez votre profil (nationalité, pays, niveau d'allemand, CV) avant de postuler : cliquez sur « Modifier mon profil ».": "申请前请完善您的资料（国籍、国家、德语水平、简历）：点击“修改我的资料”。",
 });

@@ -209,4 +209,5 @@ SI.addLang("es", {
 "le permis de conduire": "el permiso de conducir",
 "la reconnaissance du diplôme": "el reconocimiento del título",
 "Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "Ilustración: ejemplo ficticio de la mensajería segura Kova. Sus funciones se añadirán progresivamente.",
+"Complétez votre profil (nationalité, pays, niveau d'allemand, CV) avant de postuler : cliquez sur « Modifier mon profil ».": "Complete su perfil (nacionalidad, país, nivel de alemán, CV) antes de postular: pulse «Modificar mi perfil».",
 });

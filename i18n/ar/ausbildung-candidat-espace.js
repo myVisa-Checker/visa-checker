@@ -209,4 +209,5 @@ SI.addLang("ar", {
 "le permis de conduire": "رخصة القيادة",
 "la reconnaissance du diplôme": "الاعتراف بالشهادة",
 "Illustration : exemple fictif de la messagerie sécurisée Kova. Ses fonctions seront ajoutées progressivement.": "رسم توضيحي: مثال وهمي لمراسلة Kova الآمنة. ستُضاف وظائفها تدريجياً.",
+"Complétez votre profil (nationalité, pays, niveau d'allemand, CV) avant de postuler : cliquez sur « Modifier mon profil ».": "أكمل ملفك (الجنسية، البلد، مستوى الألمانية، السيرة الذاتية) قبل التقدم: اضغط على «تعديل ملفي».",
 });

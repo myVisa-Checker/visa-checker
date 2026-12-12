@@ -200,3 +200,5 @@ body.authpg .hub #pNew .eswitch{display:block}
 .kovafig{margin:28px auto 8px;max-width:640px;text-align:center}
 .kovafig img{width:100%;height:auto;border-radius:14px;border:1px solid #d6e2f5;box-shadow:0 6px 24px rgba(16,40,90,.10)}
 .kovafig figcaption{margin-top:8px;font-size:.85rem;color:#556}
+/* Inscription minimale : le reste du profil se remplit ensuite dans l'espace */
+#fNew.signup .profonly{display:none}
