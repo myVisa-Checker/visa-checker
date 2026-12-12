@@ -212,29 +212,32 @@
 
   /* Vérification puis génération du CV (aperçu et PDF) */
   var cvSrc = "dash", cvForm = null;
-  var CERT = {todo: "Diplôme de fin d'études : reconnaissance pas encore demandée", progress: "Diplôme de fin d'études : reconnaissance en cours", recognised: "Diplôme de fin d'études reconnu en Allemagne"};
-  var LIC = {no: "Non", B: "Permis B", other: "Autre permis"};
+  var CL = window.CvLabels;
+  var cvLangNow = "";
+  /* Le CV est généré dans la langue choisie (allemand, anglais ou français), indépendante de celle de l'interface ; les textes saisis ne sont pas traduits */
   function cvData(src) { return src === "form" ? Object.assign({}, current || {}, read($("fNew"))) : current; }
-  function cvDoc(c) {
+  function cvDoc(c, lang) {
+    lang = CL.norm(lang) || CL.pick(c.cvLang, LG); function L(k, sub) { return CL.t(lang, k, sub); }
     var d = el("div", "cvdoc"), side = el("aside", "cvside"), main = el("div", "cvmain");
-    function sec(box, title, nodes) { if (!nodes.length) return; var s = el("section"); s.appendChild(el("h3", "", T(title))); nodes.forEach(function (n) { s.appendChild(n); }); box.appendChild(s); }
+    d.lang = lang; d.dir = "ltr"; d.setAttribute("data-no-i18n", "");
+    function sec(box, title, nodes) { if (!nodes.length) return; var s = el("section"); s.appendChild(el("h2", "", title)); nodes.forEach(function (n) { s.appendChild(n); }); box.appendChild(s); }
     function ln(t) { return el("p", "", t); }
     if (c.photo) { var im = el("img", "cvphoto"); im.src = c.photo; im.alt = ""; im.width = 120; im.height = 120; side.appendChild(im); }
-    var ct = [ln(c.email)]; if (c.phone) ct.push(ln(c.phone)); if (c.address) ct.push(ln(c.address)); if (c.city) ct.push(ln(c.city + (c.country ? ", " + region(c.country) : "")));
-    sec(side, "Contact", ct);
-    var lg = []; if (c.german) lg.push(ln(T("Allemand : ") + (T(GERMAN_L[c.german] || "") || c.german))); (c.langs || []).forEach(function (x) { lg.push(ln(x.l + " : " + (x.v === "native" ? T("Langue maternelle") : x.v))); });
-    sec(side, "Langues", lg);
-    var sk = []; if (c.skills) sk.push(ln(c.skills)); if (c.license) sk.push(ln(T("Permis de conduire : ") + T(LIC[c.license])));
-    sec(side, "Compétences", sk);
-    if (c.interests) sec(side, "Centres d'intérêt", [ln(c.interests)]);
+    var ct = [ln(c.email)]; if (c.phone) ct.push(ln(c.phone)); if (c.address) ct.push(ln(c.address)); if (c.city) ct.push(ln(c.city + (c.country ? ", " + CL.region(lang, c.country) : "")));
+    sec(side, L("contact"), ct);
+    var lg = []; if (c.german) lg.push(ln(L("german") + CL.level(lang, c.german))); (c.langs || []).forEach(function (x) { lg.push(ln(x.l + " : " + (x.v === "native" ? L("native") : x.v))); });
+    sec(side, L("languages"), lg);
+    var sk = []; if (c.skills) sk.push(ln(c.skills)); if (c.license) sk.push(ln(L("licence") + L("lic", c.license)));
+    sec(side, L("skills"), sk);
+    if (c.interests) sec(side, L("interests"), [ln(c.interests)]);
     main.appendChild(el("h1", "", c.firstName + " " + c.lastName));
-    var who = []; if (c.birthDate) who.push(T("Né(e) le ") + new Date(c.birthDate + "T00:00:00").toLocaleDateString(LG === "ar" ? "ar" : LG === "zh" ? "zh-CN" : LG) + (c.birthPlace ? T(" à ") + c.birthPlace : ""));
-    if (c.nationality) who.push(T("Nationalité : ") + region(c.nationality)); if (c.availability) who.push(T("Disponible à partir de ") + c.availability);
+    var who = []; if (c.birthDate) who.push(L("born") + CL.date(lang, c.birthDate) + (c.birthPlace ? L("bornIn") + c.birthPlace : ""));
+    if (c.nationality) who.push(L("nationality") + CL.region(lang, c.nationality)); if (c.availability) who.push(L("available") + c.availability);
     if (who.length) main.appendChild(el("p", "cvsub", who.join(" · ")));
-    main.appendChild(el("p", "cvgoal", T("Candidature pour une formation en alternance (Ausbildung) en Allemagne")));
-    if (c.about) sec(main, "Présentation", [ln(c.about)]);
-    sec(main, "Formation", (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(T(CERT[c.certStatus]))] : []));
-    sec(main, "Expérience", (c.exp || []).map(function (x) { var b = el("div"); b.appendChild(ln([x.p, x.r, x.o].filter(Boolean).join(" · "))); if (x.d) b.appendChild(el("p", "cvtask", x.d)); return b; }));
+    main.appendChild(el("p", "cvgoal", L("goal")));
+    if (c.about) sec(main, L("about"), [ln(c.about)]);
+    sec(main, L("education"), (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(L("cert", c.certStatus))] : []));
+    sec(main, L("experience"), (c.exp || []).map(function (x) { var b = el("div"); b.appendChild(ln([x.p, x.r, x.o].filter(Boolean).join(" · "))); if (x.d) b.appendChild(el("p", "cvtask", x.d)); return b; }));
     d.appendChild(side); d.appendChild(main); return d;
   }
   function openCheck(src) {
@@ -250,7 +253,11 @@
     });
     $("bCvGo").disabled = !ok; show("pCheck"); window.scrollTo(0, 0);
   }
-  function renderCv(c) { $("cvOut").textContent = ""; $("cvOut").appendChild(cvDoc(c)); show("pCv"); window.scrollTo(0, 0); }
+  function renderCv(c) { cvLangNow = CL.pick(c.cvLang, LG); $("cvLangSel").value = cvLangNow; $("cvOut").textContent = ""; $("cvOut").appendChild(cvDoc(c, cvLangNow)); show("pCv"); window.scrollTo(0, 0); }
+  $("cvLangSel").addEventListener("change", function () {
+    cvLangNow = CL.norm(this.value) || cvLangNow; $("cvOut").textContent = ""; $("cvOut").appendChild(cvDoc(current, cvLangNow));
+    if (current && current.cvLang !== cvLangNow) api("PATCH", "/cand/me", {cvLang: cvLangNow}).then(function (d) { if (d.ok) current = d.candidate; }); /* mémorisée : le CV envoyé aux entreprises suit ce choix */
+  });
   $("bGenCv").addEventListener("click", function () { openCheck("form"); });
   $("bCv").addEventListener("click", function () { openCheck("dash"); });
   $("bCvFix").addEventListener("click", function () { if (cvSrc === "form") show("pNew"); else $("bEdit").click(); });
@@ -266,7 +273,7 @@
   });
   $("bCvPdf").addEventListener("click", function () {
     var old = $("cvPrint"); if (old) old.remove();
-    var w = el("div"); w.id = "cvPrint"; w.appendChild(cvDoc(current)); document.body.appendChild(w); document.body.classList.add("printing-cv");
+    var w = el("div"); w.id = "cvPrint"; w.lang = cvLangNow; w.setAttribute("data-no-i18n", ""); w.appendChild(cvDoc(current, cvLangNow)); document.body.appendChild(w); document.body.classList.add("printing-cv");
     var done = function () { document.body.classList.remove("printing-cv"); w.remove(); window.removeEventListener("afterprint", done); };
     window.addEventListener("afterprint", done); window.print();
   });

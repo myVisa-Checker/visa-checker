@@ -188,7 +188,9 @@
 
   <section id="pCv" class="edash" hidden>
     <h2>Mon CV</h2>
-    <div id="cvOut"></div>
+    <p class="field"><label for="cvLangSel">Langue du CV</label> <select id="cvLangSel"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option></select></p>
+    <p class="muted">Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.</p>
+    <div id="cvOut" data-no-i18n></div>
     <div class="ebtns"><button type="button" class="btn" id="bCvPdf">Télécharger en PDF</button></div>
     <p class="muted">Envoyez-le à une entreprise par Kova, par e-mail ou comme vous le souhaitez.</p>
     <h3>Et maintenant ?</h3>
@@ -221,6 +223,7 @@
 </footer>
 <script src="./ausbildung-entreprise-config.js"></script>
 <script src="./ausbildung-google.js"></script>
+<script src="./ausbildung-cv-labels.js"></script>
 <script src="./ausbildung-candidat-espace.js"></script>
 <script src="./ausbildung-parcours.js"></script>
 <script src="./update-notice.js" defer></script>

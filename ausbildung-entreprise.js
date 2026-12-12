@@ -260,38 +260,38 @@
   function region(code) { try { return new Intl.DisplayNames([LG], {type: "region"}).of(code) || code; } catch (e) { return code; } }
   function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   /* CV complet du candidat (aperçu pour l'entreprise, imprimable / PDF) */
-  var CERT = {todo: "Diplôme de fin d'études : reconnaissance pas encore demandée", progress: "Diplôme de fin d'études : reconnaissance en cours", recognised: "Diplôme de fin d'études reconnu en Allemagne"};
-  var LIC = {no: "Non", B: "Permis B", other: "Autre permis"};
   function cvSheet(c) {
-    var d = mk("div", "cvsheet");
+    /* CV dans la langue choisie par le candidat (sinon celle de l'interface) ; les mentions de la plateforme restent dans la langue de l'interface */
+    var lang = CvLabels.pick(c.cvLang, LG); function L(k, sub) { return CvLabels.t(lang, k, sub); }
+    var d = mk("div", "cvsheet"); d.lang = lang; d.setAttribute("data-no-i18n", "");
     function sec(title, nodes) { if (!nodes.length) return; var s = mk("section"); s.appendChild(mk("h4", "", title)); nodes.forEach(function (n) { s.appendChild(n); }); d.appendChild(s); }
     function ln(t) { return mk("p", "", t); }
     if (c.photo) { var ph = mk("img", "cvphoto"); ph.src = c.photo; ph.alt = ""; ph.width = 96; ph.height = 96; d.appendChild(ph); }
     d.appendChild(mk("h3", "", c.firstName + " " + c.lastName));
     var who = [];
-    if (c.birthDate) who.push(T("Né(e) le ") + new Date(c.birthDate + "T00:00:00").toLocaleDateString(LG === "ar" ? "ar" : LG === "zh" ? "zh-CN" : LG) + (c.birthPlace ? T(" à ") + c.birthPlace : ""));
-    who.push(T("Nationalité : ") + region(c.nationality)); who.push(T("Pays de résidence : ") + region(c.country) + (c.city ? " (" + c.city + ")" : ""));
+    if (c.birthDate) who.push(L("born") + CvLabels.date(lang, c.birthDate) + (c.birthPlace ? L("bornIn") + c.birthPlace : ""));
+    who.push(L("nationality") + CvLabels.region(lang, c.nationality)); who.push(L("residence") + CvLabels.region(lang, c.country) + (c.city ? " (" + c.city + ")" : ""));
     d.appendChild(mk("p", "cvmeta", who.join(" · ")));
     /* E-mail, téléphone et adresse n'arrivent qu'à partir de l'entretien : l'absence d'une coordonnée n'est jamais affichée comme « undefined » */
     var ct = []; if (c.email) ct.push("✉ " + c.email); if (c.phone) ct.push("☎ " + c.phone); if (c.address) ct.push(c.address);
     if (ct.length) d.appendChild(mk("p", "cvmeta", ct.join(" · ")));
     if (!c.email) d.appendChild(mk("p", "cvhint", T("E-mail, téléphone et adresse : visibles à partir de l'entretien.")));
     else if (!c.phone) d.appendChild(mk("p", "cvhint", T("Téléphone et adresse : visibles à partir de l'entretien.")));
-    if (c.availability) d.appendChild(mk("p", "cvmeta", T("Disponible à partir de ") + c.availability));
-    if (c.about) sec(T("Présentation"), [ln(c.about)]);
-    sec(T("Formation"), (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(T(CERT[c.certStatus]))] : []));
-    sec(T("Expérience"), (c.exp || []).map(function (x) { var b = mk("div"); b.appendChild(ln([x.p, x.r, x.o].filter(Boolean).join(" · "))); if (x.d) b.appendChild(mk("p", "cvsub", x.d)); return b; }));
-    var lg = [ln(T("Allemand : ") + (T(GERMAN_L[c.german] || "") || c.german))].concat((c.langs || []).map(function (x) { return ln(x.l + " : " + (x.v === "native" ? T("Langue maternelle") : x.v)); }));
-    sec(T("Langues"), lg);
-    var sk = []; if (c.skills) sk.push(ln(c.skills)); if (c.license) sk.push(ln(T("Permis de conduire : ") + T(LIC[c.license])));
-    sec(T("Compétences"), sk);
-    if (c.interests) sec(T("Centres d'intérêt"), [ln(c.interests)]);
-    d.appendChild(mk("p", "cvhint", T("Profil généré par CheckMyVisa à partir des informations saisies par le candidat. Non vérifié.")));
+    if (c.availability) d.appendChild(mk("p", "cvmeta", L("available") + c.availability));
+    if (c.about) sec(L("about"), [ln(c.about)]);
+    sec(L("education"), (c.edu || []).map(function (x) { return ln([x.p, x.t, x.s].filter(Boolean).join(" · ")); }).concat(c.certStatus ? [ln(L("cert", c.certStatus))] : []));
+    sec(L("experience"), (c.exp || []).map(function (x) { var b = mk("div"); b.appendChild(ln([x.p, x.r, x.o].filter(Boolean).join(" · "))); if (x.d) b.appendChild(mk("p", "cvsub", x.d)); return b; }));
+    var lg = [ln(L("german") + CvLabels.level(lang, c.german))].concat((c.langs || []).map(function (x) { return ln(x.l + " : " + (x.v === "native" ? L("native") : x.v)); }));
+    sec(L("languages"), lg);
+    var sk = []; if (c.skills) sk.push(ln(c.skills)); if (c.license) sk.push(ln(L("licence") + L("lic", c.license)));
+    sec(L("skills"), sk);
+    if (c.interests) sec(L("interests"), [ln(c.interests)]);
+    d.appendChild(mk("p", "cvhint", L("footer")));
     return d;
   }
   function printCv(c) {
     var old = document.getElementById("cvPrint"); if (old) old.remove();
-    var w = mk("div"); w.id = "cvPrint"; w.appendChild(cvSheet(c)); document.body.appendChild(w); document.body.classList.add("printing-cv");
+    var w = mk("div"); w.id = "cvPrint"; w.setAttribute("data-no-i18n", ""); w.appendChild(cvSheet(c)); document.body.appendChild(w); document.body.classList.add("printing-cv");
     var done = function () { document.body.classList.remove("printing-cv"); w.remove(); window.removeEventListener("afterprint", done); };
     window.addEventListener("afterprint", done); window.print();
   }

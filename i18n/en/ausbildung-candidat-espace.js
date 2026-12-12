@@ -253,4 +253,6 @@ SI.addLang("en", {
  "La connexion avec Google a échoué. Réessayez.": "Google sign-in failed. Please try again.",
  "Cochez d'abord l'acceptation des conditions.": "First tick the acceptance of the terms.",
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "No account with this Google address. Click \"Sign up\", tick the terms, then try again.",
+ "Langue du CV": "CV language",
+ "Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.": "The CV is generated in this language; the texts you entered are not translated.",
 });

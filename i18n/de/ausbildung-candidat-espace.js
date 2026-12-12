@@ -253,4 +253,6 @@ SI.addLang("de", {
  "La connexion avec Google a échoué. Réessayez.": "Die Anmeldung mit Google ist fehlgeschlagen. Bitte erneut versuchen.",
  "Cochez d'abord l'acceptation des conditions.": "Bitte zuerst die Nutzungsbedingungen akzeptieren.",
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "Kein Konto mit dieser Google-Adresse. Klicken Sie auf „Registrieren“, akzeptieren Sie die Bedingungen und versuchen Sie es erneut.",
+ "Langue du CV": "Sprache des Lebenslaufs",
+ "Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.": "Der Lebenslauf wird in dieser Sprache erstellt; Ihre eigenen Texte werden nicht übersetzt.",
 });

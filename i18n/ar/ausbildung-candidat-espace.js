@@ -253,4 +253,6 @@ SI.addLang("ar", {
  "La connexion avec Google a échoué. Réessayez.": "فشل تسجيل الدخول عبر Google. حاول مرة أخرى.",
  "Cochez d'abord l'acceptation des conditions.": "ضع أولًا علامة قبول الشروط.",
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "لا يوجد حساب بعنوان Google هذا. انقر على «التسجيل» وضع علامة على الشروط ثم أعد المحاولة.",
+ "Langue du CV": "لغة السيرة الذاتية",
+ "Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.": "تُنشأ السيرة الذاتية بهذه اللغة؛ لا تُترجم النصوص التي كتبتها.",
 });
