@@ -207,8 +207,16 @@ const publicOffer = (f, c) => { const { notes, companyId, ...rest } = f; return 
 async function removeOffersOf(env, companyId) { for (const k of await scanOffers(env, (m) => m.c === companyId)) await env.KV.delete(k.name); }
 
 /* ---------- Compte candidat et candidatures ---------- */
-function readCandidate(b, partial) {
+/* Coordonnées dans un texte libre : e-mail, ou numéro de téléphone (au moins 9 chiffres, séparateurs simples) ; une suite d'années (2019-2021-2022) n'en est pas un.
+   Avant l'étape d'entretien, les échanges passent par Kova : on ne laisse pas passer les coordonnées par un texte libre. */
+function hasContact(t) {
+  t = String(t || ""); if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(t) || /\b[\w.-]+\s*(?:\[at\]|\(at\))\s*[\w.-]+/i.test(t)) return true;
+  const m = t.match(/\+?\(?\d(?:[ .\-/()]?\d){8,}/g) || [];
+  return m.some((x) => !x.replace(/[^\d]+/g, " ").trim().split(" ").every((g) => /^(19|20)\d{2}$/.test(g)));
+}
+function readCandidate(b, partial, lenient) {
   const o = {}, has = (k) => !partial || b[k] !== undefined;
+  const free = (v, max, field) => { const t = str(v, max); return !lenient && hasContact(t) ? { err: field } : { t }; };
   if (has("firstName")) { o.firstName = str(b.firstName, LIM.first); if (!o.firstName) return { error: "firstName" }; }
   if (has("lastName")) { o.lastName = str(b.lastName, LIM.last); if (!o.lastName) return { error: "lastName" }; }
   if (has("email")) { o.email = str(b.email, LIM.email).toLowerCase(); if (!emailOk(o.email)) return { error: "email" }; }
@@ -220,23 +228,24 @@ function readCandidate(b, partial) {
   /* Métier principal (parmi les métiers choisis ; les autres sont secondaires) et langue du CV : facultatifs */
   if (has("mainOccupation")) { const m = b.mainOccupation == null ? "" : b.mainOccupation; if (m !== "" && !OCCUPATIONS.includes(m)) return { error: "mainOccupation" }; o.mainOccupation = m; }
   if (has("cvLang")) { const l = b.cvLang == null ? "" : b.cvLang; if (!["", "fr", "de", "en"].includes(l)) return { error: "cvLang" }; o.cvLang = l; }
-  if (has("about")) o.about = str(b.about, 1000);
+  if (has("about")) { const f = free(b.about, 1000, "about"); if (f.err) return { error: f.err, code: "contact_in_text" }; o.about = f.t; }
   if (has("cvUrl")) { o.cvUrl = str(b.cvUrl, LIM.url); if (o.cvUrl && !(urlOk(o.cvUrl) && /^https:/.test(o.cvUrl))) return { error: "cvUrl" }; }
   /* CV complet (tout est facultatif) */
   if (has("birthDate")) { const d = str(b.birthDate, 10), y = +d.slice(0, 4); if (d && !(/^\d{4}-\d{2}-\d{2}$/.test(d) && y >= 1940 && y <= new Date().getUTCFullYear() - 14 && !isNaN(Date.parse(d)))) return { error: "birthDate" }; o.birthDate = d; }
   if (has("city")) o.city = str(b.city, 80);
   if (has("birthPlace")) o.birthPlace = str(b.birthPlace, 80);
   if (has("address")) o.address = str(b.address, 120);
-  if (has("interests")) o.interests = str(b.interests, 200);
+  if (has("interests")) { const f = free(b.interests, 200, "interests"); if (f.err) return { error: f.err, code: "contact_in_text" }; o.interests = f.t; }
   if (has("certStatus")) { const c = b.certStatus == null ? "" : b.certStatus; if (!["", "todo", "progress", "recognised"].includes(c)) return { error: "certStatus" }; o.certStatus = c; }
   if (has("phone")) { const p = str(b.phone, 30); if (p && !/^\+?[0-9 ()./-]{6,30}$/.test(p)) return { error: "phone" }; o.phone = p; }
   if (has("availability")) { const a = str(b.availability, 7); if (a && !/^\d{4}-(0[1-9]|1[0-2])$/.test(a)) return { error: "availability" }; o.availability = a; }
   if (has("license")) { const l = b.license == null ? "" : b.license; if (!["", "no", "B", "other"].includes(l)) return { error: "license" }; o.license = l; }
-  if (has("skills")) o.skills = str(b.skills, 300);
+  if (has("skills")) { const f = free(b.skills, 300, "skills"); if (f.err) return { error: f.err, code: "contact_in_text" }; o.skills = f.t; }
   if (has("photo")) { const ph = typeof b.photo === "string" ? b.photo : ""; if (ph && !(ph.length <= 60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(ph))) return { error: "photo" }; o.photo = ph; }
   if (has("langs")) o.langs = rows(b.langs, 6, (r) => { const l = str(r.l, 30), v = CV_LVL.includes(r.v) ? r.v : ""; return l && v ? { l, v } : null; });
   if (has("edu")) o.edu = rows(b.edu, 5, (r) => { const t = str(r.t, 100); if (!t) return null; const d = { t, s: str(r.s, 100), p: str(r.p, 40) }; /* reconnaissance du diplôme : facultative, ajoutée seulement si fournie */ if (EDU_RECOG.includes(r.recog) && r.recog) d.recog = r.recog; const rr = str(r.recogRef, 80); if (rr) d.recogRef = rr; const rd = str(r.recogDate, 7); if (/^\d{4}-(0[1-9]|1[0-2])$/.test(rd)) d.recogDate = rd; return d; });
   if (has("exp")) o.exp = rows(b.exp, 5, (r) => { const t = str(r.r, 100); return t ? { r: t, o: str(r.o, 100), p: str(r.p, 40), d: str(r.d, 300) } : null; });
+  if (!lenient && has("exp") && o.exp.some((e) => hasContact(e.d) || hasContact(e.r) || hasContact(e.o))) return { error: "exp", code: "contact_in_text" };
   return { data: o };
 }
 const EDU_RECOG = ["", "todo", "progress", "recognised", "notneeded"];
@@ -413,7 +422,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
     r = await readJson(req); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
     const b = r.body; if (b.consent !== true) return fail(req, env, 400, "consent");
     if (typeof b.sid !== "string" || !/^cand-[0-9a-f]{16}$/.test(b.sid)) return fail(req, env, 400, "sid");
-    const v = readCandidate({ occupations: [], about: "", cvUrl: "", ...b }, false); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+    const v = readCandidate({ occupations: [], about: "", cvUrl: "", ...b }, false); if (v.error) return fail(req, env, 400, v.code || "invalid", { field: v.error });
     if (!pwOk(b.password)) return fail(req, env, 400, "invalid", { field: "password" });
     const id = (await sha256("uid|" + b.sid + (env.SECRET || ""))).slice(0, 20), accessKey = (await sha256("ukey|" + b.sid + "|" + env.SECRET)).slice(0, 48);
     if (await loadCand(env, id)) return json(req, env, { ok: true, id, accessKey });
@@ -470,7 +479,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       const photo = it.photoRef ? (await env.KV.get(phKey(u.id, it.photoRef))) || "" : "";
       await addVersion(env, u); /* le profil actuel est gardé avant d'être remplacé */
       const d = { ...it.d, photo }; delete d.firstName; delete d.lastName; /* l'identité n'est pas restaurée */
-      const v = readCandidate(d, true); if (v.error) return fail(req, env, 409, "version_invalid", { field: v.error });
+      const v = readCandidate(d, true, true); if (v.error) return fail(req, env, 409, "version_invalid", { field: v.error });
       for (const k of CV_FIELDS) if (k !== "firstName" && k !== "lastName") u[k] = k in v.data ? v.data[k] : (Array.isArray(u[k]) ? [] : "");
       u.photo = v.data.photo || ""; if (u.mainOccupation && !(u.occupations || []).includes(u.mainOccupation)) u.mainOccupation = "";
       u.updatedAt = now(); await saveCand(env, u); return json(req, env, { ok: true, candidate: candView(u) });
@@ -492,7 +501,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       }
       if (m === "PATCH") {
         r = await readJson(req, MAX_BODY_PROFILE); if (r.tooBig) return fail(req, env, 413, "too_big"); if (!r.body) return fail(req, env, 400, "bad_body");
-        const v = readCandidate(r.body, true); if (v.error) return fail(req, env, 400, "invalid", { field: v.error });
+        const v = readCandidate(r.body, true); if (v.error) return fail(req, env, 400, v.code || "invalid", { field: v.error });
         /* Contrôles avant tout effet : limite de débit, puis métier principal demandé = parmi les métiers (envoyés ou déjà enregistrés) */
         if (!(await limit(env, "cpatch:" + u.id, 30, 3600))) return fail(req, env, 429, "rate");
         if (v.data.mainOccupation && !(v.data.occupations || u.occupations || []).includes(v.data.mainOccupation)) return fail(req, env, 400, "invalid", { field: "mainOccupation" });
@@ -518,6 +527,7 @@ async function handleCandidates(req, env, path, m, ip, url) {
       const c = f ? await load(env, f.companyId) : null;
       if (!f || f.status !== "published" || f.start < monthNow() || !c || c.status !== "approved") return fail(req, env, 404, "offer_unavailable");
       const message = str(r.body.message, 2000); if (message.length < 50) return fail(req, env, 400, "invalid", { field: "message" });
+      if (hasContact(message)) return fail(req, env, 400, "contact_in_text", { field: "message" });
       const mine = await scanApps(env, (x) => x.u === u.id);
       if (mine.some((k) => k.metadata.f === f.id && k.metadata.s !== "withdrawn")) return fail(req, env, 409, "already_applied");
       if (mine.filter((k) => !["rejected", "withdrawn", "arrived"].includes(k.metadata.s)).length >= MAX_ACTIVE_APPS) return fail(req, env, 409, "too_many");

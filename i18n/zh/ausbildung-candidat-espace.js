@@ -32,7 +32,7 @@ SI.addLang("zh", {
 "J'ai gardé ma clé, continuer": "我已保存密钥，继续",
 "Envoyer ma candidature": "提交我的申请",
 "50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.": "至少 50 个字符。您可以使用德语、英语或法语书写。",
-"L'entreprise recevra ce message avec votre profil : nom, e-mail, nationalité, pays, niveau d'allemand, présentation et CV.": "企业将收到此消息以及您的个人资料：姓名、电子邮件、国籍、居住国家、德语水平、个人介绍和简历。",
+ "L'entreprise recevra ce message avec votre profil : nom, nationalité, pays, niveau d'allemand, présentation et CV. Votre e-mail, votre téléphone et votre adresse ne lui sont transmis qu'à partir de l'entretien ; avant, vous échangez par Kova.": "公司将收到此留言及您的资料：姓名、国籍、国家、德语水平、自我介绍和简历。您的电子邮件、电话和地址仅在面试阶段才会提供；在此之前请通过 Kova 沟通。",
 "Annuler": "取消",
 "Voir les offres": "查看职位",
 "Modifier mon profil": "修改我的个人资料",
@@ -262,4 +262,6 @@ SI.addLang("zh", {
  "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "您在“选择职业”工具中选择了职业。要将它们添加到您的资料吗？",
  "Ajouter à mon profil": "添加到我的资料",
  "Métiers ajoutés à votre profil ✓": "职业已添加到您的资料 ✓",
+ "N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "请勿在文本中写入电子邮件或电话号码：这些内容会被拒绝。您的联系方式将在面试阶段提供给公司；在此之前请通过 Kova 沟通。",
+ "Les textes ne doivent contenir ni e-mail ni numéro de téléphone. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "文本中不得包含电子邮件或电话号码。您的联系方式将在面试阶段提供给公司；在此之前请通过 Kova 沟通。",
 });

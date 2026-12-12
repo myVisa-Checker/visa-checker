@@ -565,4 +565,24 @@ await t3("lot B2 : e-mail masqué avant l'entretien, photo à part, étapes sans
   assert.equal((await call(env, "/emp/me/applications/" + id2, { method: "PATCH", headers: auth(a.accessKey), body: { status: "rejected" } })).data.error, "bad_transition");
 });
 
+await t3("lot B3 : pas d'e-mail ni de téléphone dans les textes libres", async () => {
+  const env = mkEnv(); const { a, off, u } = await setup(env, 360);
+  const patch = (b) => call(env, "/emp/cand/me", { method: "PATCH", headers: auth(u.accessKey), body: b });
+  const bad = ["écrivez-moi : moi@example.org", "appelez le +216 71 360 360", "tel 71360360 99", "contact 0033 6 12 34 56 78", "moi [at] example.org", "tel 216-20-000-000"];
+  for (const f of ["about", "skills", "interests"]) for (const t of bad) { const r = await patch({ [f]: t }); assert.equal(r.status, 400, f + " : " + t); assert.equal(r.data.error, "contact_in_text"); assert.equal(r.data.field, f); }
+  for (const t of bad) { const r = await patch({ exp: [{ r: "Stagiaire", o: "Atelier", p: "2019", d: t }] }); assert.equal(r.status, 400, "exp : " + t); assert.equal(r.data.error, "contact_in_text"); }
+  /* textes normaux acceptés : années, périodes, petits nombres */
+  const okTxt = "Stagiaire de 2019-2021-2022, 3 ans, 120 clients, plus de 15000 pièces, A1 à B2 en 2018 2019 2020";
+  assert.equal((await patch({ about: okTxt, skills: "Soudure MIG 135", exp: [{ r: "Stagiaire", o: "Atelier", p: "2019-2021", d: okTxt }] })).status, 200);
+  /* message de candidature */
+  const MSG2 = "Bonjour, je suis très motivée par cette formation et je souhaite vous rencontrer pour en parler davantage.";
+  let r = await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG2 + " Mon e-mail : moi@example.org" } }); assert.equal(r.status, 400); assert.equal(r.data.error, "contact_in_text"); assert.equal(r.data.field, "message");
+  r = await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG2 + " Appelez +216 20 000 000" } }); assert.equal(r.status, 400);
+  r = await call(env, "/emp/cand/me/applications", { method: "POST", headers: auth(u.accessKey), body: { offerId: off.id, message: MSG2 } }); assert.equal(r.status, 201);
+  /* le téléphone et l'e-mail restent permis dans leurs propres champs */
+  assert.equal((await patch({ phone: "+216 71 360 360" })).status, 200);
+  /* inscription avec e-mail dans « about » : refusée */
+  const s2 = await call(env, "/emp/candidates", { method: "POST", body: cand(361, { about: "voir moi@example.org" }) }); assert.equal(s2.status, 400); assert.equal(s2.data.error, "contact_in_text");
+});
+
 console.log(`${m3} tests des candidatures réussis`);

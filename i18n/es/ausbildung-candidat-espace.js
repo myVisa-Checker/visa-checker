@@ -32,7 +32,7 @@ SI.addLang("es", {
  "J'ai gardé ma clé, continuer": "He guardado mi clave, continuar",
  "Envoyer ma candidature": "Enviar mi candidatura",
  "50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.": "50 caracteres como mínimo. Puede escribir en alemán, inglés o francés.",
- "L'entreprise recevra ce message avec votre profil : nom, e-mail, nationalité, pays, niveau d'allemand, présentation et CV.": "La empresa recibirá este mensaje con su perfil: nombre, correo, nacionalidad, país, nivel de alemán, presentación y CV.",
+ "L'entreprise recevra ce message avec votre profil : nom, nationalité, pays, niveau d'allemand, présentation et CV. Votre e-mail, votre téléphone et votre adresse ne lui sont transmis qu'à partir de l'entretien ; avant, vous échangez par Kova.": "La empresa recibirá este mensaje con su perfil: nombre, nacionalidad, país, nivel de alemán, presentación y CV. Su correo, teléfono y dirección solo se transmiten a partir de la entrevista; antes, hablan por Kova.",
  "Annuler": "Cancelar",
  "Voir les offres": "Ver las ofertas",
  "Modifier mon profil": "Modificar mi perfil",
@@ -262,4 +262,6 @@ SI.addLang("es", {
  "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "Ha elegido oficios en la herramienta «Elegir mi oficio». ¿Quiere añadirlos a su perfil?",
  "Ajouter à mon profil": "Añadir a mi perfil",
  "Métiers ajoutés à votre profil ✓": "Oficios añadidos a su perfil ✓",
+ "N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "No escriba correos ni números de teléfono en sus textos: se rechazan. Sus datos de contacto se transmiten a la empresa a partir de la entrevista; antes, hablan por Kova.",
+ "Les textes ne doivent contenir ni e-mail ni numéro de téléphone. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "Los textos no deben contener correo ni teléfono. Sus datos de contacto se transmiten a la empresa a partir de la entrevista; antes, hablan por Kova.",
 });

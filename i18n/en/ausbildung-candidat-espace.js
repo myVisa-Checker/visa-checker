@@ -32,7 +32,7 @@ SI.addLang("en", {
  "J'ai gardé ma clé, continuer": "I have kept my key, continue",
  "Envoyer ma candidature": "Send my application",
  "50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.": "Minimum 50 characters. You can write in German, English or French.",
- "L'entreprise recevra ce message avec votre profil : nom, e-mail, nationalité, pays, niveau d'allemand, présentation et CV.": "The company will receive this message with your profile: name, e-mail, nationality, country, German level, introduction and CV.",
+ "L'entreprise recevra ce message avec votre profil : nom, nationalité, pays, niveau d'allemand, présentation et CV. Votre e-mail, votre téléphone et votre adresse ne lui sont transmis qu'à partir de l'entretien ; avant, vous échangez par Kova.": "The company will receive this message with your profile: name, nationality, country, German level, introduction and CV. Your e-mail, phone and address are only passed on from the interview stage; before that you talk through Kova.",
  "Annuler": "Cancel",
  "Voir les offres": "See the offers",
  "Modifier mon profil": "Edit my profile",
@@ -262,4 +262,6 @@ SI.addLang("en", {
  "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "You chose occupations in the \"Choose my occupation\" tool. Do you want to add them to your profile?",
  "Ajouter à mon profil": "Add to my profile",
  "Métiers ajoutés à votre profil ✓": "Occupations added to your profile ✓",
+ "N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "Do not write e-mail addresses or phone numbers in your texts: they are rejected. Your contact details are passed to the company from the interview stage; before that you talk through Kova.",
+ "Les textes ne doivent contenir ni e-mail ni numéro de téléphone. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "Texts must not contain an e-mail address or phone number. Your contact details are passed to the company from the interview stage; before that you talk through Kova.",
 });

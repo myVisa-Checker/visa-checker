@@ -105,6 +105,7 @@
         <p class="muted">Les autres métiers cochés sont vos métiers secondaires. Le métier principal est celui que vous visez en priorité.</p>
       </fieldset>
       <fieldset class="profonly"><legend>Votre présentation</legend>
+        <p class="muted">N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.</p>
         <label>Parlez de vous en quelques lignes<textarea name="about" maxlength="1000" rows="4" placeholder="Études, expérience, motivation…"></textarea></label>
         <label>Lien vers votre CV (facultatif)<input name="cvUrl" type="url" maxlength="200" placeholder="https://…"><small>Par exemple un lien de partage Google Drive ou Dropbox. Il doit commencer par https://.</small></label>
       </fieldset>
@@ -154,8 +155,9 @@
     <h2>Envoyer ma candidature</h2>
     <p id="apOffer"></p>
     <form id="fApply" class="eform" novalidate>
+      <p class="muted">N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.</p>
       <label>Votre message à l'entreprise *<textarea name="message" maxlength="2000" rows="6" required placeholder="Présentez-vous et dites pourquoi ce métier et cette entreprise vous intéressent."></textarea><small>50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.</small></label>
-      <p class="muted">L'entreprise recevra ce message avec votre profil : nom, e-mail, nationalité, pays, niveau d'allemand, présentation et CV.</p>
+      <p class="muted">L'entreprise recevra ce message avec votre profil : nom, nationalité, pays, niveau d'allemand, présentation et CV. Votre e-mail, votre téléphone et votre adresse ne lui sont transmis qu'à partir de l'entretien ; avant, vous échangez par Kova.</p>
       <p class="eerr" id="errApply" role="alert" hidden></p>
       <div class="ebtns"><button class="btn" type="submit" id="bApply">Envoyer ma candidature</button><button class="btn secondary" type="button" id="bApplyCancel">Annuler</button></div>
     </form>

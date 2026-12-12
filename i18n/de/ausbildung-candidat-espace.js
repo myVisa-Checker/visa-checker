@@ -32,7 +32,7 @@ SI.addLang("de", {
 "J'ai gardé ma clé, continuer": "Ich habe meinen Schlüssel gespeichert, weiter",
 "Envoyer ma candidature": "Bewerbung senden",
 "50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.": "Mindestens 50 Zeichen. Sie können auf Deutsch, Englisch oder Französisch schreiben.",
-"L'entreprise recevra ce message avec votre profil : nom, e-mail, nationalité, pays, niveau d'allemand, présentation et CV.": "Der Ausbildungsbetrieb erhält diese Nachricht zusammen mit Ihrem Profil: Name, E-Mail-Adresse, Staatsangehörigkeit, Wohnsitzland, Deutschkenntnisse, Vorstellung und Lebenslauf.",
+ "L'entreprise recevra ce message avec votre profil : nom, nationalité, pays, niveau d'allemand, présentation et CV. Votre e-mail, votre téléphone et votre adresse ne lui sont transmis qu'à partir de l'entretien ; avant, vous échangez par Kova.": "Der Ausbildungsbetrieb erhält diese Nachricht zusammen mit Ihrem Profil: Name, Staatsangehörigkeit, Wohnsitzland, Deutschkenntnisse, Vorstellung und Lebenslauf. Ihre E-Mail-Adresse, Telefonnummer und Anschrift werden erst ab dem Vorstellungsgespräch weitergegeben; davor schreiben Sie über Kova.",
 "Annuler": "Abbrechen",
 "Voir les offres": "Angebote ansehen",
 "Modifier mon profil": "Mein Profil bearbeiten",
@@ -262,4 +262,6 @@ SI.addLang("de", {
  "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "Sie haben im Tool „Beruf wählen“ Berufe ausgewählt. Möchten Sie sie zu Ihrem Profil hinzufügen?",
  "Ajouter à mon profil": "Zu meinem Profil hinzufügen",
  "Métiers ajoutés à votre profil ✓": "Berufe zu Ihrem Profil hinzugefügt ✓",
+ "N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "Schreiben Sie keine E-Mail-Adressen oder Telefonnummern in Ihre Texte: Sie werden abgelehnt. Ihre Kontaktdaten gehen erst ab dem Vorstellungsgespräch an den Betrieb; davor schreiben Sie über Kova.",
+ "Les textes ne doivent contenir ni e-mail ni numéro de téléphone. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "Die Texte dürfen weder E-Mail-Adressen noch Telefonnummern enthalten. Ihre Kontaktdaten gehen erst ab dem Vorstellungsgespräch an den Betrieb; davor schreiben Sie über Kova.",
 });

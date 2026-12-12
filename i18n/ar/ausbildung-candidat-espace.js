@@ -32,7 +32,7 @@ SI.addLang("ar", {
  "J'ai gardé ma clé, continuer": "احتفظت بمفتاحي، متابعة",
  "Envoyer ma candidature": "إرسال طلبي",
  "50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.": "50 حرفاً كحد أدنى. يمكنك الكتابة بالألمانية أو الإنجليزية أو الفرنسية.",
- "L'entreprise recevra ce message avec votre profil : nom, e-mail, nationalité, pays, niveau d'allemand, présentation et CV.": "ستتلقى الشركة هذه الرسالة مع ملفك: الاسم والبريد الإلكتروني والجنسية والبلد ومستوى الألمانية والتعريف بنفسك والسيرة الذاتية.",
+ "L'entreprise recevra ce message avec votre profil : nom, nationalité, pays, niveau d'allemand, présentation et CV. Votre e-mail, votre téléphone et votre adresse ne lui sont transmis qu'à partir de l'entretien ; avant, vous échangez par Kova.": "ستتلقى الشركة هذه الرسالة مع ملفك: الاسم والجنسية والبلد ومستوى الألمانية والتعريف والسيرة الذاتية. لا يُرسل بريدك الإلكتروني وهاتفك وعنوانك إلا ابتداءً من مرحلة المقابلة؛ قبل ذلك تتواصل عبر Kova.",
  "Annuler": "إلغاء",
  "Voir les offres": "عرض العروض",
  "Modifier mon profil": "تعديل ملفي",
@@ -262,4 +262,6 @@ SI.addLang("ar", {
  "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "لقد اخترت مهناً في أداة «اختر مهنتي». هل تريد إضافتها إلى ملفك؟",
  "Ajouter à mon profil": "إضافة إلى ملفي",
  "Métiers ajoutés à votre profil ✓": "تمت إضافة المهن إلى ملفك ✓",
+ "N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "لا تكتب بريداً إلكترونياً أو رقم هاتف في نصوصك: سيتم رفضها. تُرسل بيانات الاتصال إلى الشركة ابتداءً من مرحلة المقابلة؛ قبل ذلك تتواصل عبر Kova.",
+ "Les textes ne doivent contenir ni e-mail ni numéro de téléphone. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "يجب ألا تحتوي النصوص على بريد إلكتروني أو رقم هاتف. تُرسل بيانات الاتصال إلى الشركة ابتداءً من مرحلة المقابلة؛ قبل ذلك تتواصل عبر Kova.",
 });

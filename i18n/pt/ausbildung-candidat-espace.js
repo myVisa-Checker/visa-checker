@@ -32,7 +32,7 @@ SI.addLang("pt", {
  "J'ai gardé ma clé, continuer": "Guardei a minha chave, continuar",
  "Envoyer ma candidature": "Enviar a minha candidatura",
  "50 caractères minimum. Vous pouvez écrire en allemand, en anglais ou en français.": "Mínimo de 50 caracteres. Pode escrever em alemão, inglês ou francês.",
- "L'entreprise recevra ce message avec votre profil : nom, e-mail, nationalité, pays, niveau d'allemand, présentation et CV.": "A empresa receberá esta mensagem juntamente com o seu perfil: nome, e-mail, nacionalidade, país, nível de alemão, apresentação e CV.",
+ "L'entreprise recevra ce message avec votre profil : nom, nationalité, pays, niveau d'allemand, présentation et CV. Votre e-mail, votre téléphone et votre adresse ne lui sont transmis qu'à partir de l'entretien ; avant, vous échangez par Kova.": "A empresa receberá esta mensagem com o seu perfil: nome, nacionalidade, país, nível de alemão, apresentação e CV. O seu e-mail, telefone e morada só são transmitidos a partir da entrevista; antes, conversam pelo Kova.",
  "Annuler": "Cancelar",
  "Voir les offres": "Ver as ofertas",
  "Modifier mon profil": "Alterar o meu perfil",
@@ -262,4 +262,6 @@ SI.addLang("pt", {
  "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "Escolheu profissões na ferramenta «Escolher a minha profissão». Quer adicioná-las ao seu perfil?",
  "Ajouter à mon profil": "Adicionar ao meu perfil",
  "Métiers ajoutés à votre profil ✓": "Profissões adicionadas ao seu perfil ✓",
+ "N'écrivez pas d'e-mail ni de numéro de téléphone dans vos textes : ils sont refusés. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "Não escreva e-mails nem números de telefone nos seus textos: são recusados. Os seus contactos são transmitidos à empresa a partir da entrevista; antes, conversam pelo Kova.",
+ "Les textes ne doivent contenir ni e-mail ni numéro de téléphone. Vos coordonnées sont transmises à l'entreprise à partir de l'entretien ; avant, vous échangez par Kova.": "Os textos não podem conter e-mail nem telefone. Os seus contactos são transmitidos à empresa a partir da entrevista; antes, conversam pelo Kova.",
 });
