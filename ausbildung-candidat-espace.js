@@ -218,7 +218,7 @@
     $("dTodo").hidden = !!(u.nationality && u.country && u.german);
     if (u.nationality) visaBox(u.nationality); else $("dVisa").textContent = "";
     if (target) { $("apOffer").textContent = offerLine(target, target.company.name); $("fApply").reset(); err("errApply", ""); }
-    loadApps();
+    loadApps(); loadHist();
   }
   /* Photo : recadrée en carré et réduite sur l'appareil (JPEG), jamais envoyée en grand format */
   var photoData = "";
@@ -397,6 +397,33 @@
   }
   /* Offres qui correspondent au profil : offres publiques des métiers du candidat (6 au plus), classées localement */
   var REASON = {occ_main: "Votre métier principal", occ_second: "L'un de vos métiers secondaires", occ_other: "Autre métier que les vôtres", german_ok: "Niveau d'allemand suffisant", german_1: "Niveau d'allemand : un niveau en dessous", german_2: "Niveau d'allemand : deux niveaux ou plus en dessous", avail_ok: "Disponible à temps", avail_late: "Disponible avec un léger retard", avail_far: "Disponible trop tard", cert_ok: "Diplôme reconnu", cert_progress: "Reconnaissance du diplôme en cours", cert_todo: "Reconnaissance du diplôme à demander"};
+  /* Historique du CV : 5 dernières versions (Worker), enregistrement manuel et restauration */
+  var LANG_NAME = {de: "Deutsch", en: "English", fr: "Français"};
+  function dateOf(t) { return new Date(t).toLocaleDateString(({en: "en-GB", ar: "ar", de: "de-DE", es: "es-ES", pt: "pt-PT", zh: "zh-CN"})[LG] || "fr-FR"); }
+  function loadHist() {
+    api("GET", "/cand/me/cv-versions").then(function (d) {
+      var ul = $("dHistL"); ul.textContent = ""; if (!d.ok) return;
+      if (!d.items.length) ul.appendChild(el("li", "muted", T("Aucune version enregistrée pour le moment.")));
+      d.items.forEach(function (v, i) {
+        var li = el("li", "mitem"); li.appendChild(el("strong", "", dateOf(v.at))); li.appendChild(el("span", "muted", " · " + (LANG_NAME[v.lang] || T("langue non précisée")) + " · " + (v.occupations || []).length + T(" métier(s)") + (v.photo ? T(" · avec photo") : "")));
+        var b = el("button", "btn secondary", T("Restaurer cette version")); b.type = "button";
+        b.addEventListener("click", function () {
+          if (!confirm(T("Restaurer cette version ? Vos informations de CV actuelles seront remplacées (la version actuelle est d'abord gardée). Vos candidatures déjà envoyées ne changent pas."))) return;
+          b.disabled = true; api("POST", "/cand/me/cv-versions/" + v.id + "/restore").then(function (r) {
+            if (!r.ok) { b.disabled = false; $("dHistMsg").textContent = msgOf(r); return; }
+            current = r.candidate; dash(current); $("dHist").open = true; $("dHistMsg").textContent = T("Version restaurée ✓");
+          });
+        });
+        li.appendChild(el("br")); li.appendChild(b); ul.appendChild(li);
+      });
+    });
+  }
+  $("bHistSave").addEventListener("click", function () {
+    $("bHistSave").disabled = true;
+    api("POST", "/cand/me/cv-versions").then(function (r) {
+      $("bHistSave").disabled = false; $("dHistMsg").textContent = r.ok ? T(r.created ? "Version enregistrée ✓" : "Aucun changement depuis la dernière version.") : msgOf(r); if (r.ok) loadHist();
+    });
+  });
   var matchSeq = 0;
   function loadMatch(applied) {
     var sec = $("dMatch"), seq = ++matchSeq, u = current; if (!u || !window.CandMatch) { sec.hidden = true; return; }
@@ -423,6 +450,7 @@
         var card = el("article", "ocard");
         card.appendChild(el("h3", "", OT(occOf(x.offer.occupation))));
         card.appendChild(el("p", "muted", x.offer.companyName + " · " + x.offer.city + T(" · début ") + x.offer.start + T(" · envoyée le ") + new Date(x.createdAt).toLocaleDateString(({en: "en-GB", ar: "ar", de: "de-DE", es: "es-ES", pt: "pt-PT", zh: "zh-CN"})[LG] || "fr-FR")));
+        if (x.cvInfo) card.appendChild(el("p", "muted", T("CV envoyé le ") + dateOf(x.cvInfo.at) + (LANG_NAME[x.cvInfo.lang] ? " · " + LANG_NAME[x.cvInfo.lang] : "")));
         card.appendChild(timeline(x));
         card.appendChild(el("p", "ost " + x.status, T(STATUS_TXT[x.status] || "") || x.status));
         if (x.status === "contract" || x.status === "visa") { var pv = el("p", "muted"); var av = el("a", "", "Préparer mon dossier de visa avec Aïcha"); av.href = "./view-dossier.html"; pv.appendChild(av); card.appendChild(pv); }

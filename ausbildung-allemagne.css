@@ -236,3 +236,4 @@ body.authpg .hub #pNew .eswitch{display:block}
 @media print{#cvPrint .cvside,#cvPrint .cvmain{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:6mm 9mm}#cvPrint h1,#cvPrint h2{break-after:avoid;page-break-after:avoid}#cvPrint section>div,#cvPrint section>p,#cvPrint .cvphoto{break-inside:avoid;page-break-inside:avoid}#cvPrint p{orphans:3;widows:3}#cvPrint .cvdoc{color:#000}#cvPrint .cvside{color:#fff}}
 .mlist{list-style:none;padding:0;margin:8px 0}.mitem{border:1px solid #d6e2f5;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}.mitem p{margin:4px 0}.mscore{font-weight:700;color:#10285a}
 .letterbox{margin:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:end}.letterbox p{flex-basis:100%;margin:0}
+.histbox{margin:14px 0;padding:8px 12px;border:1px solid #d6e2f5;border-radius:10px}.histbox summary{cursor:pointer;font-weight:700;color:#10285a}
