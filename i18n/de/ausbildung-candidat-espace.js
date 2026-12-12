@@ -255,4 +255,11 @@ SI.addLang("de", {
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "Kein Konto mit dieser Google-Adresse. Klicken Sie auf „Registrieren“, akzeptieren Sie die Bedingungen und versuchen Sie es erneut.",
  "Langue du CV": "Sprache des Lebenslaufs",
  "Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.": "Der Lebenslauf wird in dieser Sprache erstellt; Ihre eigenen Texte werden nicht übersetzt.",
+ "Métier principal": "Hauptberuf",
+ "Métiers secondaires": "Weitere Berufe",
+ "Aucun en particulier": "Kein bestimmter",
+ "Les autres métiers cochés sont vos métiers secondaires. Le métier principal est celui que vous visez en priorité.": "Die anderen angekreuzten Berufe sind Ihre weiteren Berufe. Der Hauptberuf ist der, den Sie vorrangig anstreben.",
+ "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "Sie haben im Tool „Beruf wählen“ Berufe ausgewählt. Möchten Sie sie zu Ihrem Profil hinzufügen?",
+ "Ajouter à mon profil": "Zu meinem Profil hinzufügen",
+ "Métiers ajoutés à votre profil ✓": "Berufe zu Ihrem Profil hinzugefügt ✓",
 });

@@ -255,4 +255,11 @@ SI.addLang("es", {
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "No hay ninguna cuenta con esta dirección de Google. Haga clic en «Registrarse», marque las condiciones y vuelva a intentarlo.",
  "Langue du CV": "Idioma del CV",
  "Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.": "El CV se genera en este idioma; los textos que ha escrito no se traducen.",
+ "Métier principal": "Oficio principal",
+ "Métiers secondaires": "Otros oficios",
+ "Aucun en particulier": "Ninguno en particular",
+ "Les autres métiers cochés sont vos métiers secondaires. Le métier principal est celui que vous visez en priorité.": "Los demás oficios marcados son secundarios. El oficio principal es el que busca en primer lugar.",
+ "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "Ha elegido oficios en la herramienta «Elegir mi oficio». ¿Quiere añadirlos a su perfil?",
+ "Ajouter à mon profil": "Añadir a mi perfil",
+ "Métiers ajoutés à votre profil ✓": "Oficios añadidos a su perfil ✓",
 });

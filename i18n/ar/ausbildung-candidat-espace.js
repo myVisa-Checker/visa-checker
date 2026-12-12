@@ -255,4 +255,11 @@ SI.addLang("ar", {
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "لا يوجد حساب بعنوان Google هذا. انقر على «التسجيل» وضع علامة على الشروط ثم أعد المحاولة.",
  "Langue du CV": "لغة السيرة الذاتية",
  "Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.": "تُنشأ السيرة الذاتية بهذه اللغة؛ لا تُترجم النصوص التي كتبتها.",
+ "Métier principal": "المهنة الرئيسية",
+ "Métiers secondaires": "مهن أخرى",
+ "Aucun en particulier": "لا شيء محدد",
+ "Les autres métiers cochés sont vos métiers secondaires. Le métier principal est celui que vous visez en priorité.": "المهن الأخرى المحددة هي مهن ثانوية. المهنة الرئيسية هي التي تستهدفها أولاً.",
+ "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "لقد اخترت مهناً في أداة «اختر مهنتي». هل تريد إضافتها إلى ملفك؟",
+ "Ajouter à mon profil": "إضافة إلى ملفي",
+ "Métiers ajoutés à votre profil ✓": "تمت إضافة المهن إلى ملفك ✓",
 });

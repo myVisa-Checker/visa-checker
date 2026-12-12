@@ -101,6 +101,8 @@
       </fieldset>
       <fieldset class="profonly"><legend>Métiers qui vous intéressent</legend>
         <div class="checks" id="occList"><p class="muted">Chargement des métiers…</p></div>
+        <label>Métier principal<select name="mainOccupation" id="mainOcc"></select></label>
+        <p class="muted">Les autres métiers cochés sont vos métiers secondaires. Le métier principal est celui que vous visez en priorité.</p>
       </fieldset>
       <fieldset class="profonly"><legend>Votre présentation</legend>
         <label>Parlez de vous en quelques lignes<textarea name="about" maxlength="1000" rows="4" placeholder="Études, expérience, motivation…"></textarea></label>
@@ -161,6 +163,8 @@
 
   <section id="pDash" class="edash" hidden>
     <h2 id="dName"></h2>
+    <div id="dOccBridge" class="notice" hidden><p>Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?</p><p class="muted" id="dOccNames"></p><button type="button" class="btn" id="bOccAdd">Ajouter à mon profil</button></div>
+    <p class="muted" id="dOccDone" role="status" hidden>Métiers ajoutés à votre profil ✓</p>
     <p class="muted" id="dTodo" hidden>Complétez votre profil (nationalité, pays, niveau d'allemand, CV) avant de postuler : cliquez sur « Modifier mon profil ».</p>
     <dl class="fl" id="dInfo"></dl>
     <div class="vcase" id="dVisa"></div>

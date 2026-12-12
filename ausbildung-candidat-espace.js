@@ -42,13 +42,22 @@
   var sorted = COUNTRIES.map(function (c) { return [c, region(c)]; }).sort(function (a, b) { return a[1].localeCompare(b[1], LG); });
   ["nationality", "country"].forEach(function (n) { var s = $("fNew").elements[n]; sorted.forEach(function (c) { var op = el("option", "", c[1]); op.value = c[0]; s.appendChild(op); }); });
 
-  function renderOcc(selected) {
+  function renderOcc(selected, main) {
     var box = $("occList"); box.textContent = "";
     occ.forEach(function (o) {
       var l = el("label", "ck"), i = el("input"); i.type = "checkbox"; i.name = "occupations"; i.value = o.id; i.checked = selected.indexOf(o.id) >= 0;
       l.appendChild(i); l.appendChild(document.createTextNode(" " + OT(o))); box.appendChild(l);
     });
+    syncMain(main);
   }
+  /* Métier principal : à choisir parmi les métiers cochés (les autres sont secondaires) ; vide = aucun en particulier */
+  function syncMain(want) {
+    var sel = $("mainOcc"), keep = want === undefined ? sel.value : want; sel.textContent = "";
+    var none = el("option", "", T("Aucun en particulier")); none.value = ""; sel.appendChild(none);
+    [].slice.call(document.querySelectorAll('#occList input[name="occupations"]:checked')).forEach(function (i) { var op = el("option", "", OT(occOf(i.value))); op.value = i.value; sel.appendChild(op); });
+    sel.value = [].some.call(sel.options, function (o) { return o.value === keep; }) ? keep : "";
+  }
+  $("occList").addEventListener("change", function () { syncMain(); });
 
   /* ---------- Situation de séjour ---------- */
   function visaBox(nat) {
@@ -101,6 +110,7 @@
     var o = {}; ["firstName", "lastName", "email", "nationality", "country", "german", "about", "cvUrl"].forEach(function (k) { o[k] = (f.elements[k].value || "").trim(); });
     o.email = o.email.toLowerCase(); if (o.cvUrl && !/^https?:\/\//i.test(o.cvUrl)) o.cvUrl = "https://" + o.cvUrl;
     o.occupations = [].slice.call(f.querySelectorAll('input[name="occupations"]:checked')).map(function (x) { return x.value; });
+    o.mainOccupation = o.occupations.indexOf(f.elements.mainOccupation.value) >= 0 ? f.elements.mainOccupation.value : "";
     CVF.forEach(function (k) { o[k] = (f.elements[k].value || "").trim(); });
     o.langs = boxes.langs.get(); o.edu = boxes.edu.get(); o.exp = boxes.exp.get(); o.photo = photoData;
     return o;
@@ -174,6 +184,21 @@
   }
   function open() { api("GET", "/cand/me").then(function (d) { if (!d.ok) { if (d.error === "key") { store(false, ""); key = ""; } tab("key"); err("errKey", msgOf(d)); return; } dash(d.candidate); }); }
 
+  /* Métiers choisis dans l'outil « Choisir mon métier » : transmis dans l'adresse (#metiers=…), jamais envoyés avant votre accord */
+  var pendingOcc = (/[#&]metiers=([a-z_,]+)/.exec(location.hash) || [0, ""])[1].split(",").filter(Boolean).slice(0, 14);
+  function bridgeOcc(u) {
+    var box = $("dOccBridge"), ids = pendingOcc.filter(function (id) { return occ.some(function (o) { return o.id === id; }) && (u.occupations || []).indexOf(id) < 0; });
+    box.hidden = !ids.length; if (!ids.length) return;
+    $("dOccNames").textContent = ids.map(function (id) { return OT(occOf(id)); }).join(", ");
+    $("bOccAdd").onclick = function () {
+      $("bOccAdd").disabled = true;
+      api("PATCH", "/cand/me", {occupations: (u.occupations || []).concat(ids).slice(0, 14)}).then(function (d) {
+        $("bOccAdd").disabled = false; if (!d.ok) { box.hidden = true; return; }
+        pendingOcc = []; try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignoré */ }
+        current = d.candidate; dash(d.candidate); $("dOccDone").hidden = false;
+      });
+    };
+  }
   function dash(u) {
     current = u; show("pDash"); window.scrollTo(0, 0);
     $("dName").textContent = T("Bonjour ") + u.firstName;
@@ -185,7 +210,10 @@
     row(dl, T("Formation"), (u.edu || []).map(function (x) { return [x.t, x.s, x.p].filter(Boolean).join(", "); }).join(" ; "));
     row(dl, T("Expérience"), (u.exp || []).map(function (x) { return [x.r, x.o, x.p].filter(Boolean).join(", "); }).join(" ; "));
     row(dl, T("Compétences"), u.skills);
-    row(dl, T("Métiers"), (u.occupations || []).map(function (id) { return OT(occOf(id)); }).join(", "));
+    var mainOc = (u.occupations || []).indexOf(u.mainOccupation) >= 0 ? u.mainOccupation : (u.occupations || [])[0];
+    row(dl, T("Métier principal"), mainOc ? OT(occOf(mainOc)) : "");
+    row(dl, T("Métiers secondaires"), (u.occupations || []).filter(function (id) { return id !== mainOc; }).map(function (id) { return OT(occOf(id)); }).join(", "));
+    bridgeOcc(u);
     row(dl, "CV", u.cvUrl);
     $("dTodo").hidden = !!(u.nationality && u.country && u.german);
     if (u.nationality) visaBox(u.nationality); else $("dVisa").textContent = "";
@@ -282,7 +310,7 @@
     if (!current) return; editing = true; document.body.classList.remove("authpg"); $("pwLab").hidden = true; var f = $("fNew"); f.classList.remove("signup");
     ["firstName", "lastName", "email", "nationality", "country", "german", "about", "cvUrl"].forEach(function (k) { f.elements[k].value = current[k] || ""; });
     CVF.forEach(function (k) { f.elements[k].value = current[k] || ""; }); boxes.langs.set(current.langs); boxes.edu.set(current.edu); boxes.exp.set(current.exp); setPhoto(current.photo || "");
-    renderOcc(current.occupations || []); f.querySelector(".consent").hidden = true; $("bNew").textContent = "Enregistrer";
+    renderOcc(current.occupations || [], current.mainOccupation || ""); f.querySelector(".consent").hidden = true; $("bNew").textContent = "Enregistrer";
     document.querySelector(".etabs").hidden = true; ["pDash", "pApps", "pApply", "pKey"].forEach(function (x) { $(x).hidden = true; }); $("pNew").hidden = false; window.scrollTo(0, 0);
   });
   $("bOut").addEventListener("click", function () { key = ""; store(false, ""); location.href = location.pathname; });

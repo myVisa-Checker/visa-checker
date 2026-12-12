@@ -255,4 +255,11 @@ SI.addLang("zh", {
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "此 Google 地址没有账号。请点击“注册”，勾选条款后重试。",
  "Langue du CV": "简历语言",
  "Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.": "简历将以此语言生成；您输入的文字不会被翻译。",
+ "Métier principal": "主要职业",
+ "Métiers secondaires": "其他职业",
+ "Aucun en particulier": "无特别倾向",
+ "Les autres métiers cochés sont vos métiers secondaires. Le métier principal est celui que vous visez en priorité.": "勾选的其他职业为次要职业。主要职业是您优先考虑的职业。",
+ "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "您在“选择职业”工具中选择了职业。要将它们添加到您的资料吗？",
+ "Ajouter à mon profil": "添加到我的资料",
+ "Métiers ajoutés à votre profil ✓": "职业已添加到您的资料 ✓",
 });

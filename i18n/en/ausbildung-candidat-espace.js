@@ -255,4 +255,11 @@ SI.addLang("en", {
  "Aucun compte avec cette adresse Google. Cliquez sur « S'inscrire », cochez les conditions, puis recommencez.": "No account with this Google address. Click \"Sign up\", tick the terms, then try again.",
  "Langue du CV": "CV language",
  "Le CV est généré dans cette langue ; les textes que vous avez saisis ne sont pas traduits.": "The CV is generated in this language; the texts you entered are not translated.",
+ "Métier principal": "Main occupation",
+ "Métiers secondaires": "Other occupations",
+ "Aucun en particulier": "None in particular",
+ "Les autres métiers cochés sont vos métiers secondaires. Le métier principal est celui que vous visez en priorité.": "The other ticked occupations are your secondary ones. The main occupation is the one you are aiming for first.",
+ "Vous avez choisi des métiers dans l'outil « Choisir mon métier ». Voulez-vous les ajouter à votre profil ?": "You chose occupations in the \"Choose my occupation\" tool. Do you want to add them to your profile?",
+ "Ajouter à mon profil": "Add to my profile",
+ "Métiers ajoutés à votre profil ✓": "Occupations added to your profile ✓",
 });

@@ -153,6 +153,7 @@
     const ranked = new Map(full.results.map((r, i) => [r.occupation.id, [r, i]]));
     const mine = catalogue.occupations.filter((o) => chosen.has(o.id)).map((o) => ranked.get(o.id) || [{occupation: o, score: 0}, Infinity]).sort((x, y) => x[1] - y[1]);
     $("chosenWrap").hidden = !mine.length;
+    $("toProfile").href = "../ausbildung-candidat-espace.html#metiers=" + mine.map(([r]) => r.occupation.id).join(",");
     $("chosenList").innerHTML = mine.map(([r, i]) => r.score > 0 ? resultCard(r, i) : `<article class="result-card"><strong>${escapeHtml(r.occupation.title_de)}</strong><p>${escapeHtml(t("res.noenough", {title: titleOf(r.occupation)}))}</p></article>`).join("");
     $("resultList").innerHTML = useful.map(resultCard).join("")
       || `<p>${escapeHtml(t("res.none"))}</p>`;
